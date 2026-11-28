@@ -88,18 +88,6 @@ const contrastSchema = z.object({
       }),
     )
     .optional(),
-  // Event vs its close alternative scenario (what in the event matters), same shape as `effect`; interpretive, not backtestable.
-  altEffect: z
-    .record(
-      z.string(),
-      z.object({
-        mean: z.number(),
-        lo: z.number(),
-        hi: z.number(),
-        stable: z.boolean(),
-      }),
-    )
-    .optional(),
 });
 
 export const analysisArtifactSchema = z.object({
@@ -114,9 +102,6 @@ export const analysisArtifactSchema = z.object({
   evidenceGrade: z.literal("hypothesis"),
   demo: z.boolean().optional(),
   index: z.object({ frame: z.string(), rowCount: z.number() }),
-  alternative: z
-    .object({ description: z.string(), whatChanges: z.string() })
-    .optional(),
   segments: z.array(segmentSchema),
   globalScenarios: z.array(scenarioSchema),
   contrasts: z.record(z.string(), contrastSchema),

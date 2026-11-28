@@ -81,7 +81,7 @@ class Predictions(BaseModel):
 def call_model(cases: list[dict]) -> tuple[str, list[dict]]:
     load_dotenv(".env.local")
     if not os.getenv("OPENAI_API_KEY"): raise ValueError("OPENAI_API_KEY missing")
-    model = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+    model = os.getenv("OPENAI_MODEL", "gpt-6-luna")
     client = OpenAI()
     prompt = [{"id": case["id"], "policy": case["policy"], "baselineSupportBand": case["baselineBand"],
                "meanPreSupportOn0To100Scale": round(case["meanPreSupport"], 1)} for case in cases]

@@ -9,7 +9,6 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
 import { analyzeRadarEvent } from "../pipeline/radar/pipeline";
-import { alternativeFlags, proposeAlternative } from "../pipeline/radar/alternative";
 import { PINNED_MODEL } from "../pipeline/radar/openaiStructured";
 import {
   evaluateGlobalContrast,
@@ -28,7 +27,6 @@ import { radarEvents } from "../src/data/radarData";
 
 // default (v2): per-persona probabilities with/without the event, bigger samples, repeated runs (see docs/radar-trust.md).
 const reuseIndex = process.argv.indexOf("--reuse-segments");
-const withAlternative = !process.argv.includes("--no-alternative"); // v2 adds one close alternative scenario per event (event vs alternative)
 const methodIndex = process.argv.indexOf("--method");
 const V2 = !(methodIndex >= 0 && process.argv[methodIndex + 1] === "v1"); // v2 is the default; --method v1 = the old directional method
 type Contrast = Promise<{ segmentId: string; [key: string]: unknown }>;
@@ -189,7 +187,6 @@ async function analyzeOne({ id, demo, ...event }: Input) {
         METHOD_VERSION,
         model,
         sources,
-        withAlternative,
         settings: {
           baseline: process.env.ANALYZE_BASELINE ?? "poll",
           persona: process.env.ANALYZE_PERSONA ?? "roleplay",
@@ -238,22 +235,6 @@ async function analyzeOne({ id, demo, ...event }: Input) {
         })),
       } as unknown as Awaited<ReturnType<typeof analyzeRadarEvent>>)
     : await analyzeRadarEvent(event);
-  // --alternative (v2): ONE close alternative scenario per event; the responses then also give ifAlternative (altEffect = event vs alternative).
-  const proposedAlternative =
-    V2 && withAlternative
-      ? (reuse?.alternative ??
-        (await retry(() => proposeAlternative(analysis.event))))
-      : undefined;
-  // A close counterfactual is optional. Do not publish a fallback that only
-  // changes the tone of a conversation or otherwise fails the proximity check.
-  const alternative =
-    proposedAlternative &&
-    !alternativeFlags(analysis.event, proposedAlternative).length
-      ? proposedAlternative
-      : undefined;
-  const opts = alternative
-    ? { alternative: alternative.description }
-    : undefined;
   const contrasts: AnalysisArtifact["contrasts"] = {};
   const keep = (contrast: {
     segmentId: string;
@@ -264,7 +245,6 @@ async function analyzeOne({ id, demo, ...event }: Input) {
     // Magnitudes (method v2 `effect`) stay out of the published folder until a backtest beats chance (docs/radar-trust.md). Experiments (--out) keep them.
     if (outIndex < 0 && !process.env.PUBLISH_MAGNITUDES) {
       delete publicPart.effect;
-      delete publicPart.altEffect;
     }
     contrasts[contrast.segmentId] = publicPart as never;
   };
@@ -277,13 +257,13 @@ async function analyzeOne({ id, demo, ...event }: Input) {
     ...analysis.segments
       .filter((segment) => segment.status === "filterable_discovery_sample")
       .map((segment) =>
-        retry(() => evalSegment(analysis.event, segment, opts)).then(
+        retry(() => evalSegment(analysis.event, segment)).then(
           keep,
           warn(segment.id),
         ),
       ),
     ...analysis.globalScenarios.map((scenario, index) =>
-      retry(() => evalGlobal(analysis.event, scenario, index, opts)).then(
+      retry(() => evalGlobal(analysis.event, scenario, index)).then(
         keep,
         warn(`global_${index + 1}`),
       ),
@@ -315,7 +295,6 @@ async function analyzeOne({ id, demo, ...event }: Input) {
     evidenceGrade: analysis.evidenceGrade,
     ...(demo ? { demo: true } : {}),
     index: { frame: analysis.index.frame, rowCount: analysis.index.rowCount },
-    ...(alternative ? { alternative } : {}),
     segments: analysis.segments,
     globalScenarios: analysis.globalScenarios,
     contrasts,

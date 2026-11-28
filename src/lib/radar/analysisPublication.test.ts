@@ -29,12 +29,17 @@ describe("automatic analysis publication integrity", () => {
     const dir = "data/generated/analyses";
     const file = readdirSync(dir).find((f) => f.endsWith(".json"));
     const raw = JSON.parse(readFileSync(`${dir}/${file}`, "utf8"));
+    raw.alternative = { description: "Retired alternative", whatChanges: "Retired comparison" };
+    const firstContrastId = Object.keys(raw.contrasts)[0];
+    raw.contrasts[firstContrastId].altEffect = { left: { mean: 0, lo: 0, hi: 0, stable: false } };
     raw.review = { status: "automatic" };
     raw.eventInputHash = eventInputHash(event);
     raw.review.contentHash = analysisContentHash(raw);
     const parsed = analysisArtifactSchema.parse(raw);
     expect(parsed.review.status).toBe("automatic");
     expect(parsed.review.reviewer).toBeUndefined();
+    expect(parsed).not.toHaveProperty("alternative");
+    expect(parsed.contrasts[firstContrastId]).not.toHaveProperty("altEffect");
     const digest = raw.review.contentHash;
     raw.note = "Edited after publication";
     expect(analysisContentHash(raw)).not.toBe(digest);

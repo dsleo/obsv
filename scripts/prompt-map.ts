@@ -2,14 +2,13 @@
 // what goes in, what must come out (as plain text, no JSON) and a real example taken from a published analysis.
 // Run: npm run docs:prompts   (the prompts are imported from the code, so they never drift; the field lists are written by hand below).
 import { readFileSync, writeFileSync } from "node:fs";
-import { ALTERNATIVE_SYSTEM } from "../pipeline/radar/alternative";
 import { EVENT_MAP_SYSTEM, EVENT_MAP_REPAIR_SYSTEM } from "../pipeline/radar/pipeline";
 import { SYSTEM_ROLEPLAY, SYSTEM_DEMOGRAPHIC } from "../pipeline/radar/probabilisticResponse";
 import { RELATIVE_SYSTEM } from "../pipeline/radar/relativeResponse";
 import { MAX_REPAIR_ROUNDS, MAX_SEGMENT_SHARE, MIN_COMMUNES, MIN_SEGMENT_SIZE, MIN_USABLE_SEGMENTS, TARGET_SEGMENTS } from "../pipeline/radar/segmentRepair";
 import { PINNED_ANALYSIS_MODEL } from "../src/lib/radar/analysisPolicy";
 
-const EXAMPLE_ID = "google-22546"; // a published analysis used for the real examples
+const EXAMPLE_ID = "google-10077"; // a current artifact used for the remaining real examples
 const art = JSON.parse(readFileSync(`data/generated/analyses/${EXAMPLE_ID}.json`, "utf8"));
 const seg = art.segments[0];
 const quotes: string[] = art.contrasts[seg.id].mechanisms ?? [];
@@ -24,14 +23,6 @@ type Stage = {
 
 const stages: Stage[] = [
   { id: "event", kind: "code", title: "Événement", where: "data/generated/snapshot.json", calls: "aucun appel", role: "Le titre et le résumé factuel de l’événement public. La date et l’URL ne sont jamais envoyées au modèle : elles l’inviteraient à se souvenir de la vraie issue." },
-  {
-    id: "alt", kind: "llm", title: "A · Scénario alternatif", where: "pipeline/radar/alternative.ts", calls: "1 à 3 appels par événement",
-    role: "Invente une variante proche de l’événement. Un contrôle sans LLM (nom nouveau, ton seul, copie, hors sujet…) renvoie ses reproches au modèle ; la tentative la moins signalée est gardée.",
-    system: ALTERNATIVE_SYSTEM,
-    input: [["Événement", "titre et description"], ["Retour sur la tentative précédente", "seulement aux 2e et 3e essais : la liste des défauts détectés"]],
-    output: [["Description", "le scénario alternatif"], ["Ce qui change", "une phrase : la différence avec l’événement réel et les publics touchés"]],
-    example: { label: `Sortie réelle (${EXAMPLE_ID})`, fields: [["Description", art.alternative.description], ["Ce qui change", art.alternative.whatChanges]] },
-  },
   {
     id: "map", kind: "llm", title: "B · Carte des publics concernés", where: "pipeline/radar/pipeline.ts", calls: "1 appel par événement",
     role: "Propose 3 à 4 groupes de profils (des filtres sur des tags). Il ne chiffre rien : il dit qui est concerné et pourquoi.",
@@ -51,12 +42,14 @@ const stages: Stage[] = [
   { id: "fallback", kind: "code", title: "Repli et échantillonnage", where: "pipeline/radar/pipeline.ts · relativeResponse.ts", calls: "aucun appel", role: `S’il reste moins de ${MIN_USABLE_SEGMENTS} segments valides, les segments refusés sont desserrés (retrait de tags). Pour chaque segment retenu, un échantillon divers de profils est tiré de façon déterministe ; un scénario global (tout l’index) est ajouté par gabarit.` },
   {
     id: "personas", kind: "llm", title: "D · Réponses des profils (jeu de rôle)", where: "pipeline/radar/probabilisticResponse.ts", calls: "lots de 4 profils · 2 passes indépendantes · 24 profils par segment (48 pour le scénario global)",
-    role: "Le modèle incarne chaque personne : une réaction à la première personne, puis trois intentions de vote (sans l’événement, avec l’événement, avec le scénario alternatif). Les candidats sont présentés dans un ordre aléatoire fixé par graine, pour éviter un biais de position.",
-    system: SYSTEM_ROLEPLAY(true, true),
-    variants: [{ label: "Variante « demographic » (ANALYZE_PERSONA=demographic, non utilisée par défaut)", text: SYSTEM_DEMOGRAPHIC(true, true) }],
-    input: [["Événement", "titre et description"], ["Scénario alternatif", "description et ce qui change (étape A)"], ["Candidats", "identifiant → nom, plus « ne vote pas »"], ["Pour chaque personne", "identifiant · âge, sexe, diplôme, profession, foyer, situation, commune, département, densité · biographie · parcours professionnel · résultats électoraux de la commune (2022, 2024, 2026) · intention de vote de base (modèle d’enquête 2022 recalé sur les sondages des 45 jours précédents)"]],
-    output: [["Réaction", "1 à 2 phrases à la première personne : ce que la personne pense de la nouvelle, ou son indifférence"], ["Sans l’événement", "part de vote par candidat + abstention (somme = 1)"], ["Avec l’événement", "idem"], ["Avec le scénario alternatif", "idem"]],
-    example: { label: `Réaction réelle (${EXAMPLE_ID}, groupe « ${seg.name} »)`, fields: [["Réaction", quotes[0] ?? "—"], ["Autre réaction", quotes[1] ?? "—"], ["Les trois distributions", "exemple non conservé dans l’artefact : seules les moyennes et les écarts par candidat sont gardés"]] },
+    role: "Le modèle incarne chaque personne : il compare deux mondes (sans/avec événement). Les candidats sont présentés dans un ordre aléatoire fixé par graine, pour éviter un biais de position.",
+    system: SYSTEM_ROLEPLAY(true),
+    variants: [
+      { label: "Variante « demographic »", text: SYSTEM_DEMOGRAPHIC(true) },
+    ],
+    input: [["Événement", "titre et description"], ["Candidats", "identifiant → nom, plus « ne vote pas »"], ["Pour chaque personne", "identifiant · âge, sexe, diplôme, profession, foyer, situation, commune, département, densité · biographie · parcours professionnel · résultats électoraux de la commune (2022, 2024, 2026) · intention de vote de base (modèle d’enquête 2022 recalé sur les sondages des 45 jours précédents)"]],
+    output: [["Réaction", "1 à 2 phrases à la première personne : ce que la personne pense de la nouvelle, ou son indifférence"], ["Sans l’événement", "part de vote par candidat + abstention (somme = 1)"], ["Avec l’événement", "idem"]],
+    example: { label: `Réaction réelle (${EXAMPLE_ID}, groupe « ${seg.name} »)`, fields: [["Réaction", quotes[0] ?? "—"], ["Autre réaction", quotes[1] ?? "—"], ["Les deux distributions", "exemple non conservé dans l’artefact : seules les moyennes et les écarts par candidat sont gardés"]] },
   },
   { id: "agg", kind: "code", title: "Agrégation", where: "pipeline/radar/probabilisticResponse.ts", calls: "aucun appel", role: "Pour chaque profil : écart = avec l’événement − sans l’événement. « Plus enclins » / « moins enclins » = profils dont la probabilité d’un candidat bouge d’au moins 2 points. Intervalles de bootstrap, stabilité entre les 2 passes. Écrit l’analyse dans data/generated/analyses/. Aujourd’hui seules les 3 premières réactions de chaque groupe sont conservées." },
   { id: "site", kind: "code", title: "Page événement", where: "src/components/events/EventSubpopulationAnalysis.tsx", calls: "aucun appel", role: "« Évolution simulée des intentions de vote, candidat par candidat » : solde plus/moins enclins par candidat et par groupe. Rendu au build, aucun appel au modèle dans le navigateur." },
@@ -129,11 +122,11 @@ h3{margin:0 0 .5rem;font-size:.78rem;letter-spacing:.08em;text-transform:upperca
 dl{margin:0}dt{font-weight:600;font-size:.88rem;margin-top:.9rem}dt:first-child{margin-top:0}dd{margin:.15rem 0 0;color:var(--ink);opacity:.88;max-width:46rem}
 </style></head><body>
 <header><h1>Carte des prompts</h1>
-<p>Modèle épinglé : <code>${esc(PINNED_ANALYSIS_MODEL)}</code>. La méthode actuelle utilise 4 prompts (A, B, C, D) ; l’ancienne méthode v1 est grisée en bas. Orange : appel au modèle ; gris : code sans LLM.</p>
+<p>Modèle épinglé : <code>${esc(PINNED_ANALYSIS_MODEL)}</code>. La méthode actuelle utilise trois prompts (B, C, D) ; l’ancienne méthode v1 est grisée en bas. Orange : appel au modèle ; gris : code sans LLM.</p>
 <p>Les prompts sont lus directement dans le code (<code>npm run docs:prompts</code> régénère la page). Les exemples viennent de l’analyse <code>${EXAMPLE_ID}</code>.</p></header>
 <nav>${nav}</nav>
 <main>${stages.map(card).join("\n")}</main>
 </body></html>`;
 
-writeFileSync("docs/prompt-map.html", html);
+writeFileSync("docs/prompt-map.html", html.replace(/[ \t]+$/gm, ""));
 console.log(`docs/prompt-map.html written (${stages.filter((s) => s.kind === "llm").length} LLM stages)`);
