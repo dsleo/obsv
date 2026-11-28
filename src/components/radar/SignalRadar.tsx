@@ -4,16 +4,16 @@ import { useMemo, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { OverflowFilters } from "../OverflowFilters";
 import { PollingExplorer } from "../polls/PollingExplorer";
-import { chartEvents, eventFilters, type EventFilter } from "../../data/chartData";
+import { windowEvents, eventFilters } from "../../data/chartData";
 import { sitePath } from "../../lib/paths";
-import type { HeatedSolde } from "../../lib/radar/highlights";
+import type { PointSignal } from "../../lib/radar/pointSignalTypes";
 import { RadarHeader } from "./RadarHeader";
 import "./radar.css";
-export function SignalRadar({ linkableIds, soldes }: { linkableIds: string[]; soldes: Record<string, HeatedSolde> }) {
+export function SignalRadar({ linkableIds, effects }: { linkableIds: string[]; effects: Record<string, PointSignal> }) {
   const [filter, setFilter] = useState("all");
   const events = useMemo(
     () =>
-      chartEvents
+      windowEvents
         .filter((e) => linkableIds.includes(e.id) && (filter === "all" || e.filter === filter))
         .slice(0, 6),
     [filter, linkableIds],
@@ -24,19 +24,19 @@ export function SignalRadar({ linkableIds, soldes }: { linkableIds: string[]; so
       <section className="radar-motto compact-intro">
         <span className="panel-kicker">PRÉSIDENTIELLE 2027</span>
         <h1>
-          Les faits, <em>leurs effets possibles.</em>
+          Les faits, <em>leurs mouvements simulés.</em>
         </h1>
-        <p>Suivre les faits, lire les tendances, explorer les hypothèses.</p>
+        <p>Suivre les sondages et les effets simulés des événements.</p>
       </section>
       <section className="radar-workspace" aria-label="Sondages observés">
         <div className="radar-chart-panel">
-          <PollingExplorer eventIds={linkableIds} soldes={soldes} />
+          <PollingExplorer eventIds={linkableIds} effects={effects} />
         </div>
       </section>
       <section className="radar-feed-section" id="events">
         <div className="feed-heading">
           <h2>
-            Les événements qui <i>font bouger les lignes.</i>
+            Les événements avec un <i>effet simulé notable.</i>
           </h2>
         </div>
         <OverflowFilters

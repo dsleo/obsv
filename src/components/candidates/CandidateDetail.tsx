@@ -9,12 +9,11 @@ import {
   pollCandidates,
   pollWindowLabel,
 } from "../../data/radarData";
-import { candidateSignal, topImpactIds } from "../../lib/radar/highlights";
 import { publishedEvents } from "../../lib/radar/publishedEvents";
-import { loadAnalysis } from "../../lib/radar/loadAnalysis";
+import { pointSignalsForEvent } from "../../lib/radar/pointSignals";
 import { currentPollValue, formatPct, getSmoothedPollValue } from "../../lib/chart";
 import { CandidateChart } from "./CandidateChart";
-import { CandidateImpacts, type ImpactRow } from "./CandidateImpacts";
+import { CandidateImpacts, type PointRow } from "./CandidateImpacts";
 import { NewsMasthead } from "../events/NewsMasthead";
 import "../events/event-pages.css";
 import "./candidates.css";
@@ -26,21 +25,21 @@ export function CandidateDetail({ candidateId }: { candidateId: string }) {
   const first = getSmoothedPollValue(candidate.id, FIRST_POLL_DAY);
   const current = currentPollValue(candidate.id);
   const netChange = current !== null && first !== null ? current - first : null;
-  const rows = publishedEvents.flatMap((event): ImpactRow[] => {
-    const signal = candidateSignal(loadAnalysis(event.id), candidate.id);
-    return signal
-      ? [
-          {
-            id: event.id,
-            title: event.title,
-            tag: event.tag,
-            shortDate: event.shortDate,
-            pollDay: event.pollDay,
-            ...signal,
-          },
-        ]
-      : [];
+  const rows = publishedEvents.flatMap((event): PointRow[] => {
+    const signal = pointSignalsForEvent(event.id).find((row) => row.candidate === candidate.id);
+    return signal ? [{
+      id: event.id,
+      title: event.title,
+      tag: event.tag,
+      shortDate: event.shortDate,
+      pollDay: event.pollDay,
+      subgroup: signal.segmentName,
+      points: signal.points,
+      low: signal.low,
+      high: signal.high,
+    }] : [];
   });
+  const eventIds = [...rows].sort((a, b) => Math.abs(b.points) - Math.abs(a.points)).slice(0, 5).map((row) => row.id);
 
   return (
     <main className="news-page candidate-page" id="contenu">
@@ -87,21 +86,17 @@ export function CandidateDetail({ candidateId }: { candidateId: string }) {
           <CandidateChart
             candidateId={candidate.id}
             color={candidate.color}
-            eventIds={topImpactIds(rows)}
+            eventIds={eventIds}
           />
         </section>
 
         <section className="candidate-impacts">
           <p className="candidate-data-note">
-            Les réponses ci-dessous portent sur {candidate.name} directement. Elles décrivent un
-            échantillon synthétique à l’échelle de l’index, sans additionner les groupes qui peuvent
-            se recouper.
+            Les événements ci-dessous ont fait bouger les intentions de vote simulées pour {candidate.name}, dans au moins un sous-groupe de profils synthétiques. Ce n’est pas une mesure de l’intention réelle des électeurs.
           </p>
           <CandidateImpacts rows={rows} />
           <p className="candidate-data-note">
-            Part des réponses synthétiques dont l’intention de vote se rapproche de cette
-            candidature (« plus enclins ») ou s’en éloigne (« moins enclins »), par rapport à un
-            monde sans l’événement. Ce n’est ni un sondage ni un effet mesuré.
+            Le chiffre est l’écart moyen d’intentions de vote exprimées, avec et sans l’événement, sur les 24 profils du sous-groupe où l’effet est le plus fort. Un effet est retenu à partir de 0,5 point, si son intervalle de confiance à 95 % exclut zéro.
           </p>
         </section>
       </article>

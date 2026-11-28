@@ -1,12 +1,15 @@
 import { SignalRadar } from "../../components/radar/SignalRadar";
-import { heatedSoldes, topSolde } from "../../lib/radar/highlights";
-import { loadAnalysis } from "../../lib/radar/loadAnalysis";
 import { publishedEvents } from "../../lib/radar/publishedEvents";
+import { pointSignalsForEvent } from "../../lib/radar/pointSignals";
 import { pageMetadata } from "../../lib/metadata";
 
-export const metadata = pageMetadata("Le radar", "Sondages de la présidentielle, événements marquants et leur effet simulé.");
+export const metadata = pageMetadata("Le radar", "Sondages de la présidentielle et effets simulés des événements.");
 
 export default function RadarPage() {
-  const soldes = heatedSoldes(publishedEvents.map((e) => topSolde(loadAnalysis(e.id))));
-  return <SignalRadar linkableIds={publishedEvents.map((e) => e.id)} soldes={soldes} />;
+  const effects = Object.fromEntries(publishedEvents.flatMap((event) => {
+    const signal = pointSignalsForEvent(event.id)[0];
+    return signal ? [[event.id, signal]] : [];
+  }));
+  const eventIds = Object.keys(effects);
+  return <SignalRadar linkableIds={eventIds} effects={effects} />;
 }
