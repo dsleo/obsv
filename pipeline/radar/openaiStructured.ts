@@ -55,6 +55,9 @@ function getClient() {
 export { PINNED_ANALYSIS_MODEL as PINNED_MODEL } from "../../src/lib/radar/analysisPolicy";
 import { PINNED_ANALYSIS_MODEL as PINNED_MODEL } from "../../src/lib/radar/analysisPolicy";
 
+/** Snapshots the API actually served (the alias may move): scripts write these into their outputs. */
+export const resolvedModels = new Set<string>();
+
 function getModel() {
   return process.env.OPENAI_MODEL || PINNED_MODEL;
 }
@@ -109,6 +112,7 @@ export async function callStructuredModel<T>({
 
       const completion = await client.chat.completions.parse({
         model,
+        ...(model.startsWith("gpt-6") ? { reasoning_effort: "none" as const } : {}),
         messages: [
           { role: "system", content: system },
           { role: "user", content: user },
@@ -121,6 +125,7 @@ export async function callStructuredModel<T>({
         throw new Error(`${stageName} returned no structured payload.`);
       }
 
+      if (completion.model) resolvedModels.add(completion.model);
       const tokenUsage = normalizeTokenUsage(completion.usage, system, user, extractOutputText(message.content) || JSON.stringify(message.parsed));
 
       logLabRun(runId ?? "model", "llm-request-complete", {
