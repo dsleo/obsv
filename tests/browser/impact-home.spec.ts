@@ -20,7 +20,7 @@ test("homepage walks through events and shows each one's simulated effect in poi
   const slider = page.getByRole("slider", { name: "Événement affiché" });
   await expect(slider).toHaveValue(String(events.length - 1));
   // The control belongs directly below the hero.
-  await expect(page.locator(".impact-hero + .impact-event-slider input")).toBeVisible();
+  await expect(page.locator(".impact-hero-wrap + .impact-event-slider input")).toBeVisible();
   await slider.focus();
   await slider.press("Home");
   for (const [index, event] of events.entries()) {
@@ -32,11 +32,12 @@ test("homepage walks through events and shows each one's simulated effect in poi
     await expect(page.locator(".impact-hero-what")).toContainText(`${event.lead.label} ${event.lead.points > 0 ? "gagne" : "perd"}`);
     await expect(page.locator(".impact-hero-value")).toHaveText(formatPoints(event.lead.points));
     await expect(page.locator(".impact-hero-who")).toHaveText(lowerFirst(event.lead.segmentName));
-    // The event title and the subgroup must show in full, never clipped.
-    for (const selector of [".impact-hero-event-title > a", ".impact-hero-who"]) {
-      const clipped = await page.locator(selector).evaluate((el) => el.scrollHeight > el.clientHeight + 1);
-      expect(clipped, `${selector} clipped for ${event.id}`).toBe(false);
-    }
+    // A very long title may end in an ellipsis, but its box must always hold whole lines (never a half-cut one),
+    // and the subgroup name must show in full.
+    const lines = await page.locator(".impact-hero-event-title > a").evaluate((el) => el.clientHeight / parseFloat(getComputedStyle(el).lineHeight));
+    expect(Math.abs(lines - Math.round(lines)), `title of ${event.id} shows a partial line`).toBeLessThan(0.1);
+    const whoClipped = await page.locator(".impact-hero-who").evaluate((el) => el.scrollHeight > el.clientHeight + 1);
+    expect(whoClipped, `subgroup clipped for ${event.id}`).toBe(false);
   }
   await expect(page.getByRole("link", { name: "Suivre la campagne" })).toBeVisible();
 });

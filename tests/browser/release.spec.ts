@@ -101,7 +101,7 @@ test("the known source mismatches cannot reappear in published event pages", asy
   const pages = readdirSync("out/events").filter((id) => existsSync(`out/events/${id}/index.html`));
   expect(pages.length).toBeGreaterThan(0);
   for (const id of pages) {
-    const html = readFileSync(`out/events/${id}/index.html`, "utf8");
+    const html = readFileSync(`out/events/${id}/index.html`, "utf8").replaceAll("<!-- -->", ""); // React text-node separators
     expect(html, `${id} shows a simulated effect`).toContain("Intentions de vote qui bougent");
     expect(html, `${id} shows its interval`).toMatch(/\(entre [\d,]+ et [\d,]+\)/);
     expect(html, `${id} must not show the retired alternative scenario`).not.toContain("SCÉNARIO ALTERNATIF");
