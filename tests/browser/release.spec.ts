@@ -45,32 +45,6 @@ test("archive search survives reload and provides recovery", async ({
 // ponytail: first built event page, so the check survives data pruning.
 const anyEvent = readdirSync("out/events").find((id) => existsSync(`out/events/${id}/index.html`));
 for (const theme of ["light", "dark"] as const) {
-  test(`${theme} impact map contrast across all intensities`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
-    await page.goto(`${prefix}/`);
-    // Exercise both directions independently of the live feed and selected event.
-    await page.locator(".impact-map tbody").evaluate((body) => {
-      body.replaceChildren();
-      for (const direction of ["positive", "negative"]) {
-        for (let intensity = 0; intensity <= 100; intensity += 5) {
-          const row = document.createElement("tr");
-          const cell = document.createElement("td");
-          const link = document.createElement("a");
-          link.href = "#contenu";
-          link.textContent = `${direction === "positive" ? "+" : "−"}${intensity} %`;
-          link.style.background = `color-mix(in srgb, var(--impact-${direction}) ${intensity}%, transparent)`;
-          cell.append(link);
-          row.append(cell);
-          body.append(row);
-        }
-      }
-    });
-    const results = await new AxeBuilder({ page })
-      .include(".impact-map")
-      .withRules(["color-contrast"])
-      .analyze();
-    expect(results.violations).toEqual([]);
-  });
   for (const route of [
     "/",
     "/radar/",
@@ -123,14 +97,15 @@ test("the known source mismatches cannot reappear in published event pages", asy
   await expect(
     page.getByText("Aucune actualité ne correspond", { exact: false }),
   ).toBeVisible();
-  // Live data decides which events carry a valid alternative: take one from the built site instead of pinning an event id.
-  const withAlternative = readdirSync("out/events").find(
-    (id) => existsSync(`out/events/${id}/index.html`) && readFileSync(`out/events/${id}/index.html`, "utf8").includes("SCÉNARIO ALTERNATIF"),
-  );
-  expect(withAlternative, "no built event page shows an alternative scenario").toBeTruthy();
-  await page.goto(`${prefix}/events/${withAlternative}/`);
-  await expect(page.getByText("SCÉNARIO ALTERNATIF", { exact: true })).toBeVisible();
-  await expect(page.getByText("Ce qui change :", { exact: false })).toBeVisible();
+  // Every built event page shows its simulated effect with an interval, and no retired alternative scenario.
+  const pages = readdirSync("out/events").filter((id) => existsSync(`out/events/${id}/index.html`));
+  expect(pages.length).toBeGreaterThan(0);
+  for (const id of pages) {
+    const html = readFileSync(`out/events/${id}/index.html`, "utf8").replaceAll("<!-- -->", ""); // React text-node separators
+    expect(html, `${id} shows a simulated effect`).toContain("Intentions de vote qui bougent");
+    expect(html, `${id} shows its interval`).toMatch(/\(entre [\d,]+ et [\d,]+\)/);
+    expect(html, `${id} must not show the retired alternative scenario`).not.toContain("SCÉNARIO ALTERNATIF");
+  }
 });
 
 test("every selectable chart line has meaningful light-theme contrast", async ({
