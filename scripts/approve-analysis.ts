@@ -16,16 +16,17 @@ if (!eventId || !/^[a-zA-Z0-9_:-]+$/.test(eventId) || !isProductionReviewer(revi
 
 const file = `data/generated/analyses/${eventId}.json`;
 const raw = JSON.parse(await readFile(file, "utf8"));
-analysisArtifactSchema.parse(raw);
+const artifact = analysisArtifactSchema.parse(raw);
 const snapshot = JSON.parse(await readFile("data/generated/snapshot.json", "utf8"));
 const event = snapshot.events.find((e: { id: string }) => e.id === eventId);
 if (!event || raw.eventInputHash !== eventInputHash(event))
   throw new Error("Regenerate this analysis against the current published event before approval"); // refuse to approve an invalid artifact
-raw.review = {
+const contentHash = analysisContentHash(artifact as unknown as Record<string, unknown>);
+artifact.review = {
   status: "approved",
   reviewer,
   reviewedAt: new Date().toISOString(),
-  contentHash: analysisContentHash(raw),
+  contentHash,
 };
-await writeFile(file, `${JSON.stringify(raw, null, 2)}\n`);
-console.log(`${eventId}: approved by ${reviewer} (${raw.review.contentHash.slice(0, 12)})`);
+await writeFile(file, `${JSON.stringify(artifact, null, 2)}\n`);
+console.log(`${eventId}: approved by ${reviewer} (${contentHash.slice(0, 12)})`);

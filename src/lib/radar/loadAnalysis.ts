@@ -9,8 +9,8 @@ import {
 import { analysisContentHash } from "./analysisReview";
 import { eventInputHash } from "./analysisInput";
 import {
-  PINNED_ANALYSIS_MODEL,
   PUBLIC_ANALYSIS_METHOD,
+  SUPPORTED_ANALYSIS_MODELS,
 } from "./analysisPolicy";
 export function loadAnalysis(eventId: string): AnalysisArtifact | null {
   if (!/^[a-zA-Z0-9_:-]+$/.test(eventId))
@@ -29,7 +29,7 @@ export function loadAnalysis(eventId: string): AnalysisArtifact | null {
       throw new Error(`${eventId}: published content integrity check failed`);
     if (
       artifact.eventId !== eventId ||
-      artifact.model !== PINNED_ANALYSIS_MODEL ||
+      !SUPPORTED_ANALYSIS_MODELS.includes(artifact.model as (typeof SUPPORTED_ANALYSIS_MODELS)[number]) ||
       artifact.methodVersion !== PUBLIC_ANALYSIS_METHOD ||
       artifact.demo
     )

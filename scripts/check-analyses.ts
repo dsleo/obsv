@@ -3,8 +3,8 @@ import { analysisArtifactSchema } from "../src/lib/radar/analysisArtifact";
 import { analysisContentHash } from "../src/lib/radar/analysisReview";
 import { eventInputHash } from "../src/lib/radar/analysisInput";
 import {
-  PINNED_ANALYSIS_MODEL,
   PUBLIC_ANALYSIS_METHOD,
+  SUPPORTED_ANALYSIS_MODELS,
 } from "../src/lib/radar/analysisPolicy";
 const dir = "data/generated/analyses",
   files = (await readdir(dir).catch(() => [])).filter((f) => f.endsWith(".json"));
@@ -18,7 +18,7 @@ for (const file of files) {
     const raw = JSON.parse(await readFile(`${dir}/${file}`, "utf8")),
       a = analysisArtifactSchema.parse(raw);
     if (a.eventId !== file.replace(/\.json$/, "")) throw new Error("eventId mismatch");
-    if (a.model !== PINNED_ANALYSIS_MODEL || a.methodVersion !== PUBLIC_ANALYSIS_METHOD)
+    if (!SUPPORTED_ANALYSIS_MODELS.includes(a.model as (typeof SUPPORTED_ANALYSIS_MODELS)[number]) || a.methodVersion !== PUBLIC_ANALYSIS_METHOD)
       throw new Error("unsupported model/method; move legacy experiments out of production");
     if (!["automatic", "approved"].includes(a.review.status)) {
       pending++;

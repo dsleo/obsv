@@ -16,7 +16,7 @@ import {
 } from "../../data/chartData";
 import { formatPct, getSmoothedPollValue } from "../../lib/chart";
 import { sitePath } from "../../lib/paths";
-import type { HeatedSolde } from "../../lib/radar/highlights";
+import { formatSignedPoints, type PointSignal } from "../../lib/radar/pointSignalTypes";
 import "./polls.css";
 
 const DASHES = ["", "8 3", "3 3", "10 3 2 3", "1 3", "12 4"];
@@ -35,14 +35,14 @@ const defaultIds = rankedIds.slice(0, 5);
  * demand. Poll tables and method notes live on the Method page.
  */
 const WINDOW_DAYS = 3;
-export function PollingExplorer({ candidateId, eventIds, soldes }: { candidateId?: CandidateId; eventIds?: string[]; soldes?: Record<string, HeatedSolde> }) {
+export function PollingExplorer({ candidateId, eventIds, effects }: { candidateId?: CandidateId; eventIds?: string[]; effects?: Record<string, PointSignal> }) {
   const initialIds = candidateId
     ? ([candidateId, ...defaultIds.filter((id) => id !== candidateId)].slice(0, 5) as CandidateId[])
     : defaultIds;
   const [ids, setIds] = useState<CandidateId[]>(initialIds);
   const [expanded, setExpanded] = useState(false);
   const [width, setWidth] = useState(860);
-  const [hoveredEvent, setHoveredEvent] = useState<{ title: string; date: string; solde?: HeatedSolde; x: number } | null>(null);
+  const [hoveredEvent, setHoveredEvent] = useState<{ title: string; date: string; effect?: PointSignal; x: number } | null>(null);
   const [hoveredPoint, setHoveredPoint] = useState<{
     candidate: string;
     date: string;
@@ -135,10 +135,10 @@ export function PollingExplorer({ candidateId, eventIds, soldes }: { candidateId
   const legendCandidates = expanded ? pollCandidates : candidates;
   const ticks = [...new Set([0, Math.round(POLL_DAYS / 2), POLL_DAYS])];
   const inWindow = eventIds ? windowEvents.filter((event) => eventIds.includes(event.id)) : chartEvents;
-  // With soldes: keep only the strongest event of each WINDOW_DAYS-day window, so the strip stays readable.
-  const plottedEvents = soldes
-    ? [...inWindow.filter((event) => soldes[event.id])]
-        .sort((a, b) => soldes[b.id].share - soldes[a.id].share)
+  // With simulated effects: keep only the strongest event in each short window so the timeline stays readable.
+  const plottedEvents = effects
+    ? [...inWindow.filter((event) => effects[event.id])]
+        .sort((a, b) => Math.abs(effects[b.id].points) - Math.abs(effects[a.id].points))
         .filter((event, _, all) => all.find((other) => Math.floor(other.pollDay / WINDOW_DAYS) === Math.floor(event.pollDay / WINDOW_DAYS)) === event)
         .sort((a, b) => a.pollDay - b.pollDay)
     : inWindow;
@@ -149,7 +149,7 @@ export function PollingExplorer({ candidateId, eventIds, soldes }: { candidateId
     setHoveredEvent({
       title: event.title,
       date: event.shortDate,
-      solde: soldes?.[event.id],
+      effect: effects?.[event.id],
       x: Math.max(120, Math.min(root.width - 120, marker.left + marker.width / 2 - root.left)),
     });
   };
@@ -292,8 +292,8 @@ export function PollingExplorer({ candidateId, eventIds, soldes }: { candidateId
                   cx={x(event.pollDay)}
                   cy={bottom + 41 + (index % 2) * 10}
                   r="6"
-                  {...(soldes
-                    ? { fill: "var(--orange)", fillOpacity: 0.1 + 0.9 * (soldes[event.id]?.heat ?? 0), stroke: "var(--orange)", strokeOpacity: 0.5 }
+                  {...(effects
+                    ? { fill: "var(--orange)", fillOpacity: 0.9, stroke: "var(--orange)", strokeOpacity: 0.5 }
                     : { fill: event.color })}
                 />
               </a>
@@ -386,15 +386,12 @@ export function PollingExplorer({ candidateId, eventIds, soldes }: { candidateId
           <div className="poll-event-hovercard" style={{ left: hoveredEvent.x }} role="status">
             <small className="poll-event-date">{hoveredEvent.date}</small>
             <strong>{hoveredEvent.title}</strong>
-            {hoveredEvent.solde && (
-              <div className="poll-event-solde">
-                <b>
-                  {hoveredEvent.solde.net > 0 ? "+" : "−"}
-                  {Math.round(hoveredEvent.solde.share * 100)} %
-                </b>
+            {hoveredEvent.effect && (
+              <div className="poll-event-rank">
+                <b>{formatSignedPoints(hoveredEvent.effect.points)}</b>
                 <span>
-                  {hoveredEvent.solde.direction === "toward" ? "plus enclins" : "moins enclins"} : {hoveredEvent.solde.label}
-                  <small>{hoveredEvent.solde.segmentName}</small>
+                  {hoveredEvent.effect.label} · intentions de vote simulées
+                  <small>{hoveredEvent.effect.segmentName}</small>
                 </span>
               </div>
             )}

@@ -2,20 +2,21 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { RadarEvent } from "../../data/radarData";
 import { publishedEvents } from "../../lib/radar/publishedEvents";
-import type { AnalysisArtifact } from "../../lib/radar/analysisArtifact";
-import { alternativeFlags } from "../../../pipeline/radar/alternative";
+import type { PointSignal } from "../../lib/radar/pointSignalTypes";
 import { diverseArticles } from "../../lib/radar/labels";
-import { EventSubpopulationAnalysis } from "./EventSubpopulationAnalysis";
+import { EventSubpopulationAnalysis, type ProfileQuote } from "./EventSubpopulationAnalysis";
 import { ArticleList } from "./ArticleList";
 import { NewsMasthead } from "./NewsMasthead";
 import { sitePath } from "../../lib/paths";
 import "./event-pages.css";
 export function EventArticle({
   event,
-  analysis,
+  signals,
+  quotes,
 }: {
   event: RadarEvent;
-  analysis: AnalysisArtifact | null;
+  signals: PointSignal[];
+  quotes: Record<string, Record<string, ProfileQuote>>;
 }) {
   const articles = diverseArticles(event.articles);
   const publishers = new Set(
@@ -84,16 +85,7 @@ export function EventArticle({
             <ArticleList articles={articles} />
           </section>
         )}
-        <EventSubpopulationAnalysis
-          analysis={analysis}
-          showAlternative={Boolean(
-            analysis?.alternative &&
-              !alternativeFlags(
-                { title: event.title, description: event.summary },
-                analysis.alternative,
-              ).length,
-          )}
-        />
+        <EventSubpopulationAnalysis signals={signals} quotes={quotes} />
       </article>
       {recommended.length > 0 && (
         <section className="article-related">

@@ -4,6 +4,7 @@ import { EventArticle } from "../../../components/events/EventArticle";
 import { loadAnalysis } from "../../../lib/radar/loadAnalysis";
 import { pageMetadata } from "../../../lib/metadata";
 import { publishedEvents } from "../../../lib/radar/publishedEvents";
+import { pointSignalsForEvent } from "../../../lib/radar/pointSignals";
 
 export const dynamicParams = false;
 
@@ -23,5 +24,6 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
   if (!event) notFound();
   const analysis = loadAnalysis(id);
   if (!analysis) notFound();
-  return <EventArticle event={event} analysis={analysis} />;
+  const quotes = Object.fromEntries(Object.entries(analysis.contrasts).map(([segmentId, contrast]) => [segmentId, contrast.quotes ?? {}]));
+  return <EventArticle event={event} signals={pointSignalsForEvent(id)} quotes={quotes} />;
 }

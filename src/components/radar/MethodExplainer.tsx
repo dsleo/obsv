@@ -39,7 +39,7 @@ const chapters = [
   {
     eyebrow: "LA MISE À L’ÉPREUVE",
     title: "Comparer deux situations pour chaque profil.",
-    text: "Pour chaque groupe concerné, on tire au sort des profils synthétiques. Un modèle de langage se met à la place de chacun — son âge, son métier, sa commune, son histoire — et produit deux intentions : comme si l’événement n’avait pas eu lieu, puis après l’avoir appris. L’écart entre les deux réponses mesure la réaction. On répète l’exercice plusieurs fois pour étudier sa stabilité. Les effets chiffrés restent non publiés tant que la méthode n’est pas validée. Aucune personne réelle n’est interrogée.",
+    text: "Pour chaque groupe concerné, on tire au sort des profils synthétiques. Un modèle de langage se met à la place de chacun — son âge, son métier, sa commune, son histoire — et produit deux intentions : comme si l’événement n’avait pas eu lieu, puis après l’avoir appris. L’écart entre les deux réponses mesure la réaction. Chaque profil est interrogé au moins trois fois, sept quand quelque chose bouge, pour séparer la réaction du hasard du modèle. Aucune personne réelle n’est interrogée.",
     image: "enquetes.webp",
     alt: "Illustration dessinée de deux personnes examinant des feuilles d’enquête à une table de travail.",
     caption: "Deux réponses par profil : avant, puis après l’événement.",
@@ -47,7 +47,7 @@ const chapters = [
   {
     eyebrow: "LE SCÉNARIO FINAL",
     title: "Des réactions individuelles à un effet possible.",
-    text: "Le modèle fait évoluer les probabilités des profils concernés, puis les rassemble pour estimer ce que cela pourrait changer pour les candidats. Ce résultat est un scénario, distinct d’un sondage.",
+    text: "Les écarts des profils d’un même groupe sont moyennés : on obtient, en points, ce que l’événement fait gagner ou perdre à un candidat dans ce groupe. Seuls les effets nets et répétés sont affichés. Ce résultat est un scénario, distinct d’un sondage.",
     image: "candidats.webp",
     alt: "Illustration dessinée de citoyens face à six pupitres de candidats, tenant des bulletins sans inscription.",
     caption: "Un déplacement estimé, jamais un résultat mesuré.",
@@ -173,8 +173,15 @@ export function MethodExplainer() {
             vérifie le calcul, pas le vote attribué à chaque profil synthétique.
           </p>
           <p>
-            Les réactions simulées aux événements ont été comparées aux variations de sondages.
-            Elles ne constituent pas une mesure des changements de vote observés.
+            La mesure des événements est testée avant publication. Sur 59 événements neutres, elle
+            ne détecte aucun effet. Sur des scénarios fictifs de force croissante (rumeur, enquête
+            judiciaire, retrait d’un candidat), elle ignore les rumeurs et détecte tous les
+            scénarios moyens et forts, dans le bon sens. Un contrôle rapide est relancé avant
+            chaque nouvelle série, le modèle pouvant évoluer.
+          </p>
+          <p>
+            Ces tests vérifient la cohérence de la simulation. Ils ne constituent pas une mesure
+            des changements de vote observés.
           </p>
         </details>
         <p>
@@ -184,9 +191,27 @@ export function MethodExplainer() {
         </p>
         <p>
           <strong>Les hypothèses sont des simulations.</strong> Un modèle de langage répond à partir
-          de profils synthétiques. Aucune personne réelle n’est interrogée. Les pourcentages
-          décrivent les réponses simulées, sans mesurer une part des électeurs.
+          de profils synthétiques. Aucune personne réelle n’est interrogée. Les points
+          décrivent les réponses simulées, sans mesurer un mouvement réel des électeurs.
         </p>
+        <details>
+          <summary>Lire l’effet simulé d’un événement</summary>
+          <p>
+            Pour chaque profil synthétique, le modèle donne ses intentions de vote avec et sans
+            l’événement, dans la même réponse. L’effet est la différence moyenne, en points
+            d’intentions de vote exprimées (abstention exclue), sur les 24 profils du groupe et
+            toutes les simulations : « Le Pen perd 1,5 point » signifie que sa part simulée dans
+            ce groupe baisse en moyenne de 1,5 point.
+          </p>
+          <p>
+            Chaque profil est d’abord moyenné sur ses simulations, puis l’intervalle de confiance
+            à 95 % est calculé entre profils : il indique la marge d’incertitude si l’on
+            interrogeait d’autres personnes du même groupe. Un effet est affiché s’il atteint au
+            moins 0,5 point et si son intervalle ne contient pas zéro. Les citations sont celles
+            d’un profil synthétique qui réagit dans le même sens ; elles illustrent, elles ne
+            prouvent pas.
+          </p>
+        </details>
         <details>
           <summary>Ce que l’on ne peut pas en conclure</summary>
           <p>

@@ -1,150 +1,86 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight, Info } from "lucide-react";
 import { useState } from "react";
-import type { AnalysisArtifact } from "../../lib/radar/analysisArtifact";
-import { qualifyingSegments, qualifyingSignals, type RankedSegment } from "../../lib/radar/highlights";
-import { pct } from "../../lib/radar/labels";
+import { formatPoints, type PointSignal } from "../../lib/radar/pointSignalTypes";
 
-type Signal = ReturnType<typeof qualifyingSignals>[number];
+const fr = (value: number) => value.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const signed = (value: number) => `${value > 0 ? "+" : value < 0 ? "−" : ""}${fr(Math.abs(value))}`;
 
-const METHOD_NOTE = (n: number) =>
-  `Pour chacun des ${n} profils synthétiques, le modèle estime une distribution complète d’intentions de vote dans deux scénarios : sans l’événement et avec l’événement. « Plus enclins » compte les profils dont la probabilité attribuée à un candidat augmente d’au moins deux points ; « moins enclins » applique le même seuil à la baisse. Pour un même candidat, les deux sens sont additionnés : seul le solde est affiché. Cliquer sur un solde affiche la réaction du profil qui a le plus bougé dans ce sens. Ces résultats décrivent une simulation exploratoire, pas un sondage ni un vote observé, et les groupes peuvent se recouper.`;
+/** One synthetic profile's own words, from the event's analysis file, keyed by segment then candidate. */
+export type ProfileQuote = { text: string; profile: string; direction: "toward" | "away" };
 
-function Reactions({ group }: { group: RankedSegment }) {
-  const { contrast } = group;
-  const signals = qualifyingSignals(group).slice(0, 4);
-  const [open, setOpen] = useState<string | null>(null);
-  const quoteOf = (signal: Signal) => {
-    const q = contrast.quotes?.[signal.candidate];
-    return q && q.direction === signal.direction ? q : null;
-  };
-  const reactionText = (candidate: string, label: string, direction: "toward" | "away") => {
-    const more = direction === "toward";
-    if (candidate === "abstention") return `${more ? "plus" : "moins"} enclins à s’abstenir`;
-    return `${more ? "plus" : "moins"} enclins à voter pour ${label}`;
-  };
-  const opened = signals.find((signal) => signal.candidate === open);
-  const openedQuote = opened ? quoteOf(opened) : null;
-  return (
-    <div className="event-analysis-response">
-      <span className="event-analysis-info" tabIndex={0} role="note" aria-label="Comprendre les réponses">
-        <Info size={17} aria-hidden="true" />
-        <span className="event-analysis-info-tip">{METHOD_NOTE(contrast.sampledCount)}</span>
-      </span>
-      <p className="event-analysis-context">Évolution simulée des intentions de vote, candidat par candidat.</p>
-      <ul className="event-analysis-reactions">
-        {signals.map((signal) => {
-          const quote = quoteOf(signal);
-          const body = (
-            <>
-              <div className="event-analysis-stat">
-                <b>{pct(signal.count, contrast.sampledCount)}</b>
-                {signal.direction === "toward" ? (
-                  <ArrowUpRight size={20} strokeWidth={2.4} aria-hidden="true" />
-                ) : (
-                  <ArrowDownRight size={20} strokeWidth={2.4} aria-hidden="true" />
-                )}
-              </div>
-              <span>{reactionText(signal.candidate, signal.label, signal.direction)}</span>
-            </>
-          );
-          return (
-            <li key={signal.candidate + signal.direction} data-dir={signal.direction}>
-              {quote ? (
-                <button type="button" aria-expanded={open === signal.candidate} onClick={() => setOpen(open === signal.candidate ? null : signal.candidate)}>
-                  {body}
-                </button>
-              ) : (
-                body
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      {openedQuote && (
-        <figure className="event-analysis-quote">
-          <blockquote>« {openedQuote.text} »</blockquote>
-          <figcaption>
-            {openedQuote.profile} · {opened!.label} {openedQuote.points > 0 ? "+" : "−"}
-            {Math.abs(openedQuote.points)} pts
-          </figcaption>
-        </figure>
-      )}
-    </div>
-  );
-}
-
-/** Short pill label: whole words up to 28 chars, then "…". The full name shows once the group is selected. */
-function shortLabel(name: string, max = 28): string {
-  if (name.length <= max) return name;
-  const cut = name.slice(0, max + 1).replace(/\s+\S*$/, "");
-  return `${cut || name.slice(0, max)}…`;
-}
-
-function Group({ group }: { group: RankedSegment }) {
-  return (
-    <div className="event-analysis-segment">
-      <h3 className="event-analysis-group-title">{group.segment.name}</h3>
-      <p>{group.segment.mechanism}</p>
-      <Reactions group={group} />
-    </div>
-  );
-}
-
-export function EventSubpopulationAnalysis({
-  analysis,
-  showAlternative = false,
-}: {
-  analysis: AnalysisArtifact | null;
-  showAlternative?: boolean;
+export function EventSubpopulationAnalysis({ signals, quotes }: {
+  signals: PointSignal[];
+  quotes: Record<string, Record<string, ProfileQuote>>;
 }) {
-  const groups = qualifyingSegments(analysis);
+  const groups = [...new Set(signals.map((signal) => signal.segmentId))].map((segmentId) => {
+    const rows = signals.filter((signal) => signal.segmentId === segmentId).sort((a, b) => Math.abs(b.points) - Math.abs(a.points));
+    return { segmentId, name: rows[0].segmentName, rows };
+  });
   const [index, setIndex] = useState(0);
-  const alternative = showAlternative ? analysis?.alternative : null;
+  const current = groups[Math.min(index, groups.length - 1)];
+  // Only a quote that reacts in the same direction as the measured effect.
+  const quoteFor = (signal: PointSignal) => {
+    const quote = quotes[signal.segmentId]?.[signal.candidate];
+    return quote && (quote.direction === "toward") === (signal.points > 0) ? quote : null;
+  };
+
   return (
-    <>
-      <section className="event-subpopulation" id="analyse-des-publics">
-        <div className="event-subpopulation-heading">
-          <div>
-            <span className="news-kicker">Qui est concerné ?</span>
-            <h2>Groupes les plus touchés</h2>
-          </div>
+    <section className="event-subpopulation" id="analyse-des-publics">
+      <div className="event-subpopulation-heading">
+        <div>
+          <span className="news-kicker">Simulation IA</span>
+          <h2>Intentions de vote qui bougent</h2>
         </div>
-        {!analysis || !groups.length ? (
-          <p className="event-analysis-caveat">Aucune analyse n’est disponible pour cet événement.</p>
-        ) : (
-          <div className="event-analysis-results">
-            <div className="event-analysis-group-tabs" role="tablist" aria-label="Groupes analysés">
-              {groups.map((group, groupIndex) => (
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={groupIndex === index}
-                  className={groupIndex === index ? "is-active" : undefined}
-                  key={group.segment.id}
-                  title={group.segment.name}
-                  onClick={() => setIndex(groupIndex)}
-                >
-                  <span className="event-analysis-group-index">{groupIndex + 1}</span>
-                  <span className="event-analysis-group-name">{shortLabel(group.segment.name)}</span>
-                </button>
-              ))}
-            </div>
-            <Group key={groups[index].segment.id} group={groups[index]} />
+      </div>
+      {groups.length > 0 && (
+        <div className="event-rank-results">
+          <div className="event-analysis-group-tabs" role="tablist" aria-label="Sous-groupes avec un effet détecté">
+            {groups.map((group, groupIndex) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={groupIndex === index}
+                className={groupIndex === index ? "is-active" : undefined}
+                key={group.segmentId}
+                title={group.name}
+                onClick={() => setIndex(groupIndex)}
+              >
+                <span className="event-analysis-group-index">{groupIndex + 1}</span>
+                <span className="event-analysis-group-name">{group.name}</span>
+              </button>
+            ))}
           </div>
-        )}
-      </section>
-      {alternative && (
-        <section className="event-alternative" aria-labelledby="alt-title">
-          <span className="news-kicker">SCÉNARIO ALTERNATIF</span>
-          <h2 id="alt-title">Et si l’événement s’était déroulé autrement ?</h2>
-          <p>{alternative.description}</p>
-          <p className="event-alternative-diff">
-            <b>Ce qui change :</b> {alternative.whatChanges}
-          </p>
-        </section>
+          {current && (
+            <div className="event-rank-group" role="tabpanel">
+              <h3>{current.name}</h3>
+              <ul>
+                {current.rows.map((signal) => {
+                  const quote = quoteFor(signal);
+                  return (
+                  <li key={signal.candidate}>
+                    <b className={signal.points < 0 ? "is-down" : ""}>{signed(signal.points)}</b>
+                    <div>
+                      <strong>{signal.label}</strong> {signal.points > 0 ? "gagne" : "perd"} {formatPoints(signal.points)}{" "}
+                      <span className="event-rank-ci" title="Intervalle de confiance à 95 %">
+                        (entre {fr(Math.min(Math.abs(signal.low), Math.abs(signal.high)))} et {fr(Math.max(Math.abs(signal.low), Math.abs(signal.high)))})
+                      </span>{" "}
+                      d’intentions de vote après l’événement.
+                      {quote && (
+                        <figure className="event-analysis-quote">
+                          <blockquote>« {quote.text} »</blockquote>
+                          <figcaption>{quote.profile} · profil synthétique</figcaption>
+                        </figure>
+                      )}
+                    </div>
+                  </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
       )}
-    </>
+    </section>
   );
 }

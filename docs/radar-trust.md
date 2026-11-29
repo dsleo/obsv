@@ -3,6 +3,8 @@
 Branch `feature/radar-trust`. Log of problems found in the first full backfill, what we tried, and whether it worked.
 Rule: every fix is measured (before/after) with the checks below, not judged by eye.
 
+> **Historical method note:** This document records prior experiments. On 27 November 2026, the per-event alternative-scenario feature and its third synthetic-voter world were removed: article-level inputs did not justify the invented comparison, and the simulated response to it was not a meaningful measured effect. References below to alternative scenarios and `altEffect` describe retired experiments, not the current product.
+
 ## Baseline (method `radar-directional-v1`, 99 events, 115,011 personas, `gpt-4.1-mini-2025-04-14`)
 
 Backfill result, measured on `data/generated/analyses/*.json`:
@@ -206,7 +208,7 @@ Product-owner suggestions, battle-tested one by one.
 
 Before → after (same 99 events): events with ≥ 3 usable segments 89 → 97; with fallback 8 → 1; mean LLM calls per event 1.21; segments under 5 % of the index 45 % → 60 %; distinct tag sets 147 → 184. Specificity is a modest improvement: e.g. Zemmour's candidacy now gets workers/employees 35–64 outside dense areas and married men 50+ instead of retired couples and farmers. Known weaknesses: the model sometimes uses `municipal_system.paris_lyon_marseille` as a stand-in for another city (Toulouse), and one event (PCF membership) occasionally ends up with a "membership gap" on party membership.
 
-**Counterfactual — one per event, not per segment.** The per-segment counterfactual was a conceptual error (kept only as a template for artifact compatibility). `pipeline/radar/alternative.ts` makes ONE call per event proposing a *close alternative scenario*: a variant of the same event that would have moved voters differently (e.g. "Tondelier stays in the race even if a clear path opens for another left candidate"; "the PCF allies with LFI but leaves members free"). Persona answers then have three worlds: nothing happened / the real event / the alternative. `effect` = event − nothing (backtestable); `altEffect` = event − alternative (what in the event matters; interpretive, **not** backtestable). Adding the third world does not distort the main effect (correlation 0.83 between runs with and without it, same as run-to-run noise).
+**Historical counterfactual experiment — retired.** Earlier experiments added one generated alternative per event and a third synthetic-voter world. Direct review found that sources did not support the invented comparator, and generated persona responses did not measure an actual counterfactual effect. The feature was removed; only the with-event / without-event exploratory comparison remains in the code.
 
 **Step 5 — role-play prompt (`ANALYZE_PERSONA=roleplay`, now the default).** The model plays the persona from the full row (age, job, commune, biography, professional narrative, local election results, baseline), writes a first-person reaction first ("Ça ne change pas mon vote…"), then three distributions. Same frozen segments, 30 controls + 99 events:
 
@@ -223,8 +225,8 @@ Before → after (same 99 events): events with ≥ 3 usable segments 89 → 97; 
 
 Role-play is clearly better where we can measure (false positives, bias, calibration). Its effects are small and conservative: personas mostly say "this does not change my vote", which is realistic.
 
-**Final pipeline (new step 2 + role-play + alternative), all 99 events + 30 controls:**
-- Structure: 99/99 events with ≥ 2 usable segments, 99/99 with an alternative scenario.
+**Historical pipeline (new step 2 + role-play + alternative), all 99 events + 30 controls:**
+- Structure: 99/99 events with ≥ 2 usable segments, 99/99 with an alternative scenario (retired).
 - Controls: mean \|effect\| 0.10 pt, 0.1 % stable-significant (vs 4.5 % before); far-right bias −0.17 pt, abstention +0.09 pt.
 - Real events: mean \|effect\| 0.25 pt, 3.3 % stable-significant.
 - Pair backtest bias-corrected: r = 0.31 [0.17, 0.44], positive for all three exposure weightings, 0.32 in both halves of the period, partial r beyond news volume 0.32, Spearman against |observed move| 0.55 (vs 0.34 for the number of events and 0.30 for media volume).
@@ -232,7 +234,7 @@ Role-play is clearly better where we can measure (false positives, bias, calibra
 
 **What we learned about the test itself:** with 13 poll pairs the correlation swings between 0.17 and 0.36 from one run to the next and the intervals are wide, so the backtest cannot tell these variants apart and cannot be the arbiter of prompt choices. We chose the final pipeline on what is measurable with power (structure, false positives, bias, calibration), not on the pair correlation. The pair backtest says: there may be a weak event-specific signal; it is not established.
 
-**Decision: ship the structure without numbers.** Published artifacts (`scripts/publish-analyses.ts`) keep segments, mechanisms, direction counts and the alternative scenario; `effect` and `altEffect` are stripped; review status is `pending` (nothing is shown until `data:approve`). Validation continues in the background (section "Next").
+**Historical decision:** Published artifacts kept segments, mechanisms, direction counts and an alternative scenario while stripping `effect` and `altEffect`; that publication design is retired along with the scenario feature.
 
 ## Where each problem stands
 
@@ -243,7 +245,7 @@ Role-play is clearly better where we can measure (false positives, bias, calibra
 | P3 | Empty / invalid segments | **Fixed**: 99/99 events with usable segments (was 79/99). |
 | P4 | Unanimity / stereotyping | **Fixed for practical purposes**: the role-play prompt gives 0.1 pt mean effect and 0.1 % significant effects on 30 neutral controls (was 0.30 pt / 4.5 % with the demographic prompt); the far-right reflex is down from −0.63 to −0.17 pt. |
 | P5 | Contradictory global scenarios | **Fixed by design**: one template scenario, 48 personas × 2 runs. |
-| P6 | Invented counterfactuals | **Fixed at the root**: no per-segment counterfactual; one close alternative scenario per event (`alternative.ts`). |
+| P6 | Invented counterfactuals | **Feature removed**: event-level alternatives and the third synthetic-voter world were not supportable from the available evidence. |
 | P7 | Incoherent bloc moves | **Fixed by construction** (distributions sum to 1). |
 | P8 | No validation | **Harness built; method not validated.** Round 2 variants are all at chance on the per-event test (section 7); on a cleaner pollster-pair outcome the bias-corrected predictions show a weak positive signal (r 0.18–0.30, section 8), not yet confirmed prospectively. Magnitudes are stripped from published artifacts unless `PUBLISH_MAGNITUDES=1`. |
 
@@ -293,16 +295,13 @@ Final pipeline, bias-corrected with the 59 controls (exposure weighting by numbe
 
 **Reading:** a weak, positive and stable event-specific signal (r ≈ 0.15, same in the earlier and later half of the period), but it is **not established**: the interval touches 0 and p = 0.10. Five times more outcome data did not make it stronger or weaker, it made the estimate stable: that is what a small true effect looks like, and what pure noise usually does not do. Rough power calculation: detecting r = 0.15 at 80 % power needs about 350 independent observations; our 528 overlap heavily in time (several pollsters' waves cover the same events), so the effective number is perhaps a third of that. We gain about 35 pairs a month: another 2–3 months of polls would settle it either way. No richer outcome source exists in the data we have (no daily trackers, no other poll series; the API's own volumes measure attention, not votes).
 
-**Alternative scenarios reviewed.** I read all 99. A first pass wrongly called several "invented" because I compared them to the *title*; the generator also sees the *description*, which in clustered Google News events can cover a different angle than the title (e.g. title "Glucksmann désigné candidat" but description about a cyberattack on the primary vote; the alternative "no cyberattack" is grounded). Lessons: the review sheet must show title and description side by side, and automatic checks can only catch invented names, not invented facts. What the read-through did find: about a third of the alternatives only changed the tone ("plus apaisé / conciliant"), 13 introduced names absent from the event, a few were vague ("un des candidats") or mentioned media.
-
-Fix in `pipeline/radar/alternative.ts`: stricter prompt (no new person/organisation/place/fact; vary the *type* of change, not only the tone; name the actors; no media), a deterministic check (`alternativeFlags`: new proper noun, tone-only, vague, media mention, near-copy, off-topic) and up to 3 attempts with feedback, keeping the least-flagged. Regenerating the flagged ones took **31 flagged (31 %) → 1 (1 %)**. `scripts/review-alternatives.ts` writes [alternative-review.md](alternative-review.md): one row per event with title, description, alternative, what changes, flags and an empty **status** column for the human reviewer. `altEffect` is published only if `PUBLISH_MAGNITUDES`/`--keep-magnitudes` is set **and** the event is marked `ok` in `data/alternative-review.json`.
+**Historical review of alternative scenarios (feature retired).** The review of 99 cases found that about a third changed only tone, 13 introduced names absent from the event, and some were vague or mentioned media. Later direct previews showed that adding a second LLM reviewer still did not make the method reliable: it approved unsupported counterfactuals. The feature and its review workflow have been removed.
 
 **Automatic refresh.** `npm run trust:refresh` collects fresh polls and events, analyses new events (cache by input hash), the 59 controls, runs the pair backtest overall and event-specific with the control bias correction, and appends one line to `docs/radar-trust-history.jsonl`. It needs the persona index, so it runs on a developer machine, not in GitHub Actions. First entry (2026-11-09): 47 polls, 100 events, event-specific r = 0.15, p = 0.104.
 
 ## Next (background validation)
 
 1. Run `npm run trust:refresh` about once a month (it appends to `docs/radar-trust-history.jsonl`): the question is whether the event-specific r ≈ 0.15 stays and the interval separates from 0. Decision rule, fixed now: publish calibrated magnitudes (scaled by the fitted factor, with interval, labelled hypothesis) only if the event-specific shuffle test reaches p < 0.05 on data that did not exist at this entry, with the configuration unchanged.
-2. A human fills the status column of [alternative-review.md](alternative-review.md) (and `data/alternative-review.json`) before any `altEffect` is shown.
 3. A richer outcome would still help (daily trackers, a past campaign); none is available in our data today.
 
 ### Contrat de publication actualisé — 11 novembre 2026
