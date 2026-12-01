@@ -6,11 +6,11 @@ export function NewsMasthead({ section }: { section: string }) {
   return (
     <>
       <header className="news-masthead">
-        <Link href="/" className="news-brand" aria-label="L’Observatoire, accueil">
+        <Link href="/" className="news-brand" aria-label="Voix de synthèse, accueil">
           <span className="news-brand-mark">
             <BrandMark />
           </span>
-          <span>L’Observatoire</span>
+          <span>Voix de synthèse</span>
         </Link>
 
         <nav className="news-nav" aria-label="Rubriques">

@@ -6,7 +6,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div>
-          <strong>L’Observatoire</strong>
+          <strong>Voix de synthèse</strong>
           <p>Les faits, les sondages et les hypothèses.</p>
         </div>
         <nav aria-label="Pied de page">

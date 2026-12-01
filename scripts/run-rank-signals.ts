@@ -4,13 +4,14 @@
 //   tsx scripts/run-rank-signals.ts --placebos                 (59 neutral controls, rotated over the 4 control subgroups)
 //   tsx scripts/run-rank-signals.ts --all-published            (every event with an analysis, all its qualifying subgroups)
 //   tsx scripts/run-rank-signals.ts google-6926 google-4172    (selected real events)
+//   tsx scripts/run-rank-signals.ts --since 2026-11-22        (real events since a date)
 // Env: RADAR_PROMPT_VARIANT (v2 per the rules), LABEL. Output: data/rank-signals/<LABEL>.json and <LABEL>.raw.json,
 // then `python3 scripts/analyze-point-shift.py` rebuilds the published signals from every raw file.
 import { readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { radarEvents } from "../src/data/radarData";
 import { loadAnalysis } from "../src/lib/radar/loadAnalysis";
-import { qualifyingSegments } from "../src/lib/radar/highlights";
+import { qualifyingSegments, rankedSegments } from "../src/lib/radar/highlights";
 import { evaluateRepeatedRankMovement } from "../pipeline/radar/probabilisticResponse";
 import { resolvedModels } from "../pipeline/radar/openaiStructured";
 import type { RadarEvent } from "../pipeline/radar/pipeline";
@@ -39,10 +40,15 @@ if (args.includes("--placebos")) {
     return { eventId: c.id, title: c.title, event, segment, segmentId: `${sg.eventId}/${sg.segmentId}`, name: segment.name, sampleSeedEvent: realEvent(sg.eventId) };
   });
 } else {
-  // Real events: every qualifying subgroup of each event's published analysis.
+  // Real events: every filterable subgroup. Do not prefilter with qualifyingSegments:
+  // its 5% direction-count gate belongs to the superseded rank-signal rule and can
+  // hide smaller point shifts that v3 is specifically designed to retain.
   const ids = new Set(args.filter((a) => !a.startsWith("--")));
-  jobs = radarEvents.filter((e) => args.includes("--all-published") || ids.has(e.id)).flatMap((e) =>
-    qualifyingSegments(loadAnalysis(e.id)).map(({ segment }) => {
+  const sinceIndex = args.indexOf("--since");
+  const since = sinceIndex < 0 ? null : args[sinceIndex + 1];
+  if (since && !/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new Error("--since expects YYYY-MM-DD");
+  jobs = radarEvents.filter((e) => args.includes("--all-published") || ids.has(e.id) || (since != null && e.isoDate >= since)).flatMap((e) =>
+    rankedSegments(loadAnalysis(e.id)).map(({ segment }) => {
       const event = realEvent(e.id);
       return { eventId: e.id, title: e.title, event, segment, segmentId: segment.id, name: segment.name, sampleSeedEvent: event };
     }));

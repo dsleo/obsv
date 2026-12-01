@@ -6,7 +6,7 @@ import "../../components/events/event-pages.css";
 
 export const metadata: Metadata = pageMetadata(
   "Comment ça marche ?",
-  "Comprendre les sondages, les sources et la construction des scénarios de l’Observatoire.",
+  "Comprendre les sondages, les sources et la construction des scénarios de Voix de synthèse.",
 );
 
 export default function MethodPage() {

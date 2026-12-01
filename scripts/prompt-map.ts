@@ -89,7 +89,7 @@ const nav = stages.map((s) => `<a href="#${s.id}" class="${s.kind}${s.legacy ? "
 
 const html = `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carte des prompts — L’Observatoire</title>
+<title>Carte des prompts — Voix de synthèse</title>
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1c1f1f;--mute:#5d6670;--line:#ddd9cf;--llm:#c2410c;--llm-bg:#fff4ec;--code:#475569;--soft:#f1efe8;--in:#1d4ed8;--out:#15803d}
 @media (prefers-color-scheme:dark){:root{--bg:#121516;--card:#1b2022;--ink:#e8e6df;--mute:#a1a9b0;--line:#323a3c;--llm:#fb923c;--llm-bg:#2a1f18;--code:#94a3b8;--soft:#14181a;--in:#7aa2ff;--out:#5fd38b}}

@@ -1,0 +1,721 @@
+{
+  "schemaVersion": 2,
+  "eventId": "google-106724",
+  "methodVersion": "radar-probabilistic-v2",
+  "model": "gpt-6-luna",
+  "ontologyVersion": "fr-electorate-5",
+  "inputHash": "b85d51b12f4095ff",
+  "eventInputHash": "d2e27b6e6ea1f4cc2c3153435f84acaf923f30a0f21b8b678bdb73bcabc89308",
+  "computedAt": "2026-12-01T21:56:45.289Z",
+  "evidenceGrade": "hypothesis",
+  "index": {
+    "frame": "complete_communes",
+    "rowCount": 115011
+  },
+  "segments": [
+    {
+      "id": "segment_1",
+      "name": "Parents en couple de 25 à 49 ans, employés ou ouvriers, en commune dense",
+      "mechanism": "Les changements du Smic et du prix du gaz au 1er décembre sont susceptibles de concerner le budget de parents actifs en couple avec enfants ; les tags ne renseignent ni leur salaire exact ni leur mode de chauffage.",
+      "reason": "Intersection spécifique aux foyers avec enfants et aux catégories salariées visées par les volets Smic et énergie, sans présumer l’usage du gaz.",
+      "all": [
+        "household.couple_with_children",
+        "geo.dense"
+      ],
+      "any": [
+        "occupation.employee",
+        "occupation.worker"
+      ],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Salaire effectif et évolution du Smic",
+        "Usage du gaz au domicile",
+        "Perception du prix de l’énergie",
+        "Exposition aux changements du 1er décembre"
+      ],
+      "count": 14761,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Smic, prix du gaz, prime de Noël… Tout ce qui change au 1er décembre",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_2",
+      "name": "Salariés au Smic ou proches du bas de l’échelle salariale",
+      "mechanism": "La hausse du Smic annoncée parmi les changements du 1er décembre concerne directement les salariés rémunérés au salaire minimum ; les employés et ouvriers sont un public plausible pour tester cette exposition, sans présumer de leur salaire réel.",
+      "reason": "L’intersection resserre le public autour de salariés en âge d’activité et de catégories professionnelles susceptibles d’être concernées par le Smic. Le salaire effectivement perçu reste à mesurer.",
+      "all": [
+        "cluster.modest_wage_earner"
+      ],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
+      "none": [],
+      "membershipGaps": [
+        "Rémunération au Smic ou proche du Smic"
+      ],
+      "measurementNeeds": [
+        "Salaire réellement perçu",
+        "Connaissance de la revalorisation du Smic",
+        "Effet ressenti sur le budget"
+      ],
+      "count": 21449,
+      "distinctCommunes": 161,
+      "status": "incomplete_membership",
+      "issue": "Attributs absents des tags : Rémunération au Smic ou proche du Smic",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Smic, prix du gaz, prime de Noël… Tout ce qui change au 1er décembre",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_3",
+      "name": "Personnes exposées aux variations du prix du gaz dans un foyer familial",
+      "mechanism": "La mention du prix du gaz parmi les changements au 1er décembre concerne les ménages qui utilisent le gaz pour leur logement ; les adultes vivant en couple avec enfants sont un groupe pertinent pour examiner les dépenses domestiques et les arbitrages du foyer.",
+      "reason": "Le type de foyer permet de cibler des adultes susceptibles de partager les dépenses familiales, mais ne permet pas d’établir qu’ils sont abonnés au gaz.",
+      "all": [
+        "household.couple_with_children",
+        "age.35_49"
+      ],
+      "any": [],
+      "none": [],
+      "membershipGaps": [
+        "Usage du gaz au domicile"
+      ],
+      "measurementNeeds": [
+        "Connaissance de l’évolution du prix du gaz",
+        "Dépenses d’énergie du foyer",
+        "Répercussion ressentie sur le budget familial"
+      ],
+      "count": 17882,
+      "distinctCommunes": 168,
+      "status": "incomplete_membership",
+      "issue": "Attributs absents des tags : Usage du gaz au domicile",
+      "repairs": [
+        "Lacune « Facture ou contrat de gaz du foyer » ignorée : cet attribut existe déjà dans les tags"
+      ],
+      "counterfactual": {
+        "intervention": "Smic, prix du gaz, prime de Noël… Tout ce qui change au 1er décembre",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_4",
+      "name": "Bénéficiaires potentiels de la prime de Noël parmi les familles monoparentales",
+      "mechanism": "La prime de Noël citée dans le titre peut concerner les personnes remplissant ses critères d’éligibilité ; les parents seuls sont un public utile pour tester la connaissance de cette aide et son rôle dans le budget de fin d’année.",
+      "reason": "Le filtre identifie le type de foyer concerné par des charges familiales assumées seul, mais ne permet pas de savoir si la personne reçoit effectivement la prime.",
+      "all": [
+        "cluster.single_mother"
+      ],
+      "any": [],
+      "none": [],
+      "membershipGaps": [
+        "Éligibilité effective à la prime de Noël"
+      ],
+      "measurementNeeds": [
+        "Connaissance de la prime de Noël",
+        "Démarches et accès à l’aide",
+        "Usage prévu de la prime dans le budget",
+        "Perception effective de la prime"
+      ],
+      "count": 7855,
+      "distinctCommunes": 141,
+      "status": "incomplete_membership",
+      "issue": "Attributs absents des tags : Éligibilité effective à la prime de Noël",
+      "repairs": [
+        "« Perception effective de la prime » déplacé de « lacunes » vers « à mesurer » : variable de résultat, pas critère d’appartenance"
+      ],
+      "counterfactual": {
+        "intervention": "Smic, prix du gaz, prime de Noël… Tout ce qui change au 1er décembre",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    }
+  ],
+  "globalScenarios": [
+    {
+      "intervention": "Smic, prix du gaz, prime de Noël… Tout ce qui change au 1er décembre",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "outcomeToMeasure": "intention de vote par bloc et abstention",
+      "reason": "Scénario global unique, formulé par gabarit : l’événement tel qu’énoncé comparé à son absence, sur l’ensemble de l’échantillon."
+    }
+  ],
+  "contrasts": {
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Parents en couple de 25 à 49 ans, employés ou ouvriers, en commune dense",
+      "matchedCount": 14761,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.2755775799035284,
+          "after": 0.2755775799035284,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.07983027210470738,
+          "after": 0.07983027210470738,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.01958249999008674,
+          "after": 0.01958249999008674,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08276749792515978,
+          "after": 0.08276749792515978,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.1581382528989055,
+          "after": 0.1581382528989055,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.018207642891173263,
+          "after": 0.018207642891173263,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.012311991378249315,
+          "after": 0.012311991378249315,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.027958570085227657,
+          "after": 0.027958570085227657,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.03439618063898887,
+          "after": 0.03439618063898887,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.029767899427479688,
+          "after": 0.029767899427479688,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.013519407089653069,
+          "after": 0.013519407089653069,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.005583026221505745,
+          "after": 0.005583026221505745,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.24235917944533447,
+          "after": 0.24235917944533447,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 31
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 17
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je regarde surtout ce que ça change concrètement pour le budget du foyer, mais sans connaître le détail des mesures, je ne vais pas bouleverser mon choix pour un titre. Le gaz et le Smic, ça me concerne, mais il faudrait voir les montants.",
+        "Comme je fais attention au budget de la famille, je suis les changements de prix et les aides, surtout quand ils touchent l’énergie ou la prime de Noël. Mais ce simple récapitulatif ne me dit pas encore si notre situation va réellement s’améliorer.",
+        "Le prix du gaz et les aides, ça peut peser sur les dépenses de la maison, donc je regarderais les détails avec ma femme. Là, le titre seul ne me fait pas changer d’avis politique."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "global_1": {
+      "segmentId": "global_1",
+      "segmentName": "Whole-index scenario",
+      "matchedCount": 2000,
+      "sampledCount": 96,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.33837654427965974,
+          "after": 0.33847724915119787,
+          "change": 0.00010070487153812646
+        },
+        "philippe": {
+          "before": 0.0719528379145881,
+          "after": 0.07195205588255607,
+          "change": -7.820320320345298e-7
+        },
+        "attal": {
+          "before": 0.017740696178862383,
+          "after": 0.017740508491174697,
+          "change": -1.8768768768676058e-7
+        },
+        "glucksmann": {
+          "before": 0.06336841218162491,
+          "after": 0.06336772399343672,
+          "change": -6.881881881859453e-7
+        },
+        "melenchon": {
+          "before": 0.0876241839865507,
+          "after": 0.08762317255845593,
+          "change": -0.0000010114280947631782
+        },
+        "tondelier": {
+          "before": 0.01383404624014208,
+          "after": 0.013833900260829432,
+          "change": -1.4597931264834219e-7
+        },
+        "roussel": {
+          "before": 0.009344228844126076,
+          "after": 0.009344124573188471,
+          "change": -1.0427093760471962e-7
+        },
+        "retailleau": {
+          "before": 0.029419916326423632,
+          "after": 0.029419655649079623,
+          "change": -2.6067734400919695e-7
+        },
+        "lisnard": {
+          "before": 0.03627472556672815,
+          "after": 0.03627441275391534,
+          "change": -3.128128128124241e-7
+        },
+        "zemmour": {
+          "before": 0.03648038558869878,
+          "after": 0.03648001021332341,
+          "change": -3.7537537537352117e-7
+        },
+        "dupont-aignan": {
+          "before": 0.016729644205734296,
+          "after": 0.01672947737223413,
+          "change": -1.6683350016755139e-7
+        },
+        "arthaud": {
+          "before": 0.0030103262807923557,
+          "after": 0.0030102949995110748,
+          "change": -3.1281281280982204e-8
+        },
+        "abstention": {
+          "before": 0.2758440524060685,
+          "after": 0.2757474141010969,
+          "change": -0.00009663830497164128
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 85
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 11
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je regarderai surtout si la prime de Noël ou les prix du gaz changent concrètement mon budget ; comme je vis seul et que je travaille, je ne suis pas forcément concerné par toutes ces mesures. Sans détail précis sur leur effet, ça ne change pas mon vote.",
+        "Je fais attention à mes dépenses, alors une évolution du prix du gaz peut compter pour moi. Mais le titre ne dit pas si ma facture va réellement baisser ni si j’ai droit à la prime de Noël ; je ne tirerais pas de conclusion politique pour l’instant.",
+        "Je suis étudiant et je surveille plutôt les dépenses du quotidien, mais ce titre ne précise pas ce qui change ni si je suis concerné par la prime de Noël. En l’état, ça ne me donne pas de raison de modifier mon intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0.0001007048715382051,
+          "lo": 0,
+          "hi": 0.0003021146146146153,
+          "stable": false
+        },
+        "philippe": {
+          "mean": -7.820320320320722e-7,
+          "lo": -0.0000031281281281282888,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": -1.8768768768770024e-7,
+          "lo": -5.630630630631007e-7,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": -6.881881881881137e-7,
+          "lo": -0.000002064564564564341,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": -0.0000010114280947614435,
+          "lo": -0.0000030342842842843304,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": -1.4597931264597502e-7,
+          "lo": -4.3793793793792503e-7,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": -1.0427093760426787e-7,
+          "lo": -3.128128128128036e-7,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": -2.606773440106787e-7,
+          "lo": -7.820320320320361e-7,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": -3.1281281281282165e-7,
+          "lo": -9.38438438438465e-7,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": -3.7537537537540047e-7,
+          "lo": -0.0000015015015015016019,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": -1.6683350016682857e-7,
+          "lo": -5.005005005004858e-7,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": -3.128128128128488e-8,
+          "lo": -9.384384384385463e-8,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.00009663830497163839,
+          "lo": -0.00038655321988655356,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    }
+  },
+  "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
+  "review": {
+    "status": "automatic",
+    "contentHash": "d63a904f049b0029fbf6d9f714972082f7651765f9d25e5bcd0c8b63787a9345"
+  }
+}

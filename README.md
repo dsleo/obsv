@@ -1,4 +1,4 @@
-# L’Observatoire
+# Voix de synthèse
 
 Publication éditoriale statique en français : sondages observés, événements sourcés et hypothèses générées à partir de profils synthétiques. L’interface distingue les observations des simulations. Les analyses sont précalculées ; le navigateur ne contient aucune clé et ne lance aucun modèle.
 
@@ -18,6 +18,8 @@ npm run dev
 Les sondages sont collectés depuis le CSV Sondax (configuration principale au premier tour, tous les sondages sont conservés, même sans taille d’échantillon renseignée), avec leur notice et les dates du terrain. Le CSV est lu avec un parseur prenant en charge les champs entre guillemets.
 
 Les événements proviennent de l’API election-tracker, implémentée dans [danchemla/sondageTracker](https://github.com/danchemla/sondageTracker). L’adaptateur privilégie son contrat `articles` : titres, éditeurs et résumés originaux de chaque article. Les anciennes `source_descriptions` Google peuvent contenir plusieurs titres concaténés : elles ne sont jamais utilisées comme résumé factuel. Le mode de compatibilité conserve seulement les articles associés au sujet et sépare le premier titre de son média. Sans résumé original fiable, le site renvoie aux sources.
+
+Chaque collecte conserve dans [`data/event-decisions.json`](data/event-decisions.json) le statut et le motif de sélection de chaque événement API observé depuis le dernier watermark. Ce journal versionné inclut aussi les événements écartés ; voir [son format et sa portée](docs/event-decisions.md).
 
 Les contrôles excluent les tests de produits faussement classés comme faits judiciaires et les articles étrangers au sujet du regroupement. La source, son crédit et l’URL sont conservés ensemble. Le nombre de médias affiché correspond aux sources effectivement proposées, pas au cluster d’origine avant filtrage.
 

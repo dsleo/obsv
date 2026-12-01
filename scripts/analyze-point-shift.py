@@ -5,7 +5,7 @@ Retained: |D| >= 0.5 pt and the interval excludes 0. Abstention is never a headl
 Reads every data/rank-signals/*.raw.json except placebos (a later file wins for the same event × subgroup).
 Run: python3 scripts/analyze-point-shift.py   (also writes data/rank-signals/point-signals.json, read by the site)
 """
-import glob, json
+import glob, json, os
 from collections import defaultdict
 
 MIN_POINTS = 0.005
@@ -70,4 +70,34 @@ if __name__ == "__main__":
                for r, c, m, lo, hi in sorted(found, key=lambda h: (h[0]["eventId"], -abs(h[2])))]
     json.dump({"rules": "docs/rank-signal-rules.md v3", "unit": "points of expressed vote", "signals": signals},
               open("data/rank-signals/point-signals.json", "w"), ensure_ascii=False, indent=1)
+    # Keep ingestion and publication outcomes distinct in the event decision ledger.
+    ledger_path = "data/event-decisions.json"
+    if os.path.exists(ledger_path):
+        ledger = json.load(open(ledger_path))
+        processed = {row["eventId"] for row in archive}
+        by_event = defaultdict(list)
+        for signal in signals:
+            by_event[signal["eventId"]].append({
+                "segmentId": signal["segmentId"], "candidate": signal["candidate"],
+                "points": signal["points"], "low": signal["low"], "high": signal["high"],
+            })
+        for event in ledger.get("events", []):
+            event.setdefault("decisionStage", "ingestion")
+            if event.get("decision") == "discarded":
+                event.setdefault("publicationDecision", "not_evaluated")
+                event.setdefault("publicationReason", "excluded at ingestion")
+            elif event.get("decision") == "kept" and event.get("sourceId") in processed:
+                eventSignals = by_event.get(event["sourceId"], [])
+                event["publicationDecision"] = "published" if eventSignals else "withheld"
+                event["publicationReason"] = (
+                    "at least one subgroup effect met the v3 point-shift rule"
+                    if eventSignals else
+                    "no subgroup effect met |D| >= 0.5 points with a 95% Student t interval excluding zero"
+                )
+                event["publicationSignals"] = eventSignals
+        tmp = f"{ledger_path}.tmp"
+        with open(tmp, "w") as f:
+            json.dump(ledger, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        os.replace(tmp, ledger_path)
     print(f"\nExported {len(signals)} signals on {len(events)} events to data/rank-signals/point-signals.json")

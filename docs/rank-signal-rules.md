@@ -4,8 +4,9 @@
 2026-11-28 before the full-archive run; every later change is a new dated version with its reason.
 
 **Run it**
-1. Simulate events: `RADAR_PROMPT_VARIANT=v2 LABEL=<name> tsx scripts/run-rank-signals.ts <event ids>` (or `--all-published`).
-   Writes `data/rank-signals/<name>{,.raw}.json`. Before a large batch, run the canary below.
+1. Simulate events: `RADAR_PROMPT_VARIANT=v2 LABEL=<name> tsx scripts/run-rank-signals.ts <event ids>` (or `--since YYYY-MM-DD` / `--all-published`).
+   Every filterable subgroup is evaluated; there is no 5% direction-count prefilter. Writes `data/rank-signals/<name>{,.raw}.json`.
+   Before a large batch, run the canary below.
 2. Publish: `python3 scripts/analyze-point-shift.py` rebuilds `data/rank-signals/point-signals.json`, which the site reads.
    Only events with at least one retained effect get a page.
 3. Gates after any prompt, model or persona change (with `RADAR_PROMPT_VARIANT=v2`): `tsx scripts/run-positive-controls.ts`,
@@ -95,6 +96,7 @@ Check: `python3 scripts/check-rank-gates.py <controls> <placebos>`.
 - Effect `D` = mean of `d` over the 24 profiles and all runs (3, or 7 when extended).
 - Uncertainty: average each profile over its runs (24 values), then take a 95 % Student's t interval on those 24 values. This counts differences between people, not only the model's run-to-run noise.
 - **Retained** if |D| ≥ 0.5 point and the interval excludes 0.
+- The older 5% direction-count prefilter is not used to select subgroups for v3; it could screen out consistent sub-point changes before this test.
 - Homepage: per event, the subgroup × candidate with the largest |D|, worded « <Candidat> gagne / perd X point(s) chez les <sous-groupe> · Simulation ».
 
 **Checks** (saved raw answers, no new calls; `python3 scripts/analyze-point-shift.py`):

@@ -15,7 +15,7 @@ export default function AboutPage() {
       <NewsMasthead section="À PROPOS" />
       <article className="about-content">
         <h1>
-          À propos de <em>L’Observatoire.</em>
+          À propos de <em>Voix de synthèse.</em>
         </h1>
         <p>
           Nous rapprochons les sondages publiés de l’actualité de la présidentielle française pour
@@ -32,7 +32,7 @@ export default function AboutPage() {
           <p>
             {publisher
               ? `Éditeur : ${publisher}. `
-              : "L’Observatoire est un projet de suivi de l’actualité et des sondages. "}
+              : "Voix de synthèse est un projet de suivi de l’actualité et des sondages. "}
             Chaque événement renvoie aux articles d’origine. Les sondages proviennent de{" "}
             <a href="https://sondax.fr">Sondax</a> ; la construction des simulations est expliquée
             dans la <Link href="/method">méthode</Link>.
@@ -53,7 +53,7 @@ export default function AboutPage() {
             <p>
               <a
                 className="text-action"
-                href={`mailto:${contactEmail}?subject=${encodeURIComponent("Correction — L’Observatoire")}`}
+                href={`mailto:${contactEmail}?subject=${encodeURIComponent("Correction — Voix de synthèse")}`}
               >
                 Contacter l’éditeur
               </a>

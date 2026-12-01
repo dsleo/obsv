@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 // Shared share/SEO fields. Pages override title and description; the site name and locale stay fixed.
-export const SITE_NAME = "L’Observatoire";
+export const SITE_NAME = "Voix de synthèse";
 export const SITE_DESCRIPTION =
   "Suivez l’évolution des intentions de vote et les événements qui comptent pour les électeurs.";
 

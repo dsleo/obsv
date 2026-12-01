@@ -210,6 +210,48 @@ export function apiToEvents(items, curation = {}) {
   return rows;
 }
 
+/** Return a durable keep/discard decision for every API event using the same rules as apiToEvents. */
+export function apiEventDecisions(items, curation = {}) {
+  const kept = new Map(apiToEvents(items, curation).map((event) => [event.id, event]));
+  const keyOf = (event) => event.seed_source.replace(/\W+/g, "-");
+  const capped = new Set();
+  const inStory = new Map();
+  for (const event of [...items].sort((a, b) => b.publisher_count - a.publisher_count)) {
+    const key = keyOf(event);
+    if (
+      !SOCIETY.test(event.event_type) ||
+      event.story_id == null ||
+      !classify(event, curation, key) ||
+      curation.pin?.includes(key)
+    ) continue;
+    const count = inStory.get(event.story_id) ?? 0;
+    if (count >= STORY_CAP) capped.add(key);
+    else inStory.set(event.story_id, count + 1);
+  }
+  return items.map((event) => {
+    const key = keyOf(event);
+    const result = kept.get(key);
+    let reason = "kept by event selection rules";
+    if (result) reason = `kept: ${result.importance}`;
+    else if (curation.hide?.includes(key)) reason = "discarded: manually hidden";
+    else if (isProductReview(event.title)) reason = "discarded: product review";
+    else if (!classify(event, curation, key)) reason = "discarded: below selection thresholds or outside scope";
+    else if (capped.has(key)) reason = "discarded: story cap (maximum two society events per story)";
+    else reason = "discarded: no usable matching source article";
+    return {
+      sourceId: key,
+      occurredAt: event.occurred_at,
+      title: event.title,
+      category: event.event_type,
+      tier: event.tier,
+      publisherCount: event.publisher_count,
+      decision: result ? "kept" : "discarded",
+      importance: result?.importance ?? null,
+      reason,
+    };
+  });
+}
+
 export async function fetchApiEvents(base = EVENTS_API_URL, from = EVENTS_FROM) {
   const items = [];
   for (let offset = 0; ; offset += 500) {
