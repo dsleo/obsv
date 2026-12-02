@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { Fraunces, IBM_Plex_Sans } from "next/font/google";
 import { SiteFooter } from "../components/SiteFooter";
 import { pageMetadata, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/metadata";
 import "./globals.css";
 
-const newsreader = Newsreader({
+const fraunces = Fraunces({
   subsets: ["latin"],
   weight: "variable",
   style: ["normal", "italic"],
@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr">
-      <body className={`${newsreader.variable} ${plexSans.variable}`}>
+      <body className={`${fraunces.variable} ${plexSans.variable}`}>
         <a href="#contenu" className="skip-link">
           Aller au contenu
         </a>

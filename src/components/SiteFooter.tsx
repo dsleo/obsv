@@ -10,9 +10,6 @@ export function SiteFooter() {
           <p>Les faits, les sondages et les hypothèses.</p>
         </div>
         <nav aria-label="Pied de page">
-          <Link href="/radar">Le radar</Link>
-          <Link href="/events">Événements</Link>
-          <Link href="/candidates">Candidats</Link>
           <Link href="/method">Comment ça marche</Link>
           <Link href="/about">À propos et corrections</Link>
         </nav>
