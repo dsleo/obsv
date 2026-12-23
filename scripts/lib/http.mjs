@@ -34,7 +34,10 @@ export async function fetchText(
       current = next;
       continue;
     }
-    if (!response.ok) throw new Error(`source returned HTTP ${response.status}`);
+    if (!response.ok)
+      throw Object.assign(new Error(`source returned HTTP ${response.status}`), {
+        status: response.status,
+      });
     if (Number(response.headers.get("content-length")) > maxBytes) {
       await response.body?.cancel();
       throw new Error("Source response too large");

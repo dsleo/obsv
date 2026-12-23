@@ -252,15 +252,33 @@ export function apiEventDecisions(items, curation = {}) {
   });
 }
 
-export async function fetchApiEvents(base = EVENTS_API_URL, from = EVENTS_FROM) {
+// The API sits on a shared free host: rate limits (429) and restarts (5xx) pass within minutes.
+// ponytail: fixed waits, honour Retry-After if the API starts sending one.
+async function fetchPage(url, options, waits) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fetchJson(url, options);
+    } catch (error) {
+      if (!(error.status === 429 || error.status >= 500) || attempt >= waits.length) throw error;
+      console.warn(`events API: ${error.message}, retrying in ${waits[attempt] / 1000}s`);
+      await new Promise((resolve) => setTimeout(resolve, waits[attempt]));
+    }
+  }
+}
+
+export async function fetchApiEvents(
+  base = EVENTS_API_URL,
+  from = EVENTS_FROM,
+  waits = [30_000, 60_000, 120_000],
+) {
   const items = [];
   for (let offset = 0; ; offset += 500) {
     // Render's free tier cold-starts slowly: generous timeout.
-    const result = await fetchJson(`${base}/events?from=${from}&limit=500&offset=${offset}`, {
+    const result = await fetchPage(`${base}/events?from=${from}&limit=500&offset=${offset}`, {
       headers: process.env.ELECTION_API_KEY ? { "X-API-Key": process.env.ELECTION_API_KEY } : {},
       timeout: 90_000,
       maxBytes: 15_000_000,
-    });
+    }, waits);
     const page = result.items;
     if (!Array.isArray(page) || items.length + page.length > 20_000)
       throw new Error("events API returned an invalid or oversized collection");

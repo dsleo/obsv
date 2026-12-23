@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { apiToEvents } from "./lib/events-api.mjs";
+import { apiToEvents, fetchApiEvents } from "./lib/events-api.mjs";
 
 const ev = (over) => ({
   seed_source: "google:1",
@@ -288,4 +288,27 @@ test("a shared first name does not confuse Marine Le Pen with Marine Tondelier",
   ]);
   assert.equal(row.articles.length, 1);
   assert.match(row.articles[0].title, /Le Pen/);
+});
+
+test("fetching events retries rate limits and outages, but not other errors", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  const run = async (statuses) => {
+    let calls = 0;
+    const mock = t.mock.method(globalThis, "fetch", async () => {
+      const status = statuses[calls++];
+      return new Response(JSON.stringify({ items: [{ id: 1 }] }), { status });
+    });
+    try {
+      // A literal public IP avoids a DNS lookup; fetch itself is stubbed.
+      const items = await fetchApiEvents("https://1.1.1.1", "2026-01-01", [0, 0]);
+      return { calls, items: items.length };
+    } catch (error) {
+      return { calls, error: error.message };
+    } finally {
+      mock.mock.restore();
+    }
+  };
+  assert.deepEqual(await run([429, 503, 200]), { calls: 3, items: 1 });
+  assert.deepEqual(await run([429, 429, 429]), { calls: 3, error: "source returned HTTP 429" });
+  assert.deepEqual(await run([401]), { calls: 1, error: "source returned HTTP 401" });
 });
