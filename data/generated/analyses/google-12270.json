@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-12270",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "63c772dc23f0698e",
+  "inputHash": "d8c6bc1dd55bafaf",
   "eventInputHash": "17f5aeea5b3ecda087d5e39c6e43ba6738f53ff6d7e5546ed3f050497d1e4def",
-  "computedAt": "2026-11-14T17:25:44.211Z",
+  "computedAt": "2026-12-18T22:35:04.143Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,20 +15,54 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Jeunes diplômés urbains de 25 à 34 ans",
-      "mechanism": "Les jeunes diplômés urbains de 25 à 34 ans constituent un public sensible au discours intellectuel porté par Natacha Polony et Jean-Pierre Chevènement, notamment dans les grandes villes où leur influence et leurs discours peuvent avoir un écho important.",
-      "reason": "Ce groupe combine un haut niveau d’éducation et une implantation en milieu urbain dense, correspondant à ceux susceptibles d’être réceptifs à ce soutien.",
+      "name": "Cadres et professions intellectuelles diplômés des communes denses",
+      "mechanism": "Jean-Pierre Chevènement apporte son soutien à Natacha Polony pour l’élection présidentielle : les cadres des communes denses constituent un public plausible pour tester la réception de ce soutien dans les milieux qualifiés et urbains.",
+      "reason": "Intersection resserrée correspondant à un public susceptible de suivre les prises de position et débats autour de la candidature de Natacha Polony.",
       "all": [
-        "age.25_34",
-        "education.bac_plus_3_4",
+        "occupation.executive_professional",
         "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "education.bac_plus_3_4",
+        "education.bac_plus_5_plus"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Connaissance du soutien de Jean-Pierre Chevènement",
-        "Opinion sur la candidature de Natacha Polony"
+        "Notoriété du soutien de Jean-Pierre Chevènement",
+        "Opinion envers Natacha Polony",
+        "Intention de vote déclarée"
+      ],
+      "count": 9083,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
+      "repairs": [
+        "education : education.bac_plus_3_4 ou education.bac_plus_5_plus regroupés en union (« any ») ; une personne n’a qu’une seule valeur de education"
+      ],
+      "counterfactual": {
+        "intervention": "Jean-Pierre Chevènement apporte son soutien à Natacha Polony pour l'élection présidentielle",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_2",
+      "name": "Jeunes adultes diplômés des communes denses",
+      "mechanism": "Le soutien de Jean-Pierre Chevènement à Natacha Polony pour l’élection présidentielle peut susciter une réception spécifique chez les jeunes adultes diplômés des communes denses, publics plausiblement exposés aux débats politiques et médiatiques sur cette candidature.",
+      "reason": "Ce segment étroit permet de tester si le soutien est connu et compris au-delà des publics politiques plus âgés, sans présumer d’un effet électoral.",
+      "all": [
+        "geo.dense",
+        "education.bac_plus_3_4"
+      ],
+      "any": [
+        "age.25_34"
+      ],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Exposition aux articles sur ce soutien",
+        "Notoriété de Jean-Pierre Chevènement",
+        "Image de la candidature de Natacha Polony"
       ],
       "count": 3225,
       "distinctCommunes": 70,
@@ -41,55 +75,26 @@
       }
     },
     {
-      "id": "segment_2",
-      "name": "Salariés modestes en couple avec enfants en commune intermédiaire",
-      "mechanism": "Les salariés modestes vivant en couple avec enfants dans des communes intermédiaires sont un public concerné par les propositions sociales et économiques portées par Natacha Polony, avec le soutien de Jean-Pierre Chevènement, car ils sont souvent au cœur des enjeux de la politique sociale et familiale évoqués.",
-      "reason": "Ce groupe rassemble des actifs avec responsabilités familiales dans des communes ni très rurales ni urbaines, caractéristique des classes moyennes populaires ciblées.",
-      "all": [
-        "cluster.modest_wage_earner",
-        "household.couple_with_children",
-        "geo.intermediate"
-      ],
-      "any": [],
-      "none": [],
-      "membershipGaps": [],
-      "measurementNeeds": [
-        "Sensibilité aux politiques sociales",
-        "Intention de vote pour Natacha Polony"
-      ],
-      "count": 474,
-      "distinctCommunes": 24,
-      "status": "filterable_discovery_sample",
-      "repairs": [],
-      "counterfactual": {
-        "intervention": "Jean-Pierre Chevènement apporte son soutien à Natacha Polony pour l'élection présidentielle",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
       "id": "segment_3",
-      "name": "Femmes retraitées vivant seules en zone dense",
-      "mechanism": "Les femmes retraitées vivant seules dans des zones urbaines denses sont une population particulièrement sensible aux discours sur la protection sociale et la place des retraités, souvent mis en avant par Jean-Pierre Chevènement en soutien à Natacha Polony.",
-      "reason": "L’intersection de sexe, âge, lieu et situation de vie isole ce segment à la fois socialement vulnérable et pertinent pour l’argumentaire de ce soutien.",
+      "name": "Professions intermédiaires des communes intermédiaires ou denses",
+      "mechanism": "Jean-Pierre Chevènement apporte son soutien à Natacha Polony pour l’élection présidentielle : les professions intermédiaires offrent un public pertinent pour examiner si ce ralliement est perçu comme un signal de rassemblement ou comme une prise de position personnelle.",
+      "reason": "L’intersection de l’occupation et de la densité cible un public distinct des cadres et des enseignants, tout en permettant d’étudier la compréhension politique de ce soutien.",
       "all": [
-        "sex.female",
-        "occupation.retired",
-        "household.single",
-        "geo.dense"
+        "occupation.intermediate"
       ],
       "any": [
-        "age.65_74",
-        "age.75_plus"
+        "geo.intermediate",
+        "geo.dense"
       ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Opinion sur la protection sociale",
-        "Réceptivité au soutien de Jean-Pierre Chevènement"
+        "Interprétation du soutien de Jean-Pierre Chevènement",
+        "Proximité avec les thèmes associés à Natacha Polony",
+        "Intention de vote déclarée"
       ],
-      "count": 6107,
-      "distinctCommunes": 72,
+      "count": 16741,
+      "distinctCommunes": 96,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -108,10 +113,10 @@
     }
   ],
   "contrasts": {
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Femmes retraitées vivant seules en zone dense",
-      "matchedCount": 6107,
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Jeunes adultes diplômés des communes denses",
+      "matchedCount": 3225,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -216,74 +221,74 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.2524637870182292,
-          "after": 0.2524637870182292,
+          "before": 0.2322780186218237,
+          "after": 0.2322780186218237,
           "change": 0
         },
         "philippe": {
-          "before": 0.10460430966551543,
-          "after": 0.10460430966551543,
+          "before": 0.10648535723940473,
+          "after": 0.10648535723940473,
           "change": 0
         },
         "attal": {
-          "before": 0.028708205939084352,
-          "after": 0.028708205939084352,
+          "before": 0.029385999504153725,
+          "after": 0.029385999504153725,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.08612755863833017,
-          "after": 0.08612755863833017,
+          "before": 0.0886376447827746,
+          "after": 0.0886376447827746,
           "change": 0
         },
         "melenchon": {
-          "before": 0.07295057408526012,
-          "after": 0.07295057408526012,
+          "before": 0.15557708173772064,
+          "after": 0.15557708173772064,
           "change": 0
         },
         "tondelier": {
-          "before": 0.01964617324578915,
-          "after": 0.01964617324578915,
+          "before": 0.0201391531407849,
+          "after": 0.0201391531407849,
           "change": 0
         },
         "roussel": {
-          "before": 0.01360441482402071,
-          "after": 0.01360441482402071,
+          "before": 0.013828727690635888,
+          "after": 0.013828727690635888,
           "change": 0
         },
         "retailleau": {
-          "before": 0.06905661769881878,
-          "after": 0.06905661769881878,
+          "before": 0.03519465597225032,
+          "after": 0.03519465597225032,
           "change": 0
         },
         "lisnard": {
-          "before": 0.04095464086471099,
-          "after": 0.04095464086471099,
+          "before": 0.020825322221419557,
+          "after": 0.020825322221419557,
           "change": 0
         },
         "zemmour": {
-          "before": 0.03132587144694691,
-          "after": 0.03132587144694691,
+          "before": 0.02859726486698995,
+          "after": 0.02859726486698995,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.012901348970737752,
-          "after": 0.012901348970737752,
+          "before": 0.011913869008934888,
+          "after": 0.011913869008934888,
           "change": 0
         },
         "arthaud": {
-          "before": 0.0025419408563196124,
-          "after": 0.0025419408563196124,
+          "before": 0.005623111847166742,
+          "after": 0.005623111847166742,
           "change": 0
         },
         "abstention": {
-          "before": 0.2651145567462368,
-          "after": 0.2651145567462368,
+          "before": 0.25151379336594015,
+          "after": 0.25151379336594015,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 9
+          "le-pen": 20
         },
         "philippe": {},
         "attal": {},
@@ -297,15 +302,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 39
+          "abstention": 28
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je ne connais pas bien ce monsieur ni cette dame, ce n'est pas vraiment une nouvelle qui change mes idées. Je reste fidèle à mes choix habituels.",
-        "Je ne suis pas très au courant des soutiens des uns et des autres, ça ne va pas changer mon vote. Je me fie surtout aux idées que je connais.",
-        "Cela ne me touche pas vraiment, je ne connais pas ces personnalités. Mon choix reste intact."
+        "Je connais peut-être le nom de Chevènement, mais son soutien à Natacha Polony ne change pas grand-chose à mes préoccupations de boulot et de famille. Je ne sais pas assez ce qu’elle propose pour revoir mon vote.",
+        "C’est un soutien qui peut donner un peu de visibilité à Polony, mais je ne la connais pas assez et ça ne me concerne pas directement. Je garderais mon choix habituel.",
+        "Je ne suis pas particulièrement cette actualité et ce ralliement ne change rien à ma vie quotidienne. Il me faudrait connaître les propositions de Polony avant d’en tenir compte."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -389,10 +394,10 @@
         }
       }
     },
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Salariés modestes en couple avec enfants en commune intermédiaire",
-      "matchedCount": 474,
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Cadres et professions intellectuelles diplômés des communes denses",
+      "matchedCount": 9083,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -497,74 +502,74 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.3951672302299227,
-          "after": 0.3951672302299227,
+          "before": 0.21373453610652315,
+          "after": 0.21373453610652315,
           "change": 0
         },
         "philippe": {
-          "before": 0.05707769487986356,
-          "after": 0.05707769487986356,
+          "before": 0.13459482667580352,
+          "after": 0.13459482667580352,
           "change": 0
         },
         "attal": {
-          "before": 0.015685867683004923,
-          "after": 0.015685867683004923,
+          "before": 0.03706918628698286,
+          "after": 0.03706918628698286,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.05568266978049416,
-          "after": 0.05568266978049416,
+          "before": 0.09991996533064318,
+          "after": 0.09991996533064318,
           "change": 0
         },
         "melenchon": {
-          "before": 0.09889129002456709,
-          "after": 0.09889129002456709,
+          "before": 0.14668146869627305,
+          "after": 0.14668146869627305,
           "change": 0
         },
         "tondelier": {
-          "before": 0.01262382272649689,
-          "after": 0.01262382272649689,
+          "before": 0.022699493219261013,
+          "after": 0.022699493219261013,
           "change": 0
         },
         "roussel": {
-          "before": 0.008624131956345536,
-          "after": 0.008624131956345536,
+          "before": 0.015618878387131762,
+          "after": 0.015618878387131762,
           "change": 0
         },
         "retailleau": {
-          "before": 0.0181636824503651,
-          "after": 0.0181636824503651,
+          "before": 0.04598147659290577,
+          "after": 0.04598147659290577,
           "change": 0
         },
         "lisnard": {
-          "before": 0.010727363474372963,
-          "after": 0.010727363474372963,
+          "before": 0.027155714311617243,
+          "after": 0.027155714311617243,
           "change": 0
         },
         "zemmour": {
-          "before": 0.048684913658864286,
-          "after": 0.048684913658864286,
+          "before": 0.026365293125831867,
+          "after": 0.026365293125831867,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.020165641038530285,
-          "after": 0.020165641038530285,
+          "before": 0.010912663778082863,
+          "after": 0.010912663778082863,
           "change": 0
         },
         "arthaud": {
-          "before": 0.0035831071451096434,
-          "after": 0.0035831071451096434,
+          "before": 0.005331362379528509,
+          "after": 0.005331362379528509,
           "change": 0
         },
         "abstention": {
-          "before": 0.2549225849520629,
-          "after": 0.2549225849520629,
+          "before": 0.21393513510941498,
+          "after": 0.21393513510941498,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 44
+          "le-pen": 23
         },
         "philippe": {},
         "attal": {},
@@ -578,15 +583,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 4
+          "abstention": 25
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Honnêtement, je ne vois pas trop qui est Chevènement ni Polony, ça ne change rien à ma manière de voir les choses.",
-        "Je ne connais pas vraiment Chevènement ni Polony, ça ne m'influence pas du tout dans mon choix de vote.",
-        "Je suis pas vraiment au courant de ce soutien-là, ça me fait ni chaud ni froid, ça ne change pas mon vote."
+        "Ce soutien de Chevènement à Natacha Polony, je le note, mais ça ne change pas vraiment mes préoccupations ni mon choix. Pour la présidentielle, je regarderai surtout les propositions sur l’industrie et l’emploi autour de Fos.",
+        "Je peux comprendre l’intérêt d’une candidature qui défend une ligne souverainiste et républicaine, mais le soutien de Chevènement ne me suffit pas à modifier mon vote. Je suivrai plutôt les propositions concrètes sur les territoires et les mobilités.",
+        "Ce ralliement est intéressant à entendre, mais je ne connais pas assez les détails pour que cela pèse dans mon choix. Entre mon travail et mon quotidien de mère, je regarderai surtout les programmes qui ont un effet concret sur ma vie."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -704,9 +709,9 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
@@ -771,82 +776,81 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.3423283886027686,
-          "after": 0.3422788113236192,
-          "change": -0.00004957727914939314
+          "before": 0.34226622687952285,
+          "after": 0.34226622687952285,
+          "change": 0
         },
         "philippe": {
-          "before": 0.07651057891422965,
-          "after": 0.07645796690611438,
-          "change": -0.000052612008115265896
+          "before": 0.0764936834101604,
+          "after": 0.0764936834101604,
+          "change": 0
         },
         "attal": {
-          "before": 0.021065404755667056,
-          "after": 0.021042521272963507,
-          "change": -0.00002288348270354859
+          "before": 0.02106068851882287,
+          "after": 0.02106068851882287,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.061467118506651645,
-          "after": 0.06135584737766677,
-          "change": -0.00011127112898487446
+          "before": 0.06145264682704612,
+          "after": 0.06145264682704612,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.07804217899797672,
-          "after": 0.07784330809049322,
-          "change": -0.0001988709074834949
+          "before": 0.07802055926133171,
+          "after": 0.07802055926133171,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.013939332295132405,
-          "after": 0.013934440789145462,
-          "change": -0.00000489150598694324
+          "before": 0.013936118685777944,
+          "after": 0.013936118685777944,
+          "change": 0
         },
         "roussel": {
-          "before": 0.009615837756291186,
-          "after": 0.009609216237142166,
-          "change": -0.000006621519149020705
+          "before": 0.009613624488397747,
+          "after": 0.009613624488397747,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.036159621067739164,
-          "after": 0.03616387811041584,
-          "change": 0.00000425704267667526
+          "before": 0.03615386876922276,
+          "after": 0.03615386876922276,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.02140825366337805,
-          "after": 0.021396058472392728,
-          "change": -0.000012195190985320875
+          "before": 0.021404791873841134,
+          "after": 0.021404791873841134,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.04217889175737218,
-          "after": 0.04214615730789637,
-          "change": -0.00003273444947581028
+          "before": 0.0421712971137018,
+          "after": 0.0421712971137018,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.01745895826955399,
-          "after": 0.017425146786816618,
-          "change": -0.000033811482737372556
+          "before": 0.01745587372425406,
+          "after": 0.01745587372425406,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.0028336869013339066,
-          "after": 0.0028348913332182247,
-          "change": 0.0000012044318843181141
+          "before": 0.00283288871775051,
+          "after": 0.00283288871775051,
+          "change": 0
         },
         "abstention": {
-          "before": 0.2769917485119051,
-          "after": 0.27751175599211514,
-          "change": 0.0005200074802100274
+          "before": 0.2771377317301698,
+          "after": 0.2771377317301698,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 86,
-          "abstention": 1
+          "le-pen": 87
         },
         "philippe": {},
         "attal": {},
@@ -866,103 +870,96 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je ne connais pas très bien Jean-Pierre Chevènement ni Natacha Polony, cela ne me touche pas vraiment.",
-        "Le soutien de Chevènement à Polony ne change rien pour moi, je ne suis pas concernée par ces figures.",
-        "Franchement, je ne sais pas trop qui est Natacha Polony, ce soutien de Chevènement ne change rien à mon vote."
+        "Je ne suis pas vraiment cette actualité : le soutien de Chevènement à Natacha Polony ne change pas grand-chose à mon quotidien ni à mes choix. Je garderais plutôt mon attention pour les sujets concrets qui me concernent.",
+        "Ça me paraît être une prise de position politique parmi d’autres, mais je ne connais pas assez le projet de Natacha Polony pour que ce soutien m’influence. Je ne modifierais pas mon vote pour ça.",
+        "Je vois passer cette nouvelle, mais le soutien de Chevènement à Polony ne me donne pas de raison concrète de changer mon choix. Je préfère juger les candidats sur ce qu’ils proposent et sur les conséquences pour ma vie de tous les jours."
       ],
-      "quotes": {
-        "abstention": {
-          "text": "Je suis un peu déçue que ce soutien à Polony ne rassemble pas plus, ça me fait me poser des questions sur son impact réel.",
-          "profile": "Femme, 32 ans, cadres et professions intellectuelles supérieures, Bully",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.000049577279149390245,
-          "lo": -0.00025098782583247585,
-          "hi": 0.0000843877011095778,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.00005261200811526546,
-          "lo": -0.00013896451925300037,
-          "hi": 0.000004159897508719361,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.000022883482703551085,
-          "lo": -0.00005615764476253507,
-          "hi": 0.000002314699936029027,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.00011127112898487142,
-          "lo": -0.00022737880714259837,
-          "hi": -0.000023163261101857673,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0001988709074834913,
-          "lo": -0.00038828336807386274,
-          "hi": -0.00005808996212241128,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00000489150598694474,
-          "lo": -0.00002796302867855706,
-          "hi": 0.000008438081558618482,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.000006621519149022304,
-          "lo": -0.000027765954114233844,
-          "hi": 0.000004191732140754901,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": 0.000004257042676677103,
-          "lo": -0.000019877614861349294,
-          "hi": 0.00002554850827738949,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.000012195190985322357,
-          "lo": -0.000055809586137381754,
-          "hi": 0.00001423193480522108,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.00003273444947580551,
-          "lo": -0.0000627736615282849,
-          "hi": -0.00000543982657801056,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.000033811482737370225,
-          "lo": -0.00008718342153420378,
-          "hi": 0.0000020447706851215697,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.0000012044318843182317,
-          "lo": 2.3218224972610977e-7,
-          "hi": 0.000002444974712376039,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0005200074802100401,
-          "lo": 0.00009250839849838227,
-          "hi": 0.0011771041458482196,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
     },
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Jeunes diplômés urbains de 25 à 34 ans",
-      "matchedCount": 3225,
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Professions intermédiaires des communes intermédiaires ou denses",
+      "matchedCount": 16741,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -1067,79 +1064,81 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.22701791860972773,
-          "after": 0.22696995305731113,
-          "change": -0.000047965552416595614
+          "before": 0.22963801333823783,
+          "after": 0.22963801333823783,
+          "change": 0
         },
         "philippe": {
-          "before": 0.11131573700104698,
-          "after": 0.11128938682632887,
-          "change": -0.00002635017471810941
+          "before": 0.1163462498481211,
+          "after": 0.1163462498481211,
+          "change": 0
         },
         "attal": {
-          "before": 0.03068263509295498,
-          "after": 0.030675429967055495,
-          "change": -0.000007205125899484993
+          "before": 0.0319768828709697,
+          "after": 0.0319768828709697,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.091214195819655,
-          "after": 0.09119319802417648,
-          "change": -0.000020997795478511216
+          "before": 0.09896132961739247,
+          "after": 0.09896132961739247,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.1631754926006026,
-          "after": 0.16290733726846357,
-          "change": -0.00026815533213903064
+          "before": 0.15722242764707836,
+          "after": 0.15722242764707836,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.02068397907533139,
-          "after": 0.020679244278311724,
-          "change": -0.000004734797019664838
+          "before": 0.022500580634437915,
+          "after": 0.022500580634437915,
+          "change": 0
         },
         "roussel": {
-          "before": 0.01433091018208984,
-          "after": 0.014327616410250077,
-          "change": -0.000003293771839763676
+          "before": 0.015521283263174486,
+          "after": 0.015521283263174486,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.03738933044486891,
-          "after": 0.03738130187600948,
-          "change": -0.000008028568859431984
+          "before": 0.037457822227657554,
+          "after": 0.037457822227657554,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.022121189533753933,
-          "after": 0.022116454736734268,
-          "change": -0.000004734797019664838
+          "before": 0.022207913965648498,
+          "after": 0.022207913965648498,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.027931984237762216,
-          "after": 0.027926014276302643,
-          "change": -0.000005969961459573181
+          "before": 0.02829058221660517,
+          "after": 0.02829058221660517,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.011643594161564234,
-          "after": 0.011641123832684409,
-          "change": -0.000002470328879825359
+          "before": 0.011707903973996793,
+          "after": 0.011707903973996793,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.00591538083067824,
-          "after": 0.0059139398054983425,
-          "change": -0.0000014410251798976925
+          "before": 0.0057705883295953156,
+          "after": 0.0057705883295953156,
+          "change": 0
         },
         "abstention": {
-          "before": 0.2365776524099639,
-          "after": 0.23697899964087343,
-          "change": 0.00040134723090953783
+          "before": 0.22239842206708463,
+          "after": 0.22239842206708463,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 27
+          "le-pen": 25
         },
         "philippe": {},
         "attal": {},
         "glucksmann": {},
-        "melenchon": {},
+        "melenchon": {
+          "melenchon": 3
+        },
         "tondelier": {},
         "roussel": {},
         "retailleau": {},
@@ -1148,94 +1147,94 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 21
+          "abstention": 20
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je ne connais pas vraiment Natacha Polony, donc ça ne change pas grand-chose pour moi.",
-        "Je ne suis pas sûr que le soutien de Chevènement à Polony change quelque chose pour moi, je ne connais pas assez Polony.",
-        "Ce soutien ne me concerne pas vraiment, ça ne change rien à mon choix de vote."
+        "Je connais surtout Chevènement de nom, et le soutien à Polony ne change pas grand-chose à mes préoccupations de boulot et de famille. Je garde mes choix comme avant.",
+        "Je vois passer ce genre de soutien politique, mais je ne connais pas assez Polony pour que ça pèse dans mon vote. Ça ne change rien pour moi.",
+        "Je suis les débats d’idées, donc ce soutien m’intéresse comme signe de rapprochement entre personnalités, mais il ne me donne pas à lui seul une raison de modifier mon vote. Je reste attentive aux propositions concrètes."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.000047965552416592144,
-          "lo": -0.00014389665724977527,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.000026350174718127912,
-          "lo": -0.00007905052415438316,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.000007205125899488174,
-          "lo": -0.000028820503597952116,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.000020997795478508035,
-          "lo": -0.00006299338643552353,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.00026815533213901156,
-          "lo": -0.000760121328556046,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.000004734797019663609,
-          "lo": -0.000014204391058990684,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.000003293771839765989,
-          "lo": -0.000009881315519297895,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.000008028568859429526,
-          "lo": -0.000024085706578288433,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.000004734797019663537,
-          "lo": -0.000014204391058990467,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.000005969961459575855,
-          "lo": -0.000017909884378727278,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.000002470328879824456,
-          "lo": -0.000007410986639473331,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.0000014410251798976203,
-          "lo": -0.000004323075539692789,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0004013472309095442,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.0009957083593953014,
+          "hi": 0,
           "stable": false
         }
       }
@@ -1244,6 +1243,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "ed5502b3fe0faade9075e44bb7ccfea8980d52d67a50aff471f19d9ce4e25d7b"
+    "contentHash": "19ec5671df0c610335a9a7c70edc5c94c54174c28772356bb065dd7afe352c19"
   }
 }

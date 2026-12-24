@@ -1,10 +1,8 @@
 // Offline step: event -> persona segments -> directional LLM contrasts -> public artifact.
 // Needs OPENAI_API_KEY and the provisioned persona index (see .env.example); never runs in the browser or the build.
-import { pollTarget } from "../pipeline/radar/baseline";
-import { analysisContentHash } from "../src/lib/radar/analysisReview";
-import { readdir } from "node:fs/promises";
+// Flags: --dry-run (plan only, no model calls, no writes), --max-events N (default 25), --allow-many (lift the cap),
+// --force, --only id1,id2, --since YYYY-MM-DD, --events <file>, --out <dir>, --concurrency N, --reuse-segments <dir>, --method v1.
 import { eventInputHash } from "../src/lib/radar/analysisInput";
-import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
@@ -23,7 +21,21 @@ import {
   analysisArtifactSchema,
   type AnalysisArtifact,
 } from "../src/lib/radar/analysisArtifact";
-import { radarEvents } from "../src/data/radarData";
+import { analysisContentHash } from "../src/lib/radar/analysisReview";
+import {
+  analysisInputHash,
+  CALLS_PER_EVENT,
+  checkRunCap,
+  classifyEvent,
+  DEFAULT_MAX_EVENTS,
+  TOKENS_PER_EVENT,
+  estimateRun,
+  loadHashContext,
+  METHOD_VERSION_V1,
+  METHOD_VERSION_V2,
+  snapshotEventToInput,
+  type AnalysisEventInput,
+} from "./lib/analysis-hash";
 
 // default (v2): per-persona probabilities with/without the event, bigger samples, repeated runs (see docs/radar-trust.md).
 const reuseIndex = process.argv.indexOf("--reuse-segments");
@@ -45,8 +57,16 @@ const evalGlobal = (V2
   index: number,
   opts?: unknown,
 ) => Contrast;
-const METHOD_VERSION = V2 ? "radar-probabilistic-v2" : "radar-directional-v1";
+const METHOD_VERSION = V2 ? METHOD_VERSION_V2 : METHOD_VERSION_V1;
 const force = process.argv.includes("--force");
+const dryRun = process.argv.includes("--dry-run");
+const allowMany = process.argv.includes("--allow-many");
+const maxIndex = process.argv.indexOf("--max-events");
+const maxEvents = maxIndex < 0 ? DEFAULT_MAX_EVENTS : Number(process.argv[maxIndex + 1]);
+if (maxIndex >= 0 && !(Number.isInteger(maxEvents) && maxEvents >= 0)) {
+  console.error("--max-events expects a non-negative integer");
+  process.exit(1);
+}
 const onlyIndex = process.argv.indexOf("--only");
 const only = onlyIndex < 0 ? null : process.argv[onlyIndex + 1].split(","); // --only id1,id2
 const sinceIndex = process.argv.indexOf("--since");
@@ -78,12 +98,14 @@ const concurrency = Math.max(
 ); // events analysed at once
 const personaIndex =
   process.env.RADAR_PERSONA_INDEX || "data/radar/personas.jsonl";
+const globalPersonaIndex =
+  process.env.RADAR_GLOBAL_PERSONA_INDEX || personaIndex;
 const geographyIndex =
   process.env.RADAR_GEOGRAPHY_INDEX || "data/radar/geography-2026.json";
 const model = process.env.OPENAI_MODEL || PINNED_MODEL;
 
 const missing = [
-  !process.env.OPENAI_API_KEY && "OPENAI_API_KEY is not set",
+  !dryRun && !process.env.OPENAI_API_KEY && "OPENAI_API_KEY is not set",
   !existsSync(personaIndex) &&
     `persona index not found: ${personaIndex} (RADAR_PERSONA_INDEX)`,
   !existsSync(`${personaIndex}.manifest.json`) &&
@@ -98,18 +120,8 @@ if (missing.length) {
   process.exit(1);
 }
 
-type Input = {
-  id: string;
-  title: string;
-  description: string;
-  sourceId?: string;
-  occurredAt: string;
-  sourceUrl: string;
-  demo: boolean;
-};
-
 const eventsIndex = process.argv.indexOf("--events"); // --events <file>: another events file (e.g. scripts/fixtures/control-events.json)
-async function loadEvents(): Promise<Input[]> {
+async function loadEvents(): Promise<AnalysisEventInput[]> {
   try {
     const payload = JSON.parse(
       await readFile(
@@ -119,24 +131,7 @@ async function loadEvents(): Promise<Input[]> {
         "utf8",
       ),
     );
-    return payload.events.map(
-      (e: {
-        id: string;
-        title: string;
-        summary: string;
-        sourceId?: string;
-        occurredAt: string;
-        sources: { url: string }[];
-      }) => ({
-        id: e.id,
-        title: e.title,
-        description: e.summary,
-        sourceId: e.sourceId,
-        occurredAt: e.occurredAt.slice(0, 10),
-        sourceUrl: e.sources[0].url,
-        demo: false,
-      }),
-    );
+    return payload.events.map(snapshotEventToInput);
   } catch (error) {
     if ((error as NodeJS.ErrnoException)?.code !== "ENOENT") throw error;
     console.warn(
@@ -146,62 +141,19 @@ async function loadEvents(): Promise<Input[]> {
   }
 }
 
-const sourceFiles = (
-  await Promise.all(
-    ["pipeline/radar", "src/lib/radar"].map(async (dir) =>
-      (await readdir(dir))
-        .filter((name) => name.endsWith(".ts") && !name.endsWith(".test.ts"))
-        .sort()
-        .map((name) => `${dir}/${name}`),
-    ),
-  )
-).flat();
-const sources = await Promise.all(
-  sourceFiles.map(async (file) => ({
-    file,
-    content: await readFile(file, "utf8"),
-  })),
-);
-const indexManifest = await readFile(`${personaIndex}.manifest.json`, "utf8");
-const globalIndexManifest = await readFile(
-  `${process.env.RADAR_GLOBAL_PERSONA_INDEX || personaIndex}.manifest.json`,
-  "utf8",
-);
-const geographyVersion = await readFile(
-  "data/radar-geography.lock.json",
-  "utf8",
-);
-await mkdir(out, { recursive: true });
+// Same hash as the one stored in each artifact (inputHash). Reads sources only; no model calls.
+const hashContext = await loadHashContext({
+  personaIndex,
+  globalPersonaIndex,
+  methodVersion: METHOD_VERSION,
+  model,
+});
 
-async function analyzeOne({ id, demo, ...event }: Input) {
+async function analyzeOne(
+  { id, demo, ...event }: AnalysisEventInput,
+  inputHash: string,
+) {
   const file = path.join(out, `${id}.json`);
-  // ponytail: hashing the prompt-bearing sources means any prompt edit invalidates the cache.
-  const inputHash = createHash("sha256")
-    .update(
-      JSON.stringify({
-        event,
-        indexManifest,
-        globalIndexManifest,
-        geographyVersion,
-        pollBaseline: pollTarget(event.occurredAt),
-        METHOD_VERSION,
-        model,
-        sources,
-        settings: {
-          baseline: process.env.ANALYZE_BASELINE ?? "poll",
-          persona: process.env.ANALYZE_PERSONA ?? "roleplay",
-        },
-      }),
-    )
-    .digest("hex")
-    .slice(0, 16);
-  if (!force) {
-    const previous = await readFile(file, "utf8").then(JSON.parse, () => null);
-    if (previous?.inputHash === inputHash) {
-      console.log(`${id}: up to date (${inputHash})`);
-      return;
-    }
-  }
   console.log(`${id}: analyzing…`);
   const retry = async <T>(run: () => Promise<T>) => {
     try {
@@ -308,20 +260,70 @@ async function analyzeOne({ id, demo, ...event }: Input) {
   console.log(`${id}: wrote ${file}`);
 }
 
-// Worker pool: `concurrency` events at a time. A failed event never stops the others; the exit code reports it (for CI).
-const queue = (await loadEvents()).filter(
+// Plan first: classify every selected event (no model calls), then apply the cap before any work starts.
+const selected = (await loadEvents()).filter(
   (event) => (!only || only.includes(event.id)) && (!since || event.occurredAt >= since),
 );
+const plan = await Promise.all(
+  selected.map(async (input) => {
+    const { id, demo: _demo, ...event } = input;
+    const inputHash = analysisInputHash(hashContext, event);
+    const previous = await readFile(path.join(out, `${id}.json`), "utf8").then(
+      JSON.parse,
+      () => null,
+    );
+    const reason = classifyEvent(previous, inputHash);
+    return { input, id, inputHash, reason, run: force || reason !== "up to date" };
+  }),
+);
+const toRun = plan.filter((item) => item.run);
+const { calls, tokens } = estimateRun(toRun.length);
+const capError = checkRunCap({ planned: toRun.length, maxEvents, allowMany });
+
+if (dryRun) {
+  for (const item of plan) {
+    console.log(
+      `${item.id}: ${item.reason}${item.run ? " -> would analyse" : " -> skip"}`,
+    );
+  }
+  const byReason = (reason: string) =>
+    toRun.filter((item) => item.reason === reason).length;
+  console.log(
+    `DRY RUN: ${plan.length} selected, ${toRun.length} planned${force ? " (--force: all selected)" : ""} (no file: ${byReason("no file")}, hash changed: ${byReason("hash changed")}, up to date: ${byReason("up to date")})`,
+  );
+  console.log(
+    `estimated calls: ${calls} (${toRun.length} x ${CALLS_PER_EVENT})  estimated tokens: ${tokens.toLocaleString("en-US")} (${toRun.length} x ${TOKENS_PER_EVENT.toLocaleString("en-US")})`,
+  );
+  console.log(
+    capError
+      ? `cap: ${maxEvents}, EXCEEDED: a real run would be refused (exit 2) unless --allow-many is passed`
+      : `cap: ${maxEvents}, within limit`,
+  );
+  console.log("no model calls made, no files written");
+  process.exit(0);
+}
+
+if (capError) {
+  console.error(capError);
+  process.exit(2);
+}
+await mkdir(out, { recursive: true });
+for (const item of plan) {
+  if (!item.run) console.log(`${item.id}: up to date (${item.inputHash})`);
+}
+
+// Worker pool: `concurrency` events at a time. A failed event never stops the others; the exit code reports it (for CI).
+const queue = toRun.map((item) => ({ input: item.input, inputHash: item.inputHash }));
 const failed: string[] = [];
 await Promise.all(
   Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
-    for (let event = queue.shift(); event; event = queue.shift()) {
+    for (let job = queue.shift(); job; job = queue.shift()) {
       try {
-        await analyzeOne(event);
+        await analyzeOne(job.input, job.inputHash);
       } catch (error) {
-        failed.push(event.id);
+        failed.push(job.input.id);
         console.error(
-          `${event.id}: FAILED ${error instanceof Error ? error.message : error}`,
+          `${job.input.id}: FAILED ${error instanceof Error ? error.message : error}`,
         );
       }
     }

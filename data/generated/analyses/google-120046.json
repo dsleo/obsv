@@ -4,9 +4,9 @@
   "methodVersion": "radar-probabilistic-v2",
   "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "6318df18f2d1f0d8",
-  "eventInputHash": "17c56a3cc36ddd35afa9bd1aa8e64a7afc62bd18ad8f9d00795df18128306d3e",
-  "computedAt": "2026-12-13T13:15:38.483Z",
+  "inputHash": "48f730e22aee224b",
+  "eventInputHash": "c0b137a524345e8b976718952b3d219b1280abcecb1af9d00639dbf975c5eacd",
+  "computedAt": "2026-12-18T22:14:59.984Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,12 +15,12 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Femmes de 35 à 64 ans vivant dans Paris, Lyon ou Marseille",
-      "mechanism": "L’article « Carburants dans Paris : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 12 décembre » concerne directement les automobilistes de ces grandes villes qui cherchent une station et un prix avantageux. Les femmes de 35 à 64 ans vivant dans une commune de Paris, Lyon ou Marseille constituent un public local potentiellement concerné par cette information pratique.",
-      "reason": "Intersection resserrée par sexe, âge et système communal ; elle cible des habitantes des lieux nommés plutôt qu’un ensemble trop large de communes.",
+      "name": "Automobilistes actifs des Yvelines en âge de travailler",
+      "mechanism": "L’article indique où faire le plein d’essence ou de gazole au meilleur prix dans les Yvelines ce samedi 12 décembre. Les actifs de 35 à 64 ans sont un public pertinent pour tester la recherche d’économies de carburant liée aux déplacements réguliers.",
+      "reason": "Intersection d’une tranche d’âge et d’une catégorie d’actifs, plutôt qu’un groupe professionnel isolé ; le lien avec les prix du carburant reste une hypothèse à vérifier.",
       "all": [
-        "sex.female",
-        "municipal_system.paris_lyon_marseille"
+        "occupation.employee",
+        "geo.dense"
       ],
       "any": [
         "age.35_49",
@@ -29,87 +29,55 @@
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Lieu de résidence et déplacements en voiture",
-        "Fréquence d’achat d’essence ou de gazole",
-        "Connaissance des prix et des stations citées"
+        "Recherche d’une station dans les Yvelines",
+        "Usage de la voiture pour les déplacements",
+        "Attention portée au prix de l’essence et du gazole",
+        "Exposition à l’article"
       ],
-      "count": 23856,
-      "distinctCommunes": 48,
+      "count": 11192,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
-        "intervention": "Carburants dans Paris : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 12 décembre",
+        "intervention": "Carburants dans les Yvelines : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 12 décembre",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
         "outcomeToMeasure": "intention de vote par bloc et abstention"
       }
     },
     {
       "id": "segment_2",
-      "name": "Hommes de 25 à 49 ans en couple avec enfants à Paris, Lyon ou Marseille",
-      "mechanism": "Les prix des carburants et la localisation des stations à Paris peuvent compter pour les ménages qui utilisent une voiture pour leurs déplacements familiaux. Les hommes de 25 à 49 ans en couple avec enfants dans les communes de Paris, Lyon ou Marseille sont un public local plausible pour cette information de plein du samedi.",
-      "reason": "Filtre spécifique par âge, sexe, composition du foyer et lieu ; distinct du segment féminin adulte.",
+      "name": "Parents actifs des communes denses",
+      "mechanism": "L’article porte sur les lieux où faire le plein dans les Yvelines et compare les prix de l’essence ou du gazole. Les parents actifs peuvent être concernés par les dépenses de carburant associées aux déplacements du foyer, une hypothèse à tester plutôt qu’un effet présumé.",
+      "reason": "Le type de foyer, l’activité professionnelle et la densité communale précisent le public sans supposer que tous les parents conduisent.",
       "all": [
-        "sex.male",
         "household.couple_with_children",
-        "municipal_system.paris_lyon_marseille"
+        "occupation.intermediate",
+        "geo.dense"
       ],
-      "any": [
-        "age.25_34",
-        "age.35_49"
-      ],
+      "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
+        "Dépenses de carburant du foyer",
         "Usage de la voiture pour les déplacements familiaux",
-        "Fréquence et budget de carburant",
-        "Recherche de stations à prix avantageux"
+        "Recherche de prix de carburant dans les Yvelines",
+        "Exposition à l’article"
       ],
-      "count": 11596,
-      "distinctCommunes": 48,
+      "count": 7616,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
-        "intervention": "Carburants dans Paris : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 12 décembre",
+        "intervention": "Carburants dans les Yvelines : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 12 décembre",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
         "outcomeToMeasure": "intention de vote par bloc et abstention"
       }
     },
     {
       "id": "segment_3",
-      "name": "Femmes seules de 25 à 49 ans dans des communes denses",
-      "mechanism": "L’article donne des repères pratiques pour trouver où faire le plein à Paris ; les femmes seules de 25 à 49 ans vivant en commune dense peuvent être concernées si elles conduisent ou s’y déplacent régulièrement. Ce segment teste l’intérêt d’une information locale sur les prix et l’accès aux stations, sans présumer de leur usage automobile.",
-      "reason": "Intersection étroite entre sexe, âge, situation de foyer et densité ; elle porte sur un public urbain potentiellement concerné par les informations de ravitaillement.",
-      "all": [
-        "sex.female",
-        "household.single",
-        "geo.dense"
-      ],
-      "any": [
-        "age.25_34",
-        "age.35_49"
-      ],
-      "none": [],
-      "membershipGaps": [],
-      "measurementNeeds": [
-        "Possession ou usage d’une voiture",
-        "Fréquence de ravitaillement",
-        "Utilité perçue des informations de prix et de localisation"
-      ],
-      "count": 3943,
-      "distinctCommunes": 72,
-      "status": "filterable_discovery_sample",
-      "repairs": [],
-      "counterfactual": {
-        "intervention": "Carburants dans Paris : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 12 décembre",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
-      "id": "segment_4",
-      "name": "Commerçants et artisans de communes denses de 35 à 64 ans",
-      "mechanism": "La recherche du meilleur prix d’essence ou de gazole à Paris peut intéresser les artisans et commerçants qui utilisent un véhicule pour leur activité. Ceux de 35 à 64 ans dans des communes denses constituent un public professionnel plausible pour cette information sur les stations et les tarifs du samedi 12 décembre.",
-      "reason": "Segment professionnel et géographique resserré, lié à l’usage possible d’un véhicule dans l’activité ; il ne reprend pas le groupe rejeté des habitants des grandes villes sans autre filtre.",
+      "name": "Indépendants des communes denses en milieu de carrière",
+      "mechanism": "Le sujet est le meilleur prix pour faire le plein d’essence ou de gazole dans les Yvelines ce samedi 12 décembre. Les indépendants de 35 à 64 ans constituent un public à examiner pour le lien possible entre déplacements liés au travail et attention aux prix à la pompe.",
+      "reason": "L’intersection de l’âge, de l’activité indépendante et de la densité cible un mécanisme plausible de déplacements professionnels, sans le tenir pour établi.",
       "all": [
         "occupation.artisan_merchant_owner",
         "geo.dense"
@@ -121,16 +89,17 @@
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Usage professionnel d’un véhicule",
-        "Dépenses de carburant liées à l’activité",
-        "Intérêt pour la comparaison des prix des stations"
+        "Déplacements professionnels en voiture",
+        "Recherche d’une station dans les Yvelines",
+        "Sensibilité déclarée au prix du carburant",
+        "Exposition à l’article"
       ],
       "count": 2946,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
-        "intervention": "Carburants dans Paris : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 12 décembre",
+        "intervention": "Carburants dans les Yvelines : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 12 décembre",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
         "outcomeToMeasure": "intention de vote par bloc et abstention"
       }
@@ -138,298 +107,17 @@
   ],
   "globalScenarios": [
     {
-      "intervention": "Carburants dans Paris : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 12 décembre",
+      "intervention": "Carburants dans les Yvelines : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 12 décembre",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
       "outcomeToMeasure": "intention de vote par bloc et abstention",
       "reason": "Scénario global unique, formulé par gabarit : l’événement tel qu’énoncé comparé à son absence, sur l’ensemble de l’échantillon."
     }
   ],
   "contrasts": {
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Femmes seules de 25 à 49 ans dans des communes denses",
-      "matchedCount": 3943,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.22897119447236347,
-          "after": 0.22897119447236347,
-          "change": 0
-        },
-        "philippe": {
-          "before": 0.07487964492557007,
-          "after": 0.07487964492557007,
-          "change": 0
-        },
-        "attal": {
-          "before": 0.023578242017119774,
-          "after": 0.023578242017119774,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.08704638215605986,
-          "after": 0.08704638215605986,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.16439055036466518,
-          "after": 0.16439055036466518,
-          "change": 0
-        },
-        "tondelier": {
-          "before": 0.019413010872596722,
-          "after": 0.019413010872596722,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.014122320477363899,
-          "after": 0.014122320477363899,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.02247478310078511,
-          "after": 0.02247478310078511,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0.0620921171574979,
-          "after": 0.0620921171574979,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.02299705695964881,
-          "after": 0.02299705695964881,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.01164432022978282,
-          "after": 0.01164432022978282,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.0063947119578382115,
-          "after": 0.0063947119578382115,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.26199566530870805,
-          "after": 0.26199566530870805,
-          "change": 0
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 12
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 36
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Je fais attention au prix de l’essence, mais cet article sur les stations parisiennes ne m’aide pas vraiment à Marseille. Ça ne change pas mon choix de vote.",
-        "Je ne suis pas à Paris et l’article ne concerne pas les stations près de chez moi ; je le trouve assez peu utile pour mon quotidien. Il ne change pas mon intention de vote.",
-        "Je circule surtout dans Lyon et je peux comprendre l’intérêt de comparer les prix, mais ces informations limitées à Paris ne me sont pas directement utiles. Cela ne modifie pas mon intention de vote."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
     "segment_2": {
       "segmentId": "segment_2",
-      "segmentName": "Hommes de 25 à 49 ans en couple avec enfants à Paris, Lyon ou Marseille",
-      "matchedCount": 11596,
+      "segmentName": "Parents actifs des communes denses",
+      "matchedCount": 7616,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -534,80 +222,80 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.26232162336278353,
-          "after": 0.26232162336278353,
+          "before": 0.23254193478103366,
+          "after": 0.23254193478103366,
           "change": 0
         },
         "philippe": {
-          "before": 0.0733907454015062,
-          "after": 0.0733907454015062,
+          "before": 0.0882822369873893,
+          "after": 0.0882822369873893,
           "change": 0
         },
         "attal": {
-          "before": 0.023310733299804754,
-          "after": 0.023310733299804754,
+          "before": 0.028052813106554827,
+          "after": 0.028052813106554827,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.07561939225089954,
-          "after": 0.07561939225089954,
+          "before": 0.0943339040125732,
+          "after": 0.0943339040125732,
           "change": 0
         },
         "melenchon": {
-          "before": 0.19207462410158369,
-          "after": 0.19207462410158369,
+          "before": 0.17760482559710633,
+          "after": 0.17760482559710633,
           "change": 0
         },
         "tondelier": {
-          "before": 0.016644642463037235,
-          "after": 0.016644642463037235,
+          "before": 0.020761737622700813,
+          "after": 0.020761737622700813,
           "change": 0
         },
         "roussel": {
-          "before": 0.012207325315756502,
-          "after": 0.012207325315756502,
+          "before": 0.015285042519493704,
+          "after": 0.015285042519493704,
           "change": 0
         },
         "retailleau": {
-          "before": 0.022019271755209947,
-          "after": 0.022019271755209947,
+          "before": 0.02394839081012351,
+          "after": 0.02394839081012351,
           "change": 0
         },
         "lisnard": {
-          "before": 0.06076687282835005,
-          "after": 0.06076687282835005,
+          "before": 0.06620226853670311,
+          "after": 0.06620226853670311,
           "change": 0
         },
         "zemmour": {
-          "before": 0.026250808077752888,
-          "after": 0.026250808077752888,
+          "before": 0.023304072582073686,
+          "after": 0.023304072582073686,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.01331285217417912,
-          "after": 0.01331285217417912,
+          "before": 0.01201651604112189,
+          "after": 0.01201651604112189,
           "change": 0
         },
         "arthaud": {
-          "before": 0.007332821190250373,
-          "after": 0.007332821190250373,
+          "before": 0.00685161435500662,
+          "after": 0.00685161435500662,
           "change": 0
         },
         "abstention": {
-          "before": 0.21474828777888608,
-          "after": 0.21474828777888608,
+          "before": 0.21081464304811914,
+          "after": 0.21081464304811914,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 33
+          "le-pen": 22
         },
         "philippe": {},
         "attal": {},
         "glucksmann": {},
         "melenchon": {
-          "melenchon": 8
+          "melenchon": 13
         },
         "tondelier": {},
         "roussel": {},
@@ -617,15 +305,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 7
+          "abstention": 13
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Comme je vis à Paris et que je vérifie facilement les prix avant de prendre la voiture, l’info peut m’être utile si je dois faire le plein, mais elle ne change pas mes choix politiques. Pour le moment, ça reste une information pratique parmi d’autres.",
-        "Je ne suis pas directement concerné par les stations-service parisiennes, et ce genre de guide ne me donne pas d’information utile pour mon quotidien à Lyon. Ça ne modifie pas mon intention de vote.",
-        "Je travaille et vends surtout dans les Alpilles et à Marseille ; un comparatif de stations parisiennes ne m’aide donc pas pour mes déplacements habituels. Je ne vois pas de raison d’en tirer une conséquence politique."
+        "Je fais rarement le plein dans les Yvelines, donc cette liste de stations ne change pas grand-chose à mes habitudes. Je regarderais surtout le prix si je devais y passer en voiture.",
+        "Avec les trajets liés au travail et à la vie de famille, le prix du carburant compte, mais un guide ponctuel dans les Yvelines ne m’aide pas vraiment à Dunkerque. Je garde surtout un œil sur les prix près de chez moi.",
+        "Je ne suis pas concernée par les stations des Yvelines dans mes déplacements habituels, alors je passe à côté de cette information. Le prix de l’essence reste utile à surveiller, mais cette nouvelle ne modifie pas mes choix."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -709,290 +397,9 @@
         }
       }
     },
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Femmes de 35 à 64 ans vivant dans Paris, Lyon ou Marseille",
-      "matchedCount": 23856,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.22144154653565132,
-          "after": 0.22144154653565132,
-          "change": 0
-        },
-        "philippe": {
-          "before": 0.07752846020890443,
-          "after": 0.07752846020890443,
-          "change": 0
-        },
-        "attal": {
-          "before": 0.024468436993654096,
-          "after": 0.024468436993654096,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.0936266622689468,
-          "after": 0.0936266622689468,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.14714234034232362,
-          "after": 0.14714234034232362,
-          "change": 0
-        },
-        "tondelier": {
-          "before": 0.02072028830750441,
-          "after": 0.02072028830750441,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.015139387746309926,
-          "after": 0.015139387746309926,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.02805200055663483,
-          "after": 0.02805200055663483,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0.07740847590066861,
-          "after": 0.07740847590066861,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.022221063040827573,
-          "after": 0.022221063040827573,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.011433281770247368,
-          "after": 0.011433281770247368,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.005684859269445106,
-          "after": 0.005684859269445106,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.2551331970588818,
-          "after": 0.2551331970588818,
-          "change": 0
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 12
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 36
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Je regarde parfois le prix de l’essence pour le budget du foyer, mais cet article sur les stations parisiennes ne change pas grand-chose à mes choix politiques. Je ferai surtout le plein là où c’est pratique et moins cher.",
-        "Comme je tiens une épicerie, je fais attention aux coûts de transport et au prix du carburant, mais cet article ne concerne pas directement mes approvisionnements. Je le prends comme une information pratique, sans que cela change mon vote.",
-        "Je ne vis pas à Paris et je ne conduis pas forcément jusque-là pour faire le plein ; cette information ne me sert pas vraiment. Elle ne change pas ce que je pense ni mon intention de vote."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
-    "segment_4": {
-      "segmentId": "segment_4",
-      "segmentName": "Commerçants et artisans de communes denses de 35 à 64 ans",
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Indépendants des communes denses en milieu de carrière",
       "matchedCount": 2946,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
@@ -1098,74 +505,74 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.22500017204174474,
-          "after": 0.22500017204174474,
+          "before": 0.24302556144397458,
+          "after": 0.24302556144397458,
           "change": 0
         },
         "philippe": {
-          "before": 0.07345906687151753,
-          "after": 0.07345906687151753,
+          "before": 0.06523497808902,
+          "after": 0.06523497808902,
           "change": 0
         },
         "attal": {
-          "before": 0.023291806283705512,
-          "after": 0.023291806283705512,
+          "before": 0.020647617015880502,
+          "after": 0.020647617015880502,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.08001932219723844,
-          "after": 0.08001932219723844,
+          "before": 0.0724024408784888,
+          "after": 0.0724024408784888,
           "change": 0
         },
         "melenchon": {
-          "before": 0.14638752453976459,
-          "after": 0.14638752453976459,
+          "before": 0.13911375283281466,
+          "after": 0.13911375283281466,
           "change": 0
         },
         "tondelier": {
-          "before": 0.01758305299311289,
-          "after": 0.01758305299311289,
+          "before": 0.01598069743379125,
+          "after": 0.01598069743379125,
           "change": 0
         },
         "roussel": {
-          "before": 0.012916341744563811,
-          "after": 0.012916341744563811,
+          "before": 0.01168854903872369,
+          "after": 0.01168854903872369,
           "change": 0
         },
         "retailleau": {
-          "before": 0.030040373255823868,
-          "after": 0.030040373255823868,
+          "before": 0.025999766322870124,
+          "after": 0.025999766322870124,
           "change": 0
         },
         "lisnard": {
-          "before": 0.08330907356295882,
-          "after": 0.08330907356295882,
+          "before": 0.07189529497126805,
+          "after": 0.07189529497126805,
           "change": 0
         },
         "zemmour": {
-          "before": 0.02262922350211824,
-          "after": 0.02262922350211824,
+          "before": 0.02438378744229543,
+          "after": 0.02438378744229543,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.011502111855288521,
-          "after": 0.011502111855288521,
+          "before": 0.01242109175242908,
+          "after": 0.01242109175242908,
           "change": 0
         },
         "arthaud": {
-          "before": 0.005583711707216203,
-          "after": 0.005583711707216203,
+          "before": 0.005313607520693348,
+          "after": 0.005313607520693348,
           "change": 0
         },
         "abstention": {
-          "before": 0.26827821944494684,
-          "after": 0.26827821944494684,
+          "before": 0.2918928552577505,
+          "after": 0.2918928552577505,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 7
+          "le-pen": 8
         },
         "philippe": {},
         "attal": {},
@@ -1179,15 +586,296 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 41
+          "abstention": 40
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je fais attention au coût du carburant, mais cette liste des stations parisiennes pour un samedi ne change pas grand-chose à ma vie de commerçant de quartier. Je garde mon intention de vote.",
-        "Je tiens une boutique à Saint-Gratien et cet article sur les stations parisiennes ne me concerne pas directement ; le prix de l’essence reste un sujet pratique, mais ça ne me fait pas bouger politiquement. Je ne change rien à mon vote.",
-        "Je regarde forcément le prix du carburant avec la gestion de ma boulangerie et les livraisons, mais cet article concerne Paris, pas Dunkerque. Une info utile pour d’autres, sans effet concret sur mon vote."
+        "Je regarde parfois les prix de l’essence, mais comme je travaille dans mon atelier parisien et me déplace surtout en ville, cette liste de stations des Yvelines ne me concerne pas vraiment. Ça ne change pas mon vote.",
+        "Je dois parfois utiliser un véhicule pour les commandes et les déplacements liés à l’atelier, donc les prix peuvent compter, mais cet article sur les Yvelines ne m’aide pas à faire le plein à Marseille. Je n’en tire rien de concret pour mon vote.",
+        "Les tarifs du carburant pèsent sur les petites entreprises et je comprends qu’on cherche à économiser, mais les stations des Yvelines sont trop loin de ma boulangerie dunkerquoise pour m’être utiles. Cette nouvelle ne change pas mon intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Automobilistes actifs des Yvelines en âge de travailler",
+      "matchedCount": 11192,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.2609134449204589,
+          "after": 0.2609134449204589,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.06387349889905002,
+          "after": 0.06387349889905002,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.020159748605515143,
+          "after": 0.020159748605515143,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.07495240829797441,
+          "after": 0.07495240829797441,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.14519711693763962,
+          "after": 0.14519711693763962,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.016764891834906863,
+          "after": 0.016764891834906863,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.01222467879243931,
+          "after": 0.01222467879243931,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.02190756153857357,
+          "after": 0.02190756153857357,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.060600055242339794,
+          "after": 0.060600055242339794,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.026103656983374756,
+          "after": 0.026103656983374756,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.013312120366562583,
+          "after": 0.013312120366562583,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.005686214544138726,
+          "after": 0.005686214544138726,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.27830460303702614,
+          "after": 0.27830460303702614,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 20
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 28
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je regarde surtout le prix à la pompe quand je fais mes courses, alors cette liste peut m’être utile si je passe dans le secteur. Mais ce n’est pas une information qui change mon choix politique.",
+        "Je me déplace surtout à vélo et je vis à Paris, donc des stations-service des Yvelines ne me concernent pas vraiment. Ça ne change rien à mon intention de vote.",
+        "Une information sur les prix des carburants peut être pratique si je dois organiser un trajet, mais cet article concerne les Yvelines et mon quotidien est à Paris. Je n’en tire pas de raison de modifier mon vote."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -1379,74 +1067,74 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.34014639132189406,
-          "after": 0.34014639132189406,
+          "before": 0.3343591347132815,
+          "after": 0.3343591347132815,
           "change": 0
         },
         "philippe": {
-          "before": 0.05580132755187505,
-          "after": 0.05580132755187505,
+          "before": 0.058120513882823216,
+          "after": 0.058120513882823216,
           "change": 0
         },
         "attal": {
-          "before": 0.01769045876276308,
-          "after": 0.01769045876276308,
+          "before": 0.01842880552665588,
+          "after": 0.01842880552665588,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.057164955715593296,
-          "after": 0.057164955715593296,
+          "before": 0.05754633728656854,
+          "after": 0.05754633728656854,
           "change": 0
         },
         "melenchon": {
-          "before": 0.09265600830979552,
-          "after": 0.09265600830979552,
+          "before": 0.09270144063833459,
+          "after": 0.09270144063833459,
           "change": 0
         },
         "tondelier": {
-          "before": 0.01268939055003415,
-          "after": 0.01268939055003415,
+          "before": 0.01276139207966358,
+          "after": 0.01276139207966358,
           "change": 0
         },
         "roussel": {
-          "before": 0.009251313411966956,
-          "after": 0.009251313411966956,
+          "before": 0.009354845976252453,
+          "after": 0.009354845976252453,
           "change": 0
         },
         "retailleau": {
-          "before": 0.02126524254644158,
-          "after": 0.02126524254644158,
+          "before": 0.021471591561160255,
+          "after": 0.021471591561160255,
           "change": 0
         },
         "lisnard": {
-          "before": 0.05879458672948448,
-          "after": 0.05879458672948448,
+          "before": 0.0594140491939063,
+          "after": 0.0594140491939063,
           "change": 0
         },
         "zemmour": {
-          "before": 0.03393221817754936,
-          "after": 0.03393221817754936,
+          "before": 0.03342950092695936,
+          "after": 0.03342950092695936,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.017304687593989166,
-          "after": 0.017304687593989166,
+          "before": 0.017022052984231182,
+          "after": 0.017022052984231182,
           "change": 0
         },
         "arthaud": {
-          "before": 0.0035731921482468378,
-          "after": 0.0035731921482468378,
+          "before": 0.0035834316337138294,
+          "after": 0.0035834316337138294,
           "change": 0
         },
         "abstention": {
-          "before": 0.27973022718036633,
-          "after": 0.27973022718036633,
+          "before": 0.2818069035964491,
+          "after": 0.2818069035964491,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 81
+          "le-pen": 82
         },
         "philippe": {},
         "attal": {},
@@ -1460,15 +1148,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 15
+          "abstention": 14
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je fais rarement le plein à Paris, donc cet article ne change pas grand-chose pour moi. À la campagne, le prix du carburant compte, mais cette information locale ne m’aide pas vraiment au quotidien.",
-        "Je ne suis pas concerné par les stations-service parisiennes et je ne vais pas modifier mon vote pour une information aussi éloignée de mon quotidien.",
-        "Comme commerçant parisien, je surveille les coûts de transport et les prix, mais cet article sur les stations-service ne me donne pas une raison concrète de changer mon vote. Je le lirai surtout si je dois faire le plein moi-même."
+        "Je fais attention à mes dépenses, alors les prix du carburant m’intéressent, même si cet article concerne les Yvelines et que je vis dans les Vosges. Je ne changerais pas mon vote pour une information qui ne m’aide pas directement à faire le plein près de chez moi.",
+        "Les prix à la pompe comptent dans un budget, mais ce relevé concerne les Yvelines, pas la Somme. Je regarderais plutôt les tarifs autour de chez moi et cet article ne change pas mon intention de vote.",
+        "Je surveille les factures et le carburant pèse sur le budget, mais un comparatif limité aux Yvelines ne m’aide pas à trouver une station à Marseille. Je reste attentive aux prix près de chez moi sans tirer de conclusion politique de cette nouvelle."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -1556,6 +1244,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "31a930047a0f88c3f27793209046f24fd85f531134b932d97509ad642a0f53cc"
+    "contentHash": "ca0064967a1cc7fc0e5f5b22b4bd22aa8696fa79676ad9e6d209db71854ec8ca"
   }
 }

@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-11143",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "e663fb1f8c5dbc99",
+  "inputHash": "b059302f65d966ef",
   "eventInputHash": "908f3788b6cff8dc85f0e1d7e761f348b43185e33159881e2d6c94da27b4bf21",
-  "computedAt": "2026-11-11T13:19:11.464Z",
+  "computedAt": "2026-12-18T22:41:46.986Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,39 +15,9 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Retraités ruraux et modestes",
-      "mechanism": "Le soutien de François Fillon à Bruno Retailleau concerne aussi fortement les retraités vivant en milieu rural, souvent avec un niveau de vie modeste, sensibles aux discours conservateurs et politiques sur la retraite et la ruralité.",
-      "reason": "Cette catégorie correspond aux personnes retraitées domiciliées en zones rurales, un segment important et spécifique selon l'implantation géographique et le profil socio-économique.",
-      "all": [
-        "occupation.retired",
-        "geo.rural"
-      ],
-      "any": [
-        "cluster.rural_retiree",
-        "cluster.retiree_no_diploma"
-      ],
-      "none": [],
-      "membershipGaps": [],
-      "measurementNeeds": [
-        "Perception du duo Fillon-Retailleau",
-        "Opinions sur les retraites",
-        "Sensibilité aux questions rurales"
-      ],
-      "count": 784,
-      "distinctCommunes": 91,
-      "status": "filterable_discovery_sample",
-      "repairs": [],
-      "counterfactual": {
-        "intervention": "Présidentielle 2027 : François Fillon apporte son soutien à Bruno Retailleau",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
-      "id": "segment_2",
-      "name": "Cadres et professions intellectuelles en commune dense",
-      "mechanism": "François Fillon et Bruno Retailleau s'adressent également à un électorat plus urbain et diplômé, notamment les cadres et professions intellectuelles supérieures en communes denses, susceptibles d'être influencés par le soutien officiel dans la campagne présidentielle.",
-      "reason": "Ce segment rassemble les professionnels urbains avec un niveau d'éducation élevé, vivant dans des communes à forte densité, souvent sensibles aux campagnes politiques structurées.",
+      "name": "Cadres et professions intellectuelles des communes denses",
+      "mechanism": "Le soutien de François Fillon à Bruno Retailleau s’adresse notamment aux électeurs susceptibles d’être réceptifs à une figure de droite issue de la droite républicaine ; les cadres des communes denses constituent un public pertinent pour tester la portée de ce ralliement.",
+      "reason": "Intersection resserrée entre catégorie socioprofessionnelle et contexte urbain ; ce segment permet d’examiner la réception du soutien sans présumer d’un effet électoral.",
       "all": [
         "occupation.executive_professional",
         "geo.dense"
@@ -56,9 +26,10 @@
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Réception du soutien Fillon-Retailleau",
-        "Intentions de vote",
-        "Attitudes envers la droite conservatrice"
+        "Notoriété de François Fillon et de Bruno Retailleau",
+        "Connaissance du soutien annoncé",
+        "Attitude envers Bruno Retailleau",
+        "Réception du ralliement de François Fillon"
       ],
       "count": 10635,
       "distinctCommunes": 72,
@@ -71,27 +42,87 @@
       }
     },
     {
-      "id": "segment_3",
-      "name": "Jeunes urbains diplômés de moins de 35 ans",
-      "mechanism": "Le soutien de François Fillon à Bruno Retailleau peut aussi concerner les jeunes diplômés urbains de moins de 35 ans, segment clé pour renouveler la base électorale et capter un électorat plus jeune, souvent en recherche de repères politiques clairs.",
-      "reason": "Ce groupe rassemble les moins de 35 ans diplômés vivant en milieu urbain, un segment plus étroit mais stratégique dans la dynamique politique.",
+      "id": "segment_2",
+      "name": "Retraités diplômés des communes denses",
+      "mechanism": "François Fillon, ancien candidat de la droite à la présidentielle, apporte son soutien à Bruno Retailleau pour la présidentielle 2027 ; les retraités des communes denses forment un public pertinent pour étudier la réception de ce signal au sein d’un électorat souvent sollicité par les candidatures de droite.",
+      "reason": "Le filtre croise statut de retraité, niveau de diplôme et densité urbaine plutôt que de traiter tous les retraités comme un même public.",
       "all": [
-        "age.18_24",
-        "education.bac_plus_3_4",
+        "occupation.retired",
+        "geo.dense",
+        "education.baccalaureate"
+      ],
+      "any": [],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Connaissance du soutien de François Fillon",
+        "Image de Bruno Retailleau",
+        "Importance accordée aux ralliements d’anciens candidats",
+        "Intention de participation à la présidentielle 2027"
+      ],
+      "count": 3269,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Présidentielle 2027 : François Fillon apporte son soutien à Bruno Retailleau",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_3",
+      "name": "Hommes de 50 à 64 ans, indépendants des communes denses",
+      "mechanism": "Le soutien de François Fillon à Bruno Retailleau concerne directement les électeurs de droite susceptibles de reconnaître en Fillon une référence politique ; les hommes de 50 à 64 ans exerçant comme artisans, commerçants ou chefs d’entreprise en commune dense constituent un public ciblé à tester.",
+      "reason": "Intersection étroite combinant âge, sexe, statut professionnel et densité, qui permet d’observer un public plausible de réception du ralliement sans lui attribuer une préférence supposée.",
+      "all": [
+        "sex.male",
+        "occupation.artisan_merchant_owner",
         "geo.dense"
       ],
       "any": [
-        "cluster.young_urban_graduate"
+        "age.50_64"
       ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Connaissance du soutien Fillon-Retailleau",
-        "Engagement politique",
-        "Attitude envers la droite traditionnelle"
+        "Connaissance de François Fillon",
+        "Évaluation de Bruno Retailleau",
+        "Réaction au soutien de François Fillon",
+        "Proximité politique déclarée"
       ],
-      "count": 1070,
-      "distinctCommunes": 67,
+      "count": 959,
+      "distinctCommunes": 70,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Présidentielle 2027 : François Fillon apporte son soutien à Bruno Retailleau",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_4",
+      "name": "Femmes de 35 à 49 ans, professions intermédiaires en couple avec enfants",
+      "mechanism": "Pour la présidentielle 2027, l’appui de François Fillon à Bruno Retailleau peut être reçu comme un signal sur l’orientation de la droite ; les femmes en professions intermédiaires vivant en couple avec enfants constituent un public utile pour tester la résonance de ce positionnement dans les ménages familiaux.",
+      "reason": "Segment familial et professionnel précisément défini, distinct des publics précédents ; il sert à étudier la réception du ralliement, et non à inférer un changement de vote.",
+      "all": [
+        "sex.female",
+        "occupation.intermediate",
+        "household.couple_with_children",
+        "age.35_49"
+      ],
+      "any": [],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Connaissance du soutien à Bruno Retailleau",
+        "Perception du positionnement politique de Bruno Retailleau",
+        "Discussion politique au sein du foyer",
+        "Intérêt pour la présidentielle 2027"
+      ],
+      "count": 2258,
+      "distinctCommunes": 122,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -110,9 +141,852 @@
     }
   ],
   "contrasts": {
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Hommes de 50 à 64 ans, indépendants des communes denses",
+      "matchedCount": 959,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.23098954236454247,
+          "after": 0.23096278050749505,
+          "change": -0.00002676185704741929
+        },
+        "philippe": {
+          "before": 0.10894601371684698,
+          "after": 0.10892718439152967,
+          "change": -0.00001882932531731274
+        },
+        "attal": {
+          "before": 0.03879469239885904,
+          "after": 0.038795443901865054,
+          "change": 7.515030060120664e-7
+        },
+        "glucksmann": {
+          "before": 0.07479790498540496,
+          "after": 0.07479928274091598,
+          "change": 0.0000013777555110117135
+        },
+        "melenchon": {
+          "before": 0.11837089485006157,
+          "after": 0.11837402611258661,
+          "change": 0.0000031312625250468074
+        },
+        "tondelier": {
+          "before": 0.020064169126669133,
+          "after": 0.02006454487817214,
+          "change": 3.757515030060332e-7
+        },
+        "roussel": {
+          "before": 0.013105230730230738,
+          "after": 0.013105481231232742,
+          "change": 2.5050100200402214e-7
+        },
+        "retailleau": {
+          "before": 0.05935706856540191,
+          "after": 0.0593999042367446,
+          "change": 0.00004283567134268779
+        },
+        "lisnard": {
+          "before": 0.01733423098006432,
+          "after": 0.017334564981400326,
+          "change": 3.3400133600536286e-7
+        },
+        "zemmour": {
+          "before": 0.027172778235278222,
+          "after": 0.027174531742292247,
+          "change": 0.0000017535070140246856
+        },
+        "dupont-aignan": {
+          "before": 0.011815107356774027,
+          "after": 0.011815858859780039,
+          "change": 7.515030060120664e-7
+        },
+        "arthaud": {
+          "before": 0.004813167459000793,
+          "after": 0.004813292709501795,
+          "change": 1.2525050100201107e-7
+        },
+        "abstention": {
+          "before": 0.27443919923086596,
+          "after": 0.2744331037064839,
+          "change": -0.0000060955243820770555
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 11
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 37
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Fillon qui soutient Retailleau, ça ne me surprend pas vraiment, mais je ne vais pas changer mon vote pour ça. Je regarde surtout ce que les candidats proposent concrètement pour les artisans.",
+        "Je ne connais pas assez Fillon pour que son soutien à Retailleau change mon regard sur les candidats ; au quotidien, je suis davantage préoccupé par mon atelier et mes marchés. Ça ne modifierait pas mon intention de vote.",
+        "Je vois ce soutien comme un signe de ralliement dans la droite, mais Fillon ne suffit pas à me convaincre de choisir Retailleau plutôt qu’un autre. Je resterais attentif aux propositions qui touchent mon activité et mon foyer."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": -0.000026761857047428544,
+          "lo": -0.00008028557114228563,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": -0.000018829325317301318,
+          "lo": -0.00005648797595190396,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 7.515030060119941e-7,
+          "lo": 0,
+          "hi": 0.0000022545090180359825,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0.0000013777555110219772,
+          "lo": 0,
+          "hi": 0.000004133266533065932,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0.0000031312625250499875,
+          "lo": 0,
+          "hi": 0.000009393787575149963,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 3.7575150300599706e-7,
+          "lo": 0,
+          "hi": 0.0000011272545090179912,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 2.505010020040041e-7,
+          "lo": 0,
+          "hi": 7.515030060120122e-7,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0.0000428356713426854,
+          "lo": 0,
+          "hi": 0.0001285070140280562,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 3.340013360053267e-7,
+          "lo": 0,
+          "hi": 0.0000010020040080159802,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0.0000017535070140280104,
+          "lo": 0,
+          "hi": 0.0000070140280561120415,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 7.515030060119941e-7,
+          "lo": 0,
+          "hi": 0.0000030060120240479765,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 1.2525050100200205e-7,
+          "lo": 0,
+          "hi": 5.010020040080082e-7,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.000006095524382097872,
+          "lo": -0.000018286573146293617,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
     "segment_2": {
       "segmentId": "segment_2",
-      "segmentName": "Cadres et professions intellectuelles en commune dense",
+      "segmentName": "Retraités diplômés des communes denses",
+      "matchedCount": 3269,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.24649538210723076,
+          "after": 0.24649538210723076,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.12161281610258724,
+          "after": 0.12161281610258724,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.04337222005174574,
+          "after": 0.04337222005174574,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08147591404054327,
+          "after": 0.08147591404054327,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.08076689244182561,
+          "after": 0.08076689244182561,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.0221561941943121,
+          "after": 0.0221561941943121,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.014402559434540068,
+          "after": 0.014402559434540068,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.08011409541557335,
+          "after": 0.08011409541557335,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.02267525616895189,
+          "after": 0.02267525616895189,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.028495414217358104,
+          "after": 0.028495414217358104,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.01269464248075638,
+          "after": 0.01269464248075638,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.003439066900531496,
+          "after": 0.003439066900531496,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.2422995464440438,
+          "after": 0.2422995464440438,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 25
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 23
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je prends note de ce soutien, mais le fait que François Fillon appuie Bruno Retailleau ne change pas vraiment mon quotidien ni mon choix. J’attendrai surtout de voir leurs propositions concrètes.",
+        "Ce soutien de François Fillon à Bruno Retailleau m’intéresse un peu comme nouvelle politique, mais il ne suffit pas à me convaincre : je ne connais pas assez leurs projets pour changer mon intention de vote.",
+        "Je suis cette annonce sans enthousiasme particulier ; un soutien entre responsables politiques ne change pas mes habitudes ni mes préoccupations de tous les jours. Je regarderai les programmes avant de me décider."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_4": {
+      "segmentId": "segment_4",
+      "segmentName": "Femmes de 35 à 49 ans, professions intermédiaires en couple avec enfants",
+      "matchedCount": 2258,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.2366527052985388,
+          "after": 0.2366527052985388,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.11297366101532763,
+          "after": 0.11297366101532763,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.040496319642152986,
+          "after": 0.040496319642152986,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.10258375666709,
+          "after": 0.10258375666709,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.14804400883567553,
+          "after": 0.14804400883567553,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.02750416437916439,
+          "after": 0.02750416437916439,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.01834305403055404,
+          "after": 0.01834305403055404,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.03905815297481966,
+          "after": 0.03905815297481966,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.010805445347112008,
+          "after": 0.010805445347112008,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.02759503522003523,
+          "after": 0.02759503522003523,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.012204443725277056,
+          "after": 0.012204443725277056,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.006267316475649805,
+          "after": 0.006267316475649805,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.217471936388603,
+          "after": 0.217471936388603,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 23
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 25
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je ne vois pas de lien avec mon quotidien au port ou ma famille dans ce soutien de Fillon ; je n’en ferais pas un critère de vote à lui seul.",
+        "Je connais surtout Fillon par les affaires qui l’ont marqué ; le voir soutenir Retailleau ne m’inspire pas particulièrement confiance, mais cela ne suffit pas à modifier mon choix à lui seul.",
+        "Je travaille dans le secteur culturel et je suis attentive aux questions de probité publique ; ce soutien me rappelle les controverses autour de Fillon, même si je ne vais pas revoir mon vote sur une seule annonce."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Cadres et professions intellectuelles des communes denses",
       "matchedCount": 10635,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
@@ -149,43 +1023,63 @@
           "noClearChange": 48
         }
       },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Je connais bien la politique locale et régionale, alors Fillon appuyant Retailleau ça confirme un certain alignement à droite, mais je ne suis pas convaincue que ça changera grand-chose pour moi.",
-        "Fillon soutient Retailleau, ça symbolise une droite unie mais pas convaincant selon moi, ça ne change rien à mon vote, je reste assez sceptique.",
-        "Je suis plus attentif à la gauche et au centre, le soutien de Fillon à Retailleau à droite ne m'intéresse pas vraiment et ne modifie pas ma façon de voter."
-      ]
-    },
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Jeunes urbains diplômés de moins de 35 ans",
-      "matchedCount": 1070,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
+      "candidateSummary": {
+        "le-pen": {
           "toward": 0,
           "away": 0,
           "noClearChange": 48
         },
-        "left": {
+        "philippe": {
           "toward": 0,
           "away": 0,
           "noClearChange": 48
         },
-        "center": {
+        "attal": {
           "toward": 0,
           "away": 0,
           "noClearChange": 48
         },
-        "right": {
+        "glucksmann": {
           "toward": 0,
           "away": 0,
           "noClearChange": 48
         },
-        "far_right": {
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
           "toward": 0,
           "away": 0,
           "noClearChange": 48
@@ -196,60 +1090,180 @@
           "noClearChange": 48
         }
       },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Franchement, je ne suis pas très au fait des alliances entre politiques de droite, ça ne me parle pas trop dans ma vie ici à Béziers.",
-        "Fillon soutient Retailleau ? Ça ne changerait pas grand-chose pour moi, je suis plutôt à gauche ou centre, et ce genre de soutien à droite ne m'attire pas.",
-        "Je ne suis pas très concernée par les stratégies des vieux loups de la droite, ces soutiens ne me touchent pas vraiment."
-      ]
-    },
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Retraités ruraux et modestes",
-      "matchedCount": 784,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.23044814350646273,
+          "after": 0.23044814350646273,
+          "change": 0
         },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
+        "philippe": {
+          "before": 0.13069033156786558,
+          "after": 0.13069033156786558,
+          "change": 0
         },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
+        "attal": {
+          "before": 0.046709258306827185,
+          "after": 0.046709258306827185,
+          "change": 0
         },
-        "right": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
+        "glucksmann": {
+          "before": 0.08625150953247213,
+          "after": 0.08625150953247213,
+          "change": 0
         },
-        "far_right": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
+        "melenchon": {
+          "before": 0.1344199148581918,
+          "after": 0.1344199148581918,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.023396201434880585,
+          "after": 0.023396201434880585,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.015375342456809035,
+          "after": 0.015375342456809035,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.0449602369530159,
+          "after": 0.0449602369530159,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.012792216498433073,
+          "after": 0.012792216498433073,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.026936334058361544,
+          "after": 0.026936334058361544,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.011811863685500933,
+          "after": 0.011811863685500933,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.00566677435327735,
+          "after": 0.00566677435327735,
+          "change": 0
         },
         "abstention": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "before": 0.23054187278790203,
+          "after": 0.23054187278790203,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 24
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 24
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Ah, Fillon qui soutient Retailleau ? Ça ne change rien à mon vote, je suis assez ancrée dans mes habitudes et pas très politisée. De toute façon, je préfère me concentrer sur ma vie tranquille.",
-        "Fillon soutenant Retailleau, ça me conforte dans l'idée que la droite traditionnelle reprend du poil de la bête, ce qui ne me déplaît pas. Je pourrais donc envisager de voter davantage à droite cette fois-ci.",
-        "Cela ne m'impacte pas particulièrement. Je suis plus attentive à ce que les candidats proposent pour ma région et mes besoins du quotidien."
-      ]
+        "Le soutien de Fillon à Retailleau ne change pas grand-chose à mes préoccupations de cheffe de projet, même si je me méfie de l’image que renvoie un ancien responsable politique controversé. Je ne vois pas de raison concrète de modifier mon choix pour autant.",
+        "Ce soutien me fait surtout penser aux alliances et aux étiquettes nationales, mais il n’a pas de lien immédiat avec mes projets de quartier ou mon quotidien. Je garde donc mon intention de vote telle quelle.",
+        "Je note ce soutien comme un signal de rapprochement dans la droite, mais il ne me donne pas à lui seul de raison de revoir mon vote. Mon intérêt reste davantage dans les programmes et les politiques publiques que dans ce ralliement."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
     },
     "global_1": {
       "segmentId": "global_1",
@@ -275,33 +1289,267 @@
           "noClearChange": 96
         },
         "right": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         },
         "far_right": {
-          "toward": 2,
-          "away": 1,
-          "noClearChange": 93
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         },
         "abstention": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.3369605060619134,
+          "after": 0.3369281362776724,
+          "change": -0.000032369784241037536
+        },
+        "philippe": {
+          "before": 0.08253921332575212,
+          "after": 0.08247981212731649,
+          "change": -0.00005940119843562963
+        },
+        "attal": {
+          "before": 0.029537021174143654,
+          "after": 0.029517300500605612,
+          "change": -0.00001972067353804216
+        },
+        "glucksmann": {
+          "before": 0.057667904236424844,
+          "after": 0.05766972404419526,
+          "change": 0.0000018198077704131843
+        },
+        "melenchon": {
+          "before": 0.08337288814297057,
+          "after": 0.08337502018009513,
+          "change": 0.0000021320371245553416
+        },
+        "tondelier": {
+          "before": 0.015580724707138975,
+          "after": 0.015581223854531834,
+          "change": 4.991473928593615e-7
+        },
+        "roussel": {
+          "before": 0.010258719020036203,
+          "after": 0.010259041385628031,
+          "change": 3.2236559182816094e-7
+        },
+        "retailleau": {
+          "before": 0.03798256065305638,
+          "after": 0.038119817753075456,
+          "change": 0.0001372571000190781
+        },
+        "lisnard": {
+          "before": 0.01085209476691544,
+          "after": 0.010852614664516176,
+          "change": 5.198976007359662e-7
+        },
+        "zemmour": {
+          "before": 0.03908672674493953,
+          "after": 0.039087797862777114,
+          "change": 0.0000010711178375852337
+        },
+        "dupont-aignan": {
+          "before": 0.017361402945525534,
+          "after": 0.01736189170742897,
+          "change": 4.887619034360524e-7
+        },
+        "arthaud": {
+          "before": 0.003582670395804405,
+          "after": 0.0035827743960955313,
+          "change": 1.0400029112640069e-7
+        },
+        "abstention": {
+          "before": 0.2752175678253788,
+          "after": 0.27518484524606185,
+          "change": -0.000032722579316968314
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 87
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 9
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Franchement, ce sont des histoires entre politiques qui ne changent pas grand-chose pour moi ni pour ma vie à la campagne.",
-        "Fillon qui soutient Retailleau, ça me semble un coup pour rassembler la droite classique, pourquoi pas, ça peut stabiliser un peu leur choix.",
-        "Je ne suis pas très branché politique, un ancien Premier ministre qui soutient un candidat à droite, ça me parle peu, ça ne me fera pas changer d'avis."
-      ]
+        "Je ne suis pas vraiment cette actualité et le soutien de François Fillon ne change pas grand-chose à mes préoccupations de tous les jours. Je garderais plutôt mes idées habituelles.",
+        "Ça ne m’étonne pas que Fillon soutienne Retailleau, mais je ne vois pas en quoi ça concernerait mon atelier ou mes journées. Je n’en tirerais pas une raison de changer mon vote.",
+        "Je vois passer ça, mais Fillon qui soutient Retailleau, ce n’est pas une nouvelle qui change quelque chose à ma vie ou à mon boulot. Ça ne me ferait pas bouger dans mon choix."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": -0.00003236978424104043,
+          "lo": -0.0000792522098659789,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": -0.0000594011984356292,
+          "lo": -0.00015760146373918737,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": -0.00001972067353803873,
+          "lo": -0.000050574425574425405,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0.0000018198077704068237,
+          "lo": 0,
+          "hi": 0.000004928704030501107,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0.000002132037124552306,
+          "lo": 0,
+          "hi": 0.000005874552094612545,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 4.991473928600301e-7,
+          "lo": 0,
+          "hi": 0.0000013517545328924233,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 3.2236559182669726e-7,
+          "lo": 0,
+          "hi": 9.148369926814063e-7,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0.00013725710001907636,
+          "lo": 0,
+          "hi": 0.00034890708094300997,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 5.198976007359844e-7,
+          "lo": 0,
+          "hi": 0.0000016633399866934396,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0.0000010711178375850169,
+          "lo": 0,
+          "hi": 0.000002526540325941849,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 4.887619034326372e-7,
+          "lo": 0,
+          "hi": 0.000001486765895448766,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 1.0400029112604832e-7,
+          "lo": 0,
+          "hi": 2.911260396290657e-7,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.000032722579316889676,
+          "lo": -0.00008429600589031476,
+          "hi": 0,
+          "stable": false
+        }
+      }
     }
   },
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "b7ecb3151e372c171f9c84ff32fe4a11e67bc7110c9ddd62ab67dd18526d3086"
+    "contentHash": "e49759c173a6315d72c55e7a726c0fb60b9fd1491617ba44a9bf7a9aa8ef70f3"
   }
 }

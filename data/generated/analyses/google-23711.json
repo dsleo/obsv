@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-23711",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "57452b20bdfe33bc",
+  "inputHash": "1288951613d2f30c",
   "eventInputHash": "9d0f59e0ae6ba3f0ff8b2ca672eb45f8d90aa3748411094a2341fbed3d5ffa87",
-  "computedAt": "2026-11-14T17:33:43.755Z",
+  "computedAt": "2026-12-18T22:45:53.397Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,22 +15,27 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Parents seuls avec enfants (familles monoparentales) en communes urbaines",
-      "mechanism": "Les mères ou parents seuls ayant des enfants sont particulièrement ciblés dans l'événement car ils porteraient une vigilance accrue sur la protection des jeunes lycéens tout en subissant une pression socio-familiale importante durant la mobilisation.",
-      "reason": "Ce segment rassemble des parents seuls en milieu urbain concernés par les appels à protéger les jeunes et par la pression entraînée par la mobilisation lycéenne.",
+      "name": "Mères seules d’âge parental en commune dense",
+      "mechanism": "Les appels à protéger les jeunes et à faire retomber la pression s’adressent aussi aux mères seules qui assument directement l’accompagnement et la sécurité de jeunes au foyer, notamment dans les communes denses.",
+      "reason": "L’intersection du sexe, de la situation monoparentale, d’un âge parental et de la densité vise un public concerné par la responsabilité concrète envers des jeunes.",
       "all": [
+        "sex.female",
         "household.single_parent",
         "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Niveau de stress parental durant les mobilisations",
-        "Perception des appels à la protection des jeunes",
-        "Impacts sur la gestion familiale"
+        "Présence et âge des enfants au foyer",
+        "Exposition à la mobilisation lycéenne",
+        "Perception du risque pour les jeunes",
+        "Attitude envers les appels à l’apaisement"
       ],
-      "count": 9294,
+      "count": 4091,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -42,26 +47,27 @@
     },
     {
       "id": "segment_2",
-      "name": "Adultes de 35 à 49 ans en couple avec enfants hors des grandes métropoles",
-      "mechanism": "Ce segment capture les parents d'âge moyen avec enfants qui sont interrogés par l'appel à la protection des jeunes dans les zones intermédiaires ou rurales, où la pression sociale et familiale liée aux mobilisations lycéennes peut être différente mais néanmoins présente.",
-      "reason": "Parents en âge actif avec enfants dans des zones moins denses, concernés par la mobilisation lycéenne et les sollicitations parentales locales.",
+      "name": "Pères de 35 à 64 ans vivant avec des enfants",
+      "mechanism": "Les appels adressés aux parents pour protéger les jeunes et faire retomber la pression visent ces pères comme adultes pouvant intervenir auprès d’enfants ou d’adolescents concernés par la mobilisation lycéenne.",
+      "reason": "Ce filtre distingue des pères d’âge parental avec enfants au foyer, sans assimiler tous les adultes urbains aux publics directement concernés.",
       "all": [
-        "household.couple_with_children",
-        "age.35_49"
+        "sex.male",
+        "household.couple_with_children"
       ],
-      "any": [],
-      "none": [
-        "municipal_system.paris_lyon_marseille",
-        "geo.dense"
+      "any": [
+        "age.35_49",
+        "age.50_64"
       ],
+      "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Réception des appels à la protection des lycéens",
-        "Évaluation de la pression sur les familles",
-        "Attitude face à la mobilisation lycéenne"
+        "Présence et âge des enfants au foyer",
+        "Exposition à la mobilisation lycéenne",
+        "Réactions aux appels adressés aux parents",
+        "Attitude envers la désescalade"
       ],
-      "count": 918,
-      "distinctCommunes": 96,
+      "count": 13593,
+      "distinctCommunes": 159,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -72,22 +78,57 @@
     },
     {
       "id": "segment_3",
-      "name": "Jeunes sans activité professionnels résidant en milieu urbain",
-      "mechanism": "Ces jeunes, proches de la mobilisation lycéenne en âge et en situation sociale, sont concernés par la dynamique autour de la mobilisation, notamment par la pression qu'elle génère et les appels à la retenue des parents pouvant les affecter indirectement.",
-      "reason": "Les jeunes urbains sans activité peuvent être proches des lycéens mobilisés et sensibles aux appels parentaux de protection pour réduire la tension sociale.",
+      "name": "Parents de 35 à 49 ans en commune dense, hors familles monoparentales",
+      "mechanism": "Les appels aux parents pour protéger les jeunes et faire retomber la pression concernent les parents d’adolescents vivant dans des communes denses, où la mobilisation lycéenne peut être particulièrement visible. Ce filtre cible les couples avec enfants sans répéter les mères seules ni les pères déjà retenus.",
+      "reason": "Intersection resserrée des tags de foyer, d’âge et de densité ; les familles monoparentales sont exclues pour limiter le recouvrement avec le segment accepté des mères seules.",
       "all": [
-        "cluster.young_without_activity",
+        "household.couple_with_children",
+        "age.35_49",
         "geo.dense"
       ],
       "any": [],
-      "none": [],
+      "none": [
+        "household.single_parent"
+      ],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Sentiment vis-à-vis des appels à la retenue parentale",
-        "Perception de la pression sociale liée à la mobilisation",
-        "Relation entre jeunes et famille dans ce contexte"
+        "Perception des appels aux parents",
+        "Attitude envers la protection des jeunes",
+        "Perception de la pression autour de la mobilisation lycéenne",
+        "Exposition aux appels et aux informations sur la mobilisation"
       ],
-      "count": 8453,
+      "count": 16964,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Mobilisation lycéenne: des appels aux parents pour protéger les jeunes et faire retomber la pression",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_4",
+      "name": "Parents de 50 à 64 ans en commune dense",
+      "mechanism": "Les parents de 50 à 64 ans vivant en commune dense peuvent être concernés par les appels à protéger les jeunes lycéens et à apaiser la mobilisation. Ce segment examine la réception de ces appels parmi des parents d’âge plus avancé, sans inclure les pères de 35 à 64 ans déjà retenus.",
+      "reason": "Intersection distincte par âge et foyer ; l’exclusion des hommes évite tout recouvrement avec le segment accepté des pères.",
+      "all": [
+        "household.couple_with_children",
+        "age.50_64",
+        "geo.dense"
+      ],
+      "any": [],
+      "none": [
+        "sex.male"
+      ],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Perception des appels aux parents",
+        "Attitude envers la protection des jeunes",
+        "Perception de la pression autour de la mobilisation lycéenne",
+        "Exposition aux appels et aux informations sur la mobilisation"
+      ],
+      "count": 3463,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -109,8 +150,8 @@
   "contrasts": {
     "segment_1": {
       "segmentId": "segment_1",
-      "segmentName": "Parents seuls avec enfants (familles monoparentales) en communes urbaines",
-      "matchedCount": 9294,
+      "segmentName": "Mères seules d’âge parental en commune dense",
+      "matchedCount": 4091,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -141,9 +182,9 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 2,
-          "noClearChange": 45
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -208,82 +249,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 2,
-          "noClearChange": 45
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.23534500543758385,
-          "after": 0.23593119623357695,
-          "change": 0.0005861907959930912
+          "before": 0.23030087396991097,
+          "after": 0.23030087396991097,
+          "change": 0
         },
         "philippe": {
-          "before": 0.10954220146934192,
-          "after": 0.10745473083157293,
-          "change": -0.0020874706377689844
+          "before": 0.11044481212071029,
+          "after": 0.11044481212071029,
+          "change": 0
         },
         "attal": {
-          "before": 0.0444207979289552,
-          "after": 0.04353838806554843,
-          "change": -0.0008824098634067704
+          "before": 0.044810813009790035,
+          "after": 0.044810813009790035,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.08469579743976614,
-          "after": 0.08505750561323043,
-          "change": 0.00036170817346428685
+          "before": 0.09010310454172728,
+          "after": 0.09010310454172728,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.1340180959105697,
-          "after": 0.13402391802032693,
-          "change": 0.000005822109757219751
+          "before": 0.1419570001338963,
+          "after": 0.1419570001338963,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.02482346362787835,
-          "after": 0.02508809705686067,
-          "change": 0.00026463342898231865
+          "before": 0.026404066344186104,
+          "after": 0.026404066344186104,
+          "change": 0
         },
         "roussel": {
-          "before": 0.017014080300273942,
-          "after": 0.017026725947319205,
-          "change": 0.00001264564704526322
+          "before": 0.01813724591668703,
+          "after": 0.01813724591668703,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.0445856732185785,
-          "after": 0.044184317803561905,
-          "change": -0.00040135541501659655
+          "before": 0.04068720732243685,
+          "after": 0.04068720732243685,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.00376925399730141,
-          "after": 0.0037379560261686616,
-          "change": -0.000031297971132748445
+          "before": 0.003435774183279174,
+          "after": 0.003435774183279174,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.02678819103447851,
-          "after": 0.026025943319668038,
-          "change": -0.0007622477148104718
+          "before": 0.026283185644088835,
+          "after": 0.026283185644088835,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.012498407225716641,
-          "after": 0.012274495051666503,
-          "change": -0.0002239121740501386
+          "before": 0.012266863051793189,
+          "after": 0.012266863051793189,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.006560256787184446,
-          "after": 0.0065421074275799134,
-          "change": -0.000018149359604532206
+          "before": 0.006871881075723392,
+          "after": 0.006871881075723392,
+          "change": 0
         },
         "abstention": {
-          "before": 0.25593877562237133,
-          "after": 0.25911461860291934,
-          "change": 0.003175842980548016
+          "before": 0.24829717268577045,
+          "after": 0.24829717268577045,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 16,
-          "abstention": 1
+          "le-pen": 17
         },
         "philippe": {},
         "attal": {},
@@ -303,103 +343,96 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Ah, encore ces appels à mobilisation qui finissent toujours par retomber, moi je préfère que les parents protègent leurs enfants directement, c'est plus sûr.",
-        "Je comprends que les lycéens veulent s'exprimer, mais je trouve plus constructif qu'ils passent par des espaces sécurisés avec les autorités plutôt que d'alerter les parents à tout-va.",
-        "Je trouve que des espaces de parole sécurisés pour les jeunes dans les établissements seraient vraiment utiles, ce serait un moyen de mieux entendre leurs préoccupations."
+        "Je comprends qu’on cherche à éviter que des lycéens se mettent en danger, et comme mère je serais rassurée que les parents soient associés. Mais sans savoir ce qui se passe concrètement près de moi, cette nouvelle ne change pas mon vote.",
+        "Je trouve normal d’appeler les parents si cela peut protéger les jeunes et apaiser les choses. Mais cette mobilisation ne concerne pas directement mon quotidien à Béziers, donc elle ne modifie pas mon intention de vote.",
+        "Comme je travaille avec des jeunes dans un centre d’animation, je suis attentive à ce qu’ils traversent et je trouve utile que les adultes cherchent à faire retomber la pression. Je n’ai toutefois pas assez d’éléments pour que cette nouvelle déplace mon choix présidentiel."
       ],
-      "quotes": {
-        "abstention": {
-          "text": "Je suis plus attentive à ce que les parents fassent leur part. L'idée que ce soit aux pouvoirs publics d'organiser des espaces me fait craindre un éloignement des familles.",
-          "profile": "Femme, 28 ans, professions intermédiaires, Marseille",
-          "direction": "away",
-          "points": -2
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.0005861907959931542,
-          "lo": -0.0006908910230979502,
-          "hi": 0.0018292654710383993,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0020874706377689615,
-          "lo": -0.003050591180147401,
-          "hi": -0.0013137976470076914,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.000882409863406767,
-          "lo": -0.0014345152963139887,
-          "hi": -0.0003988865742951349,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.00036170817346426647,
-          "lo": -0.0004501784282990113,
-          "hi": 0.0011351161789142476,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.000005822109757193441,
-          "lo": -0.0010908002923301445,
-          "hi": 0.0011518617423977222,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": 0.00026463342898231957,
-          "lo": 0.0000015280042638801093,
-          "hi": 0.0005849909703656503,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": 0.000012645647045255557,
-          "lo": -0.00015707392288195183,
-          "hi": 0.00023574499247992547,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0004013554150166016,
-          "lo": -0.0008107109364037147,
-          "hi": 0.000004630056272390905,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.000031297971132747456,
-          "lo": -0.00009252514083026806,
-          "hi": 0.000013255997861116091,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.000762247714810471,
-          "lo": -0.001110194584963189,
-          "hi": -0.0004064205219912763,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00022391217405013243,
-          "lo": -0.000382570707352903,
-          "hi": -0.00008767345319304323,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.000018149359604531837,
-          "lo": -0.0000797207190783983,
-          "hi": 0.000028112892969917226,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.003175842980548025,
-          "lo": 0.0008393071921790583,
-          "hi": 0.005380344300244394,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
     },
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Adultes de 35 à 49 ans en couple avec enfants hors des grandes métropoles",
-      "matchedCount": 918,
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Parents de 35 à 49 ans en commune dense, hors familles monoparentales",
+      "matchedCount": 16964,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -430,9 +463,9 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 3,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 45
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -497,81 +530,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 3,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 45
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.3722475021675031,
-          "after": 0.37228293094024195,
-          "change": 0.0000354287727388769
+          "before": 0.2722191387366072,
+          "after": 0.2722191387366072,
+          "change": 0
         },
         "philippe": {
-          "before": 0.07464938873946385,
-          "after": 0.07371830057294851,
-          "change": -0.0009310881665153398
+          "before": 0.10248673997105782,
+          "after": 0.10248673997105782,
+          "change": 0
         },
         "attal": {
-          "before": 0.030238935025065763,
-          "after": 0.029853961828691284,
-          "change": -0.00038497319637447944
+          "before": 0.04144446333699407,
+          "after": 0.04144446333699407,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.05810322348134766,
-          "after": 0.05750120142866338,
-          "change": -0.0006020220526842812
+          "before": 0.07966190041127728,
+          "after": 0.07966190041127728,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.093619644635006,
-          "after": 0.0926307693300104,
-          "change": -0.0009888753049955984
+          "before": 0.14988816397602536,
+          "after": 0.14988816397602536,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.017068293545699508,
-          "after": 0.016763847390486742,
-          "change": -0.00030444615521276613
+          "before": 0.02345071355915906,
+          "after": 0.02345071355915906,
+          "change": 0
         },
         "roussel": {
-          "before": 0.011608098808523147,
-          "after": 0.011363671260589027,
-          "change": -0.00024442754793412014
+          "before": 0.01605726771934399,
+          "after": 0.01605726771934399,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.023821926978279177,
-          "after": 0.023395524128654754,
-          "change": -0.00042640284962442224
+          "before": 0.03792537920925673,
+          "after": 0.03792537920925673,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.0020007109197608514,
-          "after": 0.0019601025617373975,
-          "change": -0.0000406083580234539
+          "before": 0.0031030871596051056,
+          "after": 0.0031030871596051056,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.04224300826744695,
-          "after": 0.04190826150163567,
-          "change": -0.0003347467658112793
+          "before": 0.030970845010808438,
+          "after": 0.030970845010808438,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.01979810669405007,
-          "after": 0.019399664408094503,
-          "change": -0.0003984422859555671
+          "before": 0.014517119039344032,
+          "after": 0.014517119039344032,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.004585047465566002,
-          "after": 0.004484827873773946,
-          "change": -0.00010021959179205581
+          "before": 0.007351571919950121,
+          "after": 0.007351571919950121,
+          "change": 0
         },
         "abstention": {
-          "before": 0.25001611327228795,
-          "after": 0.25473693677447246,
-          "change": 0.004720823502184501
+          "before": 0.22092360995057062,
+          "after": 0.22092360995057062,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 45
+          "le-pen": 40
         },
         "philippe": {},
         "attal": {},
@@ -585,101 +618,375 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 3
+          "abstention": 8
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je trouve ça un peu excessif d'appeler directement les parents comme si c'était eux les seuls responsables, ça met trop de pression sur les familles.",
-        "Franchement, je ne me mêle pas trop de ce genre de mobilisation lycéenne, ça ne change pas ce que je pense des candidats.",
-        "Cette histoire d'appeler les parents pour calmer les lycéens, j'y vois un peu une perte de confiance dans l'école, ça me dérange un peu."
+        "Comme père et maître d’apprentissage, je comprends qu’on veuille calmer les choses et protéger les lycéens ; j’espère surtout que les parents peuvent aider sans que ça retombe sur les jeunes. Ça ne change pas vraiment mon choix de vote.",
+        "Je travaille avec des équipes et des riverains, alors l’idée de faire baisser la pression me paraît sensée, surtout si les parents peuvent éviter que les jeunes se retrouvent seuls face à la situation. Mais ça ne me fait pas modifier mon intention de vote.",
+        "En tant que mère, je comprends qu’on appelle les parents quand des lycéens sont sous pression ; ça me rassure davantage qu’une réponse qui envenime les choses. Mais ça reste éloigné de mes soucis de travail et de famille, donc je ne bouge pas mon vote."
       ],
-      "quotes": {
-        "abstention": {
-          "text": "Le fait que les lycéens demandent des espaces de parole me paraît plus sain, ça me donne un peu envie de faire confiance à ceux qui soutiennent le dialogue plutôt que la répression.",
-          "profile": "Homme, 40 ans, ouvriers, Bezannes",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.000035428772738846835,
-          "lo": -0.001411006103509212,
-          "hi": 0.0015712831274880777,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0009310881665153204,
-          "lo": -0.001511974128837363,
-          "hi": -0.0004577987716155926,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.0003849731963744771,
-          "lo": -0.0005934047390266695,
-          "hi": -0.00017433775085201194,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0006020220526842833,
-          "lo": -0.0009856581819100252,
-          "hi": -0.00027127774409599283,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0009888753049955895,
-          "lo": -0.0016283777504087795,
-          "hi": -0.0004092936685234881,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00030444615521276456,
-          "lo": -0.0005011666359195738,
-          "hi": -0.00007882845341775767,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00024442754793412025,
-          "lo": -0.0004411132049617838,
-          "hi": -0.00006062387384037079,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0004264028496244223,
-          "lo": -0.0007280287441173471,
-          "hi": -0.00018581730449337657,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.0000406083580234542,
-          "lo": -0.00010230853826857503,
-          "hi": 0.0000028288483593756855,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.00033474676581128165,
-          "lo": -0.0006548038566859264,
-          "hi": -0.00006362916417697014,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00039844228595556385,
-          "lo": -0.0006974364921313077,
-          "hi": -0.00018256299307872976,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.00010021959179205516,
-          "lo": -0.0001877292962393649,
-          "hi": -0.00002008133237222353,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.004720823502184499,
-          "lo": 0.002831411333452306,
-          "hi": 0.007306078611160362,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Pères de 35 à 64 ans vivant avec des enfants",
+      "matchedCount": 13593,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.26791913040664406,
+          "after": 0.26791913040664406,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.11079508970794127,
+          "after": 0.11079508970794127,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.04480540334836453,
+          "after": 0.04480540334836453,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.07459222797827805,
+          "after": 0.07459222797827805,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.14608768687511264,
+          "after": 0.14608768687511264,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.021996328253782404,
+          "after": 0.021996328253782404,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.015039087453198265,
+          "after": 0.015039087453198265,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.04390988414768204,
+          "after": 0.04390988414768204,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.0037076311176979823,
+          "after": 0.0037076311176979823,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.030433006465347464,
+          "after": 0.030433006465347464,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.014247959588724143,
+          "after": 0.014247959588724143,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.007268825045801594,
+          "after": 0.007268825045801594,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.21919773961142555,
+          "after": 0.21919773961142555,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 34
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 14
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je comprends qu’on cherche à calmer les choses et à protéger les jeunes, mais sans savoir ce qui se passe concrètement dans mon lycée de secteur, ça ne change pas grand-chose à mon quotidien. Je garde mon choix comme avant.",
+        "Je suis père, donc je préfère qu’on protège les lycéens et que les adultes fassent retomber la pression plutôt que d’envenimer la situation. Mais l’appel aux parents, à lui seul, ne me fait pas changer mon intention de vote.",
+        "Je trouve bien qu’on appelle les parents pour éviter que la pression monte davantage, surtout quand il s’agit de jeunes. Mais ça reste loin de mes préoccupations de commerçant et ça ne modifie pas mon vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -725,9 +1032,9 @@
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         },
         "philippe": {
           "toward": 0,
@@ -793,74 +1100,73 @@
       "candidateLevels": {
         "le-pen": {
           "before": 0.3397954832288421,
-          "after": 0.34011376352829664,
-          "change": 0.00031828029945452085
+          "after": 0.3397954832288421,
+          "change": 0
         },
         "philippe": {
           "before": 0.0835905804414507,
-          "after": 0.08291355489205354,
-          "change": -0.0006770255493971505
+          "after": 0.0835905804414507,
+          "change": 0
         },
         "attal": {
           "before": 0.033852855532737626,
-          "after": 0.033718838302009495,
-          "change": -0.0001340172307281312
+          "after": 0.033852855532737626,
+          "change": 0
         },
         "glucksmann": {
           "before": 0.0557785009283489,
-          "after": 0.055784287804078986,
-          "change": 0.000005786875730086349
+          "after": 0.0557785009283489,
+          "change": 0
         },
         "melenchon": {
           "before": 0.07711811726187096,
-          "after": 0.07670101721171409,
-          "change": -0.00041710005015686835
+          "after": 0.07711811726187096,
+          "change": 0
         },
         "tondelier": {
           "before": 0.016384567614881784,
-          "after": 0.016322437549978114,
-          "change": -0.00006213006490366976
+          "after": 0.016384567614881784,
+          "change": 0
         },
         "roussel": {
           "before": 0.01121815647933865,
-          "after": 0.011173286130045134,
-          "change": -0.00004487034929351666
+          "after": 0.01121815647933865,
+          "change": 0
         },
         "retailleau": {
           "before": 0.03954200820644672,
-          "after": 0.0394629674925858,
-          "change": -0.00007904071386091727
+          "after": 0.03954200820644672,
+          "change": 0
         },
         "lisnard": {
           "before": 0.0033020449589252106,
-          "after": 0.003283230711731377,
-          "change": -0.00001881424719383379
+          "after": 0.0033020449589252106,
+          "change": 0
         },
         "zemmour": {
           "before": 0.03868549437473227,
-          "after": 0.038563241580231986,
-          "change": -0.00012225279450028131
+          "after": 0.03868549437473227,
+          "change": 0
         },
         "dupont-aignan": {
           "before": 0.018103204353977855,
-          "after": 0.018056466504517508,
-          "change": -0.00004673784946034737
+          "after": 0.018103204353977855,
+          "change": 0
         },
         "arthaud": {
           "before": 0.003801670374467292,
-          "after": 0.0037943518432600053,
-          "change": -0.000007318531207286573
+          "after": 0.003801670374467292,
+          "change": 0
         },
         "abstention": {
           "before": 0.2788273162439798,
-          "after": 0.2801125564494971,
-          "change": 0.0012852402055173462
+          "after": 0.2788273162439798,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 80,
-          "abstention": 4
+          "le-pen": 84
         },
         "philippe": {},
         "attal": {},
@@ -880,103 +1186,96 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je trouve normal que les parents soient sollicités pour protéger les enfants, c'est leur responsabilité. Cette histoire de lycéens mobilisés ne me touche pas vraiment.",
-        "C'est bien que les jeunes s'expriment, mais je me demande si ce sont les parents ou les pouvoirs publics qui devraient mieux les écouter. Ça ne change pas vraiment mon opinion.",
-        "J’y vois une forme d’inquiétude, mais je n’ai pas d’enfant au lycée, donc ça ne me concerne pas vraiment. C’est bien que les jeunes puissent s’exprimer."
+        "Les appels aux parents, c’est sans doute utile pour éviter que les jeunes se mettent en danger. Mais je ne connais pas les familles concernées et cela ne change pas mon quotidien ni mon vote.",
+        "Je trouve logique de faire baisser la pression et de protéger les lycéens en parlant aux parents. Mais sans lien avec mon enfant ou mon travail, je n’en tire pas de conséquence électorale.",
+        "Je préfère que les adultes cherchent à apaiser les choses plutôt que d’ajouter de la tension. Cela reste toutefois une affaire assez éloignée de ma vie et je ne modifierais pas mon vote pour cela."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Je vote un peu plus Le Pen car j'apprécie son côté ferme, contre les débordements des jeunes qui manifestent trop à mon goût.",
-          "profile": "Homme, 54 ans, ouvriers, Rancé",
-          "direction": "toward",
-          "points": 2
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.0003182802994545243,
-          "lo": -0.00025749066388744993,
-          "hi": 0.001088136271986644,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0006770255493971804,
-          "lo": -0.0009719823650912373,
-          "hi": -0.00039261360196988663,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.000134017230728123,
-          "lo": -0.00031905656500197334,
-          "hi": -1.5556268110901005e-7,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.000005786875730092927,
-          "lo": -0.0000936123982476719,
-          "hi": 0.0001243065871499497,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.00041710005015686147,
-          "lo": -0.0007512001418829673,
-          "hi": -0.0001367981192025959,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00006213006490367072,
-          "lo": -0.00021141465417843117,
-          "hi": 0.0000698065244628673,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.000044870349293514186,
-          "lo": -0.00011114476744141859,
-          "hi": 0.000012646220105393783,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.00007904071386092887,
-          "lo": -0.00022720592933886426,
-          "hi": 0.00008612227240575156,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.00001881424719383321,
-          "lo": -0.00005081641988570805,
-          "hi": 0.0000022941597654616364,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.00012225279450028855,
-          "lo": -0.00021550810023599648,
-          "hi": -0.00003080111570592192,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.000046737849460343466,
-          "lo": -0.00011001009744197583,
-          "hi": 0.0000103846784299066,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.000007318531207286654,
-          "lo": -0.000029242529020857342,
-          "hi": 0.000005370333961141521,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.001285240205517405,
-          "lo": 0.0005970212845113624,
-          "hi": 0.002011409675692583,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
     },
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Jeunes sans activité professionnels résidant en milieu urbain",
-      "matchedCount": 8453,
+    "segment_4": {
+      "segmentId": "segment_4",
+      "segmentName": "Parents de 50 à 64 ans en commune dense",
+      "matchedCount": 3463,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -1008,8 +1307,8 @@
         },
         "abstention": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -1075,81 +1374,80 @@
         },
         "abstention": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.20809861907778568,
-          "after": 0.20784850096769314,
-          "change": -0.0002501181100925398
+          "before": 0.22402248521157345,
+          "after": 0.22402248521157345,
+          "change": 0
         },
         "philippe": {
-          "before": 0.11440471707138372,
-          "after": 0.11418700718182828,
-          "change": -0.00021770988955543968
+          "before": 0.10986590201683201,
+          "after": 0.10986590201683201,
+          "change": 0
         },
         "attal": {
-          "before": 0.04621977478227477,
-          "after": 0.04607691501042313,
-          "change": -0.00014285977185164028
+          "before": 0.0446507238771889,
+          "after": 0.0446507238771889,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.08423899948899945,
-          "after": 0.08434529211374071,
-          "change": 0.00010629262474126655
+          "before": 0.08552682471117841,
+          "after": 0.08552682471117841,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.144078246432413,
-          "after": 0.14362699075969979,
-          "change": -0.0004512556727132022
+          "before": 0.10832707861202158,
+          "after": 0.10832707861202158,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.024630295046961712,
-          "after": 0.02483073820973231,
-          "change": 0.00020044316277059715
+          "before": 0.025043376175890114,
+          "after": 0.025043376175890114,
+          "change": 0
         },
         "roussel": {
-          "before": 0.016760328968662305,
-          "after": 0.016851727946236846,
-          "change": 0.00009139897757454163
+          "before": 0.017042806533968703,
+          "after": 0.017042806533968703,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.040680394492894505,
-          "after": 0.040387245440789414,
-          "change": -0.00029314905210509057
+          "before": 0.052900394794147716,
+          "after": 0.052900394794147716,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.003372565851732519,
-          "after": 0.003374218481868028,
-          "change": 0.0000016526301355093004
+          "before": 0.004479461665218149,
+          "after": 0.004479461665218149,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.023906460760627423,
-          "after": 0.023853485498334423,
-          "change": -0.000052975262293000064
+          "before": 0.02534042248393849,
+          "after": 0.02534042248393849,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.010912073099573094,
-          "after": 0.010895541815019316,
-          "change": -0.000016531284553778294
+          "before": 0.01187840835635249,
+          "after": 0.01187840835635249,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.006849944266610931,
-          "after": 0.006853156622229368,
-          "change": 0.000003212355618436441
+          "before": 0.005479775893829783,
+          "after": 0.005479775893829783,
+          "change": 0
         },
         "abstention": {
-          "before": 0.27584758066008075,
-          "after": 0.2768691799524053,
-          "change": 0.0010215992923245376
+          "before": 0.2854423396678601,
+          "after": 0.2854423396678601,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 1,
-          "abstention": 1
+          "le-pen": 8
         },
         "philippe": {},
         "attal": {},
@@ -1163,94 +1461,94 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 46
+          "abstention": 40
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je trouve ça un peu trop pesant cette idée que les parents doivent s'impliquer pour calmer les jeunes, ça ne me parle pas vraiment.",
-        "Je comprends que les lycéens veuillent des lieux sécurisés pour parler, ce serait plus constructif que de faire peser ça sur les parents.",
-        "C'est bien que les lycéens aient leur voix, mais cet appel aux parents ne me touche pas trop."
+        "Je trouve utile que les parents soient associés pour protéger les lycéens et éviter que la tension ne monte, même si je ne connais pas assez les détails pour en tirer des conclusions politiques. Cela ne changerait pas mon vote à lui seul.",
+        "Je comprends qu’on cherche à calmer les choses et à protéger les jeunes, mais cet appel aux parents ne me donne pas assez d’éléments pour en faire une question de vote. Je resterais surtout attentive à ce que cela change concrètement pour les familles et les lycées.",
+        "Je suis favorable à ce qu’on protège les jeunes et qu’on évite que la pression retombe sur eux, mais je ne connais pas les circonstances précises. Comme je ne suis pas directement concernée au quotidien, cela ne modifierait pas mon intention de vote."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.00025011811009257337,
-          "lo": -0.0008836591807817115,
-          "hi": 0.00024278578522026034,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.00021770988955545153,
-          "lo": -0.0006853283664436561,
-          "hi": 0.00014334890867939132,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.00014285977185164557,
-          "lo": -0.0005042559314132595,
-          "hi": 0.0001951062241337544,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.00010629262474124725,
-          "lo": -0.00027192240795197446,
-          "hi": 0.0005879221726312961,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0004512556727132719,
-          "lo": -0.0013480506482949383,
-          "hi": 0.00038231441540406984,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": 0.0002004431627705961,
-          "lo": -0.000015759702375134897,
-          "hi": 0.00046394715063398617,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": 0.00009139897757454682,
-          "lo": -0.000017462944000317863,
-          "hi": 0.0002057721384955863,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0002931490521050842,
-          "lo": -0.0005066385537775609,
-          "hi": -0.00008073208592481846,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.0000016526301355100729,
-          "lo": -0.0000017953496236689476,
-          "hi": 0.000005655019561686516,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.000052975262293004184,
-          "lo": -0.00013044403850902362,
-          "hi": 0.000009889000364471379,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.000016531284553781547,
-          "lo": -0.0000562852663844615,
-          "hi": 0.000012657904901210507,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.0000032123556184349773,
-          "lo": -0.000002570259811422274,
-          "hi": 0.000011147386013988422,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0010215992923245075,
-          "lo": -0.000461194153723628,
-          "hi": 0.0023124529751285434,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -1259,6 +1557,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "e8e4267db16622ec009e8f9a7e2f65d81bfffa8cd5ce72ef5e306ca23a224f45"
+    "contentHash": "dd4c60a21ccc6b7f2731c37e130b23593d11c69c31ce9214fb2612e6f3941b08"
   }
 }

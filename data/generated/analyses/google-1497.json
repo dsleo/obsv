@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-1497",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "8d3f236826b0c408",
+  "inputHash": "f6291b0cbf76b48f",
   "eventInputHash": "2de4933720cf1321b7f86cebce527c840bdd0dfc233686ec8d0549a9f6d462ad",
-  "computedAt": "2026-11-14T17:45:05.783Z",
+  "computedAt": "2026-12-18T22:58:19.406Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,24 +15,26 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Jeunes diplômés urbains séduits par le débat Ruffin-villepin",
-      "mechanism": "Ce public est concerné par le débat entre François Ruffin et Dominique de Villepin car ils représentent les jeunes diplômés urbains souvent engagés politiquement et sensibles aux discussions entre figures politiques contrastées.",
-      "reason": "Ils habitent en commune dense, sont âgés de moins de 35 ans et ont au moins un bac+3, correspondant à l’électorat potentiellement intéressé par le débat entre ces deux candidats.",
+      "name": "Salariés employés ou ouvriers de 35 à 64 ans",
+      "mechanism": "Le débat entre François Ruffin et Dominique de Villepin met face à face deux figures et des propositions politiques susceptibles de parler aux salariés employés et ouvriers, public associé à la base sociale de François Ruffin. La tranche de 35 à 64 ans cible des actifs adultes concernés par les thèmes économiques et sociaux du débat.",
+      "reason": "Intersection resserrée d’une catégorie professionnelle et de deux tranches d’âge alternatives ; hypothèse à tester, sans présumer d’un effet électoral.",
       "all": [
-        "age.18_24",
-        "education.bac_plus_3_4",
-        "geo.dense"
+        "cluster.modest_wage_earner"
       ],
-      "any": [],
+      "any": [
+        "age.35_49",
+        "age.50_64"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Intérêt pour le débat",
-        "Orientation politique",
-        "Préférence électorale"
+        "Connaissance du débat",
+        "Réactions aux arguments de François Ruffin",
+        "Réactions aux arguments de Dominique de Villepin",
+        "Priorités économiques et sociales"
       ],
-      "count": 1070,
-      "distinctCommunes": 67,
+      "count": 20752,
+      "distinctCommunes": 175,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -43,26 +45,26 @@
     },
     {
       "id": "segment_2",
-      "name": "Salariés modestes des communes intermédiaires de 35 à 49 ans",
-      "mechanism": "Ce groupe, composé d’employés et ouvriers âgés de 35 à 49 ans habitant des communes intermédiaires, est visé par le débat opposant Ruffin, souvent perçu comme porte-parole des classes populaires, et Villepin, figure plus institutionnelle.",
-      "reason": "La tranche d’âge et la catégorie professionnelle ainsi que la localisation correspondent à une base électorale clé où peut s’exprimer l’impact du débat.",
+      "name": "Cadres et professions intellectuelles des communes denses, âgés de 50 à 74 ans",
+      "mechanism": "Le débat présidentiel entre François Ruffin et Dominique de Villepin confronte des orientations politiques et des styles de candidature pouvant intéresser les cadres et professions intellectuelles, notamment dans les communes denses. Les personnes de 50 à 74 ans constituent ici un public adulte susceptible d’évaluer leurs parcours et propositions.",
+      "reason": "Intersection de la catégorie professionnelle, de la densité communale et de deux tranches d’âge alternatives ; ce segment permet de tester les réactions au débat, plutôt que de déduire des préférences de la biographie des candidats.",
       "all": [
-        "occupation.employee"
-      ],
-      "any": [
-        "age.35_49"
-      ],
-      "none": [
+        "occupation.executive_professional",
         "geo.dense"
       ],
+      "any": [
+        "age.50_64",
+        "age.65_74"
+      ],
+      "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Perception des candidats",
-        "Intérêt pour le débat",
-        "Préférence électorale"
+        "Intérêt pour la présidentielle de 2027",
+        "Évaluation des propositions des deux débatteurs",
+        "Crédibilité perçue de François Ruffin et Dominique de Villepin"
       ],
-      "count": 353,
-      "distinctCommunes": 69,
+      "count": 2838,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -73,53 +75,23 @@
     },
     {
       "id": "segment_3",
-      "name": "Retraités ruraux âgés de 65 à 74 ans",
-      "mechanism": "Les retraités ruraux âgés entre 65 et 74 ans sont concernés par ce débat car ils représentent une population souvent sensible aux politiques sociales et économiques discutées par Ruffin et Villepin, vivant dans des zones rurales où les enjeux locaux peuvent être clés.",
-      "reason": "L’intersection entre occupation retraité, âge 65-74 ans et zone rurale cible précisément ce segment souvent moins exposé aux débats urbains mais concerné par leurs enjeux.",
+      "name": "Jeunes adultes sans activité professionnelle des communes denses",
+      "mechanism": "Le débat intitulé « Présidentielle 2027 » peut être particulièrement pertinent pour les 18 à 24 ans sans activité professionnelle, notamment autour des perspectives d’emploi et de l’accès à l’autonomie. Le filtre des communes denses cible des jeunes vivant dans des lieux où ces enjeux peuvent se poser dans des contextes urbains spécifiques.",
+      "reason": "Le cluster correspond exactement aux 18–24 ans classés autres sans activité professionnelle ; la densité communale précise le contexte sans assimiler ce public à un vote particulier.",
       "all": [
-        "occupation.retired",
-        "age.65_74",
-        "geo.rural"
-      ],
-      "any": [],
-      "none": [],
-      "membershipGaps": [],
-      "measurementNeeds": [
-        "Intérêt pour le débat",
-        "Opinion sur les politiques sociales",
-        "Préférence électorale"
-      ],
-      "count": 342,
-      "distinctCommunes": 65,
-      "status": "filterable_discovery_sample",
-      "repairs": [],
-      "counterfactual": {
-        "intervention": "Présidentielle 2027: le débat entre François Ruffin et Dominique de Villepin",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
-      "id": "segment_4",
-      "name": "Cadres urbains de 50 à 64 ans en couple sans enfant",
-      "mechanism": "Ce segment regroupe des cadres urbains âgés de 50 à 64 ans vivant en couple sans enfant, susceptibles d'être sensibles au débat opposant Ruffin et Villepin du fait de leur profil socioprofessionnel et résidentiel, souvent attentifs aux stratégies politiques dans les grandes villes.",
-      "reason": "L’association de l’âge, de la catégorie socio-professionnelle, du type de ménage et du cadre géographique restreint ce groupe à une cible particulièrement adaptée au contexte du débat.",
-      "all": [
-        "occupation.executive_professional",
-        "age.50_64",
-        "household.couple_no_children",
+        "cluster.young_without_activity",
         "geo.dense"
       ],
       "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Réceptivité au débat",
-        "Orientation politique",
-        "Comportement électoral"
+        "Exposition au débat",
+        "Intérêt pour les propositions sur l’emploi et l’autonomie",
+        "Compréhension des positions des deux débatteurs"
       ],
-      "count": 970,
-      "distinctCommunes": 68,
+      "count": 8453,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -138,10 +110,10 @@
     }
   ],
   "contrasts": {
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Salariés modestes des communes intermédiaires de 35 à 49 ans",
-      "matchedCount": 353,
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Salariés employés ou ouvriers de 35 à 64 ans",
+      "matchedCount": 20752,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -246,44 +218,44 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.3845916873353024,
-          "after": 0.3844700609684166,
-          "change": -0.00012162636688578532
+          "before": 0.28215228843509405,
+          "after": 0.28215228843509405,
+          "change": 0
         },
         "philippe": {
-          "before": 0.06399178039612799,
-          "after": 0.06398897057532915,
-          "change": -0.0000028098207988380697
+          "before": 0.1009436995260828,
+          "after": 0.1009436995260828,
+          "change": 0
         },
         "attal": {
-          "before": 0.014752886801325997,
-          "after": 0.014752262424454113,
-          "change": -6.243768718838111e-7
+          "before": 0.023204880776430306,
+          "after": 0.023204880776430306,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.058576465834348855,
-          "after": 0.05857371757710958,
-          "change": -0.0000027482572392753535
+          "before": 0.07901061224899593,
+          "after": 0.07901061224899593,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.08749829904180596,
-          "after": 0.08734940963343552,
-          "change": -0.00014888940837044784
+          "before": 0.1408037447353674,
+          "after": 0.1408037447353674,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.014003303301741496,
-          "after": 0.014002637091619202,
-          "change": -6.66210122294425e-7
+          "before": 0.018851521670937954,
+          "after": 0.018851521670937954,
+          "change": 0
         },
         "roussel": {
-          "before": 0.01141936373750651,
-          "after": 0.01141882240275859,
-          "change": -5.413347479200914e-7
+          "before": 0.015414621940989299,
+          "after": 0.015414621940989299,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.01814838929987491,
-          "after": 0.018147224462382726,
-          "change": -0.000001164837492184656
+          "before": 0.03830656469914478,
+          "after": 0.03830656469914478,
+          "change": 0
         },
         "lisnard": {
           "before": 0,
@@ -291,29 +263,29 @@
           "change": 0
         },
         "zemmour": {
-          "before": 0.039030156779756776,
-          "after": 0.0390283900429601,
-          "change": -0.0000017667367966794911
+          "before": 0.028660827282646267,
+          "after": 0.028660827282646267,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.029944545085089643,
-          "after": 0.029943194058414262,
-          "change": -0.0000013510266753807842
+          "before": 0.02201633980543422,
+          "after": 0.02201633980543422,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.004021628044216886,
-          "after": 0.004021461710218217,
-          "change": -1.6633399866922832e-7
+          "before": 0.006478716752192348,
+          "after": 0.006478716752192348,
+          "change": 0
         },
         "abstention": {
-          "before": 0.2740214943429024,
-          "after": 0.2743038490529018,
-          "change": 0.0002823547099993773
+          "before": 0.24415618212668452,
+          "after": 0.24415618212668452,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 47
+          "le-pen": 30
         },
         "philippe": {},
         "attal": {},
@@ -327,64 +299,64 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 1
+          "abstention": 18
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je ne suis pas très intéressée par ce débat, ce n'est pas mon sujet de préoccupation principal.",
-        "Je trouve ce débat intéressant mais cela ne change rien à mes convictions ni à mon vote.",
-        "Ce débat entre Ruffin et de Villepin ne m'affecte pas directement, ça ne change rien à mon vote."
+        "Je n’ai pas vraiment suivi ce débat : Ruffin et de Villepin ne sont pas les candidats de cette liste, donc ça ne change pas mon choix. J’ai surtout la tête à mon travail et à l’équilibre de la famille.",
+        "J’ai vu passer cette nouvelle, mais un débat entre Ruffin et de Villepin ne suffit pas à me faire revoir mes choix : je regarderais plutôt leurs propositions concrètes si elles touchent à mon quotidien. Pour l’instant, ça ne change rien à mon intention de vote.",
+        "Un débat entre ces deux hommes, ça ne change pas grand-chose pour moi tant qu’il ne parle pas directement de mon boulot ou de mon pouvoir d’achat. Je n’en tirerais pas de raison de changer mon vote."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.00012162636688584892,
-          "lo": -0.000244619619619621,
-          "hi": -0.000019253160345976406,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.00000280982079884284,
-          "lo": -0.000009534734335133634,
-          "hi": 0.0000020854187520851406,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -6.243768718818956e-7,
-          "lo": -0.000002000753248258123,
-          "hi": 5.005005005004134e-7,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0000027482572392753535,
-          "lo": -0.000009009009009008454,
-          "hi": 0.0000020020020020016537,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.00014888940837044697,
-          "lo": -0.00033812217906529503,
-          "hi": -0.000020833333333333353,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -6.662101222979668e-7,
-          "lo": -0.000002168835502168627,
-          "hi": 5.005005005004134e-7,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -5.413347479215551e-7,
-          "lo": -0.0000018116919314523294,
-          "hi": 3.7537537537532816e-7,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0000011648374921829213,
-          "lo": -0.0000034736582890278925,
-          "hi": 6.256256256255711e-7,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
@@ -394,35 +366,35 @@
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0000017667367966771059,
-          "lo": -0.000006468044891199118,
-          "hi": 0.0000017726059392724994,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00000135102667537811,
-          "lo": -0.000004949810089530943,
-          "hi": 0.0000012095428762093987,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -1.6633399866935482e-7,
-          "lo": -6.653359946774193e-7,
-          "hi": 2.0854187520853574e-7,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.00028235470999942006,
-          "lo": 0.000041666666666666706,
-          "hi": 0.0005917364470258667,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
     },
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Jeunes diplômés urbains séduits par le débat Ruffin-villepin",
-      "matchedCount": 1070,
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Cadres et professions intellectuelles des communes denses, âgés de 50 à 74 ans",
+      "matchedCount": 2838,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -527,43 +499,43 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.2085886796008246,
-          "after": 0.2085886796008246,
+          "before": 0.21465943980527302,
+          "after": 0.21465943980527302,
           "change": 0
         },
         "philippe": {
-          "before": 0.14670345711742025,
-          "after": 0.14670345711742025,
+          "before": 0.1568649123232457,
+          "after": 0.1568649123232457,
           "change": 0
         },
         "attal": {
-          "before": 0.033900991880916546,
-          "after": 0.033900991880916546,
+          "before": 0.03625876836293503,
+          "after": 0.03625876836293503,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.09208299076079414,
-          "after": 0.09208299076079414,
+          "before": 0.09136910528577197,
+          "after": 0.09136910528577197,
           "change": 0
         },
         "melenchon": {
-          "before": 0.15818479788995612,
-          "after": 0.15818479788995612,
+          "before": 0.11842291119374455,
+          "after": 0.11842291119374455,
           "change": 0
         },
         "tondelier": {
-          "before": 0.022156439560639174,
-          "after": 0.022156439560639174,
+          "before": 0.021951926951926954,
+          "after": 0.021951926951926954,
           "change": 0
         },
         "roussel": {
-          "before": 0.018074977064629266,
-          "after": 0.018074977064629266,
+          "before": 0.018057091827925163,
+          "after": 0.018057091827925163,
           "change": 0
         },
         "retailleau": {
-          "before": 0.04004328850025658,
-          "after": 0.04004328850025658,
+          "before": 0.05289861027361029,
+          "after": 0.05289861027361029,
           "change": 0
         },
         "lisnard": {
@@ -572,33 +544,31 @@
           "change": 0
         },
         "zemmour": {
-          "before": 0.02130658297002312,
-          "after": 0.02130658297002312,
+          "before": 0.021911612932446273,
+          "after": 0.021911612932446273,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.01622472382665798,
-          "after": 0.01622472382665798,
+          "before": 0.016579673204673205,
+          "after": 0.016579673204673205,
           "change": 0
         },
         "arthaud": {
-          "before": 0.007205277889537375,
-          "after": 0.007205277889537375,
+          "before": 0.005248377581710915,
+          "after": 0.005248377581710915,
           "change": 0
         },
         "abstention": {
-          "before": 0.23552779293834458,
-          "after": 0.23552779293834458,
+          "before": 0.24577757025673677,
+          "after": 0.24577757025673677,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 13
+          "le-pen": 8
         },
-        "philippe": {
-          "philippe": 6
-        },
+        "philippe": {},
         "attal": {},
         "glucksmann": {},
         "melenchon": {},
@@ -610,15 +580,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 29
+          "abstention": 40
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Le débat entre Ruffin et de Villepin m'intéresse un peu, mais ça ne va pas changer beaucoup mon vote.",
-        "Je ne suis pas du genre à suivre beaucoup ce genre de débats, donc ça ne changera pas mon vote.",
-        "Un débat retardé ? Ça me donne plus de temps pour me renseigner, mais ça ne va pas me faire changer d'avis radicalement."
+        "Un débat entre Ruffin et de Villepin, ça peut être intéressant, mais je ne vois pas encore en quoi cela changerait mon choix : je regarderai peut-être des extraits si leurs propositions touchent concrètement la filière viticole. Pour l’instant, ça ne modifie pas mon intention de vote.",
+        "Je suis curieuse de voir deux personnalités aux parcours très différents confronter leurs idées, mais un débat ne suffit pas à me faire changer de préférence sans propositions précises sur les villes et la transition écologique. Je ne le suivrai peut-être que par les comptes rendus.",
+        "J’aime les échanges d’idées, et le face-à-face entre Ruffin et de Villepin pourrait être stimulant. Mais je ne connais pas leurs propositions dans le détail et ce débat, à lui seul, ne change rien à mon vote."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -811,43 +781,43 @@
       "candidateLevels": {
         "le-pen": {
           "before": 0.3306167818752585,
-          "after": 0.33048187058094464,
-          "change": -0.0001349112943138664
+          "after": 0.3306167818752585,
+          "change": 0
         },
         "philippe": {
           "before": 0.09612076745435538,
-          "after": 0.09619841598185631,
-          "change": 0.00007764852750093143
+          "after": 0.09612076745435538,
+          "change": 0
         },
         "attal": {
           "before": 0.022192104174529843,
-          "after": 0.022174236422212598,
-          "change": -0.000017867752317244495
+          "after": 0.022192104174529843,
+          "change": 0
         },
         "glucksmann": {
           "before": 0.06354577114792818,
-          "after": 0.06354587688832915,
-          "change": 1.0574040096300585e-7
+          "after": 0.06354577114792818,
+          "change": 0
         },
         "melenchon": {
           "before": 0.08238315343122558,
-          "after": 0.08227318665077892,
-          "change": -0.00010996678044666863
+          "after": 0.08238315343122558,
+          "change": 0
         },
         "tondelier": {
           "before": 0.015277160948704632,
-          "after": 0.0152796184272777,
-          "change": 0.0000024574785730674398
+          "after": 0.015277160948704632,
+          "change": 0
         },
         "roussel": {
           "before": 0.012423720700301804,
-          "after": 0.01242577105939917,
-          "change": 0.0000020503590973663943
+          "after": 0.012423720700301804,
+          "change": 0
         },
         "retailleau": {
           "before": 0.040375205061430434,
-          "after": 0.040439838662605275,
-          "change": 0.00006463360117484052
+          "after": 0.040375205061430434,
+          "change": 0
         },
         "lisnard": {
           "before": 0,
@@ -856,23 +826,23 @@
         },
         "zemmour": {
           "before": 0.033636461050470086,
-          "after": 0.0336315071688874,
-          "change": -0.000004953881582683839
+          "after": 0.033636461050470086,
+          "change": 0
         },
         "dupont-aignan": {
           "before": 0.025836536534908822,
-          "after": 0.025840869014560643,
-          "change": 0.000004332479651820986
+          "after": 0.025836536534908822,
+          "change": 0
         },
         "arthaud": {
           "before": 0.0037905453721339493,
-          "after": 0.0037913135939931456,
-          "change": 7.682218591963282e-7
+          "after": 0.0037905453721339493,
+          "change": 0
         },
         "abstention": {
           "before": 0.2738017922487526,
-          "after": 0.27391749554915484,
-          "change": 0.00011570330040222565
+          "after": 0.2738017922487526,
+          "change": 0
         }
       },
       "candidateTransitions": {
@@ -897,290 +867,9 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Franchement, un débat entre Ruffin et Villepin, ça ne me parle pas trop. Je suis concentré sur mon boulot et ma famille, pas sûr que ça change mon vote.",
-        "Un débat entre François Ruffin et Dominique de Villepin ? Ce sont des noms qui me parlent peu, je reste fidèle à mes idées et ça ne changera pas mon vote.",
-        "Le report du débat ne change rien pour moi, je suis pas trop branché politique et surtout ces deux candidats me semblent lointains de mon quotidien."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": -0.00013491129431381088,
-          "lo": -0.0003622115141788615,
-          "hi": 0.000047355586302659285,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0.00007764852750091018,
-          "lo": -0.00010024579655650084,
-          "hi": 0.0003549210043138954,
-          "stable": false
-        },
-        "attal": {
-          "mean": -0.00001786775231724668,
-          "lo": -0.00005361914851393534,
-          "hi": 0.00000594688955902278,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 1.0574040096416233e-7,
-          "lo": -0.00005883847074480895,
-          "hi": 0.0000629840154899004,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": -0.00010996678044665194,
-          "lo": -0.00030845074641949727,
-          "hi": 0.00010585383644734969,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0.0000024574785730650727,
-          "lo": -0.0000026568489568507153,
-          "hi": 0.00000894812829654094,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0.0000020503590973634128,
-          "lo": -0.0000021791139093895826,
-          "hi": 0.000008201782245326978,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0.00006463360117483766,
-          "lo": -0.000004009148306512384,
-          "hi": 0.00014949458741668782,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": -0.000004953881582676213,
-          "lo": -0.00002884032632015459,
-          "hi": 0.000015012271211531362,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 0.0000043324796518200105,
-          "lo": -0.0000028571841340639613,
-          "hi": 0.00001417440997175183,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 7.682218591966038e-7,
-          "lo": -0.0000010406272176111857,
-          "hi": 0.0000027229379787421225,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0.00011570330040223057,
-          "lo": -0.0001324970288725588,
-          "hi": 0.00036911687597584515,
-          "stable": false
-        }
-      }
-    },
-    "segment_4": {
-      "segmentId": "segment_4",
-      "segmentName": "Cadres urbains de 50 à 64 ans en couple sans enfant",
-      "matchedCount": 970,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.21025928375928368,
-          "after": 0.21025928375928368,
-          "change": 0
-        },
-        "philippe": {
-          "before": 0.15649837935254599,
-          "after": 0.15649837935254599,
-          "change": 0
-        },
-        "attal": {
-          "before": 0.03611489053155722,
-          "after": 0.03611489053155722,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.0916862653737654,
-          "after": 0.0916862653737654,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.11759608967942305,
-          "after": 0.11759608967942305,
-          "change": 0
-        },
-        "tondelier": {
-          "before": 0.022015529515529517,
-          "after": 0.022015529515529517,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.01816219468302802,
-          "after": 0.01816219468302802,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.05333858538025205,
-          "after": 0.05333858538025205,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0,
-          "after": 0,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.021496632704966046,
-          "after": 0.021496632704966046,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.0162267766017766,
-          "after": 0.0162267766017766,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.005144502165335499,
-          "after": 0.005144502165335499,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.2514608702525369,
-          "after": 0.2514608702525369,
-          "change": 0
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 5
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 43
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Le débat entre Ruffin et de Villepin ? Ça ne change pas grand-chose pour moi, je me concentre surtout sur le fond et les programmes que je connais.",
-        "Un débat entre Ruffin et de Villepin ? Ce n’est pas très médiatisé, ça ne touche pas vraiment mes préoccupations.",
-        "Le débat entre ces deux candidats ne m’intéresse pas trop, je préfère suivre ce qui concerne directement ma ville et mes valeurs."
+        "Un débat entre Ruffin et de Villepin, ça peut être intéressant à écouter, mais ça ne change pas grand-chose à mes soucis de boulot ou à la vie de famille. Je ne suis pas sûr de suivre ça de près.",
+        "Je ne connais pas assez ces deux hommes pour que leur débat me fasse changer d’avis. J’ai surtout mes habitudes et mes voisins, et cette nouvelle ne me touche pas directement.",
+        "Le face-à-face peut être intéressant, mais je ne vois pas en quoi il changerait mon quotidien à l’épicerie sociale ou mes préoccupations. Je passerai sans doute à autre chose."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -1266,8 +955,8 @@
     },
     "segment_3": {
       "segmentId": "segment_3",
-      "segmentName": "Retraités ruraux âgés de 65 à 74 ans",
-      "matchedCount": 342,
+      "segmentName": "Jeunes adultes sans activité professionnelle des communes denses",
+      "matchedCount": 8453,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -1372,44 +1061,44 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.3416969257323479,
-          "after": 0.3419092941383832,
-          "change": 0.0002123684060353348
+          "before": 0.21079183985433977,
+          "after": 0.21079183985433977,
+          "change": 0
         },
         "philippe": {
-          "before": 0.12045867872307431,
-          "after": 0.12034593588978161,
-          "change": -0.00011274283329269774
+          "before": 0.12701423082673083,
+          "after": 0.12701423082673083,
+          "change": 0
         },
         "attal": {
-          "before": 0.02776608925976699,
-          "after": 0.02781053819391995,
-          "change": 0.00004444893415295886
+          "before": 0.029134702259702258,
+          "after": 0.029134702259702258,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.06724445768420244,
-          "after": 0.06714846589647665,
-          "change": -0.00009599178772579098
+          "before": 0.09092232035982034,
+          "after": 0.09092232035982034,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.04906181272968115,
-          "after": 0.04900360089563995,
-          "change": -0.00005821183404119967
+          "before": 0.1500124439499438,
+          "after": 0.1500124439499438,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.016186119019856112,
-          "after": 0.01618806348302872,
-          "change": 0.0000019444631726081574
+          "before": 0.02184540784540785,
+          "after": 0.02184540784540785,
+          "change": 0
         },
         "roussel": {
-          "before": 0.01308217870757696,
-          "after": 0.01306297627108711,
-          "change": -0.00001920243648985062
+          "before": 0.017742926367926366,
+          "after": 0.017742926367926366,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.060906950914512446,
-          "after": 0.060913272931181234,
-          "change": 0.000006322016668787456
+          "before": 0.040733854608854606,
+          "after": 0.040733854608854606,
+          "change": 0
         },
         "lisnard": {
           "before": 0,
@@ -1417,29 +1106,29 @@
           "change": 0
         },
         "zemmour": {
-          "before": 0.034684095137363195,
-          "after": 0.0346032316731174,
-          "change": -0.00008086346424579505
+          "before": 0.021556196556196557,
+          "after": 0.021556196556196557,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.02668492088942496,
-          "after": 0.026624304750139355,
-          "change": -0.0000606161392856068
+          "before": 0.016391027766027768,
+          "after": 0.016391027766027768,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.002249897853943271,
-          "after": 0.0022500652730378956,
-          "change": 1.674190946245914e-7
+          "before": 0.007039294914294913,
+          "after": 0.007039294914294913,
+          "change": 0
         },
         "abstention": {
-          "before": 0.23997787334825038,
-          "after": 0.240140250604207,
-          "change": 0.00016237725595660835
+          "before": 0.26681575469075447,
+          "after": 0.26681575469075447,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 48
+          "le-pen": 7
         },
         "philippe": {},
         "attal": {},
@@ -1452,63 +1141,65 @@
         "zemmour": {},
         "dupont-aignan": {},
         "arthaud": {},
-        "abstention": {}
+        "abstention": {
+          "abstention": 41
+        }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Ce débat entre Ruffin et de Villepin ne me touche pas trop, je m'intéresse plus aux candidats que je connais et qui parlent de nos réalités ici.",
-        "Je ne suis pas très concernée par ce débat, ce n’est pas trop mon genre de suivre ces polémiques, ça ne change pas mon vote.",
-        "Un débat entre Ruffin et de Villepin ? Ce n’est pas trop mon truc et ça ne bouleverse pas mes idées. Je reste fidèle à mes habitudes."
+        "Un débat entre Ruffin et de Villepin, ça peut être intéressant, mais je n’en sais pas assez sur son contenu pour que ça change mon vote. Je passerais peut-être un extrait si ça circule pendant que je regarde mes notifications.",
+        "Ça m’intrigue, parce que j’aime bien suivre les idées et les personnalités qui pourraient peser en 2027, mais un débat ne me ferait pas changer d’avis sans avoir vu ce qui s’y dit. Je le regarderais surtout comme un sujet politique intéressant, pas comme un motif immédiat de vote.",
+        "Je serais curieux d’entendre leurs arguments, mais je ne connais pas le contenu du débat et ça ne touche pas directement mon bénévolat à l’épicerie solidaire. Je garde donc mon intention de vote telle quelle."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.00021236840603528853,
-          "lo": 0.00003389586722920071,
-          "hi": 0.00045463094315389394,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.00011274283329269803,
-          "lo": -0.00023563075705177196,
-          "hi": -0.000014729181395847779,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": 0.000044448934152959514,
-          "lo": 0.0000014166680833346361,
-          "hi": 0.00010416666666666604,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.00009599178772578968,
-          "lo": -0.00021011955443093195,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.000058211834041199964,
-          "lo": -0.00012387455352128547,
-          "hi": 0.0000018750018750018857,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": 0.0000019444631726092416,
-          "lo": -4.5696153480601076e-7,
-          "hi": 0.000005034074695955844,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00001920243648984979,
-          "lo": -0.00006174999924999957,
-          "hi": 0.0000034487324966605928,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": 0.000006322016668792371,
-          "lo": -0.0000030741048705126375,
-          "hi": 0.000019331818835221306,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
@@ -1518,27 +1209,27 @@
           "stable": false
         },
         "zemmour": {
-          "mean": -0.00008086346424579628,
-          "lo": -0.000177971877520071,
-          "hi": -0.00001952085285418623,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.000060616139285607743,
-          "lo": -0.00013979402303657425,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 1.6741909462490763e-7,
-          "lo": -8.308391541926976e-8,
-          "hi": 5.435497403368959e-7,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.00016237725595666212,
-          "lo": 0.000013693412287789941,
-          "hi": 0.00036630151375660033,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -1547,6 +1238,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "fdf494e038b0ece677991ba2513442d89a0c5c69970772c04db8ecb274140286"
+    "contentHash": "7e198853b21c1e15c4853e893249523831fae65533258b453e91af044de525ab"
   }
 }

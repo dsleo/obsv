@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-24852",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "641e36ac793e8e53",
+  "inputHash": "5e166095fbd1880c",
   "eventInputHash": "bbd9ac36026151c741c7fee082d17d0cf28e9be07343190062e063c2ac178651",
-  "computedAt": "2026-11-14T17:27:26.701Z",
+  "computedAt": "2026-12-18T22:36:36.157Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,25 +15,27 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Employés et ouvriers adultes des communes denses",
-      "mechanism": "Personnes employées ou ouvrières résidant dans des communes à forte densité, susceptibles d'être directement impactées par la \"taxe émeutes\" sur assurance auto et habitation en raison de leur représentation dans la population active des zones urbaines.",
-      "reason": "Segment ciblé pour le mécanisme de la taxe \"émeutes\" touchant potentiellement des assurés habitant des zones urbaines.",
+      "name": "Conducteurs actifs de 25 à 64 ans en communes denses",
+      "mechanism": "La taxe émeutes de 0,8 % pourrait toucher les assurances auto : les actifs de 25 à 64 ans en communes denses sont un public pertinent pour tester l’exposition à cette hausse liée aux contrats automobiles.",
+      "reason": "L’âge actif et la résidence en zone dense forment une hypothèse de public concerné par l’assurance auto, sans présumer qu’ils possèdent tous un véhicule ni mesurer un effet électoral.",
       "all": [
-        "occupation.employee",
-        "geo.dense"
+        "geo.dense",
+        "occupation.employee"
       ],
       "any": [
+        "age.25_34",
         "age.35_49",
         "age.50_64"
       ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Perception de la taxe émeutes",
-        "Possession d'assurance auto ou habitation",
-        "Impacts économiques perçus"
+        "Possession et usage d’une voiture",
+        "Type de contrat d’assurance auto",
+        "Connaissance de la taxe émeutes de 0,8 %",
+        "Perception du coût de l’assurance"
       ],
-      "count": 11192,
+      "count": 16322,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -45,21 +47,26 @@
     },
     {
       "id": "segment_2",
-      "name": "Jeunes diplômés urbains susceptibles détenteurs d’assurance habitation ou auto",
-      "mechanism": "Jeunes adultes diplômés de niveau bac+3 ou plus vivant en commune dense, profil à risque modéré d’être concernés par la taxe émeutes sur les assurances en milieu urbain, représentant un public informé et sensibilisé aux questions fiscales et d’assurance.",
-      "reason": "Segment restreint combinant diplôme et géographie urbaine en lien avec la fiscalité touchant les assurances.",
+      "name": "Personnes seules de 35 à 64 ans en communes denses",
+      "mechanism": "La taxe émeutes de 0,8 % pourrait toucher l’assurance habitation : les personnes seules de 35 à 64 ans vivant en communes denses constituent un public pertinent pour étudier l’exposition aux primes d’assurance de leur logement.",
+      "reason": "Le filtre isole des foyers d’une personne dans les zones denses, où l’assurance habitation est un enjeu direct, sans supposer leur statut de propriétaire ni leur niveau de prime.",
       "all": [
-        "cluster.young_urban_graduate"
+        "household.single",
+        "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.35_49",
+        "age.50_64"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Attitude envers la taxe émeutes",
-        "Possession d’assurance habitation ou auto",
-        "Sensibilité aux risques d’émeutes"
+        "Statut de propriétaire ou locataire",
+        "Couverture d’assurance habitation",
+        "Compréhension de la taxe émeutes de 0,8 %",
+        "Sensibilité au montant de la prime"
       ],
-      "count": 11394,
+      "count": 8429,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -71,50 +78,24 @@
     },
     {
       "id": "segment_3",
-      "name": "Indépendants en communes de taille moyenne et grande potentiellement impactés par la taxe",
-      "mechanism": "Artisans, commerçants et chefs d'entreprise en communes de plus de 1000 habitants, cibles potentiellement concernées par la taxe émeutes qui peut affecter les polices d'assurance auto et habitation des professionnels indépendants.",
-      "reason": "Segment lié aux indépendants en zones peu rurales susceptibles d'être assurés et donc touchés.",
+      "name": "Artisans, commerçants et chefs d’entreprise des communes denses",
+      "mechanism": "La taxe émeutes de 0,8 % pourrait toucher les assurances auto et habitation ; les artisans, commerçants et chefs d’entreprise en communes denses peuvent aussi être concernés par l’assurance de véhicules ou de locaux liés à leur activité.",
+      "reason": "Ce segment étroit permet de tester l’exposition éventuelle de contrats professionnels, en distinguant ceux-ci des assurances personnelles et sans assimiler la catégorie professionnelle à une détention effective de locaux ou de véhicules.",
       "all": [
-        "cluster.independent",
-        "commune_size.1000_plus"
+        "occupation.artisan_merchant_owner",
+        "geo.dense"
       ],
       "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Connaissance de la taxe émeutes",
-        "Possession d’assurance habitation ou auto",
-        "Perception du risque d’émeute locale"
+        "Assurances professionnelles auto et locaux",
+        "Assurances personnelles auto et habitation",
+        "Part de la prime liée à l’activité",
+        "Connaissance de la mesure"
       ],
-      "count": 3904,
-      "distinctCommunes": 115,
-      "status": "filterable_discovery_sample",
-      "repairs": [],
-      "counterfactual": {
-        "intervention": "Une \"taxe émeutes\" de 0,8 % pourrait toucher les assurances auto et habitation",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
-      "id": "segment_4",
-      "name": "Retraités ruraux vivant en couple concernés par la taxe sur les assurances habitation et auto",
-      "mechanism": "Retraités en couple résidant en zone rurale, catégorie souvent assurée et sensible à la taxe émeutes qui s’appliquerait sur leurs assurances auto et habitation, spécialement exposés aux risques de hausse de charges fiscales.",
-      "reason": "Segment restreint aux retraités ruraux en couple, groupe identifiable et potentiellement affecté par la taxe.",
-      "all": [
-        "cluster.rural_retiree",
-        "household.couple_no_children"
-      ],
-      "any": [],
-      "none": [],
-      "membershipGaps": [],
-      "measurementNeeds": [
-        "Perception de la taxe émeutes",
-        "Possession d'assurance auto et habitation",
-        "Réactions aux hausses fiscales"
-      ],
-      "count": 434,
-      "distinctCommunes": 74,
+      "count": 3736,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -133,903 +114,10 @@
     }
   ],
   "contrasts": {
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Employés et ouvriers adultes des communes denses",
-      "matchedCount": 11192,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 3,
-          "noClearChange": 45
-        },
-        "far_right": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
-        },
-        "abstention": {
-          "toward": 21,
-          "away": 0,
-          "noClearChange": 27
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 21,
-          "away": 0,
-          "noClearChange": 27
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.24190859884609886,
-          "after": 0.24906101648238108,
-          "change": 0.007152417636282216
-        },
-        "philippe": {
-          "before": 0.09648967055217056,
-          "after": 0.09051708867728536,
-          "change": -0.005972581874885197
-        },
-        "attal": {
-          "before": 0.023346615221615224,
-          "after": 0.022330127078415998,
-          "change": -0.0010164881431992262
-        },
-        "glucksmann": {
-          "before": 0.09061231661231657,
-          "after": 0.08608213821546368,
-          "change": -0.004530178396852894
-        },
-        "melenchon": {
-          "before": 0.1309555867680868,
-          "after": 0.1237550648766534,
-          "change": -0.007200521891433401
-        },
-        "tondelier": {
-          "before": 0.02022176015926017,
-          "after": 0.019997923861439795,
-          "change": -0.0002238362978203741
-        },
-        "roussel": {
-          "before": 0.013911611099111099,
-          "after": 0.013429530559477239,
-          "change": -0.0004820805396338595
-        },
-        "retailleau": {
-          "before": 0.040820539508039495,
-          "after": 0.038669883958638844,
-          "change": -0.0021506555494006513
-        },
-        "lisnard": {
-          "before": 0.020597801035301035,
-          "after": 0.019059395194636154,
-          "change": -0.001538405840664881
-        },
-        "zemmour": {
-          "before": 0.029616283053783055,
-          "after": 0.028931197734899338,
-          "change": -0.0006850853188837165
-        },
-        "dupont-aignan": {
-          "before": 0.01305860955860956,
-          "after": 0.012650490934788464,
-          "change": -0.0004081186238210962
-        },
-        "arthaud": {
-          "before": 0.004748231685731686,
-          "after": 0.004603521515195606,
-          "change": -0.0001447101705360802
-        },
-        "abstention": {
-          "before": 0.27371237589987596,
-          "after": 0.290912620910725,
-          "change": 0.017200245010849047
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 11,
-          "abstention": 2
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 34,
-          "le-pen": 1
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Cette nouvelle taxe m'inquiète un peu, surtout si elle touche aussi les assurances habitation, car ça va encore augmenter mes dépenses.",
-        "Une taxe sur nos assurances ça me paraît injuste, surtout en ce moment avec toutes les dépenses qu'on a déjà.",
-        "Je suis contre toute hausse de la taxation sur les assurances, ça va peser sur notre budget familial."
-      ],
-      "quotes": {
-        "le-pen": {
-          "text": "Cette taxe me fait perdre confiance dans les politiques, je me tourne un peu plus vers Le Pen qui semble vouloir défendre les classes populaires contre les impôts injustes.",
-          "profile": "Femme, 36 ans, employés, Cherbourg-en-Cotentin",
-          "direction": "toward",
-          "points": 2
-        },
-        "abstention": {
-          "text": "Cette taxe fait augmenter mes dépenses, je suis plus tentée de ne pas voter ou de moins soutenir ceux qui la défendent.",
-          "profile": "Femme, 46 ans, employés, Paris 19e Arrondissement",
-          "direction": "toward",
-          "points": 6
-        }
-      },
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0.007152417636282218,
-          "lo": 0.0051167766126391885,
-          "hi": 0.008843996376229206,
-          "stable": true
-        },
-        "philippe": {
-          "mean": -0.005972581874885192,
-          "lo": -0.007534840837971721,
-          "hi": -0.0046747595919234735,
-          "stable": false
-        },
-        "attal": {
-          "mean": -0.0010164881431992236,
-          "lo": -0.0013832803732074155,
-          "hi": -0.0006552401439154382,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": -0.0045301783968529526,
-          "lo": -0.005671930146024938,
-          "hi": -0.0034778950854669776,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": -0.007200521891433381,
-          "lo": -0.00876547900128847,
-          "hi": -0.00529890417654651,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": -0.00022383629782036442,
-          "lo": -0.0006127673432124798,
-          "hi": 0.00014025278304974353,
-          "stable": false
-        },
-        "roussel": {
-          "mean": -0.00048208053963385975,
-          "lo": -0.0007096191160593443,
-          "hi": -0.00024628623504788146,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": -0.0021506555494006634,
-          "lo": -0.003010525179147476,
-          "hi": -0.001362570180144274,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": -0.001538405840664881,
-          "lo": -0.002335177087551093,
-          "hi": -0.0008956312332937416,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": -0.0006850853188837197,
-          "lo": -0.0010142814450816253,
-          "hi": -0.0003751382669245791,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -0.00040811862382109576,
-          "lo": -0.0005811220327254611,
-          "hi": -0.00022893115772350717,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": -0.0001447101705360802,
-          "lo": -0.0002406043653398806,
-          "hi": -0.00005376022167395222,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0.017200245010849154,
-          "lo": 0.012684629791765272,
-          "hi": 0.022325640741197667,
-          "stable": true
-        }
-      }
-    },
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Jeunes diplômés urbains susceptibles détenteurs d’assurance habitation ou auto",
-      "matchedCount": 11394,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 2,
-          "away": 0,
-          "noClearChange": 46
-        },
-        "abstention": {
-          "toward": 10,
-          "away": 0,
-          "noClearChange": 38
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 2,
-          "away": 0,
-          "noClearChange": 46
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 10,
-          "away": 0,
-          "noClearChange": 38
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.22556570825368827,
-          "after": 0.2297997969286453,
-          "change": 0.004234088674957032
-        },
-        "philippe": {
-          "before": 0.11454317421145561,
-          "after": 0.11010110049925625,
-          "change": -0.00444207371219936
-        },
-        "attal": {
-          "before": 0.027625250947913238,
-          "after": 0.026672222719038217,
-          "change": -0.0009530282288750212
-        },
-        "glucksmann": {
-          "before": 0.08940568504004433,
-          "after": 0.08714213854082503,
-          "change": -0.002263546499219296
-        },
-        "melenchon": {
-          "before": 0.15583357923975757,
-          "after": 0.15274338359537543,
-          "change": -0.0030901956443821488
-        },
-        "tondelier": {
-          "before": 0.019752080283946667,
-          "after": 0.019471867110526262,
-          "change": -0.0002802131734204044
-        },
-        "roussel": {
-          "before": 0.013939012759536795,
-          "after": 0.013607121105301039,
-          "change": -0.00033189165423575667
-        },
-        "retailleau": {
-          "before": 0.0396280337762201,
-          "after": 0.03797275124032617,
-          "change": -0.0016552825358939344
-        },
-        "lisnard": {
-          "before": 0.01991797517913048,
-          "after": 0.019465542430537622,
-          "change": -0.000452432748592857
-        },
-        "zemmour": {
-          "before": 0.02758360854686466,
-          "after": 0.02758391189923144,
-          "change": 3.0335236677822564e-7
-        },
-        "dupont-aignan": {
-          "before": 0.012166719460407137,
-          "after": 0.011641260971218334,
-          "change": -0.0005254584891888035
-        },
-        "arthaud": {
-          "before": 0.005624921709889301,
-          "after": 0.005488471125506394,
-          "change": -0.00013645058438290641
-        },
-        "abstention": {
-          "before": 0.24841425059114577,
-          "after": 0.2583104318342124,
-          "change": 0.009896181243066599
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 14,
-          "abstention": 4
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 28,
-          "le-pen": 2
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Ah, encore une taxe qui va probablement faire grimper mes factures d'assurance. Ça m'agace vraiment, même si je ne m'intéresse pas trop à ce genre de détails fiscaux.",
-        "Une taxe sur les assurances pour financer les dégâts des émeutes, c'est compliqué. J'ai des assurances habitation et auto, mais ça me semble injuste de me faire taxer pour quelque chose dont je ne suis pas responsable.",
-        "Une nouvelle taxe sur les assurances ? Ça va encore augmenter mes dépenses. J'espère qu'ils vont au moins cibler ça intelligemment..."
-      ],
-      "quotes": {
-        "le-pen": {
-          "text": "Cette taxe me paraît pénaliser inutilement les assureurs et au final les assurés qui paieront plus pour un risque collectif mal défini.",
-          "profile": "Homme, 27 ans, professions intermédiaires, Paris",
-          "direction": "toward",
-          "points": 3
-        },
-        "philippe": {
-          "text": "Cette taxe me semble injuste car elle pénalise aussi mon assurance auto, ce qui me rend moins favorable à Philippe, perçu comme impliqué dans la décision.",
-          "profile": "Homme, 26 ans, cadres et professions intellectuelles supérieures, Paris 15e Arrondissement",
-          "direction": "away",
-          "points": -2
-        },
-        "abstention": {
-          "text": "Cette taxe va renchérir des assurances indispensables, surtout l'auto, ce qui me pousse à considérer l'abstention par mécontentement.",
-          "profile": "Femme, 30 ans, professions intermédiaires, Tournefeuille",
-          "direction": "toward",
-          "points": 4
-        }
-      },
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0.004234088674957071,
-          "lo": 0.0017806613586427908,
-          "hi": 0.006728068529500852,
-          "stable": false
-        },
-        "philippe": {
-          "mean": -0.004442073712199366,
-          "lo": -0.0059579931032870135,
-          "hi": -0.0028609502928779794,
-          "stable": false
-        },
-        "attal": {
-          "mean": -0.0009530282288750169,
-          "lo": -0.0014184800700725228,
-          "hi": -0.0005117609946591907,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": -0.0022635464992193086,
-          "lo": -0.0032525296504281793,
-          "hi": -0.001424963343150924,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": -0.0030901956443821765,
-          "lo": -0.004543250212127467,
-          "hi": -0.001665994816342849,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": -0.00028021317342039363,
-          "lo": -0.0004967902122379873,
-          "hi": -0.00005152735141264941,
-          "stable": false
-        },
-        "roussel": {
-          "mean": -0.0003318916542357497,
-          "lo": -0.0005107470564149888,
-          "hi": -0.00017306004313914858,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": -0.0016552825358939454,
-          "lo": -0.0022228863339675054,
-          "hi": -0.0011593999592701878,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": -0.0004524327485928477,
-          "lo": -0.0007422054902280289,
-          "hi": -0.0002141766696024083,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 3.033523667979581e-7,
-          "lo": -0.0006628360507803169,
-          "hi": 0.0008289206940520925,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -0.0005254584891887998,
-          "lo": -0.0007373543756429198,
-          "hi": -0.0003064361740465306,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": -0.00013645058438290557,
-          "lo": -0.00023600168197861494,
-          "hi": -0.000051690171865824864,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0.009896181243066647,
-          "lo": 0.0066512062973146805,
-          "hi": 0.013009972921142816,
-          "stable": true
-        }
-      }
-    },
-    "segment_4": {
-      "segmentId": "segment_4",
-      "segmentName": "Retraités ruraux vivant en couple concernés par la taxe sur les assurances habitation et auto",
-      "matchedCount": 434,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
-        },
-        "center": {
-          "toward": 0,
-          "away": 2,
-          "noClearChange": 46
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 2,
-          "away": 2,
-          "noClearChange": 44
-        },
-        "abstention": {
-          "toward": 19,
-          "away": 0,
-          "noClearChange": 29
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 10,
-          "away": 1,
-          "noClearChange": 37
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 19,
-          "away": 0,
-          "noClearChange": 29
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.3332029190471132,
-          "after": 0.34512671117551963,
-          "change": 0.01192379212840644
-        },
-        "philippe": {
-          "before": 0.10338794255368594,
-          "after": 0.09600934094410807,
-          "change": -0.007378601609577873
-        },
-        "attal": {
-          "before": 0.02483644279444937,
-          "after": 0.023039682421586213,
-          "change": -0.0017967603728631584
-        },
-        "glucksmann": {
-          "before": 0.06981559787632059,
-          "after": 0.06607003237058617,
-          "change": -0.003745565505734419
-        },
-        "melenchon": {
-          "before": 0.05058747074198535,
-          "after": 0.04786417549540481,
-          "change": -0.0027232952465805413
-        },
-        "tondelier": {
-          "before": 0.015354704432943497,
-          "after": 0.014043497155749795,
-          "change": -0.001311207277193702
-        },
-        "roussel": {
-          "before": 0.010687907684429171,
-          "after": 0.00965248068510167,
-          "change": -0.0010354269993275017
-        },
-        "retailleau": {
-          "before": 0.05963426659332167,
-          "after": 0.056513110678695015,
-          "change": -0.0031211559146266526
-        },
-        "lisnard": {
-          "before": 0.02994207096307805,
-          "after": 0.027107169707021886,
-          "change": -0.002834901256056163
-        },
-        "zemmour": {
-          "before": 0.04073354104223576,
-          "after": 0.03779466475689713,
-          "change": -0.0029388762853386347
-        },
-        "dupont-aignan": {
-          "before": 0.017960205645986643,
-          "after": 0.01593499270725206,
-          "change": -0.0020252129387345816
-        },
-        "arthaud": {
-          "before": 0.0018125436659638297,
-          "after": 0.0017295172475431698,
-          "change": -0.00008302641842065982
-        },
-        "abstention": {
-          "before": 0.24204438695848676,
-          "after": 0.2591146246545341,
-          "change": 0.017070237696047347
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 43,
-          "abstention": 4
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 1
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Cette taxe sur les assurances auto et habitation me semble mal pensée, surtout pour les retraités comme moi qui avons déjà des dépenses importantes.",
-        "Une taxe sur les assurances pour couvrir les dégâts des émeutes ? C'est encore les petits qui vont payer, pas très juste.",
-        "Je ne vois pas en quoi cette taxe va changer grand chose pour moi, c'est encore une histoire de politiques loin de notre quotidien."
-      ],
-      "quotes": {
-        "le-pen": {
-          "text": "Je conduis peu et payer une taxe sur l'assurance auto me semble injuste, ça me pousse à voter plus pour ceux qui s'opposent à ces hausses.",
-          "profile": "Homme, 78 ans, retraités, Civry-la-Forêt",
-          "direction": "toward",
-          "points": 3
-        },
-        "abstention": {
-          "text": "Cette taxe supplémentaire me semble injuste, du coup, je préfère ne pas voter cette fois.",
-          "profile": "Femme, 76 ans, retraités, Montrevault-sur-Èvre",
-          "direction": "toward",
-          "points": 8
-        }
-      },
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0.011923792128406536,
-          "lo": 0.009298673333511753,
-          "hi": 0.014251607741455558,
-          "stable": true
-        },
-        "philippe": {
-          "mean": -0.007378601609577846,
-          "lo": -0.008770125908376952,
-          "hi": -0.0062065096854925115,
-          "stable": true
-        },
-        "attal": {
-          "mean": -0.0017967603728631552,
-          "lo": -0.002395852170854492,
-          "hi": -0.0012514636574679843,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": -0.003745565505734452,
-          "lo": -0.004901261158907193,
-          "hi": -0.0027433674201409026,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": -0.002723295246580534,
-          "lo": -0.0035678652817899264,
-          "hi": -0.002013074853862155,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": -0.0013112072771936957,
-          "lo": -0.0018146438074741165,
-          "hi": -0.0009175942458077226,
-          "stable": false
-        },
-        "roussel": {
-          "mean": -0.0010354269993275002,
-          "lo": -0.0013189472783603094,
-          "hi": -0.0007422970425149467,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": -0.003121155914626648,
-          "lo": -0.003915517059131249,
-          "hi": -0.0022561018231981927,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": -0.0028349012560561562,
-          "lo": -0.0034459164142629025,
-          "hi": -0.002301788412064639,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": -0.002938876285338636,
-          "lo": -0.003733242696089101,
-          "hi": -0.00223576725691085,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -0.0020252129387345755,
-          "lo": -0.002664282929159307,
-          "hi": -0.0015035568355957856,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": -0.00008302641842065956,
-          "lo": -0.0001756138552822435,
-          "hi": -0.000014862872517617084,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0.017070237696047316,
-          "lo": 0.010644508167632849,
-          "hi": 0.025269192233584672,
-          "stable": true
-        }
-      }
-    },
     "segment_3": {
       "segmentId": "segment_3",
-      "segmentName": "Indépendants en communes de taille moyenne et grande potentiellement impactés par la taxe",
-      "matchedCount": 3904,
+      "segmentName": "Artisans, commerçants et chefs d’entreprise des communes denses",
+      "matchedCount": 3736,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -1046,8 +134,8 @@
         },
         "center": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         },
         "right": {
           "toward": 0,
@@ -1055,21 +143,21 @@
           "noClearChange": 48
         },
         "far_right": {
-          "toward": 4,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 44
+          "noClearChange": 48
         },
         "abstention": {
-          "toward": 17,
-          "away": 1,
-          "noClearChange": 30
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 5,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 43
+          "noClearChange": 48
         },
         "philippe": {
           "toward": 0,
@@ -1127,76 +215,76 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 17,
-          "away": 1,
-          "noClearChange": 30
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.24217823485246837,
-          "after": 0.2522996222024671,
-          "change": 0.010121387349998734
+          "before": 0.23849643183346472,
+          "after": 0.23959735038598085,
+          "change": 0.0011009185525161225
         },
         "philippe": {
-          "before": 0.09331286941813427,
-          "after": 0.08573709416316892,
-          "change": -0.007575775254965347
+          "before": 0.0946227078249038,
+          "after": 0.09421224385713838,
+          "change": -0.00041046396776542315
         },
         "attal": {
-          "before": 0.022614955741477177,
-          "after": 0.021490030710239846,
-          "change": -0.001124925031237331
+          "before": 0.022926831947440208,
+          "after": 0.022761658866837967,
+          "change": -0.00016517308060224126
         },
         "glucksmann": {
-          "before": 0.08055163629100043,
-          "after": 0.07701984829525417,
-          "change": -0.003531787995746258
+          "before": 0.08096782447739818,
+          "after": 0.08091038548416621,
+          "change": -0.000057438993231975766
         },
         "melenchon": {
-          "before": 0.1293518390983215,
-          "after": 0.12534093812482863,
-          "change": -0.004010900973492881
+          "before": 0.1303718408862874,
+          "after": 0.13044257621196872,
+          "change": 0.00007073532568133145
         },
         "tondelier": {
-          "before": 0.017930238753861984,
-          "after": 0.017090943172139387,
-          "change": -0.0008392955817225975
+          "before": 0.01803425981596688,
+          "after": 0.01803544238013995,
+          "change": 0.0000011825641730682512
         },
         "roussel": {
-          "before": 0.012453395974119019,
-          "after": 0.011740438324210033,
-          "change": -0.0007129576499089862
+          "before": 0.01249502101574406,
+          "after": 0.012495788412588292,
+          "change": 7.673968442315632e-7
         },
         "retailleau": {
-          "before": 0.04385106148546658,
-          "after": 0.04157160171951511,
-          "change": -0.0022794597659514734
+          "before": 0.04491175241629224,
+          "after": 0.04489463652915188,
+          "change": -0.000017115887140366215
         },
         "lisnard": {
-          "before": 0.02217522916876655,
-          "after": 0.02094447012094743,
-          "change": -0.0012307590478191216
+          "before": 0.02271598091535662,
+          "after": 0.022717912524067657,
+          "change": 0.000001931608711036592
         },
         "zemmour": {
-          "before": 0.029449478813151454,
-          "after": 0.028153620869273883,
-          "change": -0.0012958579438775708
+          "before": 0.02903347748247947,
+          "after": 0.0291398217130602,
+          "change": 0.00010634423058072939
         },
         "dupont-aignan": {
-          "before": 0.013183539460496546,
-          "after": 0.012347718876721947,
-          "change": -0.0008358205837745991
+          "before": 0.012996330544994217,
+          "after": 0.013018159462400467,
+          "change": 0.000021828917406249704
         },
         "arthaud": {
-          "before": 0.0047899030542528495,
-          "after": 0.00452040030237403,
-          "change": -0.0002695027518788192
+          "before": 0.004810715616607329,
+          "after": 0.004811026804666518,
+          "change": 3.1118805918911585e-7
         },
         "abstention": {
-          "before": 0.2881576178884831,
-          "after": 0.3017432731188594,
-          "change": 0.013585655230376303
+          "before": 0.2876168252230647,
+          "after": 0.28696299736783276,
+          "change": -0.0006538278552319365
         }
       },
       "candidateTransitions": {
@@ -1222,102 +310,651 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Cette nouvelle taxe risque encore de faire peser des coûts supplémentaires sur nous, artisans, déjà bien chargés. Ça me refroidit un peu.",
-        "Je suis assez inquiet de cette nouvelle taxe. Ça pénalise encore les ménages et les entreprises comme la mienne, même si c’est pour les émeutes, ça ne va pas nous aider.",
-        "Une taxe sur les assurances à cause des émeutes ? Ça va peser sur les familles et les artisans comme moi, pas sûr que ce soit juste ni efficace."
+        "Une taxe supplémentaire sur l’assurance de mon fournil et de ma voiture, ça m’agacerait : les charges pèsent déjà sur une petite entreprise. Mais je ne sais pas encore si cela me coûterait vraiment beaucoup.",
+        "Je trouve inquiétant qu’on ajoute une taxe aux assurances alors que les artisans ont déjà beaucoup de frais. Tant que je ne vois pas le montant concret sur mes contrats, je ne vais pas bouleverser mon vote pour ça.",
+        "Comme je gère une boulangerie et que je veux développer l’activité, une hausse des assurances pourrait encore alourdir mes frais fixes. Je resterais toutefois prudente avant d’en tirer une conclusion tant que je ne connais pas l’impact sur mes contrats."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Cette taxe me fait un peu plus pencher vers Le Pen car elle promet une posture plus ferme face aux émeutes, et je veux moins de dépenses additionnelles.",
-          "profile": "Homme, 48 ans, artisans, commerçants, chefs d'entreprise, Marseille",
-          "direction": "toward",
-          "points": 3
-        },
-        "abstention": {
-          "text": "Je suis déjà surchargée par des taxes, une taxe supplémentaire sur mes assurances me déprime un peu, je serais moins motivée à voter.",
-          "profile": "Femme, 53 ans, artisans, commerçants, chefs d'entreprise, Paris",
-          "direction": "toward",
-          "points": 5
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.010121387349998748,
-          "lo": 0.008405689944120947,
-          "hi": 0.011974068657856789,
-          "stable": true
+          "mean": 0.0011009185525161075,
+          "lo": 0.0004952861517240279,
+          "hi": 0.0018846669996884571,
+          "stable": false
         },
         "philippe": {
-          "mean": -0.0075757752549653265,
-          "lo": -0.008655918978215863,
-          "hi": -0.006395274345142585,
-          "stable": true
+          "mean": -0.0004104639677654477,
+          "lo": -0.0007771779179784822,
+          "hi": -0.00014467024883691587,
+          "stable": false
         },
         "attal": {
-          "mean": -0.0011249250312373273,
-          "lo": -0.0015742530854814824,
-          "hi": -0.0007153214374663572,
+          "mean": -0.00016517308060224242,
+          "lo": -0.00029002481085814446,
+          "hi": -0.000060588996851492035,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.003531787995746273,
-          "lo": -0.0045731406999287225,
-          "hi": -0.0026264360455951247,
+          "mean": -0.00005743899323198661,
+          "lo": -0.00018214616713035708,
+          "hi": 0.000007263569763569198,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0040109009734929394,
-          "lo": -0.005620967051527849,
-          "hi": -0.0027056724449265167,
+          "mean": 0.00007073532568134504,
+          "lo": -0.0000015119316221527332,
+          "hi": 0.00018634379674798847,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.0008392955817226006,
-          "lo": -0.0011395286761629274,
-          "hi": -0.0005283943746579946,
+          "mean": 0.0000011825641730661913,
+          "lo": -0.000001404569801843284,
+          "hi": 0.000004156512506295889,
           "stable": false
         },
         "roussel": {
-          "mean": -0.0007129576499089815,
-          "lo": -0.0009849879386099709,
-          "hi": -0.0004881440980454093,
+          "mean": 7.673968442310753e-7,
+          "lo": -0.00000112746246680776,
+          "hi": 0.0000026417353014156794,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0022794597659514895,
-          "lo": -0.002998719765582313,
-          "hi": -0.0015991074403415133,
+          "mean": -0.000017115887140367336,
+          "lo": -0.00012183874683874723,
+          "hi": 0.00007221009803345158,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.001230759047819121,
-          "lo": -0.0017108535572467418,
-          "hi": -0.0007748214351504153,
+          "mean": 0.0000019316087110358513,
+          "lo": -6.706291776431959e-7,
+          "hi": 0.000006799878431615195,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0012958579438775843,
-          "lo": -0.0017279486978562632,
-          "hi": -0.0007956232450512047,
+          "mean": 0.00010634423058072751,
+          "lo": 0.000017408072393042305,
+          "hi": 0.00023129860852911743,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0008358205837745969,
-          "lo": -0.0011008387487603224,
-          "hi": -0.0005972495605623433,
+          "mean": 0.000021828917406249704,
+          "lo": -0.0000010231468564801266,
+          "hi": 0.00006515967181484844,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.00026950275187882057,
-          "lo": -0.0003934507006107895,
-          "hi": -0.00014412989545828985,
+          "mean": 3.1118805918906164e-7,
+          "lo": -3.128128128128036e-7,
+          "hi": 9.139603670481843e-7,
           "stable": false
         },
         "abstention": {
-          "mean": 0.013585655230376309,
-          "lo": 0.009357105399509182,
-          "hi": 0.01791807484565387,
-          "stable": true
+          "mean": -0.0006538278552319117,
+          "lo": -0.0013309575317378395,
+          "hi": -0.00017661228077894947,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Conducteurs actifs de 25 à 64 ans en communes denses",
+      "matchedCount": 16322,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.24467145744229082,
+          "after": 0.24566335212168544,
+          "change": 0.000991894679394617
+        },
+        "philippe": {
+          "before": 0.09525678184011516,
+          "after": 0.0949931656598323,
+          "change": -0.0002636161802828524
+        },
+        "attal": {
+          "before": 0.023038241934075266,
+          "after": 0.022914989019155688,
+          "change": -0.00012325291491957838
+        },
+        "glucksmann": {
+          "before": 0.08454767252683916,
+          "after": 0.08453303724137055,
+          "change": -0.00001463528546860604
+        },
+        "melenchon": {
+          "before": 0.13472949056282393,
+          "after": 0.13490624417707756,
+          "change": 0.0001767536142536219
+        },
+        "tondelier": {
+          "before": 0.018830093913427253,
+          "after": 0.018831466623133297,
+          "change": 0.000001372709706043418
+        },
+        "roussel": {
+          "before": 0.013018611393611393,
+          "after": 0.013019547332047332,
+          "change": 9.359384359388517e-7
+        },
+        "retailleau": {
+          "before": 0.03884808376475042,
+          "after": 0.0388718080801414,
+          "change": 0.000023724315390979966
+        },
+        "lisnard": {
+          "before": 0.01970532326782327,
+          "after": 0.01970677914427915,
+          "change": 0.000001455876455877525
+        },
+        "zemmour": {
+          "before": 0.02991205437038771,
+          "after": 0.029913634955301627,
+          "change": 0.0000015805849139169381
+        },
+        "dupont-aignan": {
+          "before": 0.01318542224792225,
+          "after": 0.013186129373629375,
+          "change": 7.071257071260967e-7
+        },
+        "arthaud": {
+          "before": 0.004915877790877791,
+          "after": 0.004916252166252167,
+          "change": 3.7437537437571416e-7
+        },
+        "abstention": {
+          "before": 0.2793408889450556,
+          "after": 0.2785435941060941,
+          "change": -0.0007972948389615153
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 12
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 36
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Ça m’inquiète de voir une nouvelle taxe qui pourrait renchérir l’assurance auto et habitation, même si je ne sais pas encore si elle s’appliquera à mes contrats. Je vais attendre de comprendre concrètement ce que cela changerait pour mon budget.",
+        "Si cette taxe finit par augmenter nos assurances, ça pèsera encore sur le budget de la famille, mais pour l’instant c’est seulement une possibilité. Je ne changerais pas mon vote sur une annonce dont je ne connais pas encore les conséquences réelles.",
+        "Cette histoire me parle forcément un peu puisque je travaille dans les assurances, mais tant qu’on ne sait pas si cela se traduira par une hausse des contrats, je ne peux pas en tirer de conclusion. Je surveillerai surtout ce que cela signifie concrètement pour les clients et pour moi."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0.000991894679394676,
+          "lo": 0.0006496649829983107,
+          "hi": 0.0013505153088486353,
+          "stable": false
+        },
+        "philippe": {
+          "mean": -0.0002636161802828483,
+          "lo": -0.0004460219043552387,
+          "hi": -0.00011750749250749506,
+          "stable": false
+        },
+        "attal": {
+          "mean": -0.00012325291491958195,
+          "lo": -0.00020723143639810344,
+          "hi": -0.00003993922743922791,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": -0.000014635285468619919,
+          "lo": -0.00006449800199800238,
+          "hi": 0.000008824508824509884,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0.00017675361425361323,
+          "lo": 0.00007302396885730245,
+          "hi": 0.00028829435079435046,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0.000001372709706042948,
+          "lo": -4.587921254590316e-7,
+          "hi": 0.0000034539617872953996,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 9.359384359382373e-7,
+          "lo": -3.5506285506319214e-7,
+          "hi": 0.0000021436896436894735,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0.000023724315390981772,
+          "lo": -0.00007946220446220524,
+          "hi": 0.00012693556443556364,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0.0000014558764558763324,
+          "lo": -5.441255441259851e-7,
+          "hi": 0.0000034340659340660446,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0.0000015805849139182392,
+          "lo": -6.475214808547685e-7,
+          "hi": 0.0000038919413919409705,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 7.071257071256991e-7,
+          "lo": -2.7156277156267956e-7,
+          "hi": 0.0000018726268726270345,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 3.7437537437535275e-7,
+          "lo": -1.253751253750972e-7,
+          "hi": 9.987509987509546e-7,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.0007972948389615089,
+          "lo": -0.0011728275061608402,
+          "hi": -0.00045374247457580577,
+          "stable": false
+        }
+      }
+    },
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Personnes seules de 35 à 64 ans en communes denses",
+      "matchedCount": 8429,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.24248996527069644,
+          "after": 0.24394832703224198,
+          "change": 0.0014583617615455402
+        },
+        "philippe": {
+          "before": 0.10544053656431272,
+          "after": 0.10468712621113752,
+          "change": -0.0007534103531752073
+        },
+        "attal": {
+          "before": 0.02539770273515156,
+          "after": 0.025132362097072133,
+          "change": -0.00026534063807942543
+        },
+        "glucksmann": {
+          "before": 0.0896471896125725,
+          "after": 0.0892680785480719,
+          "change": -0.0003791110645006007
+        },
+        "melenchon": {
+          "before": 0.12740141181291123,
+          "after": 0.1275551949780306,
+          "change": 0.00015378316511938106
+        },
+        "tondelier": {
+          "before": 0.019932521591897328,
+          "after": 0.019885522436058328,
+          "change": -0.000046999155839000384
+        },
+        "roussel": {
+          "before": 0.013812252220474462,
+          "after": 0.013766908258433685,
+          "change": -0.000045343962040776675
+        },
+        "retailleau": {
+          "before": 0.04506466238223133,
+          "after": 0.045164012900449434,
+          "change": 0.00009935051821810537
+        },
+        "lisnard": {
+          "before": 0.022740643899179125,
+          "after": 0.022692094445480124,
+          "change": -0.000048549453699000406
+        },
+        "zemmour": {
+          "before": 0.03076829195058549,
+          "after": 0.030831036425233004,
+          "change": 0.00006274447464751573
+        },
+        "dupont-aignan": {
+          "before": 0.013625887475627903,
+          "after": 0.013618012863526327,
+          "change": -0.000007874612101575751
+        },
+        "arthaud": {
+          "before": 0.004610889226960814,
+          "after": 0.004609621795127777,
+          "change": -0.0000012674318330364517
+        },
+        "abstention": {
+          "before": 0.2590680452573991,
+          "after": 0.25884170200913714,
+          "change": -0.00022634324826198426
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 21
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 27
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Ça m’agace : entre l’auto et le logement, une taxe supplémentaire finirait encore par peser sur mon budget. Je ne sais pas encore si elle sera appliquée, mais je surveillerais ce qui est réellement voté.",
+        "Je trouve inquiétant que les assurés puissent payer pour les dégâts des émeutes sans savoir précisément comment la taxe serait calculée. Mais comme ce n’est encore qu’une possibilité, je ne bouleverserais pas mon intention de vote.",
+        "Ça m’inquiète pour les gens qui ont déjà du mal à payer leurs assurances, mais je veux d’abord savoir si cette taxe est réellement décidée et combien elle coûterait. Pour l’instant, ça ne change pas mon choix."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0.0014583617615455521,
+          "lo": 0.0006957508415841729,
+          "hi": 0.002319799122982915,
+          "stable": false
+        },
+        "philippe": {
+          "mean": -0.0007534103531751865,
+          "lo": -0.0013449394194690852,
+          "hi": -0.00027044264544264586,
+          "stable": false
+        },
+        "attal": {
+          "mean": -0.0002653406380794229,
+          "lo": -0.00045219549160094324,
+          "hi": -0.00008414664664664693,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": -0.000379111064500597,
+          "lo": -0.0006768615705844363,
+          "hi": -0.00010497997997997966,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0.0001537831651193929,
+          "lo": -0.00031430033513366707,
+          "hi": 0.000562813041979707,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": -0.00004699915583900154,
+          "lo": -0.00011928450830404494,
+          "hi": -2.502502502503513e-7,
+          "stable": false
+        },
+        "roussel": {
+          "mean": -0.00004534396204077832,
+          "lo": -0.00010765539935221547,
+          "hi": -5.839172505840085e-7,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0.00009935051821810103,
+          "lo": -0.000028837003601837163,
+          "hi": 0.00026932583182583,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": -0.00004854945369899567,
+          "lo": -0.00011109216207503743,
+          "hi": -1.4456028966473392e-19,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0.00006274447464751378,
+          "lo": -0.0000027128777128774054,
+          "hi": 0.00015334620155531918,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": -0.000007874612101577738,
+          "lo": -0.000022309189156752994,
+          "hi": -4.1666708307010653e-10,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": -0.0000012674318330372558,
+          "lo": -0.0000037806913108408603,
+          "hi": 1.6633349966682282e-7,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.00022634324826196808,
+          "lo": -0.0009280659510700565,
+          "hi": 0.0005688939855606513,
+          "stable": false
         }
       }
     },
@@ -1331,45 +968,45 @@
       "summary": {
         "radical_left": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 95
+          "away": 0,
+          "noClearChange": 96
         },
         "left": {
           "toward": 0,
-          "away": 2,
-          "noClearChange": 94
+          "away": 0,
+          "noClearChange": 96
         },
         "center": {
           "toward": 0,
-          "away": 6,
-          "noClearChange": 90
+          "away": 0,
+          "noClearChange": 96
         },
         "right": {
           "toward": 0,
-          "away": 3,
-          "noClearChange": 93
+          "away": 0,
+          "noClearChange": 96
         },
         "far_right": {
-          "toward": 5,
-          "away": 1,
-          "noClearChange": 90
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         },
         "abstention": {
-          "toward": 22,
-          "away": 2,
-          "noClearChange": 72
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 10,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 86
+          "noClearChange": 96
         },
         "philippe": {
           "toward": 0,
-          "away": 5,
-          "noClearChange": 91
+          "away": 0,
+          "noClearChange": 96
         },
         "attal": {
           "toward": 0,
@@ -1378,13 +1015,13 @@
         },
         "glucksmann": {
           "toward": 0,
-          "away": 2,
-          "noClearChange": 94
+          "away": 0,
+          "noClearChange": 96
         },
         "melenchon": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 95
+          "away": 0,
+          "noClearChange": 96
         },
         "tondelier": {
           "toward": 0,
@@ -1398,18 +1035,18 @@
         },
         "retailleau": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 95
+          "away": 0,
+          "noClearChange": 96
         },
         "lisnard": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 95
+          "away": 0,
+          "noClearChange": 96
         },
         "zemmour": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 95
+          "away": 0,
+          "noClearChange": 96
         },
         "dupont-aignan": {
           "toward": 0,
@@ -1422,82 +1059,81 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 22,
-          "away": 2,
-          "noClearChange": 72
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.33753104258474376,
-          "after": 0.3456445654518528,
-          "change": 0.008113522867109035
+          "before": 0.33744971107047844,
+          "after": 0.33863651273413886,
+          "change": 0.0011868016636604195
         },
         "philippe": {
-          "before": 0.08260583041545844,
-          "after": 0.07748705801324672,
-          "change": -0.005118772402211716
+          "before": 0.08258350218802496,
+          "after": 0.08216515257701731,
+          "change": -0.00041834961100764567
         },
         "attal": {
-          "before": 0.019828254344872256,
-          "after": 0.01858070534991484,
-          "change": -0.0012475489949574162
+          "before": 0.019822955424230695,
+          "after": 0.01965589945389601,
+          "change": -0.0001670559703346869
         },
         "glucksmann": {
-          "before": 0.06326717768644295,
-          "after": 0.06073565779412898,
-          "change": -0.0025315198923139687
+          "before": 0.06324932783565716,
+          "after": 0.06314439949835203,
+          "change": -0.0001049283373051324
         },
         "melenchon": {
-          "before": 0.08272082381515335,
-          "after": 0.07933573156800999,
-          "change": -0.0033850922471433537
+          "before": 0.08270753658762321,
+          "after": 0.0825711433729617,
+          "change": -0.00013639321466150933
         },
         "tondelier": {
-          "before": 0.013941325351865435,
-          "after": 0.013441389881204963,
-          "change": -0.0004999354706604724
+          "before": 0.013937377182228025,
+          "after": 0.013874728806387272,
+          "change": -0.00006264837584075283
         },
         "roussel": {
-          "before": 0.009856897243155223,
-          "after": 0.009372466025461951,
-          "change": -0.00048443121769327184
+          "before": 0.009853998451385718,
+          "after": 0.0098122153986825,
+          "change": -0.00004178305270321862
         },
         "retailleau": {
-          "before": 0.037871398631693344,
-          "after": 0.03557241012036797,
-          "change": -0.0022989885113253727
+          "before": 0.037854648840446155,
+          "after": 0.03790602816046142,
+          "change": 0.00005137932001526846
         },
         "lisnard": {
-          "before": 0.019019048373279186,
-          "after": 0.017677627008461087,
-          "change": -0.0013414213648180982
+          "before": 0.01901067347765559,
+          "after": 0.019020722486574593,
+          "change": 0.000010049008919002511
         },
         "zemmour": {
-          "before": 0.04126008560767844,
-          "after": 0.03914160938659114,
-          "change": -0.0021184762210872954
+          "before": 0.04125011138049752,
+          "after": 0.04136462323182544,
+          "change": 0.00011451185132791558
         },
         "dupont-aignan": {
-          "before": 0.018285599640983138,
-          "after": 0.01708065893772952,
-          "change": -0.0012049407032536166
+          "before": 0.018281277496634347,
+          "after": 0.01825000270374776,
+          "change": -0.00003127479288658752
         },
         "arthaud": {
-          "before": 0.003021199507144212,
-          "after": 0.002975578506657722,
-          "change": -0.00004562100048649022
+          "before": 0.003020763198725286,
+          "after": 0.003020720885994098,
+          "change": -4.231273118774498e-8
         },
         "abstention": {
-          "before": 0.2707913167975302,
-          "after": 0.28295454195637215,
-          "change": 0.01216322515884194
+          "before": 0.27097811686641277,
+          "after": 0.27057785068996104,
+          "change": -0.0004002661764517246
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 80,
-          "abstention": 7
+          "le-pen": 87
         },
         "philippe": {},
         "attal": {},
@@ -1517,108 +1153,89 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Cette nouvelle taxe sur les assurances auto et habitation, c'est encore un coup dur pour les ménages comme le mien qui essaient de garder la tête hors de l'eau en retraite.",
-        "Une nouvelle taxe sur nos assurances, ça ne passe pas, surtout à mon âge où on vit avec des revenus modestes.",
-        "Franchement, cette taxe sur les assurances auto et habitation ne me parle pas trop, ça ne change rien à mes intentions de vote."
+        "Si cette taxe se répercute sur mon assurance auto ou habitation, je la verrai surtout comme une dépense supplémentaire à surveiller dans mon budget de retraité. Je ne sais pas encore si elle sera effectivement appliquée, donc je ne changerais pas radicalement mon vote.",
+        "Une nouvelle ligne sur les assurances, si elle est confirmée, me déplairait, mais je ne sais pas encore ce que cela changerait concrètement pour mon contrat. Ça ne suffit pas à me faire revoir mon intention de vote.",
+        "Avec une voiture et un logement à assurer, une hausse pourrait compter dans mon budget de mère seule, mais l’article parle d’une taxe envisagée et je ne connais pas son effet réel sur mes contrats. Pour l’instant, ça m’agace sans changer mon choix électoral."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Cette taxe me semble injuste car elle pénalise tout le monde, même des personnes comme moi qui n'ont rien à voir avec les émeutes.",
-          "profile": "Homme, 27 ans, ouvriers, Rennes",
-          "direction": "toward",
-          "points": 6
-        },
-        "philippe": {
-          "text": "Je me sens touchée par cette nouvelle taxe qui alourdit les primes d'assurance, et ça me fait un peu douter des candidats qui la soutiennent.",
-          "profile": "Femme, 21 ans, professions intermédiaires, Thoiry",
-          "direction": "away",
-          "points": -2
-        },
-        "abstention": {
-          "text": "Cette taxe alourdit mes factures et me fait moins envie de soutenir les candidats qui la proposent, préférant m'abstenir plutôt que de les encourager.",
-          "profile": "Femme, 63 ans, retraités, Prunay-Cassereau",
-          "direction": "toward",
-          "points": 14
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.008113522867109207,
-          "lo": 0.005916898996478963,
-          "hi": 0.010072497513074386,
-          "stable": true
+          "mean": 0.0011868016636603195,
+          "lo": 0.0006429376741876747,
+          "hi": 0.0018498422588333907,
+          "stable": false
         },
         "philippe": {
-          "mean": -0.005118772402211716,
-          "lo": -0.0060678585960231984,
-          "hi": -0.004078028978452864,
+          "mean": -0.00041834961100763174,
+          "lo": -0.0006536081261193909,
+          "hi": -0.00019932997385819668,
           "stable": false
         },
         "attal": {
-          "mean": -0.0012475489949574199,
-          "lo": -0.0016849500077302682,
-          "hi": -0.0008106182037134734,
+          "mean": -0.0001670559703346835,
+          "lo": -0.00027245368246669755,
+          "hi": -0.00007290673957340622,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0025315198923139583,
-          "lo": -0.0033127911620881353,
-          "hi": -0.0017469344826310112,
+          "mean": -0.00010492833730514201,
+          "lo": -0.0001987699447155533,
+          "hi": -0.00004199424366842534,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0033850922471433485,
-          "lo": -0.004243654860399331,
-          "hi": -0.002598579408081792,
+          "mean": -0.0001363932146615279,
+          "lo": -0.00025493897051033395,
+          "hi": -0.000028351542074096937,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.000499935470660474,
-          "lo": -0.0006565015654198793,
-          "hi": -0.0003363080593051624,
+          "mean": -0.0000626483758407536,
+          "lo": -0.00012452503938607375,
+          "hi": -0.000021011553075681224,
           "stable": false
         },
         "roussel": {
-          "mean": -0.000484431217693266,
-          "lo": -0.0006102926464905811,
-          "hi": -0.0003625731221158538,
+          "mean": -0.000041783052703221415,
+          "lo": -0.0000933256961246074,
+          "hi": -0.000010053239783533761,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0022989885113253706,
-          "lo": -0.00309221286113639,
-          "hi": -0.0016043679375134757,
+          "mean": 0.000051379320015269435,
+          "lo": -0.000041088709634134004,
+          "hi": 0.00016340514280031043,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.0013414213648180984,
-          "lo": -0.0019427115784982274,
-          "hi": -0.0008870398238780202,
+          "mean": 0.000010049008919004319,
+          "lo": -0.00003307741014679347,
+          "hi": 0.000053328439673484796,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0021184762210872915,
-          "lo": -0.002776715078278646,
-          "hi": -0.0015835307038059821,
+          "mean": 0.00011451185132792354,
+          "lo": 0.00002943380755254495,
+          "hi": 0.00021053943294907268,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0012049407032536132,
-          "lo": -0.0016883936337722255,
-          "hi": -0.0008683158504376865,
+          "mean": -0.0000312747928865894,
+          "lo": -0.00009465067014022219,
+          "hi": 0.000020967155256567505,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.00004562100048648984,
-          "lo": -0.0000863532410129804,
-          "hi": -0.000007593482049454322,
+          "mean": -4.231273118849489e-8,
+          "lo": -3.6553268016193443e-7,
+          "hi": 2.3867788263842987e-7,
           "stable": false
         },
         "abstention": {
-          "mean": 0.012163225158841844,
-          "lo": 0.007868527980138637,
-          "hi": 0.017067715362556152,
-          "stable": true
+          "mean": -0.00040026617645178296,
+          "lo": -0.0006902885644744372,
+          "hi": -0.00011850022637828472,
+          "stable": false
         }
       }
     }
@@ -1626,6 +1243,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "8e18a68baa2d25bcd71df9d9731f2ad98019dba6f22b7ea0eac5ee0261c39bb5"
+    "contentHash": "ece38c18e2d0acfe0f71c42fb01db33a769c9b336a1584b3462441bc321ed49d"
   }
 }

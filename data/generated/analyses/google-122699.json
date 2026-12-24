@@ -4,9 +4,9 @@
   "methodVersion": "radar-probabilistic-v2",
   "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "f38ccafb2dc2f15c",
+  "inputHash": "1ac31a97c06fb80f",
   "eventInputHash": "168a64122cbc36a5766674b08e2d072a0068687eb7a13c4a6049de79269440b8",
-  "computedAt": "2026-12-13T13:15:18.352Z",
+  "computedAt": "2026-12-18T22:14:40.055Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,27 +15,29 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Actifs des communes denses concernés par les aéroports de Paris",
-      "mechanism": "Les appels à la grève dans les aéroports de Paris peuvent toucher les actifs des communes denses par les déplacements professionnels et les perturbations des trajets. Ces tags décrivent un contexte urbain, mais ne permettent pas d’établir qu’une personne utilise un aéroport parisien.",
-      "reason": "Intersection de l’activité professionnelle et de la densité urbaine, à tester pour les perturbations de mobilité liées aux aéroports de Paris.",
+      "name": "Femmes seules des communes denses en âge actif",
+      "mechanism": "Les appels à la grève dans les aéroports de Paris et chez Air France avant Noël peuvent affecter les déplacements personnels ou professionnels des femmes seules vivant en commune dense.",
+      "reason": "Ce filtre identifie un public urbain adulte susceptible d’être directement confronté aux perturbations de transport, sans présumer de son statut de voyageuse.",
       "all": [
-        "geo.dense",
-        "occupation.intermediate"
+        "sex.female",
+        "household.single",
+        "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Fréquence d’usage des aéroports de Paris",
-        "Perturbations de déplacements anticipées",
-        "Soutien aux revendications des grévistes"
+        "Voyages prévus avant Noël",
+        "Usage des vols Air France ou des aéroports de Paris",
+        "Opinion sur les appels à la grève"
       ],
-      "count": 16234,
+      "count": 3943,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
-      "repairs": [
-        "Lacune « Usage des aéroports de Paris ou dépendance à un trajet aérien » ignorée : cet attribut existe déjà dans les tags"
-      ],
+      "repairs": [],
       "counterfactual": {
         "intervention": "Des appels à la grève lancés dans les aéroports de Paris et chez Air France avant Noël",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -44,23 +46,26 @@
     },
     {
       "id": "segment_2",
-      "name": "Parents actifs face aux perturbations avant Noël",
-      "mechanism": "Une grève dans les aéroports de Paris et chez Air France avant Noël peut compliquer les déplacements et l’organisation des vacances ou visites familiales. Les parents actifs sont un public pertinent à interroger sur ces contraintes, sans présumer qu’ils voyagent en avion.",
-      "reason": "Le croisement du foyer avec enfants et d’une activité professionnelle cible des personnes susceptibles d’avoir des contraintes de calendrier et de déplacement en période de fêtes.",
+      "name": "Employés des communes denses en âge actif",
+      "mechanism": "Les appels à la grève dans les aéroports de Paris et chez Air France avant Noël peuvent perturber les déplacements domicile-travail des employés des communes denses, notamment ceux en âge actif.",
+      "reason": "Intersection resserrée entre catégorie professionnelle, âge et densité urbaine, distincte du segment déjà retenu des femmes seules.",
       "all": [
-        "household.couple_with_children",
-        "occupation.employee"
+        "occupation.employee",
+        "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Voyage aérien prévu avant Noël",
-        "Contraintes d’organisation familiale",
-        "Perturbations anticipées des déplacements"
+        "Exposition aux retards et annulations de vols",
+        "Dépendance aux déplacements aériens avant Noël",
+        "Soutien aux appels à la grève"
       ],
-      "count": 8704,
-      "distinctCommunes": 146,
+      "count": 11776,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -71,29 +76,58 @@
     },
     {
       "id": "segment_3",
-      "name": "Femmes employées vivant seules dans les communes denses",
-      "mechanism": "Les appels à la grève dans les aéroports de Paris et chez Air France avant Noël peuvent affecter les déplacements individuels et les horaires de travail. Cette intersection permet de tester ces expériences chez des femmes employées vivant seules en commune dense, sans présumer qu’elles travaillent dans l’aérien ou prennent l’avion.",
-      "reason": "Segment resserré autour de l’emploi salarié, du sexe, du foyer et du contexte urbain ; l’exposition réelle aux aéroports et à la grève doit être mesurée.",
+      "name": "Parents d’âge actif des communes denses",
+      "mechanism": "Les appels à la grève dans les aéroports de Paris et chez Air France avant Noël concernent les parents qui peuvent devoir organiser des déplacements familiaux pendant cette période de forte mobilité.",
+      "reason": "Cible les foyers avec enfants d’âge actif dans les communes denses, sans recouvrir le segment accepté des femmes seules.",
       "all": [
-        "sex.female",
-        "occupation.employee",
-        "household.single",
+        "household.couple_with_children",
         "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Exposition aux perturbations des aéroports de Paris",
-        "Horaires de travail et contraintes de déplacement",
-        "Attitude envers les grévistes"
+        "Voyages familiaux prévus avant Noël",
+        "Exposition aux perturbations aéroportuaires",
+        "Attitude envers la grève"
       ],
-      "count": 3311,
+      "count": 25109,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
-      "repairs": [
-        "Lacune « Usage des aéroports de Paris ou emploi dans le secteur aérien » ignorée : cet attribut existe déjà dans les tags"
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Des appels à la grève lancés dans les aéroports de Paris et chez Air France avant Noël",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_4",
+      "name": "Cadres des communes denses en âge actif",
+      "mechanism": "Les appels à la grève dans les aéroports de Paris et chez Air France avant Noël peuvent toucher les cadres des communes denses dont les déplacements professionnels ou personnels dépendent des vols.",
+      "reason": "Intersection professionnelle, géographique et d’âge, plus ciblée que l’ensemble des cadres urbains.",
+      "all": [
+        "occupation.executive_professional",
+        "geo.dense"
       ],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Fréquence des déplacements aériens",
+        "Exposition aux perturbations avant Noël",
+        "Attitude envers les revendications de grève"
+      ],
+      "count": 7517,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
       "counterfactual": {
         "intervention": "Des appels à la grève lancés dans les aéroports de Paris et chez Air France avant Noël",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -110,10 +144,10 @@
     }
   ],
   "contrasts": {
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Actifs des communes denses concernés par les aéroports de Paris",
-      "matchedCount": 16234,
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Employés des communes denses en âge actif",
+      "matchedCount": 11776,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -218,81 +252,79 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.21546035022642399,
-          "after": 0.21546035022642399,
+          "before": 0.2532986759724401,
+          "after": 0.2532986759724401,
           "change": 0
         },
         "philippe": {
-          "before": 0.09192164829927857,
-          "after": 0.09192164829927857,
+          "before": 0.0684687360867638,
+          "after": 0.0684687360867638,
           "change": 0
         },
         "attal": {
-          "before": 0.02922407555724189,
-          "after": 0.02922407555724189,
+          "before": 0.021642640424621055,
+          "after": 0.021642640424621055,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.09578652461497317,
-          "after": 0.09578652461497317,
+          "before": 0.07806943582098053,
+          "after": 0.07806943582098053,
           "change": 0
         },
         "melenchon": {
-          "before": 0.17627060479982992,
-          "after": 0.17627060479982992,
+          "before": 0.16340702228665646,
+          "after": 0.16340702228665646,
           "change": 0
         },
         "tondelier": {
-          "before": 0.02114010700679872,
-          "after": 0.02114010700679872,
+          "before": 0.017434451152554032,
+          "after": 0.017434451152554032,
           "change": 0
         },
         "roussel": {
-          "before": 0.015495809171869627,
-          "after": 0.015495809171869627,
+          "before": 0.012747614025336139,
+          "after": 0.012747614025336139,
           "change": 0
         },
         "retailleau": {
-          "before": 0.0249725707186462,
-          "after": 0.0249725707186462,
+          "before": 0.02137034721169659,
+          "after": 0.02137034721169659,
           "change": 0
         },
         "lisnard": {
-          "before": 0.0688154972797591,
-          "after": 0.0688154972797591,
+          "before": 0.05932099701070979,
+          "after": 0.05932099701070979,
           "change": 0
         },
         "zemmour": {
-          "before": 0.021602126697358823,
-          "after": 0.021602126697358823,
+          "before": 0.02537765707814137,
+          "after": 0.02537765707814137,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.011082344963607492,
-          "after": 0.011082344963607492,
+          "before": 0.012751266101508257,
+          "after": 0.012751266101508257,
           "change": 0
         },
         "arthaud": {
-          "before": 0.0067699038165805045,
-          "after": 0.0067699038165805045,
+          "before": 0.006520401692203631,
+          "after": 0.006520401692203631,
           "change": 0
         },
         "abstention": {
-          "before": 0.2214584368476318,
-          "after": 0.2214584368476318,
+          "before": 0.25959075513638796,
+          "after": 0.25959075513638796,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 12
+          "le-pen": 24
         },
         "philippe": {},
         "attal": {},
         "glucksmann": {},
-        "melenchon": {
-          "melenchon": 11
-        },
+        "melenchon": {},
         "tondelier": {},
         "roussel": {},
         "retailleau": {},
@@ -301,15 +333,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 25
+          "abstention": 24
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Les grèves juste avant Noël, ça risque de compliquer les déplacements et les livraisons, mais je ne connais pas les détails. Ça m’agace surtout pour les personnes qui comptent sur leur voyage ou leur travail, sans changer mon choix de vote.",
-        "Je travaille dans la logistique, donc je sais que des perturbations de transport peuvent vite compliquer l’organisation, mais cette grève concerne surtout les aéroports et les voyages de Noël. Sans conséquence directe annoncée sur mon travail ou mes déplacements, je ne change pas d’avis politique.",
-        "Je travaille sur des projets publics où les mouvements sociaux peuvent parfois désorganiser les services, mais là, les appels à la grève dans les aéroports ne touchent pas directement mes dossiers. Je trouve ça préoccupant pour les voyageurs, sans que cela modifie mon vote."
+        "Comme je travaille dans la logistique, des grèves avant Noël pourraient compliquer les livraisons et les déplacements de ma famille ; je trouve ça préoccupant, même si je ne connais pas encore l’ampleur des perturbations. Ça ne suffit pas à changer mon choix politique.",
+        "J’accueille des patients et je sais que les transports perturbés peuvent compliquer des rendez-vous, mais ces appels à la grève dans les aéroports et chez Air France ne touchent pas directement mon travail au quotidien. Je suis surtout attentive à savoir si cela affectera les déplacements de ma famille.",
+        "Même si ces grèves peuvent perturber les voyages de Noël, je ne prends pas l’avion assez souvent pour que cela change grand-chose à mon quotidien. Je reste plutôt attentif aux conséquences concrètes pour les voyageurs et les salariés concernés."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -393,10 +425,10 @@
         }
       }
     },
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Parents actifs face aux perturbations avant Noël",
-      "matchedCount": 8704,
+    "segment_4": {
+      "segmentId": "segment_4",
+      "segmentName": "Cadres des communes denses en âge actif",
+      "matchedCount": 7517,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -501,74 +533,357 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.2556900450501402,
-          "after": 0.255675766493026,
-          "change": -0.000014278557114222323
+          "before": 0.2273937877864062,
+          "after": 0.2273937877864062,
+          "change": 0
         },
         "philippe": {
-          "before": 0.06795574136117724,
-          "after": 0.06799598852216589,
-          "change": 0.000040247160988646224
+          "before": 0.09473408071704666,
+          "after": 0.09473408071704666,
+          "change": 0
         },
         "attal": {
-          "before": 0.021534350419119965,
-          "after": 0.02153389116728296,
-          "change": -4.592518370039045e-7
+          "before": 0.030105754703491836,
+          "after": 0.030105754703491836,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.07782454648724685,
-          "after": 0.07782270947989882,
-          "change": -0.0000018370073480294957
+          "before": 0.08592145059467203,
+          "after": 0.08592145059467203,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.1576492354505881,
-          "after": 0.15776897492954603,
-          "change": 0.00011973947895793646
+          "before": 0.17089777771478673,
+          "after": 0.17089777771478673,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.017368410939427977,
-          "after": 0.01736799343775797,
-          "change": -4.175016700067036e-7
+          "before": 0.019021704198891914,
+          "after": 0.019021704198891914,
+          "change": 0
         },
         "roussel": {
-          "before": 0.012703385959397982,
-          "after": 0.01270309370822898,
-          "change": -2.922511690029578e-7
+          "before": 0.013917262216569167,
+          "after": 0.013917262216569167,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.02182420364371768,
-          "after": 0.021823869642381675,
-          "change": -3.3400133600536286e-7
+          "before": 0.025104602092160543,
+          "after": 0.025104602092160543,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.06049608657875193,
-          "after": 0.060495126324910914,
-          "change": -9.602538410188877e-7
+          "before": 0.06950165662999667,
+          "after": 0.06950165662999667,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.025581385673444788,
-          "after": 0.02557996616776677,
-          "change": -0.0000014195056780193227
+          "before": 0.022753943276488373,
+          "after": 0.022753943276488373,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.012957245034524596,
-          "after": 0.012956535281685583,
-          "change": -7.097528390131308e-7
+          "before": 0.011543721763327642,
+          "after": 0.011543721763327642,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.00629011023211925,
-          "after": 0.0062899014812842465,
-          "change": -2.087508350033518e-7
+          "before": 0.006521527401286922,
+          "after": 0.006521527401286922,
+          "change": 0
         },
         "abstention": {
-          "before": 0.26212525317034335,
-          "after": 0.2619861833640641,
-          "change": -0.00013906980627925725
+          "before": 0.22258273090487513,
+          "after": 0.22258273090487513,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 20
+          "le-pen": 31
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {
+          "melenchon": 1
+        },
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 16
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je comprends que les salariés réclament de meilleures conditions, mais avant Noël ces grèves risquent surtout de compliquer les retrouvailles et les déplacements. Comme je ne prends pas l’avion régulièrement, cela ne change pas vraiment mon choix politique.",
+        "Je trouve pénible que des grèves puissent perturber les départs en famille juste avant Noël, mais je ne sais pas si cela touchera nos projets. Ça ne me donne pas de raison de modifier mon intention de vote.",
+        "Je compatis avec les salariés s’ils sont poussés à faire grève, mais je n’ai pas de déplacement aérien prévu qui rende cette annonce concrète pour ma famille ou mon travail. Elle ne me fait donc pas changer d’avis sur mon vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Femmes seules des communes denses en âge actif",
+      "matchedCount": 3943,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.22051950012600482,
+          "after": 0.22051950012600482,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.07524003854022222,
+          "after": 0.07524003854022222,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.023851012207934383,
+          "after": 0.023851012207934383,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.0890123803359024,
+          "after": 0.0890123803359024,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.1659085898151529,
+          "after": 0.1659085898151529,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.019748072938077954,
+          "after": 0.019748072938077954,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.014415216000302843,
+          "after": 0.014415216000302843,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.02370572016605751,
+          "after": 0.02370572016605751,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.06555547014456499,
+          "after": 0.06555547014456499,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.022168577072927437,
+          "after": 0.022168577072927437,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.01116763233855752,
+          "after": 0.01116763233855752,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.0064162743550268625,
+          "after": 0.0064162743550268625,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.26229151595926803,
+          "after": 0.26229151595926803,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 10
         },
         "philippe": {},
         "attal": {},
@@ -582,93 +897,93 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 28
+          "abstention": 38
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je comprends que les grèves avant Noël compliquent les déplacements et les retrouvailles, mais je ne prends pas l’avion assez souvent pour que cela change mon choix politique. Cela me laisse surtout attentive aux difficultés des voyageurs.",
-        "Je trouve préoccupant que des voyageurs risquent d’être bloqués à la veille des fêtes, mais je ne suis pas directement concernée et cela ne modifie pas mon intention de vote. J’espère surtout que les personnes qui travaillent et voyagent pourront s’organiser.",
-        "Je comprends que les voyageurs soient pénalisés, mais je ne prends pas l’avion dans mon quotidien et je ne connais pas assez les détails pour en tirer une conclusion politique. Cette nouvelle ne change donc pas mon intention de vote."
+        "Je ne prends pas l’avion assez souvent pour que ces appels à la grève changent grand-chose à mon quotidien ou à mon vote. J’espère surtout que les voyageurs pourront être informés et que les salariés seront entendus.",
+        "Je ne suis pas concernée directement par ces grèves et, même si les voyages de Noël peuvent être compliqués, cela ne me ferait pas revoir mon vote. Je souhaite que les voyageurs soient prévenus à temps.",
+        "Je comprends que les salariés puissent défendre leurs conditions de travail, mais sans être moi-même touchée dans mes déplacements, cette nouvelle reste assez lointaine et ne change pas mon intention de vote."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.000014278557114229262,
-          "lo": -0.000042835671342685476,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": 0.00004024716098864362,
-          "lo": -8.673617379884035e-19,
-          "hi": 0.00012074148296593173,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -4.5925183700748235e-7,
-          "lo": -0.000001377755511022158,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0000018370073480296404,
-          "lo": -0.000005511022044088342,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.00011973947895791506,
-          "lo": -0.000010521042084167773,
-          "hi": 0.0003124999999999968,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -4.1750167000673973e-7,
-          "lo": -0.0000012525050100202191,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -2.922511690047467e-7,
-          "lo": -8.767535070141678e-7,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -3.340013360054713e-7,
-          "lo": -0.0000010020040080162692,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -9.60253841015635e-7,
-          "lo": -0.000003841015364061384,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.00000141950567802272,
-          "lo": -0.000004258517034068088,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -7.0975283901136e-7,
-          "lo": -0.000002129258517034044,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -2.0875083500336987e-7,
-          "lo": -6.262525050100373e-7,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.00013906980627922602,
-          "lo": -0.00032656980627922966,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         }
@@ -676,8 +991,8 @@
     },
     "segment_3": {
       "segmentId": "segment_3",
-      "segmentName": "Femmes employées vivant seules dans les communes denses",
-      "matchedCount": 3311,
+      "segmentName": "Parents d’âge actif des communes denses",
+      "matchedCount": 25109,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -782,79 +1097,81 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.23327307341001402,
-          "after": 0.23327307341001402,
+          "before": 0.25321794611748966,
+          "after": 0.25321794611748966,
           "change": 0
         },
         "philippe": {
-          "before": 0.07491823520710462,
-          "after": 0.07491823520710462,
+          "before": 0.07081529389940973,
+          "after": 0.07081529389940973,
           "change": 0
         },
         "attal": {
-          "before": 0.0238064176455125,
-          "after": 0.0238064176455125,
+          "before": 0.022494263994524505,
+          "after": 0.022494263994524505,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.07773005160701385,
-          "after": 0.07773005160701385,
+          "before": 0.08133448941986278,
+          "after": 0.08133448941986278,
           "change": 0
         },
         "melenchon": {
-          "before": 0.15503772464932283,
-          "after": 0.15503772464932283,
+          "before": 0.17858673272520698,
+          "after": 0.17858673272520698,
           "change": 0
         },
         "tondelier": {
-          "before": 0.017349745313213913,
-          "after": 0.017349745313213913,
+          "before": 0.0179748448295205,
+          "after": 0.0179748448295205,
           "change": 0
         },
         "roussel": {
-          "before": 0.01249682414628974,
-          "after": 0.01249682414628974,
+          "before": 0.013205091747014919,
+          "after": 0.013205091747014919,
           "change": 0
         },
         "retailleau": {
-          "before": 0.022117603664906612,
-          "after": 0.022117603664906612,
+          "before": 0.02207747095247896,
+          "after": 0.02207747095247896,
           "change": 0
         },
         "lisnard": {
-          "before": 0.06095922270429618,
-          "after": 0.06095922270429618,
+          "before": 0.060817472088827436,
+          "after": 0.060817472088827436,
           "change": 0
         },
         "zemmour": {
-          "before": 0.02339806359708664,
-          "after": 0.02339806359708664,
+          "before": 0.02541337793249876,
+          "after": 0.02541337793249876,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.01185513613173099,
-          "after": 0.01185513613173099,
+          "before": 0.012915012039031037,
+          "after": 0.012915012039031037,
           "change": 0
         },
         "arthaud": {
-          "before": 0.00601977627165503,
-          "after": 0.00601977627165503,
+          "before": 0.006873463373218873,
+          "after": 0.006873463373218873,
           "change": 0
         },
         "abstention": {
-          "before": 0.2810381256518531,
-          "after": 0.2810381256518531,
+          "before": 0.2342745408809158,
+          "after": 0.2342745408809158,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 11
+          "le-pen": 24
         },
         "philippe": {},
         "attal": {},
         "glucksmann": {},
-        "melenchon": {},
+        "melenchon": {
+          "melenchon": 3
+        },
         "tondelier": {},
         "roussel": {},
         "retailleau": {},
@@ -863,15 +1180,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 37
+          "abstention": 21
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je ne prends pas souvent l’avion, donc ces appels à la grève avant Noël ne changent pas grand-chose à mon quotidien ni à mon vote. J’espère surtout que les voyageurs seront prévenus à temps.",
-        "Comme je travaille à l’accueil en mairie, je sais que les perturbations peuvent compliquer les déplacements, mais je ne suis pas directement concernée par les vols. Cela m’agace un peu pour les voyageurs, sans modifier mon intention de vote.",
-        "Je comprends que les salariés puissent vouloir défendre leurs conditions de travail, même si une grève juste avant Noël risque de compliquer les voyages. Ça ne touche pas directement mon travail ni mes projets, alors je ne changerais pas mon vote pour ça."
+        "Je ne prends pas souvent l’avion, donc ces appels à la grève ne changent pas grand-chose à mon quotidien. J’espère surtout que les voyageurs ne seront pas trop coincés avant Noël.",
+        "Je comprends que les salariés défendent leurs conditions de travail, mais sans conséquence directe pour mes déplacements ou ceux de ma famille, cela ne modifie pas mon choix politique. J’espère que les perturbations resteront limitées.",
+        "Je n’ai pas de trajet en avion prévu pour Noël, alors ces grèves me concernent peu. J’espère simplement que les voyageurs pourront s’organiser sans trop de complications."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -1150,9 +1467,9 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Les grèves avant Noël, c’est surtout compliqué pour ceux qui doivent voyager ; moi, ça ne change rien à mon quotidien ni à mon choix. Je garde mes habitudes de vote.",
-        "Je comprends que ces grèves puissent perturber les départs en famille, mais je ne suis pas directement concernée et cela ne modifie pas mes priorités. Mon intention de vote reste la même.",
-        "Je ne prends pas souvent l’avion et ces appels à la grève ne touchent pas mes promenades ni mes activités actuelles. Je trouve les perturbations regrettables pour les voyageurs, sans que cela change mon vote."
+        "Je comprends que les salariés puissent vouloir faire entendre leurs revendications, mais juste avant Noël, les grèves risquent surtout de compliquer les déplacements des gens. Ça ne change pas mon vote : je ne suis pas concernée directement.",
+        "Je pense aux familles qui pourraient se retrouver coincées pour les fêtes ; c’est pénible, même si je comprends qu’on fasse grève pour défendre son travail. Cela ne suffit pas à me faire changer mon intention de vote.",
+        "Je trouve dommage que les voyageurs soient pris en otage au moment des fêtes, mais les mouvements sociaux dans les transports ne changent pas vraiment mes préoccupations ni mon vote."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -1240,6 +1557,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "9f93f4b0fe1334ad96d9942b42559ffc5500abd5a619dfc3cfff029c0b2bdcab"
+    "contentHash": "f210b222ab0f0fe2e46b5c49a603f4abe4a724aed8cb82ad590f043e49a3f513"
   }
 }

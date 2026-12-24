@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-16546",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "d4c31862be02cde7",
+  "inputHash": "35bd9dc40ab2e494",
   "eventInputHash": "2c40381884fa934b31b934dc484658825d4800faaa673bedc40a8c998c87c8dc",
-  "computedAt": "2026-11-14T17:28:36.121Z",
+  "computedAt": "2026-12-18T22:38:16.519Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,32 +15,28 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Habitants de Trappes en communes denses âgées de 18 à 34 ans",
-      "mechanism": "Population d'habitants de Trappes, commune dense, jeunes adultes de 18 à 34 ans, directement exposée au contexte local de l'attentat terroriste raciste à Trappes rapporté par Macron.",
-      "reason": "Trappes est une commune dense, l'événement terroriste local concerne principalement ses habitants jeunes adultes, sensibles au climat social et sécuritaire.",
+      "name": "Femmes adultes des communes denses",
+      "mechanism": "Après l’« attentat terroriste raciste » de Trappes, ce groupe peut être concerné par les discussions sur la sécurité et les réponses aux violences racistes, sans présumer d’une expérience ou d’une opinion particulière.",
+      "reason": "Intersection du sexe, de tranches d’âge adultes et de la densité urbaine ; tester si la proximité avec les enjeux de sécurité et de racisme varie selon les expériences déclarées.",
       "all": [
+        "sex.female",
         "geo.dense"
       ],
       "any": [
-        "age.18_24",
-        "age.25_34"
+        "age.25_34",
+        "age.35_49"
       ],
       "none": [],
-      "membershipGaps": [
-        "commune_name"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Attitude envers la sécurité à Trappes",
-        "Perception du racisme dans l'atmosphère locale",
-        "Sentiment de victimisation locale"
+        "Perception des violences racistes",
+        "Sentiment de sécurité",
+        "Exposition aux informations sur l’attentat"
       ],
-      "count": 34713,
+      "count": 24226,
       "distinctCommunes": 72,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : commune_name",
-      "repairs": [
-        "age : age.18_24 ou age.25_34 regroupés en union (« any ») ; une personne n’a qu’une seule valeur de age"
-      ],
+      "status": "filterable_discovery_sample",
+      "repairs": [],
       "counterfactual": {
         "intervention": "Macron : \"Un attentat terroriste raciste\" à Trappes - 23/10",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -49,28 +45,27 @@
     },
     {
       "id": "segment_2",
-      "name": "Couples avec enfants en communes denses et d'âge 35 à 49 ans",
-      "mechanism": "Parents vivant en couple avec enfants en commune dense, âgés de 35 à 49 ans, concernés par l'impact sécuritaire et raciste de l'attentat à Trappes sur leur environnement familial et scolaire.",
-      "reason": "Ces familles sont exposées à une préoccupation renforcée sur la sécurité et le racisme dans la commune dense de Trappes où s'est produit l'attentat terroriste.",
+      "name": "Jeunes hommes adultes des communes denses",
+      "mechanism": "La qualification d’« attentat terroriste raciste » par Emmanuel Macron peut susciter des interprétations divergentes sur le terrorisme, le racisme et la sécurité, thèmes susceptibles de concerner des jeunes hommes vivant en milieu dense.",
+      "reason": "Intersection étroite du sexe, de l’âge et de la densité, à traiter comme une hypothèse de public concerné et non comme une attribution d’opinion ou d’implication dans l’événement.",
       "all": [
-        "household.couple_with_children",
-        "age.35_49",
+        "sex.male",
         "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.18_24",
+        "age.25_34"
+      ],
       "none": [],
-      "membershipGaps": [
-        "commune_name"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Sentiment de sécurité dans la famille",
-        "Perception du racisme et de la cohésion sociale",
-        "Mesure de la confiance envers les autorités locales"
+        "Interprétation de la qualification de l’attentat",
+        "Perception du racisme et du terrorisme",
+        "Exposition aux informations sur Trappes"
       ],
-      "count": 16964,
+      "count": 16438,
       "distinctCommunes": 72,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : commune_name",
+      "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
         "intervention": "Macron : \"Un attentat terroriste raciste\" à Trappes - 23/10",
@@ -80,58 +75,26 @@
     },
     {
       "id": "segment_3",
-      "name": "Jeunes sans activité professionnelle en commune dense et sexe masculin",
-      "mechanism": "Jeunes hommes non actifs professionnels en commune dense, probablement étudiants ou chômeurs, concernés par l'attentat terroriste raciste à Trappes qui touche leur environnement social et générational.",
-      "reason": "Leur statut d'inactivité et présence dans la commune dense les place au centre des tensions sociales liées à cet événement raciste et terroriste.",
+      "name": "Habitants de Trappes, femmes de 50 à 64 ans",
+      "mechanism": "Après l’« attentat terroriste raciste » à Trappes, les femmes de 50 à 64 ans qui y résident constituent un public local pertinent pour étudier les préoccupations de sécurité et les réactions à la dimension raciste rapportée.",
+      "reason": "Intersection du lieu, du sexe et de l’âge, distincte des deux segments acceptés ; effectif minimal et couverture de trois communes à vérifier avant validation.",
       "all": [
-        "cluster.young_without_activity",
-        "sex.male",
-        "geo.dense"
+        "municipal_system.paris_lyon_marseille",
+        "sex.female"
       ],
-      "any": [],
+      "any": [
+        "age.50_64"
+      ],
       "none": [],
-      "membershipGaps": [
-        "commune_name"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Attitude envers le racisme et la violence à Trappes",
-        "Sentiment d'exclusion ou de discrimination",
-        "Impacts sur la vie quotidienne et sociale"
+        "Perception de la sécurité dans la commune",
+        "Perception du caractère raciste de l’attentat",
+        "Exposition à l’information sur l’événement"
       ],
-      "count": 3714,
-      "distinctCommunes": 72,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : commune_name",
-      "repairs": [],
-      "counterfactual": {
-        "intervention": "Macron : \"Un attentat terroriste raciste\" à Trappes - 23/10",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
-      "id": "segment_4",
-      "name": "Personnes âgées retraitées en couple vivant en commune dense",
-      "mechanism": "Personnes retraitées vivant en couple dans des communes denses, concernées par l'attentat terroriste raciste à Trappes auquel elles peuvent réagir notamment en termes d'insécurité ressentie et de peur accrue.",
-      "reason": "Les retraités en couple habitant en commune dense sont un groupe socialement stable, souvent sensible aux questions de sécurité et d'ordre public en milieu urbain comme Trappes.",
-      "all": [
-        "cluster.retired_couple",
-        "geo.dense"
-      ],
-      "any": [],
-      "none": [],
-      "membershipGaps": [
-        "commune_name"
-      ],
-      "measurementNeeds": [
-        "Perception du risque sécuritaire et du racisme",
-        "Sentiment de vulnérabilité",
-        "Confiance dans la réponse des autorités"
-      ],
-      "count": 15215,
-      "distinctCommunes": 72,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : commune_name",
+      "count": 11123,
+      "distinctCommunes": 48,
+      "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
         "intervention": "Macron : \"Un attentat terroriste raciste\" à Trappes - 23/10",
@@ -149,6 +112,570 @@
     }
   ],
   "contrasts": {
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Habitants de Trappes, femmes de 50 à 64 ans",
+      "matchedCount": 11123,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.22105464147729612,
+          "after": 0.2208503249604796,
+          "change": -0.0002043165168165162
+        },
+        "philippe": {
+          "before": 0.10829698863718322,
+          "after": 0.10829900745170203,
+          "change": 0.0000020188145188060336
+        },
+        "attal": {
+          "before": 0.032801630149559294,
+          "after": 0.03280225452518367,
+          "change": 6.243756243765053e-7
+        },
+        "glucksmann": {
+          "before": 0.09225886306100878,
+          "after": 0.09236513179227751,
+          "change": 0.00010626873126873271
+        },
+        "melenchon": {
+          "before": 0.1109148300397053,
+          "after": 0.11102134852122376,
+          "change": 0.00010651848151846388
+        },
+        "tondelier": {
+          "before": 0.02261694954209924,
+          "after": 0.02272163652178622,
+          "change": 0.00010468697968697704
+        },
+        "roussel": {
+          "before": 0.015660877158257393,
+          "after": 0.015661230971111207,
+          "change": 3.538128538135843e-7
+        },
+        "retailleau": {
+          "before": 0.05385763900771387,
+          "after": 0.05385874207131693,
+          "change": 0.000001103063603062615
+        },
+        "lisnard": {
+          "before": 0.02070157117100729,
+          "after": 0.020701987421423543,
+          "change": 4.162504162533165e-7
+        },
+        "zemmour": {
+          "before": 0.02651228454284842,
+          "after": 0.026408596564160444,
+          "change": -0.00010368797868797602
+        },
+        "dupont-aignan": {
+          "before": 0.01232918293896338,
+          "after": 0.01232941187669232,
+          "change": 2.2893772893932407e-7
+        },
+        "arthaud": {
+          "before": 0.004373152387124441,
+          "after": 0.004373235637207692,
+          "change": 8.32500832506633e-8
+        },
+        "abstention": {
+          "before": 0.2786213898872331,
+          "after": 0.2786070916854349,
+          "change": -0.00001429820179821295
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 6
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 42
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "C’est grave et inquiétant, surtout quand la violence vise des personnes pour leur origine. Mais je ne connais personne à Trappes et cela ne change pas vraiment mes préoccupations du quotidien.",
+        "Un attentat raciste, c’est révoltant et ça me fait penser aux conséquences concrètes de la haine dans la vie des gens. Mais Trappes est loin de mon quotidien marseillais, et cette nouvelle ne bouleverse pas mon choix de vote.",
+        "C’est choquant qu’une attaque puisse être motivée par le racisme, et j’espère que les victimes et leurs proches sont accompagnés. Je ne vois toutefois pas de lien assez direct avec ma vie pour modifier mon intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": -0.00020431651681651736,
+          "lo": -0.000612949550449552,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0.000002018814518814129,
+          "lo": 0,
+          "hi": 0.000006056443556442387,
+          "stable": false
+        },
+        "attal": {
+          "mean": 6.243756243755656e-7,
+          "lo": 0,
+          "hi": 0.000001873126873126697,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0.00010626873126873069,
+          "lo": 0,
+          "hi": 0.00031880619380619205,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0.00010651848151848094,
+          "lo": 0,
+          "hi": 0.0004260739260739238,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0.00010468697968697958,
+          "lo": 0,
+          "hi": 0.0003140609390609387,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 3.538128538127892e-7,
+          "lo": 0,
+          "hi": 0.0000010614385614383676,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0.0000011030636030634824,
+          "lo": 0,
+          "hi": 0.0000033091908091904473,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 4.162504162504253e-7,
+          "lo": 0,
+          "hi": 0.0000012487512487512759,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": -0.0001036879786879787,
+          "lo": -0.0003110639360639361,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 2.289377289377339e-7,
+          "lo": 0,
+          "hi": 6.868131868132017e-7,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 8.325008325006699e-8,
+          "lo": 0,
+          "hi": 2.4975024975020096e-7,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.000014298201798202542,
+          "lo": -0.00004289460539460763,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Jeunes hommes adultes des communes denses",
+      "matchedCount": 16438,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.25255934351020354,
+          "after": 0.25255934351020354,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.10970636426535725,
+          "after": 0.10970636426535725,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.033457638787799115,
+          "after": 0.033457638787799115,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.07526682920449616,
+          "after": 0.07526682920449616,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.17148274096867114,
+          "after": 0.17148274096867114,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.01837397755066426,
+          "after": 0.01837397755066426,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.012603429881151993,
+          "after": 0.012603429881151993,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.03699666117873365,
+          "after": 0.03699666117873365,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.014373639004525774,
+          "after": 0.014373639004525774,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.03029366620273434,
+          "after": 0.03029366620273434,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.013917602224799952,
+          "after": 0.013917602224799952,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.006875007921809857,
+          "after": 0.006875007921809857,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.22409309929905283,
+          "after": 0.22409309929905283,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 28
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {
+          "melenchon": 2
+        },
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 18
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Un attentat raciste, c’est grave, mais je ne vois pas assez de lien avec mon quotidien pour changer mon vote. Je reste surtout attentif à ce qui touche mon travail et mes proches.",
+        "C’est inquiétant qu’un attentat soit qualifié de raciste, mais cette nouvelle ne change pas concrètement ma vie ni mes choix politiques. Je continue à suivre surtout les spectacles et les projets culturels.",
+        "C’est terrible, surtout quand on pense aux gens visés par le racisme, mais je n’ai pas assez d’éléments sur cette affaire pour en tirer une conséquence politique personnelle. Mon vote ne bouge pas."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
     "global_1": {
       "segmentId": "global_1",
       "segmentName": "Whole-index scenario",
@@ -178,21 +705,21 @@
           "noClearChange": 96
         },
         "far_right": {
-          "toward": 12,
-          "away": 3,
-          "noClearChange": 81
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         },
         "abstention": {
-          "toward": 4,
-          "away": 1,
-          "noClearChange": 91
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 8,
-          "away": 1,
-          "noClearChange": 87
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         },
         "philippe": {
           "toward": 0,
@@ -250,82 +777,81 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 4,
-          "away": 1,
-          "noClearChange": 91
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
           "before": 0.34128880837859704,
-          "after": 0.3462504638240822,
-          "change": 0.004961655445485158
+          "after": 0.34128880837859704,
+          "change": 0
         },
         "philippe": {
           "before": 0.07869011859094087,
-          "after": 0.07625594728199157,
-          "change": -0.0024341713089492956
+          "after": 0.07869011859094087,
+          "change": 0
         },
         "attal": {
           "before": 0.02397584945126097,
-          "after": 0.023731665456299688,
-          "change": -0.000244183994961282
+          "after": 0.02397584945126097,
+          "change": 0
         },
         "glucksmann": {
           "before": 0.05928005561973168,
-          "after": 0.05876723907196799,
-          "change": -0.0005128165477636878
+          "after": 0.05928005561973168,
+          "change": 0
         },
         "melenchon": {
           "before": 0.08314884468758389,
-          "after": 0.08082107422853657,
-          "change": -0.002327770459047321
+          "after": 0.08314884468758389,
+          "change": 0
         },
         "tondelier": {
           "before": 0.01446304729738633,
-          "after": 0.01431749179739393,
-          "change": -0.00014555549999240025
+          "after": 0.01446304729738633,
+          "change": 0
         },
         "roussel": {
           "before": 0.00994075062586679,
-          "after": 0.009713617372597735,
-          "change": -0.00022713325326905592
+          "after": 0.00994075062586679,
+          "change": 0
         },
         "retailleau": {
           "before": 0.03588803839086967,
-          "after": 0.03463225266140021,
-          "change": -0.0012557857294694594
+          "after": 0.03588803839086967,
+          "change": 0
         },
         "lisnard": {
           "before": 0.013765410493074335,
-          "after": 0.013380658033391871,
-          "change": -0.0003847524596824643
+          "after": 0.013765410493074335,
+          "change": 0
         },
         "zemmour": {
           "before": 0.040911704407617,
-          "after": 0.041313139896748535,
-          "change": 0.0004014354891315325
+          "after": 0.040911704407617,
+          "change": 0
         },
         "dupont-aignan": {
           "before": 0.018892699289658536,
-          "after": 0.0188141684144395,
-          "change": -0.0000785308752190364
+          "after": 0.018892699289658536,
+          "change": 0
         },
         "arthaud": {
           "before": 0.0032091702327032255,
-          "after": 0.003198743147491752,
-          "change": -0.000010427085211473647
+          "after": 0.0032091702327032255,
+          "change": 0
         },
         "abstention": {
           "before": 0.2765455025347095,
-          "after": 0.2788035388136585,
-          "change": 0.002258036278948994
+          "after": 0.2765455025347095,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 82,
-          "abstention": 1
+          "le-pen": 83
         },
         "philippe": {},
         "attal": {},
@@ -339,108 +865,375 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 12,
-          "le-pen": 1
+          "abstention": 13
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "C'est inquiétant de voir qu'on parle d'un attentat terroriste raciste chez nous, ça perturbe la tranquillité du village.",
-        "Je trouve cela triste et effrayant, mais ça ne change pas vraiment ce que je pense pour les élections.",
-        "L'affaire à Trappes me semble révélatrice des problèmes sociaux réels, même si je ne sais pas trop quoi penser de l'étiquette \"terroriste raciste\"."
+        "C’est inquiétant qu’un attentat raciste ait eu lieu, mais Trappes est loin de mon quotidien et je ne vois pas de raison de changer mon vote pour ça.",
+        "C’est effrayant, surtout pour les personnes qui vivent là-bas, mais je ne connais personne à Trappes et cette nouvelle ne change pas mon choix de vote.",
+        "Un attentat raciste me choque et me fait penser aux personnes qui en subissent les conséquences, mais je n’ai pas de lien particulier avec Trappes et cela ne déplace pas mon intention de vote."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Je m'inquiète davantage pour la sécurité avec ce genre d'attaques, ça me pousse plus vers le vote Le Pen qui parle de fermeté.",
-          "profile": "Femme, 31 ans, professions intermédiaires, Verquin",
-          "direction": "toward",
-          "points": 4
-        },
-        "abstention": {
-          "text": "Cette désignation officielle me semble accentuer les tensions, ce qui me décourage de voter et me pousse plutôt à l'abstention par fatigue politique.",
-          "profile": "Femme, 81 ans, retraités, Argenteuil",
-          "direction": "toward",
-          "points": 8
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.0049616554454851415,
-          "lo": 0.0030634285667554997,
-          "hi": 0.006959851648493093,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.002434171308949275,
-          "lo": -0.003456738167821709,
-          "hi": -0.0014068291545960142,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.00024418399496129085,
-          "lo": -0.00047962913734233523,
-          "hi": -0.00000237750390847219,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0005128165477636938,
-          "lo": -0.00100004358560461,
-          "hi": 0.000006189083512445056,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.00232777045904727,
-          "lo": -0.0031519025043744695,
-          "hi": -0.001410205485063688,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00014555549999239827,
-          "lo": -0.0003365802341989915,
-          "hi": 0.00006003013485612487,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00022713325326905557,
-          "lo": -0.00038387766880694854,
-          "hi": -0.0000752127317715041,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0012557857294694687,
-          "lo": -0.001698450336027749,
-          "hi": -0.0008138829105730381,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.0003847524596824607,
-          "lo": -0.0005939399874074907,
-          "hi": -0.0002098771323041667,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": 0.00040143548913152636,
-          "lo": -0.00021188437574292272,
-          "hi": 0.0009952559124727818,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00007853087521903563,
-          "lo": -0.00031938609549235286,
-          "hi": 0.00019034867805875908,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.000010427085211472642,
-          "lo": -0.00003151443082052451,
-          "hi": 0.0000031177102448656826,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.002258036278948734,
-          "lo": 0.0002652215626181709,
-          "hi": 0.004229323544385023,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Femmes adultes des communes denses",
+      "matchedCount": 24226,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.25525455973422545,
+          "after": 0.25525455973422545,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.0951602707596969,
+          "after": 0.0951602707596969,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.02893553976113857,
+          "after": 0.02893553976113857,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.0856216787678864,
+          "after": 0.0856216787678864,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.1385938421195407,
+          "after": 0.1385938421195407,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.0208116381191481,
+          "after": 0.0208116381191481,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.014561988350162007,
+          "after": 0.014561988350162007,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.035268500802682436,
+          "after": 0.035268500802682436,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.013686550037847446,
+          "after": 0.013686550037847446,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.030518852990534636,
+          "after": 0.030518852990534636,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.014124050787224444,
+          "after": 0.014124050787224444,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.005457816102152432,
+          "after": 0.005457816102152432,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.26200471166776057,
+          "after": 0.26200471166776057,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 16
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 32
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "C’est inquiétant qu’un attentat soit qualifié de raciste, mais je préfère attendre des faits établis plutôt que tirer des conclusions à chaud. Cela ne change pas vraiment mon vote.",
+        "C’est grave, surtout si la motivation raciste est confirmée, mais je ne connais pas assez les circonstances pour en tirer une conclusion politique. Dans mon quotidien, cela ne modifierait pas mon intention de vote.",
+        "Ça fait peur et ça me touche, parce que je connais des familles de quartiers proches qui peuvent se sentir visées ou inquiètes. Mais je ne peux pas savoir ce qui s’est passé exactement, et je ne changerais pas mon vote pour cette seule annonce."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -449,6 +1242,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "4f27f5c0d1f34d82c740c4c2c6506b21229ef496a525fa7d5da6fd507072c299"
+    "contentHash": "1273a1bb8b7431889635259887f12ec21c64c1212074e107dbb4d65408f5bc1e"
   }
 }

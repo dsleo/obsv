@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-11738",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "8e60a5b48bdc1bff",
+  "inputHash": "bef2435b2f1d871c",
   "eventInputHash": "5213129cba1952c5353ddc47b9a5b324910f03b5dc9bc8da48a5b5dab5e8ea11",
-  "computedAt": "2026-11-14T17:28:14.122Z",
+  "computedAt": "2026-12-18T22:37:56.152Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,27 +15,26 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Ouvriers de 35 à 64 ans vivant en communes denses de taille moyenne ou grande",
-      "mechanism": "En lançant sa campagne à Orléans, Marine Le Pen vise un électorat populaire notamment ouvrier, souvent présent dans les communes denses moyennes ou grandes, qui perçoit son discours comme proche de leurs préoccupations sociales et économiques.",
-      "reason": "Ce groupe combine une tranche d’âge adulte importante susceptible d’être mobilisée par le discours social de Marine Le Pen, et leur présence en communes moyennes à grandes où la politique locale et nationale se mêlent.",
+      "name": "Électeurs potentiellement proches de Marine Le Pen dans les communes denses",
+      "mechanism": "Le lancement de la campagne présidentielle de Marine Le Pen à Orléans vise d’abord à mobiliser sa base et les personnes susceptibles d’être réceptives à sa candidature. Les personnes vivant en commune dense sont un public pertinent pour tester la portée de cette prise de parole, sans présumer de leur vote.",
+      "reason": "Ce segment combine âge actif, catégorie professionnelle et habitat dense afin d’isoler un public assez précis pour mesurer la réception du lancement.",
       "all": [
-        "occupation.worker"
+        "geo.dense",
+        "occupation.employee"
       ],
       "any": [
         "age.35_49",
         "age.50_64"
       ],
-      "none": [
-        "geo.rural"
-      ],
+      "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Perception des enjeux économiques",
-        "Soutien à Marine Le Pen",
-        "Intention de vote"
+        "Notoriété du lancement à Orléans",
+        "Attitude envers Marine Le Pen",
+        "Intention de suivre la campagne"
       ],
-      "count": 8728,
-      "distinctCommunes": 96,
+      "count": 11192,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -46,27 +45,55 @@
     },
     {
       "id": "segment_2",
-      "name": "Femmes de 25 à 49 ans en couple avec enfants dans les communes urbaines denses",
-      "mechanism": "Le lancement officiel à Orléans concerne également les jeunes familles urbaines, notamment les femmes en couple avec enfants, un groupe sensible aux questions d’éducation, sécurité et politique familiale mises en avant par Marine Le Pen.",
-      "reason": "Ces femmes, en leur rôle familial et social, sont un segment stratégique à cibler, vivant en commune dense proche de la ville où le lancement s’effectue.",
+      "name": "Parents actifs des communes intermédiaires",
+      "mechanism": "La campagne présidentielle lancée par Marine Le Pen à Orléans cherche à élargir sa base au-delà de ses soutiens déjà mobilisés. Les parents actifs des communes intermédiaires constituent un public distinct pour examiner la réception de ses propositions de campagne auprès de foyers avec enfants.",
+      "reason": "L’intersection du type de foyer, de la situation professionnelle et de la densité cible des parents actifs sans supposer leurs préférences politiques.",
       "all": [
-        "sex.female",
         "household.couple_with_children",
-        "geo.dense"
+        "geo.intermediate"
       ],
       "any": [
-        "age.25_34",
-        "age.35_49"
+        "occupation.employee",
+        "occupation.worker"
       ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Attitude envers politique familiale",
-        "Intention de vote",
-        "Opinion sur sécurité"
+        "Notoriété de la campagne",
+        "Réception des propositions de Marine Le Pen",
+        "Sujets jugés prioritaires par le foyer"
       ],
-      "count": 12605,
-      "distinctCommunes": 72,
+      "count": 474,
+      "distinctCommunes": 24,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "VIDÉO. France : Marine Le Pen lance sa campagne présidentielle à Orléans",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_3",
+      "name": "Femmes seules de 50 à 64 ans vivant en commune dense",
+      "mechanism": "Le lancement de la campagne présidentielle de Marine Le Pen à Orléans donne lieu à une prise de parole destinée à construire une coalition de soutien. Les femmes seules de 50 à 64 ans en commune dense forment un public spécifique pour tester la manière dont cette candidature et ses thèmes sont reçus.",
+      "reason": "Cette intersection étroite croise le sexe, la tranche d’âge, le foyer et le type de commune, plutôt que de traiter les femmes ou les personnes seules comme un bloc homogène.",
+      "all": [
+        "sex.female",
+        "age.50_64",
+        "household.single",
+        "geo.dense"
+      ],
+      "any": [],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Connaissance du lancement à Orléans",
+        "Image de Marine Le Pen",
+        "Thèmes de campagne retenus"
+      ],
+      "count": 2335,
+      "distinctCommunes": 71,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -87,8 +114,8 @@
   "contrasts": {
     "segment_1": {
       "segmentId": "segment_1",
-      "segmentName": "Ouvriers de 35 à 64 ans vivant en communes denses de taille moyenne ou grande",
-      "matchedCount": 8728,
+      "segmentName": "Électeurs potentiellement proches de Marine Le Pen dans les communes denses",
+      "matchedCount": 11192,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -119,9 +146,9 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 47
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -186,81 +213,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 47
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.32139805331058663,
-          "after": 0.32240206058484006,
-          "change": 0.0010040072742534267
+          "before": 0.24047139505251566,
+          "after": 0.240896470060924,
+          "change": 0.00042507500840832657
         },
         "philippe": {
-          "before": 0.07976379347684455,
-          "after": 0.07938294088264225,
-          "change": -0.00038085259420229944
+          "before": 0.103216299932524,
+          "after": 0.103220961937186,
+          "change": 0.000004662004661995511
         },
         "attal": {
-          "before": 0.02276880408856861,
-          "after": 0.022746465993276125,
-          "change": -0.000022338095292485927
+          "before": 0.029454624394378907,
+          "after": 0.02945595639571091,
+          "change": 0.0000013320013320036739
         },
         "glucksmann": {
-          "before": 0.07174755862527236,
-          "after": 0.07116416018403328,
-          "change": -0.0005833984412390858
+          "before": 0.09333871293181582,
+          "after": 0.09334325006135295,
+          "change": 0.000004537129537129925
         },
         "melenchon": {
-          "before": 0.1484727118408648,
-          "after": 0.14796683195970675,
-          "change": -0.00050587988115805
+          "before": 0.13981076036369958,
+          "after": 0.1398171289950682,
+          "change": 0.0000063686313686306395
         },
         "tondelier": {
-          "before": 0.016915988108999136,
-          "after": 0.01689495038944769,
-          "change": -0.00002103771955144426
+          "before": 0.021933703310957824,
+          "after": 0.021934785562040076,
+          "change": 0.000001082251082251684
         },
         "roussel": {
-          "before": 0.01177029783655535,
-          "after": 0.011749183738133911,
-          "change": -0.000021114098421438562
+          "before": 0.015289052707347628,
+          "after": 0.015289801958096878,
+          "change": 7.492507492507655e-7
         },
         "retailleau": {
-          "before": 0.0337257284676707,
-          "after": 0.033662883549227175,
-          "change": -0.00006284491844352202
+          "before": 0.04380744653874247,
+          "after": 0.043809444540740476,
+          "change": 0.0000019980019980089803
         },
         "lisnard": {
-          "before": 0.014644279649790676,
-          "after": 0.014644346147479656,
-          "change": 6.649768898026043e-8
+          "before": 0.018956012915223,
+          "after": 0.018956887041097128,
+          "change": 8.741258741284952e-7
         },
         "zemmour": {
-          "before": 0.03870851642386379,
-          "after": 0.038072577764817,
-          "change": -0.0006359386590467919
+          "before": 0.028749103212196054,
+          "after": 0.02875010221319506,
+          "change": 9.990009990044901e-7
         },
         "dupont-aignan": {
-          "before": 0.017729236774159954,
-          "after": 0.017661760704889656,
-          "change": -0.00006747606927029817
+          "before": 0.013103675668304926,
+          "after": 0.0131041335437628,
+          "change": 4.578754578751787e-7
         },
         "arthaud": {
-          "before": 0.005666398271817444,
-          "after": 0.005665471347120375,
-          "change": -9.269246970689676e-7
+          "before": 0.005499086957796041,
+          "after": 0.005499336708045792,
+          "change": 2.4975024975112253e-7
         },
         "abstention": {
-          "before": 0.21668863312500575,
-          "after": 0.21798636675438596,
-          "change": 0.00129773362938021
+          "before": 0.24637012601449806,
+          "after": 0.24592174098277972,
+          "change": -0.00044838503171834576
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 46
+          "le-pen": 21
         },
         "philippe": {},
         "attal": {},
@@ -274,101 +301,382 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 2
+          "abstention": 27
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Marine Le Pen lance sa campagne à Orléans ? Ça ne me surprend pas, c'est classique, mais ça ne change pas grand-chose à mon vote.",
-        "Le lancement de campagne de Marine Le Pen ne me touche pas vraiment, je suis plutôt préoccupé par d'autres choses.",
-        "Marine Le Pen qui lance sa campagne à Orléans, ça change pas trop ma façon de voir les choses, je reste sur mes positions habituelles."
+        "Je vois que Marine Le Pen démarre sa campagne, mais ça ne change pas grand-chose à mon quotidien ni à ce que je pense des candidats. Je garde plutôt mes habitudes et j’attendrai de voir les propositions concrètes.",
+        "Je remarque qu’elle lance sa campagne, mais une vidéo de meeting ne me dit pas encore ce qu’elle ferait pour les gens comme moi. Je n’en tire pas de raison particulière de changer mon intention de vote.",
+        "Je sais qu’elle lance sa campagne à Orléans, mais ça ne répond pas aux préoccupations concrètes que je gère au quotidien pour ma famille et mon travail. Je suivrai plutôt les propositions et les débats avant de me décider davantage."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0.0004250750084083428,
+          "lo": 0.0001250834167500839,
+          "hi": 0.0009251584251584269,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0.000004662004662005341,
+          "lo": 0,
+          "hi": 0.000011655011655013354,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0.0000013320013320013608,
+          "lo": 0,
+          "hi": 0.0000033300033300034024,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0.000004537129537129925,
+          "lo": 0,
+          "hi": 0.000011342823842824812,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0.000006368631368631796,
+          "lo": 0,
+          "hi": 0.00001592157842157949,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0.0000010822510822512503,
+          "lo": 0,
+          "hi": 0.0000027056277056281258,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 7.492507492507655e-7,
+          "lo": 0,
+          "hi": 0.0000018731268731269138,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0.0000019980019980023306,
+          "lo": 0,
+          "hi": 0.000004995004995005826,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 8.741258741260376e-7,
+          "lo": 0,
+          "hi": 0.000002185314685315094,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 9.990009990011653e-7,
+          "lo": 0,
+          "hi": 0.000002497502497502913,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 4.578754578755401e-7,
+          "lo": 0,
+          "hi": 0.0000011446886446888503,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 2.4975024975029133e-7,
+          "lo": 0,
+          "hi": 6.243756243757282e-7,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.0004483850317183631,
+          "lo": -0.0009642233600566907,
+          "hi": -0.00008337504170837472,
+          "stable": false
+        }
+      }
+    },
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Femmes seules de 50 à 64 ans vivant en commune dense",
+      "matchedCount": 2335,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 1,
+          "away": 0,
+          "noClearChange": 47
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 1,
+          "away": 0,
+          "noClearChange": 47
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.24682930051515384,
+          "after": 0.24724596718182054,
+          "change": 0.00041666666666670404
+        },
+        "philippe": {
+          "before": 0.09950115949669669,
+          "after": 0.09950115949669669,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.028375283499079498,
+          "after": 0.028375283499079498,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08541835341300535,
+          "after": 0.08541835341300535,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.10467050845390057,
+          "after": 0.10467050845390057,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.02012525360295627,
+          "after": 0.02012525360295627,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.013895912644812393,
+          "after": 0.013895912644812393,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.04550105034094721,
+          "after": 0.04550105034094721,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.019875501107445286,
+          "after": 0.019875501107445286,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.02949442937995042,
+          "after": 0.02949442937995042,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.013539036180273247,
+          "after": 0.013539036180273247,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.004062505207722289,
+          "after": 0.004062505207722289,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.28871170615805675,
+          "after": 0.28829503949139007,
+          "change": -0.0004166666666666763
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 9
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 39
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je vois qu’elle démarre sa campagne, mais ça ne change pas vraiment mon quotidien ni ce que je pense des candidats. Je continuerai surtout à regarder les propositions concrètes avant de me décider.",
+        "Le lancement de campagne à Orléans, c’est une nouvelle politique parmi d’autres. Je ne vois pas en quoi cela touche mon travail ou mon quotidien à Paris, alors je ne changerais pas mon intention de vote pour ça.",
+        "C’est logique qu’elle lance sa campagne, mais je me méfie des annonces et j’attends de voir les engagements précis. Le simple fait de tenir un lancement ne me fait pas changer d’avis."
       ],
       "quotes": {
-        "abstention": {
-          "text": "Je suis un peu méfiant quand elle repousse sa réunion pour peaufiner son programme économique, ça me donne l’impression qu’elle n’est pas prête.",
-          "profile": "Homme, 42 ans, ouvriers, Marseille",
+        "le-pen": {
+          "text": "En la voyant lancer sa campagne, je me sens davantage motivée à aller voter pour elle plutôt qu’à rester chez moi.",
+          "profile": "Femme, 61 ans, ouvriers, La Garde",
           "direction": "toward",
           "points": 2
         }
       },
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.001004007274253359,
-          "lo": 0.000024949080965831066,
-          "hi": 0.002269663590600468,
+          "mean": 0.000416666666666667,
+          "lo": 0,
+          "hi": 0.0012500000000000011,
           "stable": false
         },
         "philippe": {
-          "mean": -0.00038085259420229527,
-          "lo": -0.0007678487524849046,
-          "hi": -0.000015266478127229973,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.000022338095292485493,
-          "lo": -0.00006803400362336979,
-          "hi": 0.000004452251014115765,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0005833984412390958,
-          "lo": -0.0010741249208310146,
-          "hi": -0.00020948301964106644,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0005058798811580622,
-          "lo": -0.0009629588358930895,
-          "hi": -0.00010329036319738285,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.000021037719551445417,
-          "lo": -0.00006445940505432825,
-          "hi": 0.000006001687081543189,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.000021114098421436665,
-          "lo": -0.00006447195094895856,
-          "hi": 0.000004485358652534953,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.00006284491844352,
-          "lo": -0.00019135738708595676,
-          "hi": 0.000009572885077761668,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": 6.649768898101937e-8,
-          "lo": -0.000005122955490349187,
-          "hi": 0.0000060387286966262456,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0006359386590467919,
-          "lo": -0.0012013998160260817,
-          "hi": -0.00015746828582617598,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00006747606927029665,
-          "lo": -0.00016164977982161045,
-          "hi": -1.3095431254285758e-7,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -9.269246970694736e-7,
-          "lo": -0.000006098362979790963,
-          "hi": 0.000002724975340066877,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0012977336293801631,
-          "lo": 0.00035242242377717174,
-          "hi": 0.0024457455753668055,
+          "mean": -0.0004166666666666665,
+          "lo": -0.0012499999999999994,
+          "hi": 0,
           "stable": false
         }
       }
@@ -407,16 +715,16 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 2,
-          "away": 1,
-          "noClearChange": 93
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         },
         "philippe": {
           "toward": 0,
@@ -474,76 +782,76 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 2,
-          "away": 1,
-          "noClearChange": 93
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
           "before": 0.33729467846296113,
-          "after": 0.3392319045971092,
-          "change": 0.0019372261341480956
+          "after": 0.3373525525459285,
+          "change": 0.00005787408296736851
         },
         "philippe": {
           "before": 0.08169072900457437,
-          "after": 0.08087239156591579,
-          "change": -0.000818337438658584
+          "after": 0.08170057269024036,
+          "change": 0.000009843685665991697
         },
         "attal": {
           "before": 0.023237508786848448,
-          "after": 0.023109517948488836,
-          "change": -0.00012799083835961234
+          "after": 0.023240394005060894,
+          "change": 0.0000028852182124457226
         },
         "glucksmann": {
           "before": 0.060278138220607735,
-          "after": 0.05977489914754606,
-          "change": -0.0005032390730616773
+          "after": 0.0602866241565267,
+          "change": 0.000008485935918962906
         },
         "melenchon": {
           "before": 0.08267473435390355,
-          "after": 0.0820158932700522,
-          "change": -0.0006588410838513498
+          "after": 0.08268882100752903,
+          "change": 0.000014086653625483558
         },
         "tondelier": {
           "before": 0.01419706992465356,
-          "after": 0.014086704907086606,
-          "change": -0.00011036501756695426
+          "after": 0.01419910654927411,
+          "change": 0.000002036624620550126
         },
         "roussel": {
           "before": 0.009853564383905493,
-          "after": 0.0096897088539703,
-          "change": -0.00016385552993519216
+          "after": 0.009854922133652527,
+          "change": 0.0000013577497470339955
         },
         "retailleau": {
           "before": 0.03644453763158746,
-          "after": 0.03610000368192986,
-          "change": -0.0003445339496576036
+          "after": 0.03644810172467342,
+          "change": 0.0000035640930859601183
         },
         "lisnard": {
           "before": 0.015769333227402416,
-          "after": 0.015638587845805216,
-          "change": -0.00013074538159719984
+          "after": 0.01577086069586783,
+          "change": 0.0000015274684654134618
         },
         "zemmour": {
           "before": 0.04044565176467235,
-          "after": 0.04001209616040264,
-          "change": -0.0004335556042697128
+          "after": 0.0404526102321259,
+          "change": 0.000006958467453549444
         },
         "dupont-aignan": {
           "before": 0.01847814672631919,
-          "after": 0.01825566371482952,
-          "change": -0.00022248301148966934
+          "after": 0.018311822382307493,
+          "change": -0.00016632434401169655
         },
         "arthaud": {
           "before": 0.0031144516348563353,
-          "after": 0.003105353981283868,
-          "change": -0.000009097653572467425
+          "after": 0.0031149607910114733,
+          "change": 5.091561551379652e-7
         },
         "abstention": {
           "before": 0.2765214558777079,
-          "after": 0.27810727432557963,
-          "change": 0.0015858184478717563
+          "after": 0.27657865108580165,
+          "change": 0.00005719520809377432
         }
       },
       "candidateTransitions": {
@@ -562,116 +870,102 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 13,
-          "le-pen": 1
+          "abstention": 14
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Oui, Marine Le Pen lance sa campagne, ça ne change pas grand-chose à mon quotidien ici en milieu rural où je m'occupe surtout de la coopérative agricole.",
-        "Marine Le Pen lance sa campagne à Orléans ? Ça fait beaucoup de bruit, mais pour moi cela n'influence pas mon vote, c'est plus les propositions concrètes qui comptent.",
-        "Marine Le Pen lance sa campagne ? Je suis assez préoccupée par son programme économique, donc si elle prend plus de temps pour le peaufiner, ça m'intéresse un peu plus."
+        "Je vois que Marine Le Pen démarre sa campagne à Orléans, mais un lancement de campagne ne change pas grand-chose à mon quotidien ni à mes préoccupations pour la coopérative. Je suivrai plutôt les propositions concrètes sur l’agriculture et la PAC.",
+        "C’est une annonce de campagne, mais je ne vois pas de conséquence directe pour mon travail à la mairie ou ma vie de famille. Je regarderai surtout les propositions concrètes sur les services publics et le pouvoir d’achat.",
+        "Je sais qu’elle lance sa campagne à Orléans, mais ce genre de vidéo ne me donne pas de raison particulière de changer d’avis. Pour l’instant, je suis surtout occupée par mes études et mon avenir professionnel."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Je soutiens Marine Le Pen parce qu'elle représente une solution proche de mes préoccupations d'ouvrière et mère dans mon milieu.",
-          "profile": "Femme, 47 ans, ouvriers, Fournès",
-          "direction": "toward",
-          "points": 2
-        },
-        "abstention": {
-          "text": "Je suis jeune maman à Paris et les nouvelles campagnes à Orléans ne changent rien à mes préoccupations, ça me fait plutôt décrocher.",
-          "profile": "Femme, 21 ans, autres sans activité professionnelle, Paris",
-          "direction": "toward",
-          "points": 2
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.0019372261341482008,
-          "lo": 0.0008778105436062408,
-          "hi": 0.0029287913935992977,
+          "mean": 0.000057874082967334976,
+          "lo": 0,
+          "hi": 0.00017362224890200492,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0008183374386585726,
-          "lo": -0.0012084078630458372,
-          "hi": -0.0004969679239447337,
+          "mean": 0.000009843685665998346,
+          "lo": 0,
+          "hi": 0.00002953105699799504,
           "stable": false
         },
         "attal": {
-          "mean": -0.000127990838359617,
-          "lo": -0.00024080175876318871,
-          "hi": -0.00003141934688404816,
+          "mean": 0.0000028852182124477826,
+          "lo": 0,
+          "hi": 0.000008655654637343348,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0005032390730616889,
-          "lo": -0.0007218074950624698,
-          "hi": -0.00030351441801342195,
+          "mean": 0.000008485935918964063,
+          "lo": 0,
+          "hi": 0.000025457807756892187,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0006588410838513577,
-          "lo": -0.0010034283264514683,
-          "hi": -0.00033315535867949124,
+          "mean": 0.000014086653625480233,
+          "lo": 0,
+          "hi": 0.00005634661450192093,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00011036501756695029,
-          "lo": -0.0001990836969077343,
-          "hi": -0.0000320738318880366,
+          "mean": 0.000002036624620551391,
+          "lo": 0,
+          "hi": 0.0000061098738616541725,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00016385552993519148,
-          "lo": -0.00023887858674757312,
-          "hi": -0.00009018362231585823,
+          "mean": 0.0000013577497470342486,
+          "lo": 0,
+          "hi": 0.0000040732492411027455,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.00034453394965760765,
-          "lo": -0.000524540805623685,
-          "hi": -0.00018408280698086466,
+          "mean": 0.000003564093085964925,
+          "lo": 0,
+          "hi": 0.000010692279257894775,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.0001307453815971947,
-          "lo": -0.0002295269098353131,
-          "hi": -0.00004448335129171548,
+          "mean": 0.000001527468465413534,
+          "lo": 0,
+          "hi": 0.000006109873861654136,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.00043355560426970016,
-          "lo": -0.0006611455599567083,
-          "hi": -0.00022976744235566997,
+          "mean": 0.000006958467453550528,
+          "lo": 0,
+          "hi": 0.000020875402360651584,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00022248301148967064,
-          "lo": -0.0003545358078673488,
-          "hi": -0.0001076363878624695,
+          "mean": -0.00016632434401169565,
+          "lo": -0.0004989730320350869,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.000009097653572468121,
-          "lo": -0.00003921426013628414,
-          "hi": 0.000003418645857444656,
+          "mean": 5.091561551378477e-7,
+          "lo": 0,
+          "hi": 0.0000015274684654135431,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0015858184478718179,
-          "lo": 0.00037953513710461555,
-          "hi": 0.002592436367948811,
+          "mean": 0.00005719520809381769,
+          "lo": 0,
+          "hi": 0.00017158562428145306,
           "stable": false
         }
       }
     },
     "segment_2": {
       "segmentId": "segment_2",
-      "segmentName": "Femmes de 25 à 49 ans en couple avec enfants dans les communes urbaines denses",
-      "matchedCount": 12605,
+      "segmentName": "Parents actifs des communes intermédiaires",
+      "matchedCount": 474,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -697,21 +991,21 @@
           "noClearChange": 48
         },
         "far_right": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 47
+          "noClearChange": 48
         },
         "abstention": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 47
+          "noClearChange": 48
         },
         "philippe": {
           "toward": 0,
@@ -770,80 +1064,80 @@
         },
         "abstention": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.24595291508486883,
-          "after": 0.24659219725579232,
-          "change": 0.0006392821709234886
+          "before": 0.4098680431203992,
+          "after": 0.41030240325460965,
+          "change": 0.00043436013421044306
         },
         "philippe": {
-          "before": 0.10145124873236833,
-          "after": 0.10121844224941097,
-          "change": -0.00023280648295735673
+          "before": 0.054185732045513746,
+          "after": 0.054187145884502436,
+          "change": 0.0000014138389886897418
         },
         "attal": {
-          "before": 0.02897697276532217,
-          "after": 0.028938837034650097,
-          "change": -0.0000381357306720731
+          "before": 0.015416122730155234,
+          "after": 0.01541653856515191,
+          "change": 4.1583499667610657e-7
         },
         "glucksmann": {
-          "before": 0.09534784888733878,
-          "after": 0.09517826658167017,
-          "change": -0.00016958230566861687
+          "before": 0.0532915016477808,
+          "after": 0.053292998653768825,
+          "change": 0.000001497005988025657
         },
         "melenchon": {
-          "before": 0.14035268082111846,
-          "after": 0.14062884886674962,
-          "change": 0.0002761680456311588
+          "before": 0.09168246655303375,
+          "after": 0.09168500314651346,
+          "change": 0.00000253659347970725
         },
         "tondelier": {
-          "before": 0.02239421560184543,
-          "after": 0.02237100113595276,
-          "change": -0.000023214465892668762
+          "before": 0.012624744312270814,
+          "after": 0.012625118563767822,
+          "change": 3.7425149700814897e-7
         },
         "roussel": {
-          "before": 0.015561311373219117,
-          "after": 0.015511666732348633,
-          "change": -0.00004964464087048315
+          "before": 0.008708177124987043,
+          "after": 0.008708426625985047,
+          "change": 2.4950099800427616e-7
         },
         "retailleau": {
-          "before": 0.03618489639291847,
-          "after": 0.03615177155600461,
-          "change": -0.00003312483691386009
+          "before": 0.017312501274748867,
+          "after": 0.017312875526245875,
+          "change": 3.7425149700814897e-7
         },
         "lisnard": {
-          "before": 0.01576958093590035,
-          "after": 0.015782121242240762,
-          "change": 0.000012540306340413226
+          "before": 0.007583280522422779,
+          "after": 0.007583446856421448,
+          "change": 1.6633399866922832e-7
         },
         "zemmour": {
-          "before": 0.029408352203926628,
-          "after": 0.02949106946827736,
-          "change": 0.00008271726435073179
+          "before": 0.04912409343923593,
+          "after": 0.04912625578121863,
+          "change": 0.000002162341982699101
         },
         "dupont-aignan": {
-          "before": 0.013517122592865645,
-          "after": 0.013526697468650678,
-          "change": 0.000009574875785033077
+          "before": 0.022582783375515544,
+          "after": 0.02258378137950756,
+          "change": 9.980039920171047e-7
         },
         "arthaud": {
-          "before": 0.005498944559831802,
-          "after": 0.0055052321588579395,
-          "change": 0.000006287599026137507
+          "before": 0.0035205459993449145,
+          "after": 0.0035206291663442495,
+          "change": 8.316699933504784e-8
         },
         "abstention": {
-          "before": 0.24958391004847588,
-          "after": 0.24910384824939402,
-          "change": -0.0004800617990818601
+          "before": 0.25410000785459114,
+          "after": 0.2536553765959629,
+          "change": -0.0004446312586282586
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 16
+          "le-pen": 45
         },
         "philippe": {},
         "attal": {},
@@ -857,102 +1151,94 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 31,
-          "le-pen": 1
+          "abstention": 3
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je note que Marine Le Pen commence sa campagne à Orléans, mais ça ne change rien pour moi, je reste concentrée sur des candidats plus au centre ou de gauche.",
-        "Marine Le Pen lance sa campagne, ça ne me surprend pas. Je n'ai pas vraiment confiance en elle, ça ne change pas mon vote vers Mélenchon.",
-        "Marine Le Pen lance sa campagne, ça me paraît pas mal loin de mes préoccupations, je reste plutôt sur Macron ou Mélenchon."
+        "Je vois que Marine Le Pen démarre sa campagne, mais le fait qu’elle le fasse à Orléans ne change pas grand-chose à mon quotidien ni à mon choix. Je regarderai peut-être les propositions si elles concernent concrètement le travail et la vie de famille.",
+        "Le lancement à Orléans, dans le Loiret, attire mon attention parce que c’est près de chez moi. Mais un meeting de campagne ne suffit pas à me faire changer d’avis : je veux surtout voir ce qu’elle propose pour les gens qui travaillent en usine.",
+        "Je suis au courant du lancement de campagne, mais je ne vois pas de lien direct avec mon travail ou ma vie à Louvres. Je ne changerais pas mon intention de vote pour une annonce de meeting seule."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "J'apprécie qu'elle prenne du temps pour peaufiner son programme économique, ça me donne un peu plus confiance même si je reste vigilante.",
-          "profile": "Femme, 43 ans, professions intermédiaires, Béziers",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.0006392821709234886,
-          "lo": -0.0006575214716685786,
-          "hi": 0.002563876754966035,
+          "mean": 0.00043436013421043845,
+          "lo": 0,
+          "hi": 0.0010406260406260446,
           "stable": false
         },
         "philippe": {
-          "mean": -0.00023280648295734315,
-          "lo": -0.0005878594467519565,
-          "hi": 0.000047425676419409736,
+          "mean": 0.0000014138389886895972,
+          "lo": 0,
+          "hi": 0.000004241516966068647,
           "stable": false
         },
         "attal": {
-          "mean": -0.000038135730672069846,
-          "lo": -0.00010341222651614062,
-          "hi": 0.00002215450931777527,
+          "mean": 4.158349966734322e-7,
+          "lo": 0,
+          "hi": 0.0000012475049900202244,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.00016958230566864883,
-          "lo": -0.0004114745891627567,
-          "hi": 0.00005134941928759381,
+          "mean": 0.0000014970059880242113,
+          "lo": 0,
+          "hi": 0.000004491017964072345,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.00027616804563114294,
-          "lo": -0.00007952968011547268,
-          "hi": 0.0007500202700862702,
+          "mean": 0.000002536593479707828,
+          "lo": 0,
+          "hi": 0.000007609780439123195,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.000023214465892671835,
-          "lo": -0.00008229332544365101,
-          "hi": 0.000022286701428897763,
+          "mean": 3.7425149700605283e-7,
+          "lo": 0,
+          "hi": 0.0000011227544910181223,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00004964464087048062,
-          "lo": -0.00011730099396342986,
-          "hi": 0.000008839537964679004,
+          "mean": 2.495009980040593e-7,
+          "lo": 0,
+          "hi": 7.485029940121419e-7,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.000033124836913859514,
-          "lo": -0.00012343299690460987,
-          "hi": 0.00004810738667640154,
+          "mean": 3.74251497006089e-7,
+          "lo": 0,
+          "hi": 0.0000011227544910181223,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.000012540306340410751,
-          "lo": 3.138646801732874e-7,
-          "hi": 0.000030419248041679272,
+          "mean": 1.6633399866942708e-7,
+          "lo": 0,
+          "hi": 4.990019960081368e-7,
           "stable": false
         },
         "zemmour": {
-          "mean": 0.00008271726435072782,
-          "lo": -0.000020245989449487953,
-          "hi": 0.00022719425176123405,
+          "mean": 0.0000021623419827018473,
+          "lo": 0,
+          "hi": 0.000006487025948105542,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": 0.000009574875785032065,
-          "lo": -0.00005398852284855261,
-          "hi": 0.00008131251454755663,
+          "mean": 9.98003992016165e-7,
+          "lo": 0,
+          "hi": 0.0000029940119760484226,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.00000628759902613626,
-          "lo": 2.124466065529499e-7,
-          "hi": 0.000016955510723120292,
+          "mean": 8.316699933468644e-8,
+          "lo": 0,
+          "hi": 2.4950099800404127e-7,
           "stable": false
         },
         "abstention": {
-          "mean": -0.0004800617990818653,
-          "lo": -0.002787509571724882,
-          "hi": 0.0005882747239775929,
+          "mean": -0.00044463125862826265,
+          "lo": -0.0009933251213191299,
+          "hi": 0,
           "stable": false
         }
       }
@@ -961,6 +1247,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "b6cae39beb6448342fb3195ecfb6c1a87e4c3cda87a2f944d42b2b066bd5a495"
+    "contentHash": "92648d7277cebda40dfcbc91c4ca8174a22bbd3733a76295911f714848b76a6e"
   }
 }

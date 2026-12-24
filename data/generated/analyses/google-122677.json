@@ -4,9 +4,9 @@
   "methodVersion": "radar-probabilistic-v2",
   "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "e67dde7b538c98bc",
+  "inputHash": "be495101772cbaf1",
   "eventInputHash": "2869a7e1f5d2be8dfedc85e4ccbfcab1f4fc8f7bdc5fd7be9b9feddeeb899e1d",
-  "computedAt": "2026-12-13T13:16:11.372Z",
+  "computedAt": "2026-12-18T22:16:03.681Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,23 +15,27 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Actifs des communes portuaires denses",
-      "mechanism": "La grève reconduite des remorqueurs et les navires commerciaux bloqués touchent directement les personnes vivant dans les communes denses où se concentrent les activités portuaires et leurs services.",
-      "reason": "Hypothèse à tester : la proximité des ports et des perturbations du trafic maritime rend ce public plus exposé aux conséquences locales de la grève.",
+      "name": "Salariés des communes intermédiaires, hors employés",
+      "mechanism": "La reconduction de la grève des remorqueurs et les navires commerciaux toujours bloqués peuvent perturber l’approvisionnement et l’activité économique au-delà des ports. Les salariés des communes intermédiaires sont un public pertinent pour tester la perception de ces perturbations sans supposer qu’ils travaillent dans la logistique portuaire.",
+      "reason": "Intersection plus resserrée que les salariés des communes denses rejetés ; l’exposition professionnelle directe au port reste à mesurer, elle n’est pas présumée.",
       "all": [
-        "geo.dense",
+        "geo.intermediate"
+      ],
+      "any": [
+        "occupation.worker",
+        "occupation.intermediate"
+      ],
+      "none": [
         "occupation.employee"
       ],
-      "any": [],
-      "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Lieu de résidence et proximité d’un port",
-        "Connaissance de la grève des remorqueurs",
-        "Perception des navires commerciaux bloqués"
+        "Perception des perturbations d’approvisionnement",
+        "Dépendance professionnelle aux activités portuaires",
+        "Connaissance des navires commerciaux bloqués"
       ],
-      "count": 18989,
-      "distinctCommunes": 72,
+      "count": 987,
+      "distinctCommunes": 24,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -42,22 +46,26 @@
     },
     {
       "id": "segment_2",
-      "name": "Indépendants des communes denses",
-      "mechanism": "Les navires commerciaux toujours bloqués peuvent perturber les échanges et l’activité économique ; les artisans, commerçants et chefs d’entreprise des communes portuaires denses pourraient en subir des conséquences concrètes.",
-      "reason": "Hypothèse à tester : les indépendants proches des ports sont concernés par les retards d’approvisionnement, de transport ou de clientèle associés à la grève.",
+      "name": "Indépendants des communes denses de 25 à 64 ans",
+      "mechanism": "Les navires commerciaux bloqués pendant la grève reconduite peuvent affecter les commerces et entreprises qui dépendent de marchandises acheminées par mer. Cet intérêt est à vérifier auprès des indépendants des communes denses, sans assimiler leur statut à une dépendance réelle au fret maritime.",
+      "reason": "Intersection ciblée par statut, densité et âge, distincte des artisans et commerçants des communes intermédiaires rejetés ; la dépendance effective aux marchandises maritimes demeure une variable à mesurer.",
       "all": [
-        "cluster.independent",
+        "occupation.artisan_merchant_owner",
         "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.25_34",
+        "age.35_49",
+        "age.50_64"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Dépendance de l’activité aux échanges maritimes",
-        "Perturbations d’approvisionnement ou de transport",
-        "Perception de la grève des remorqueurs"
+        "Dépendance de l’activité aux marchandises transportées par mer",
+        "Effets déclarés des blocages sur l’activité",
+        "Connaissance de la grève des remorqueurs"
       ],
-      "count": 3736,
+      "count": 3602,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -69,51 +77,26 @@
     },
     {
       "id": "segment_3",
-      "name": "Hommes actifs de 50 à 64 ans dans les communes denses",
-      "mechanism": "La reconduction de la grève des remorqueurs dans les ports français et le blocage de navires commerciaux concernent potentiellement les hommes en âge d’activité vivant dans les zones portuaires denses.",
-      "reason": "Hypothèse à tester : leur exposition au travail et aux activités locales liées aux ports peut rendre les perturbations particulièrement tangibles ; le lien avec les ports doit être vérifié plutôt que déduit de leur seul profil.",
+      "name": "Employés des communes intermédiaires de 25 à 49 ans",
+      "mechanism": "La reconduction de la grève des remorqueurs et le blocage des navires commerciaux rendent pertinente l’étude des préoccupations liées à l’approvisionnement et à l’activité économique chez des employés hors des communes denses. Le segment ne suppose ni emploi portuaire ni exposition directe aux chaînes logistiques.",
+      "reason": "Segment resserré par densité et âge, distinct du groupe d’employés des communes denses rejeté ; l’exposition réelle aux perturbations est un objet de mesure, pas un critère de ciblage inventé.",
       "all": [
-        "sex.male",
-        "age.50_64",
-        "geo.dense"
+        "occupation.employee",
+        "geo.intermediate"
       ],
-      "any": [],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Secteur d’activité et lien professionnel avec un port",
-        "Exposition locale aux navires bloqués",
-        "Opinion sur la poursuite de la grève"
+        "Perception des retards et perturbations d’approvisionnement",
+        "Exposition professionnelle aux activités portuaires",
+        "Connaissance des navires commerciaux bloqués"
       ],
-      "count": 11015,
-      "distinctCommunes": 72,
-      "status": "filterable_discovery_sample",
-      "repairs": [],
-      "counterfactual": {
-        "intervention": "La grève des remorqueurs est reconduite dans les ports français, des navires commerciaux toujours bloqués",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
-      "id": "segment_4",
-      "name": "Agriculteurs des communes denses",
-      "mechanism": "La grève des remorqueurs bloque des navires commerciaux dans les ports français ; les agriculteurs dont l’activité dépend d’intrants ou de débouchés transportés par voie maritime pourraient être concernés par ces blocages.",
-      "reason": "Hypothèse étroite à tester : certains agriculteurs peuvent dépendre des chaînes d’approvisionnement ou d’exportation maritimes, mais le tag professionnel ne permet pas d’établir cette dépendance ni leur proximité effective d’un port.",
-      "all": [
-        "occupation.farmer",
-        "geo.dense"
-      ],
-      "any": [],
-      "none": [],
-      "membershipGaps": [],
-      "measurementNeeds": [
-        "Dépendance aux intrants ou débouchés maritimes",
-        "Connaissance des blocages de navires commerciaux",
-        "Effets perçus de la grève sur l’activité agricole"
-      ],
-      "count": 781,
-      "distinctCommunes": 64,
+      "count": 327,
+      "distinctCommunes": 24,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -134,8 +117,8 @@
   "contrasts": {
     "segment_1": {
       "segmentId": "segment_1",
-      "segmentName": "Actifs des communes portuaires denses",
-      "matchedCount": 18989,
+      "segmentName": "Salariés des communes intermédiaires, hors employés",
+      "matchedCount": 987,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -240,74 +223,74 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.2466064604097288,
-          "after": 0.2466064604097288,
+          "before": 0.3784906188829162,
+          "after": 0.3784906188829162,
           "change": 0
         },
         "philippe": {
-          "before": 0.07497018101109916,
-          "after": 0.07497018101109916,
+          "before": 0.05348589693049375,
+          "after": 0.05348589693049375,
           "change": 0
         },
         "attal": {
-          "before": 0.022074605889476153,
-          "after": 0.022074605889476153,
+          "before": 0.015543539370079447,
+          "after": 0.015543539370079447,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.07915229160962695,
-          "after": 0.07915229160962695,
+          "before": 0.06004963546033617,
+          "after": 0.06004963546033617,
           "change": 0
         },
         "melenchon": {
-          "before": 0.15626465534574316,
-          "after": 0.15626465534574316,
+          "before": 0.12951439405289591,
+          "after": 0.12951439405289591,
           "change": 0
         },
         "tondelier": {
-          "before": 0.016700809312211504,
-          "after": 0.016700809312211504,
+          "before": 0.012689161159402808,
+          "after": 0.012689161159402808,
           "change": 0
         },
         "roussel": {
-          "before": 0.012244492005719547,
-          "after": 0.012244492005719547,
+          "before": 0.009355344634702013,
+          "after": 0.009355344634702013,
           "change": 0
         },
         "retailleau": {
-          "before": 0.02540729765729766,
-          "after": 0.02540729765729766,
+          "before": 0.013167785656857127,
+          "after": 0.013167785656857127,
           "change": 0
         },
         "lisnard": {
-          "before": 0.05318861874887324,
-          "after": 0.05318861874887324,
+          "before": 0.027731531273552962,
+          "after": 0.027731531273552962,
           "change": 0
         },
         "zemmour": {
-          "before": 0.02532287574440768,
-          "after": 0.02532287574440768,
+          "before": 0.039213796839885205,
+          "after": 0.039213796839885205,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.01270305269481916,
-          "after": 0.01270305269481916,
+          "before": 0.019461023148753955,
+          "after": 0.019461023148753955,
           "change": 0
         },
         "arthaud": {
-          "before": 0.006205464533683096,
-          "after": 0.006205464533683096,
+          "before": 0.004979609567204926,
+          "after": 0.004979609567204926,
           "change": 0
         },
         "abstention": {
-          "before": 0.2691591950373139,
-          "after": 0.2691591950373139,
+          "before": 0.23631766302291948,
+          "after": 0.23631766302291948,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 15
+          "le-pen": 45
         },
         "philippe": {},
         "attal": {},
@@ -321,15 +304,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 33
+          "abstention": 3
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je vois que cette grève peut perturber l’activité des ports, mais je ne suis pas directement concernée dans mon travail ni dans ma vie quotidienne. Cela ne change pas mon intention de vote.",
-        "Cette grève est pénible pour les entreprises qui attendent leurs marchandises, mais je n’en vois pas d’effet concret sur mon travail à la mairie ou mon quotidien. Je garde donc la même intention de vote.",
-        "Je n’ai pas de lien direct avec les ports, et ça ne change pas ce que je pense pour mon vote. J’espère surtout que ça ne finira pas par perturber les commerces ou faire monter les prix."
+        "Je travaille dans la logistique, donc je vois bien qu’une grève qui bloque les navires peut perturber les approvisionnements et compliquer le travail. Mais sans effet concret sur mon entreprise ou mes conditions de travail, ça ne change pas mon choix de vote.",
+        "Je comprends que cette grève puisse bloquer des activités, mais je ne travaille pas dans le transport maritime et je n’en vois pas de conséquence directe sur mon quotidien. Ça ne modifie pas mon intention de vote.",
+        "Je suis surtout concerné par la maintenance industrielle, pas par les ports ; tant que cette grève ne perturbe pas concrètement mon travail ou les achats de ma famille, je n’en tire pas de conséquence politique. Mon vote ne bouge pas pour cette seule nouvelle."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -408,6 +391,568 @@
         "abstention": {
           "mean": 0,
           "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Employés des communes intermédiaires de 25 à 49 ans",
+      "matchedCount": 327,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.35941262628007237,
+          "after": 0.35941262628007237,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.046507682066334044,
+          "after": 0.046507682066334044,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.013627120819402837,
+          "after": 0.013627120819402837,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.06022309277293197,
+          "after": 0.06022309277293197,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.10723888991766307,
+          "after": 0.10723888991766307,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.01275314038429366,
+          "after": 0.01275314038429366,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.009335469381406067,
+          "after": 0.009335469381406067,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.012439077359148296,
+          "after": 0.012439077359148296,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.026211927198780644,
+          "after": 0.026211927198780644,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.037235108038735,
+          "after": 0.037235108038735,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.01837783494612697,
+          "after": 0.01837783494612697,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.004251067898786491,
+          "after": 0.004251067898786491,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.29238696293631844,
+          "after": 0.29238696293631844,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 39
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 9
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Cette grève est gênante pour les échanges, mais je ne vois pas de conséquence directe sur mon travail ou mes promenades. Je n’en tirerais pas de raison de changer mon vote.",
+        "Je comprends qu’une grève puisse bloquer les navires, mais cela ne change rien à mon quotidien à la mairie ni à la vie avec ma fille. Je ne modifierais pas mon intention de vote pour cette seule nouvelle.",
+        "C’est préoccupant si les blocages finissent par perturber les approvisionnements ou faire monter les prix, mais je ne sais pas si cela aura un effet concret dans mon magasin. Pour l’instant, cette nouvelle ne me ferait pas changer de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Indépendants des communes denses de 25 à 64 ans",
+      "matchedCount": 3602,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.24547305627089888,
+          "after": 0.24551472293756557,
+          "change": 0.00004166666666668983
+        },
+        "philippe": {
+          "before": 0.06994017918308439,
+          "after": 0.07000267918308441,
+          "change": 0.00006250000000002087
+        },
+        "attal": {
+          "before": 0.020271551373601787,
+          "after": 0.020271551373601787,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.07245774465836248,
+          "after": 0.07245774465836248,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.1396721552093743,
+          "after": 0.13958882187604096,
+          "change": -0.00008333333333332416
+        },
+        "tondelier": {
+          "before": 0.015208174331556579,
+          "after": 0.015208174331556579,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.011249964082052913,
+          "after": 0.011249964082052913,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.029438221913278804,
+          "after": 0.029500721913278804,
+          "change": 0.00006250000000000006
+        },
+        "lisnard": {
+          "before": 0.06200159113895642,
+          "after": 0.06200159113895642,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.025626516712614063,
+          "after": 0.025626516712614063,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.012563237314619074,
+          "after": 0.012563237314619074,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.005395919458171458,
+          "after": 0.005395919458171458,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.29070168835342863,
+          "after": 0.2906183550200953,
+          "change": -0.00008333333333332416
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 6
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 42
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je comprends que les remorqueurs défendent leurs conditions, mais des navires immobilisés peuvent finir par compliquer les livraisons et les prix. Pour ma boulangerie, je surveillerais surtout si cela touche concrètement mes approvisionnements ; pour l’instant, je ne change pas d’avis.",
+        "Je vois bien qu’un blocage prolongé peut perturber le commerce, mais je ne sais pas si cela aura un effet sur ma boutique de Dunkerque. Tant que mes livraisons de vêtements arrivent normalement, cette nouvelle ne me fait pas changer mon intention de vote.",
+        "Les ports bloqués, ça peut finir par retarder des pièces, mais je ne vois pas encore de lien direct avec les réparations que je fais dans mon atelier. Je ne modifierais pas mon vote sur la seule base de cette information."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0.00004166666666666786,
+          "lo": 0,
+          "hi": 0.00012500000000000358,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0.00006250000000000034,
+          "lo": 0,
+          "hi": 0.0001666666666666674,
+          "stable": false
+        },
+        "attal": {
+          "mean": 1.4456028966473392e-19,
+          "lo": 0,
+          "hi": 4.336808689942018e-19,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 5.782411586589357e-19,
+          "lo": 0,
+          "hi": 1.734723475976807e-18,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": -0.00008333333333333283,
+          "lo": -0.00020833333333333237,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 7.228014483236696e-20,
+          "lo": 0,
+          "hi": 2.168404344971009e-19,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 7.228014483236696e-20,
+          "lo": 0,
+          "hi": 2.168404344971009e-19,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0.0000625000000000002,
+          "lo": 0,
+          "hi": 0.0001666666666666671,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 2.8912057932946783e-19,
+          "lo": 0,
+          "hi": 8.673617379884035e-19,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 7.228014483236696e-20,
+          "lo": 0,
+          "hi": 2.168404344971009e-19,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 3.614007241618348e-20,
+          "lo": 0,
+          "hi": 1.0842021724855044e-19,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 3.614007241618348e-20,
+          "lo": 0,
+          "hi": 1.0842021724855044e-19,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.00008333333333333225,
+          "lo": -0.00020833333333333237,
           "hi": 0,
           "stable": false
         }
@@ -522,68 +1067,68 @@
       "candidateLevels": {
         "le-pen": {
           "before": 0.3335459586643814,
-          "after": 0.3335540512938635,
-          "change": 0.000008092629482092661
+          "after": 0.3335459586643814,
+          "change": 0
         },
         "philippe": {
           "before": 0.06083819982637248,
-          "after": 0.060866835284539816,
-          "change": 0.00002863545816733648
+          "after": 0.06083819982637248,
+          "change": 0
         },
         "attal": {
           "before": 0.017668000949873516,
-          "after": 0.017688004269926637,
-          "change": 0.0000200033200531205
+          "after": 0.017668000949873516,
+          "change": 0
         },
         "glucksmann": {
           "before": 0.060192195205217874,
-          "after": 0.06018970516537724,
-          "change": -0.0000024900398406316193
+          "after": 0.060192195205217874,
+          "change": 0
         },
         "melenchon": {
           "before": 0.09061913282884883,
-          "after": 0.09056260892446637,
-          "change": -0.00005652390438246058
+          "after": 0.09061913282884883,
+          "change": 0
         },
         "tondelier": {
           "before": 0.012709256752470118,
-          "after": 0.01270871724383798,
-          "change": -5.395086321371978e-7
+          "after": 0.012709256752470118,
+          "change": 0
         },
         "roussel": {
           "before": 0.009354845890374374,
-          "after": 0.009354472384398278,
-          "change": -3.7350597609578373e-7
+          "after": 0.009354845890374374,
+          "change": 0
         },
         "retailleau": {
           "before": 0.02475160342036629,
-          "after": 0.024771357736435348,
-          "change": 0.000019754316069056643
+          "after": 0.02475160342036629,
+          "change": 0
         },
         "lisnard": {
           "before": 0.05200341829853933,
-          "after": 0.052022052096680094,
-          "change": 0.000018633798140765823
+          "after": 0.05200341829853933,
+          "change": 0
         },
         "zemmour": {
           "before": 0.03453270279961459,
-          "after": 0.03453137477836625,
-          "change": -0.0000013280212483382514
+          "after": 0.03453270279961459,
+          "change": 0
         },
         "dupont-aignan": {
           "before": 0.017146491811040773,
-          "after": 0.0171458278004166,
-          "change": -6.640106241725952e-7
+          "after": 0.017146491811040773,
+          "change": 0
         },
         "arthaud": {
           "before": 0.0034375464340656524,
-          "after": 0.0034373804314096097,
-          "change": -1.660026560427151e-7
+          "after": 0.0034375464340656524,
+          "change": 0
         },
         "abstention": {
           "before": 0.2832006471188344,
-          "after": 0.28316761259028195,
-          "change": -0.00003303452855246691
+          "after": 0.2832006471188344,
+          "change": 0
         }
       },
       "candidateTransitions": {
@@ -608,852 +1153,9 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je ne suis pas concernée directement par les ports, et je ne vois pas ce que cette grève changerait à mes ateliers à la ferme. C’est surtout dommage pour les marins et les entreprises bloquées.",
-        "Je trouve regrettable que les navires restent bloqués, car ces grèves peuvent finir par gêner les familles et les commerces. Mais à mon âge, cela ne change pas vraiment mes habitudes ni mon choix de vote.",
-        "Je comprends que les remorqueurs aient des revendications, mais des navires commerciaux immobilisés peuvent perturber les échanges et les approvisionnements. Cela me préoccupe un peu, sans suffire à modifier mon intention de vote."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0.000008092629482071845,
-          "lo": 0,
-          "hi": 0.000024277888446215534,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0.000028635458167330697,
-          "lo": 0,
-          "hi": 0.00011454183266932279,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0.00002000332005312086,
-          "lo": 0,
-          "hi": 0.00006000996015936258,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": -0.000002490039840637474,
-          "lo": -0.000007470119521912422,
-          "hi": 0,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": -0.00005652390438247012,
-          "lo": -0.00016957171314741035,
-          "hi": 0,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": -5.395086321381013e-7,
-          "lo": -0.000002158034528552405,
-          "hi": 0,
-          "stable": false
-        },
-        "roussel": {
-          "mean": -3.735059760956211e-7,
-          "lo": -0.0000011205179282868633,
-          "hi": 0,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0.000019754316069057114,
-          "lo": 0,
-          "hi": 0.00005926294820717134,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0.000018633798140770305,
-          "lo": 0,
-          "hi": 0.00007453519256308122,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": -0.0000013280212483399861,
-          "lo": -0.000003984063745019958,
-          "hi": 0,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -6.640106241699931e-7,
-          "lo": -0.000001992031872509979,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": -1.6600265604249827e-7,
-          "lo": -4.980079681274948e-7,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": -0.00003303452855245708,
-          "lo": -0.00009910358565737125,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Hommes actifs de 50 à 64 ans dans les communes denses",
-      "matchedCount": 11015,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.26192564205408453,
-          "after": 0.2622380379914805,
-          "change": 0.0003123959373959595
-        },
-        "philippe": {
-          "before": 0.07945981469735965,
-          "after": 0.07950152307240135,
-          "change": 0.000041708375041707435
-        },
-        "attal": {
-          "before": 0.02325050417840439,
-          "after": 0.02325050417840439,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.0757077911358391,
-          "after": 0.0757077911358391,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.13813814365215524,
-          "after": 0.13799226861044686,
-          "change": -0.0001458750417083765
-        },
-        "tondelier": {
-          "before": 0.01587491326426557,
-          "after": 0.01587491326426557,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.011833179661776978,
-          "after": 0.011833179661776978,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.032313993321362096,
-          "after": 0.032313993321362096,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0.06781563582912638,
-          "after": 0.06781563582912638,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.02716765266368115,
-          "after": 0.02716765266368115,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.013292096831777489,
-          "after": 0.013292096831777489,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.005353672289177782,
-          "after": 0.005353672289177782,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.24786696042098955,
-          "after": 0.2476587311502603,
-          "change": -0.0002082292707292488
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 24
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 24
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Ça me rappelle les blocages qu’on pouvait avoir dans la logistique : ça désorganise le travail et finit par pénaliser tout le monde. Mais je ne suis plus directement concerné, donc ça ne change pas vraiment mon vote.",
-        "J’ai passé assez de temps sur les quais pour savoir qu’une grève qui s’éternise complique la vie des équipes et bloque le travail. Cela dit, je comprends aussi que les salariés défendent leurs conditions, et je n’en sais pas assez sur leurs revendications pour en tirer une conséquence sur mon vote.",
-        "Les blocages des navires me parlent, j’ai travaillé des années dans la logistique portuaire et je sais que les retards retombent sur les équipes et l’activité du port. Mais sans connaître les raisons précises de la grève, je ne vais pas en faire un motif de changement de vote."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0.00031239593739593754,
-          "lo": 0,
-          "hi": 0.0009371878121878126,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0.00004170837504170801,
-          "lo": 0,
-          "hi": 0.00012512512512512404,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": -0.00014587504170837507,
-          "lo": -0.0003959167500834166,
-          "hi": 0,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": -0.00020822927072927078,
-          "lo": -0.0005205211455211455,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
-    "segment_4": {
-      "segmentId": "segment_4",
-      "segmentName": "Agriculteurs des communes denses",
-      "matchedCount": 781,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.2237270991043446,
-          "after": 0.2237270991043446,
-          "change": 0
-        },
-        "philippe": {
-          "before": 0.07910876222128714,
-          "after": 0.07910876222128714,
-          "change": 0
-        },
-        "attal": {
-          "before": 0.022938765699868496,
-          "after": 0.022938765699868496,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.08206689321696808,
-          "after": 0.08206689321696808,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.1451775759023762,
-          "after": 0.1451775759023762,
-          "change": 0
-        },
-        "tondelier": {
-          "before": 0.017230033430507486,
-          "after": 0.017230033430507486,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.01272982193216724,
-          "after": 0.01272982193216724,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.03408373256614274,
-          "after": 0.03408373256614274,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0.07166759246424916,
-          "after": 0.07166759246424916,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.02335605853719627,
-          "after": 0.02335605853719627,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.011500987435493425,
-          "after": 0.011500987435493425,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.005583628790090867,
-          "after": 0.005583628790090867,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.2708290486993082,
-          "after": 0.2708290486993082,
-          "change": 0
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 6
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 42
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Je comprends que les remorqueurs aient des revendications, mais des navires bloqués peuvent compliquer les ventes et les approvisionnements. Pour mon exploitation, je ne vois pas de conséquence directe assez forte pour changer mon vote.",
-        "Je suis dans le Nord, mais rien ne dit que cette grève touche directement mes livraisons ou mes ventes. C’est préoccupant pour les ports, sans que cela change mon choix électoral à ce stade.",
-        "Je suis surtout les questions agricoles et la transition de mon exploitation ; cette grève portuaire ne change pas concrètement mon quotidien pour l’instant. Je la trouve regrettable pour les échanges, mais cela ne modifie pas mon intention de vote."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Indépendants des communes denses",
-      "matchedCount": 3736,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.2448893056871483,
-          "after": 0.2448893056871483,
-          "change": 0
-        },
-        "philippe": {
-          "before": 0.07037740878698065,
-          "after": 0.07037740878698065,
-          "change": 0
-        },
-        "attal": {
-          "before": 0.020396468165185245,
-          "after": 0.020396468165185245,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.07264543234605017,
-          "after": 0.07264543234605017,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.1404203642909167,
-          "after": 0.1404203642909167,
-          "change": 0
-        },
-        "tondelier": {
-          "before": 0.015249882706598286,
-          "after": 0.015249882706598286,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.011270818269573768,
-          "after": 0.011270818269573768,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.02952163866336222,
-          "after": 0.02952163866336222,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0.06214761211831072,
-          "after": 0.06214761211831072,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.0255639541500515,
-          "after": 0.0255639541500515,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.01254238312709822,
-          "after": 0.01254238312709822,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.0054166903122756455,
-          "after": 0.0054166903122756455,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.28955804137644836,
-          "after": 0.28955804137644836,
-          "change": 0
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 6
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 42
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Je comprends que les remorqueurs défendent leurs conditions, mais quand des navires restent bloqués, ça peut vite compliquer les livraisons et le prix de certaines matières premières. Pour ma boulangerie, je surveillerais surtout si mes fournisseurs sont touchés ; à ce stade, ça ne change pas mon vote.",
-        "Je suis surtout attentive à ce que ça ne perturbe pas les commerces et les livraisons, mais je ne vois pas de lien direct avec ma boutique pour l’instant. Ça ne me ferait pas changer d’avis sur mon vote.",
-        "Les blocages dans les ports, c’est toujours embêtant si ça finit par retarder des pièces ou faire monter les coûts, mais je n’ai pas de raison de penser que mon atelier sera touché. Je garde mon vote comme prévu."
+        "Cette grève doit compliquer le travail de ceux qui dépendent des ports, mais elle ne change pas grand-chose à ma vie de retraitée à la ferme. Je comprends qu’on défende ses conditions de travail, tout en espérant que les blocages ne durent pas.",
+        "Je n’ai pas de lien particulier avec les ports, alors cette nouvelle ne change rien à mes journées ni à mon vote. J’espère simplement que les marins et les travailleurs trouveront un accord.",
+        "Je suis sensible aux raisons pour lesquelles des salariés font grève, mais des navires bloqués peuvent aussi perturber l’approvisionnement et l’activité. Comme mon travail d’insertion à Marseille n’est pas directement concerné, je ne crois pas que cela modifierait mon vote."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -1541,6 +1243,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "36d2a7c1575b2cb0b0be4b00bf39b2df868d35f4e8a8a65f3af32581009c53e9"
+    "contentHash": "8d3a464065b572545ef8ae9021f7488a28431fcb1c71e1d8e481d9d7484da22f"
   }
 }

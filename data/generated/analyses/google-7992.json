@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-7992",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "b39df402d57c22c7",
+  "inputHash": "e7f1bcc9fdfe9d12",
   "eventInputHash": "f0d68f1987b24862ee8097d07aa2c91c824583ab86e29bf7c72e56bce91376fc",
-  "computedAt": "2026-11-14T17:32:51.592Z",
+  "computedAt": "2026-12-18T22:44:19.492Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,23 +15,23 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Jeunes lycéens et étudiants urbains",
-      "mechanism": "Ce public est directement concerné par le mouvement lycéen car il comprend les personnes âgées de 18 à 24 ans, principalement situées en commune dense, qui constituent l’essentiel des lycéens et étudiants participant ou soutenant ce mouvement.",
-      "reason": "Les jeunes de 18 à 24 ans en milieu urbain forment la base démographique la plus directement impliquée dans les mouvements lycéens.",
+      "name": "Adultes de 18 à 24 ans sans activité professionnelle",
+      "mechanism": "Le mouvement lycéen concerne directement les jeunes en âge d’être au lycée, même si ce segment regroupe des adultes dans l’échantillon. Leur proximité d’âge avec les lycéens rend leur soutien au mouvement particulièrement pertinent à examiner.",
+      "reason": "Segment étroit centré sur les jeunes adultes sans activité professionnelle, plutôt que sur l’ensemble des personnes concernées par l’opinion publique.",
       "all": [
         "age.18_24",
-        "geo.dense"
+        "occupation.other_inactive"
       ],
       "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
         "Soutien au mouvement lycéen",
-        "Identification au mouvement lycéen",
-        "Engagement politique des jeunes"
+        "Proximité avec les lycéens",
+        "Contexte de l’article source"
       ],
-      "count": 14650,
-      "distinctCommunes": 72,
+      "count": 8781,
+      "distinctCommunes": 138,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -42,23 +42,25 @@
     },
     {
       "id": "segment_2",
-      "name": "Parents de familles en communes denses avec enfants adolescents",
-      "mechanism": "Ce segment regroupe les adultes en couple avec enfants, souvent âgés de 35 à 49 ans, vivant en commune dense où le mouvement lycéen est actif ; ces parents sont concernés car ils ont des enfants en âge de fréquenter le lycée et sont donc touchés par le mouvement par l’intermédiaire de leur famille.",
-      "reason": "Ce public est la cible indirecte et concernée par les revendications du mouvement lycéen via leurs enfants et l’impact sur la vie familiale.",
+      "name": "Adultes de 25 à 49 ans sans activité professionnelle en commune dense",
+      "mechanism": "Le mouvement lycéen peut concerner ces adultes par leurs liens familiaux ou leur proximité avec les établissements et les mobilisations locales, sans présumer qu’ils aient des enfants lycéens. La combinaison de l’âge, de l’absence d’activité professionnelle et de la résidence dense permet de tester cette exposition indirecte.",
+      "reason": "Ce public complète les jeunes adultes et les parents en ciblant des adultes susceptibles d’être en contact avec la vie locale, sans utiliser un substitut approximatif pour le statut de parent d’un lycéen.",
       "all": [
-        "household.couple_with_children",
-        "age.35_49",
+        "occupation.other_inactive",
         "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Opinions sur le mouvement lycéen",
-        "Perception des revendications lycéennes",
-        "Soutien parental au mouvement lycéen"
+        "Soutien au mouvement lycéen",
+        "Liens avec des lycéens",
+        "Exposition aux mobilisations locales"
       ],
-      "count": 16964,
+      "count": 5215,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -70,22 +72,54 @@
     },
     {
       "id": "segment_3",
-      "name": "Jeunes sans activité professionnelle liés au milieu lycéen",
-      "mechanism": "Ce groupe rassemble les jeunes de 18 à 24 ans sans activité professionnelle (étudiants, chômeurs ou autres inactifs) souvent proches du milieu lycéen qui peuvent soutenir ou être sensibilisés par le mouvement lycéen.",
-      "reason": "La proximité d’âge et de situation sociale avec les lycéens fait de ce segment un public plausible de soutien ou de mobilisation autour du mouvement lycéen.",
+      "name": "Lycéens adultes parents d’élèves en commune dense",
+      "mechanism": "Le mouvement lycéen concerne directement les parents d’élèves du secondaire, susceptibles d’être touchés par ses revendications et ses mobilisations ; ce segment teste leur soutien au mouvement.",
+      "reason": "Intersection plus ciblée que le groupe trop large des parents avec enfants ; les tags disponibles ne permettent toutefois pas d’identifier précisément les parents de lycéens.",
       "all": [
-        "cluster.young_without_activity"
+        "household.couple_with_children",
+        "geo.dense",
+        "age.35_49"
       ],
       "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Niveau de soutien au mouvement lycéen",
-        "Motivations du soutien lycéen",
-        "Participation au mouvement"
+        "Soutien au mouvement lycéen",
+        "Âge des enfants au foyer",
+        "Exposition aux mobilisations lycéennes"
       ],
-      "count": 8781,
-      "distinctCommunes": 138,
+      "count": 16964,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
+      "repairs": [
+        "Lacune « Présence d’un enfant lycéen au foyer » ignorée : cet attribut existe déjà dans les tags"
+      ],
+      "counterfactual": {
+        "intervention": "Un Français sur deux soutient le mouvement lycéen",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_4",
+      "name": "Adultes de 18 à 24 ans en famille monoparentale, en commune dense",
+      "mechanism": "Le mouvement lycéen peut mobiliser ou concerner les jeunes adultes ayant récemment quitté le lycée, notamment lorsqu’ils vivent dans un foyer monoparental ; leur soutien à ce mouvement mérite d’être testé séparément des jeunes sans activité déjà retenus.",
+      "reason": "Segment distinct des deux publics acceptés, resserré par le type de foyer et la densité communale ; effectif et couverture communale à vérifier.",
+      "all": [
+        "age.18_24",
+        "household.single_parent",
+        "geo.dense"
+      ],
+      "any": [],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Soutien au mouvement lycéen",
+        "Participation antérieure à une mobilisation lycéenne",
+        "Proximité avec des lycéens au foyer"
+      ],
+      "count": 1086,
+      "distinctCommunes": 67,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -104,10 +138,10 @@
     }
   ],
   "contrasts": {
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Jeunes lycéens et étudiants urbains",
-      "matchedCount": 14650,
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Lycéens adultes parents d’élèves en commune dense",
+      "matchedCount": 16964,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -118,9 +152,9 @@
           "noClearChange": 48
         },
         "left": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 46
+          "noClearChange": 48
         },
         "center": {
           "toward": 0,
@@ -138,9 +172,9 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 4,
-          "noClearChange": 43
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -205,81 +239,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 4,
-          "noClearChange": 43
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.21853516161844877,
-          "after": 0.21404868005536684,
-          "change": -0.004486481563081929
+          "before": 0.26479973263424267,
+          "after": 0.26479973263424267,
+          "change": 0
         },
         "philippe": {
-          "before": 0.12146539623641783,
-          "after": 0.11809197464621547,
-          "change": -0.0033734215902023607
+          "before": 0.10148206199010125,
+          "after": 0.10148206199010125,
+          "change": 0
         },
         "attal": {
-          "before": 0.04512763741523174,
-          "after": 0.04476535593547832,
-          "change": -0.0003622814797534235
+          "before": 0.037771801649612656,
+          "after": 0.037771801649612656,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.08209051835479043,
-          "after": 0.08544349938650382,
-          "change": 0.003352981031713387
+          "before": 0.08248302443615597,
+          "after": 0.08248302443615597,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.1507169990238535,
-          "after": 0.15760946411068574,
-          "change": 0.00689246508683225
+          "before": 0.1508371145346431,
+          "after": 0.1508371145346431,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.023979416521548197,
-          "after": 0.027782809344858325,
-          "change": 0.0038033928233101276
+          "before": 0.02368856063034815,
+          "after": 0.02368856063034815,
+          "change": 0
         },
         "roussel": {
-          "before": 0.01648058705429985,
-          "after": 0.017284585226976717,
-          "change": 0.0008039981726768661
+          "before": 0.016542388337081517,
+          "after": 0.016542388337081517,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.03914809187218419,
-          "after": 0.03717011643060659,
-          "change": -0.0019779754415776007
+          "before": 0.03933571852940679,
+          "after": 0.03933571852940679,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.0026876531852222424,
-          "after": 0.0027049666997654054,
-          "change": 0.00001731351454316299
+          "before": 0.0028542937921730445,
+          "after": 0.0028542937921730445,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.025397448102879524,
-          "after": 0.024302899022867253,
-          "change": -0.0010945490800122713
+          "before": 0.03085506392723371,
+          "after": 0.03085506392723371,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.011688190368147037,
-          "after": 0.011360454095324546,
-          "change": -0.00032773627282249064
+          "before": 0.014250364442260214,
+          "after": 0.014250364442260214,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.007208726022456518,
-          "after": 0.007259028729215883,
-          "change": 0.00005030270675936491
+          "before": 0.007187630459850052,
+          "after": 0.007187630459850052,
+          "change": 0
         },
         "abstention": {
-          "before": 0.2554741742245202,
-          "after": 0.25217616631613504,
-          "change": -0.0032980079083851366
+          "before": 0.22791224463689075,
+          "after": 0.22791224463689075,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 11
+          "le-pen": 28
         },
         "philippe": {},
         "attal": {},
@@ -293,94 +327,660 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 37
+          "abstention": 20
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je comprends que la moitié des Français soutiennent le mouvement lycéen, ça reflète une jeunesse qui s'exprime, ça me parle un peu même si ce n'est pas complètement ma réalité.",
-        "Ce soutien massif aux lycéens me semble un peu trop idéaliste, je reste méfiant, ça ne change rien à ma manière de voir la politique.",
-        "C'est intéressant que la moitié des Français soutiennent les lycéens, je me sens concerné par cette jeunesse active et leurs luttes."
+        "Je trouve normal que les lycéens puissent se faire entendre, surtout si leurs revendications concernent concrètement l’école de mes enfants. Mais ce chiffre seul ne change pas mon choix de vote.",
+        "Je peux comprendre que des lycéens manifestent, mais un sondage sur le soutien à leur mouvement ne me dit pas grand-chose sur ce qu’ils demandent. Ça ne change pas mon intention de vote.",
+        "Je suis plutôt sensible à la parole des jeunes, mais sans connaître leurs revendications, le fait qu’une personne sur deux les soutienne ne me permet pas de me faire une opinion précise. Je ne modifierais pas mon vote sur cette seule information."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.004486481563081928,
-          "lo": -0.006063927643749074,
-          "hi": -0.003077443919950082,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0033734215902023693,
-          "lo": -0.004492784038979336,
-          "hi": -0.0024575751304156284,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.00036228147975344064,
-          "lo": -0.0009513930378381767,
-          "hi": 0.0002231647224033027,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.0033529810317134167,
-          "lo": 0.0019511855014111776,
-          "hi": 0.004725023263709881,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.006892465086832306,
-          "lo": 0.005289127304598282,
-          "hi": 0.008427087699309803,
-          "stable": true
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
         },
         "tondelier": {
-          "mean": 0.003803392823310128,
-          "lo": 0.003066513725597434,
-          "hi": 0.004642182608012705,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": 0.0008039981726768725,
-          "lo": 0.0004615438273521144,
-          "hi": 0.0012107131707878667,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0019779754415776294,
-          "lo": -0.0025800163148457108,
-          "hi": -0.0013944708089898622,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.000017313514543163487,
-          "lo": 0.000005937773004493386,
-          "hi": 0.00002926283717544192,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.001094549080012267,
-          "lo": -0.001463237570468368,
-          "hi": -0.0007132632414894839,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0003277362728224889,
-          "lo": -0.0004929768116953536,
-          "hi": -0.00016468046632752277,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.000050302706759365266,
-          "lo": 0.00002394883307413467,
-          "hi": 0.00008186335087958292,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.0032980079083851526,
-          "lo": -0.006430244276894922,
-          "hi": -0.0002930777783491003,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Adultes de 25 à 49 ans sans activité professionnelle en commune dense",
+      "matchedCount": 5215,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.2561002720373123,
+          "after": 0.2561002720373123,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.0827653304693801,
+          "after": 0.0827653304693801,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.030812625294863668,
+          "after": 0.030812625294863668,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.07634157366792772,
+          "after": 0.07634157366792772,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.13403018827820312,
+          "after": 0.13403018827820312,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.022056078248969425,
+          "after": 0.022056078248969425,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.015343289766893912,
+          "after": 0.015343289766893912,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.034858555084232114,
+          "after": 0.034858555084232114,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.002355839850051652,
+          "after": 0.002355839850051652,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.029694203596201247,
+          "after": 0.029694203596201247,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.01377377651142697,
+          "after": 0.01377377651142697,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.006524224496829815,
+          "after": 0.006524224496829815,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.2953440426977079,
+          "after": 0.2953440426977079,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 12
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 36
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je trouve plutôt positif que les lycéens puissent faire entendre leurs préoccupations, même si je ne sais pas exactement ce qu’ils demandent. Ça ne change pas vraiment mon quotidien ni mon choix de vote.",
+        "Je comprends que des lycéens se mobilisent, mais je ne suis pas assez au courant de leurs revendications pour que ça influe sur mon vote. Entre le travail et les dépenses à gérer, cette nouvelle reste assez loin de mon quotidien.",
+        "Je trouve normal que les lycéens puissent défendre leurs intérêts, surtout quand les décisions sur l’école concernent aussi l’avenir des jeunes. Mais comme je ne connais pas le détail de leurs demandes et que je n’ai pas d’enfant lycéen, ça ne modifie pas mon intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_4": {
+      "segmentId": "segment_4",
+      "segmentName": "Adultes de 18 à 24 ans en famille monoparentale, en commune dense",
+      "matchedCount": 1086,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.21345608827013304,
+          "after": 0.21345608827013304,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.12705954073434866,
+          "after": 0.12705954073434866,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.04722283783247375,
+          "after": 0.04722283783247375,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08400776742109407,
+          "after": 0.08400776742109407,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.1494616812419084,
+          "after": 0.1494616812419084,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.024320918956941006,
+          "after": 0.024320918956941006,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.01685980755482259,
+          "after": 0.01685980755482259,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.04047095540565813,
+          "after": 0.04047095540565813,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.0028757735228593616,
+          "after": 0.0028757735228593616,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.024777730685838568,
+          "after": 0.024777730685838568,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.011440656154751013,
+          "after": 0.011440656154751013,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.007189590047263731,
+          "after": 0.007189590047263731,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.2508566521719076,
+          "after": 0.2508566521719076,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 8
+        },
+        "philippe": {
+          "philippe": 1
+        },
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {
+          "melenchon": 1
+        },
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 38
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je comprends que les lycéens se mobilisent si leurs conditions ou leur avenir les préoccupent, et le fait qu’une personne sur deux les soutienne me paraît plutôt encourageant. Mais je ne connais pas le détail de leurs revendications, donc ça ne change pas vraiment mon vote.",
+        "Je trouve normal que des lycéens puissent faire entendre leurs préoccupations, mais je ne sais pas ce qu’ils demandent précisément. Cette nouvelle ne change pas mes habitudes ni mes priorités pour le moment.",
+        "Je comprends qu’ils veuillent se faire entendre, mais je ne sais pas ce que leur mouvement réclame exactement. Ça ne me concerne pas directement, alors je ne pense pas que ça change mon intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -414,21 +1014,21 @@
           "noClearChange": 96
         },
         "far_right": {
-          "toward": 2,
-          "away": 11,
-          "noClearChange": 83
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         },
         "abstention": {
-          "toward": 3,
-          "away": 2,
-          "noClearChange": 91
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 1,
-          "away": 5,
-          "noClearChange": 90
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         },
         "philippe": {
           "toward": 0,
@@ -486,82 +1086,81 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 3,
-          "away": 2,
-          "noClearChange": 91
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
           "before": 0.3375976506506182,
-          "after": 0.33435371298314487,
-          "change": -0.003243937667473329
+          "after": 0.33749337971301396,
+          "change": -0.00010427093760423389
         },
         "philippe": {
           "before": 0.08625599894384021,
-          "after": 0.0841978794758711,
-          "change": -0.002058119467969119
+          "after": 0.08625599894384021,
+          "change": 0
         },
         "attal": {
           "before": 0.032133722136399596,
-          "after": 0.032675600646421374,
-          "change": 0.0005418785100217774
+          "after": 0.032133722136399596,
+          "change": 0
         },
         "glucksmann": {
           "before": 0.056173789667026304,
-          "after": 0.05733887227465571,
-          "change": 0.001165082607629403
+          "after": 0.056173789667026304,
+          "change": 0
         },
         "melenchon": {
           "before": 0.08154925157777389,
-          "after": 0.08424262841654069,
-          "change": 0.0026933768387668033
+          "after": 0.08154925157777389,
+          "change": 0
         },
         "tondelier": {
           "before": 0.016228194525316066,
-          "after": 0.01787295461588855,
-          "change": 0.0016447600905724821
+          "after": 0.016228194525316066,
+          "change": 0
         },
         "roussel": {
           "before": 0.011322220579101594,
-          "after": 0.01147075627656271,
-          "change": 0.00014853569746111663
+          "after": 0.011322220579101594,
+          "change": 0
         },
         "retailleau": {
           "before": 0.03981067941716655,
-          "after": 0.03889993382362071,
-          "change": -0.000910745593545842
+          "after": 0.03981067941716655,
+          "change": 0
         },
         "lisnard": {
           "before": 0.0029684927801868996,
-          "after": 0.0029507920877470417,
-          "change": -0.00001770069243985789
+          "after": 0.0029684927801868996,
+          "change": 0
         },
         "zemmour": {
           "before": 0.03930008354840399,
-          "after": 0.03823328248889248,
-          "change": -0.001066801059511506
+          "after": 0.03930008354840399,
+          "change": 0
         },
         "dupont-aignan": {
           "before": 0.018071915034894356,
-          "after": 0.017582563801007933,
-          "change": -0.0004893512338864231
+          "after": 0.018071915034894356,
+          "change": 0
         },
         "arthaud": {
           "before": 0.003958077112899226,
-          "after": 0.003929840869115319,
-          "change": -0.000028236243783907183
+          "after": 0.003958077112899226,
+          "change": 0
         },
         "abstention": {
           "before": 0.2746299240263729,
-          "after": 0.2762511822405315,
-          "change": 0.0016212582141586496
+          "after": 0.27473419496397716,
+          "change": 0.0001042709376042894
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 80,
-          "abstention": 3
+          "le-pen": 83
         },
         "philippe": {},
         "attal": {},
@@ -575,123 +1174,115 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 11,
-          "le-pen": 2
+          "abstention": 13
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je trouve encourageant que la moitié des Français soutiennent les lycéens, ça montre qu'ils ne sont pas ignorés, même si parfois je suis un peu dépassé par leurs revendications.",
-        "Je reste assez neutre sur ce sujet, ce n'est pas quelque chose qui change mon opinion ou ma façon de voter.",
-        "Le soutien important au mouvement lycéen me paraît logique, c'est un sujet qui touche à l'avenir et à l'éducation, ça me donne un peu plus confiance en la jeunesse."
+        "Je trouve plutôt positif que des lycéens se mobilisent et que beaucoup de Français les soutiennent, mais sans savoir précisément ce qu’ils demandent, ça ne change pas mon vote. Avec mon enfant, je suis surtout attentif à ce que l’école lui apporte concrètement.",
+        "Je comprends qu’un mouvement lycéen puisse attirer du soutien, mais ce chiffre seul ne me dit pas ce que les jeunes réclament ni si leurs propositions sont réalistes. Ça ne change pas mon intention de vote.",
+        "Je trouve important d’entendre les lycéens, mais la nouvelle parle surtout d’un niveau de soutien, pas de leurs revendications. Je garde donc mon choix de vote inchangé."
       ],
-      "quotes": {
-        "abstention": {
-          "text": "Avec un fort soutien aux lycéens, j’ai moins confiance dans le calme politique, donc je préfère m’abstenir.",
-          "profile": "Homme, 84 ans, retraités, Saint-Sulpice-de-Pommeray",
-          "direction": "toward",
-          "points": 4
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.003243937667473384,
-          "lo": -0.00505869931184546,
-          "hi": -0.0016742083026765199,
+          "mean": -0.00010427093760427032,
+          "lo": -0.00031281281281281097,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.002058119467969114,
-          "lo": -0.002691120623986251,
-          "hi": -0.00145459199417488,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": 0.0005418785100217861,
-          "lo": -0.00008829462783787538,
-          "hi": 0.0010966518598053865,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.0011650826076294194,
-          "lo": 0.0004608602887863718,
-          "hi": 0.0018688311055514795,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.002693376838766767,
-          "lo": 0.0015284841073289132,
-          "hi": 0.003993571054415674,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": 0.0016447600905724875,
-          "lo": 0.0010428898081800806,
-          "hi": 0.0022482673294152446,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": 0.0001485356974611211,
-          "lo": -0.000015991389941594886,
-          "hi": 0.000320181281464004,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0009107455935458537,
-          "lo": -0.0012387263833835492,
-          "hi": -0.0005992634910006026,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.000017700692439857382,
-          "lo": -0.000049362847334856366,
-          "hi": 0.000004304678927522463,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0010668010595115088,
-          "lo": -0.001448023923546238,
-          "hi": -0.0006548682738689707,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0004893512338864297,
-          "lo": -0.0006431835414321218,
-          "hi": -0.0003421820789852265,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.000028236243783907102,
-          "lo": -0.00007457498568645697,
-          "hi": 0.000010415292615930099,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.001621258214158481,
-          "lo": -0.0003433164487776164,
-          "hi": 0.003569790503564998,
+          "mean": 0.0001042709376042709,
+          "lo": 0,
+          "hi": 0.0003128128128128127,
           "stable": false
         }
       }
     },
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Jeunes sans activité professionnelle liés au milieu lycéen",
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Adultes de 18 à 24 ans sans activité professionnelle",
       "matchedCount": 8781,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
       "summary": {
         "radical_left": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 46
+          "noClearChange": 48
         },
         "left": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 46
+          "noClearChange": 48
         },
         "center": {
           "toward": 0,
@@ -705,20 +1296,20 @@
         },
         "far_right": {
           "toward": 0,
-          "away": 3,
-          "noClearChange": 45
+          "away": 0,
+          "noClearChange": 48
         },
         "abstention": {
           "toward": 0,
-          "away": 4,
-          "noClearChange": 44
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
         "le-pen": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         },
         "philippe": {
           "toward": 0,
@@ -731,14 +1322,14 @@
           "noClearChange": 48
         },
         "glucksmann": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 46
+          "noClearChange": 48
         },
         "melenchon": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 46
+          "noClearChange": 48
         },
         "tondelier": {
           "toward": 0,
@@ -777,80 +1368,80 @@
         },
         "abstention": {
           "toward": 0,
-          "away": 4,
-          "noClearChange": 44
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.2248522728111051,
-          "after": 0.22022189056324504,
-          "change": -0.004630382247860054
+          "before": 0.22076346435777575,
+          "after": 0.22076346435777575,
+          "change": 0
         },
         "philippe": {
-          "before": 0.10958351907478653,
-          "after": 0.1060926692544505,
-          "change": -0.0034908498203360255
+          "before": 0.11129421092931575,
+          "after": 0.11129421092931575,
+          "change": 0
         },
         "attal": {
-          "before": 0.04072395476237791,
-          "after": 0.039813999022575285,
-          "change": -0.0009099557398026259
+          "before": 0.04137064386665184,
+          "after": 0.04137064386665184,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.07974384413468745,
-          "after": 0.08408011232991897,
-          "change": 0.004336268195231516
+          "before": 0.0803503051364828,
+          "after": 0.0803503051364828,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.14815398497534224,
-          "after": 0.15672461837835713,
-          "change": 0.008570633403014893
+          "before": 0.14638757584902792,
+          "after": 0.14638757584902792,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.023218729717232715,
-          "after": 0.026874712128541103,
-          "change": 0.0036559824113083887
+          "before": 0.02336518875940034,
+          "after": 0.02336518875940034,
+          "change": 0
         },
         "roussel": {
-          "before": 0.016048681381016717,
-          "after": 0.016439703352408006,
-          "change": 0.00039102197139128866
+          "before": 0.016132431922975837,
+          "after": 0.016132431922975837,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.03818280695189376,
-          "after": 0.03599830641146196,
-          "change": -0.0021845005404317955
+          "before": 0.038765830094797143,
+          "after": 0.038765830094797143,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.002521919042627626,
-          "after": 0.0025072904477159764,
-          "change": -0.000014628594911649494
+          "before": 0.0025635442506699996,
+          "after": 0.0025635442506699996,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.02609029277305226,
-          "after": 0.025013577449691755,
-          "change": -0.001076715323360504
+          "before": 0.02567539750511307,
+          "after": 0.02567539750511307,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.012107218500806328,
-          "after": 0.011400453771857806,
-          "change": -0.0007067647289485217
+          "before": 0.01187892704397196,
+          "after": 0.01187892704397196,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.006939756168299085,
-          "after": 0.006951087249766771,
-          "change": 0.000011331081467686605
+          "before": 0.006856631501591585,
+          "after": 0.006856631501591585,
+          "change": 0
         },
         "abstention": {
-          "before": 0.2718330197067722,
-          "after": 0.2678815796400095,
-          "change": -0.003951440066762679
+          "before": 0.27459584878222615,
+          "after": 0.27459584878222615,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 7
+          "le-pen": 8
         },
         "philippe": {},
         "attal": {},
@@ -864,394 +1455,94 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 39,
-          "le-pen": 2
+          "abstention": 40
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je suis plutôt d'accord que les lycéens ont raison de faire entendre leur voix, ça me parle puisque j'ai un enfant qui va bientôt être au lycée.",
-        "C'est bien que beaucoup soutiennent les lycéens, je me sens concerné par cette énergie et la nécessité de changement.",
-        "Je trouve ça touchant que la moitié des Français soutient les jeunes, je veux un avenir plus juste pour mes enfants."
+        "Je comprends que des lycéens se mobilisent, et ça me touche parce que je suis encore dans cet univers et que je pense que les jeunes devraient être écoutés. Mais le chiffre seul ne change pas vraiment mon choix politique.",
+        "Je trouve normal que des lycéens défendent leurs idées, mais je ne suis pas directement concerné par ce mouvement et je ne sais pas trop ce qu’il revendique. Ça ne change rien à mon intention de vote.",
+        "Je trouve plutôt positif que les lycéens puissent faire entendre leur voix, mais je ne connais pas les détails de leur mouvement. Comme je ne suis pas lycéen et que ça ne touche pas directement mon quotidien, ça ne modifie pas mon vote."
       ],
-      "quotes": {
-        "melenchon": {
-          "text": "Je me sens plus proche des idées progressistes soutenant la jeunesse et leurs aspirations.",
-          "profile": "Femme, 19 ans, autres sans activité professionnelle, Paris",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.004630382247860081,
-          "lo": -0.006372507780258347,
-          "hi": -0.0030387481699733205,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.003490849820335996,
-          "lo": -0.004498644762807805,
-          "hi": -0.002654661510669936,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.0009099557398026272,
-          "lo": -0.0015120807514155358,
-          "hi": -0.00016374356737701594,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.004336268195231543,
-          "lo": 0.0028888141460430374,
-          "hi": 0.006009306097402666,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.008570633403014893,
-          "lo": 0.006860604846082229,
-          "hi": 0.010479562484183608,
-          "stable": true
-        },
-        "tondelier": {
-          "mean": 0.003655982411308397,
-          "lo": 0.003125444144052932,
-          "hi": 0.004229044928946288,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0.00039102197139129707,
-          "lo": -0.00003347594754723366,
-          "hi": 0.0007750983800045083,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": -0.0021845005404318198,
-          "lo": -0.0027479302645859733,
-          "hi": -0.0016782742153290148,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": -0.000014628594911649074,
-          "lo": -0.00008143117346477073,
-          "hi": 0.0000369510970528848,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": -0.001076715323360495,
-          "lo": -0.0014226049361613805,
-          "hi": -0.0006981907934347382,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -0.0007067647289485169,
-          "lo": -0.0009442692007503988,
-          "hi": -0.00043176679049558515,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0.000011331081467688537,
-          "lo": -0.00012289051908787456,
-          "hi": 0.00015162013974956415,
-          "stable": false
-        },
-        "abstention": {
-          "mean": -0.003951440066762654,
-          "lo": -0.009416185786778298,
-          "hi": 0.00008995095588325518,
-          "stable": false
-        }
-      }
-    },
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Parents de familles en communes denses avec enfants adolescents",
-      "matchedCount": 16964,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
-        },
-        "left": {
-          "toward": 2,
-          "away": 0,
-          "noClearChange": 46
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 1,
-          "away": 3,
-          "noClearChange": 44
-        },
-        "abstention": {
-          "toward": 1,
-          "away": 3,
-          "noClearChange": 44
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 1,
-          "away": 3,
-          "noClearChange": 44
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.25719486073738457,
-          "after": 0.25345749050234573,
-          "change": -0.0037373702350388394
-        },
-        "philippe": {
-          "before": 0.10164293417172127,
-          "after": 0.09954441483380926,
-          "change": -0.002098519337912011
-        },
-        "attal": {
-          "before": 0.03784527985342364,
-          "after": 0.03811864549096813,
-          "change": 0.00027336563754448706
-        },
-        "glucksmann": {
-          "before": 0.08315098197557151,
-          "after": 0.08614711433821463,
-          "change": 0.0029961323626431224
-        },
-        "melenchon": {
-          "before": 0.1520121736780118,
-          "after": 0.15692378296481593,
-          "change": 0.0049116092868041195
-        },
-        "tondelier": {
-          "before": 0.023932935492848237,
-          "after": 0.026149226721522117,
-          "change": 0.0022162912286738806
-        },
-        "roussel": {
-          "before": 0.016830054911414743,
-          "after": 0.016834266160716645,
-          "change": 0.000004211249301902531
-        },
-        "retailleau": {
-          "before": 0.04003229866606219,
-          "after": 0.03852075618477278,
-          "change": -0.0015115424812894157
-        },
-        "lisnard": {
-          "before": 0.0028326269150889954,
-          "after": 0.0028239611873943585,
-          "change": -0.000008665727694636902
-        },
-        "zemmour": {
-          "before": 0.029993541053573044,
-          "after": 0.029306737019730886,
-          "change": -0.0006868040338421574
-        },
-        "dupont-aignan": {
-          "before": 0.013892821891586886,
-          "after": 0.013460189934155375,
-          "change": -0.0004326319574315101
-        },
-        "arthaud": {
-          "before": 0.007248567851619766,
-          "after": 0.007067012280371241,
-          "change": -0.00018155557124852496
-        },
-        "abstention": {
-          "before": 0.23339092280169318,
-          "after": 0.2316464023811828,
-          "change": -0.001744520420510376
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 29,
-          "melenchon": 2,
-          "abstention": 1
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 14,
-          "melenchon": 1,
-          "le-pen": 1
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Je trouve que c'est bien que les lycéens puissent exprimer leurs revendications, ça reflète une vraie préoccupation des jeunes.",
-        "Je suis assez indifférente, ces mouvements lycéens ne concernent pas trop mon commerce ni ma vie quotidienne.",
-        "C’est bien que la moitié des Français soutiennent ces jeunes, ça montre un vrai intérêt pour l’avenir et l’éducation."
-      ],
-      "quotes": {
-        "melenchon": {
-          "text": "Je soutiens un peu plus Mélenchon car il est plus proche des revendications des jeunes travailleurs et défend les causes sociales qui me concernent.",
-          "profile": "Homme, 36 ans, ouvriers, Paris 18e Arrondissement",
-          "direction": "toward",
-          "points": 2
-        }
-      },
-      "candidateEffect": {
-        "le-pen": {
-          "mean": -0.0037373702350388706,
-          "lo": -0.005814352058583127,
-          "hi": -0.0017321886800413806,
-          "stable": false
-        },
-        "philippe": {
-          "mean": -0.0020985193379119862,
-          "lo": -0.0027296643386953896,
-          "hi": -0.001326209278770745,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0.000273365637544482,
-          "lo": -0.00045036882011014715,
-          "hi": 0.0010799106830878143,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0.0029961323626431394,
-          "lo": 0.0018297494467020455,
-          "hi": 0.004165725296279538,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0.004911609286804109,
-          "lo": 0.0029352341425095897,
-          "hi": 0.006938475211134001,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": 0.0022162912286738824,
-          "lo": 0.0014426832459672803,
-          "hi": 0.0030508319947993405,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": 0.000004211249301910771,
-          "lo": -0.00030679346706582637,
-          "hi": 0.00029087423897949325,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0015115424812894164,
-          "lo": -0.002125867506165112,
-          "hi": -0.0010784237798536964,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.000008665727694636287,
-          "lo": -0.000054687490980020495,
-          "hi": 0.000020014217539197676,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0006868040338421566,
-          "lo": -0.0011444901267234978,
-          "hi": -0.00016270143008161684,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0004326319574315084,
-          "lo": -0.0006467231524211875,
-          "hi": -0.0002091208496488682,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.0001815555712485229,
-          "lo": -0.0003240519797893132,
-          "hi": -0.00006131574517629066,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.001744520420510417,
-          "lo": -0.00458612297411959,
-          "hi": 0.0007006590142727935,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -1260,6 +1551,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "50dd935dd0510282b8acd0954982a8a0598534bb14ecd97ebe024ec3036d9630"
+    "contentHash": "4ad5cb9f17cf20ebfb802efa24980f52c1fb4a735b45ebd7e11ca002f7564b5d"
   }
 }
