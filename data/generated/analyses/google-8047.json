@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-8047",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "67a318af82ec3fa5",
+  "inputHash": "5e71c72328446bb5",
   "eventInputHash": "675a9d0f940636e369320ce4b0893a46f798ff535f8824bb45188c1cc343f05f",
-  "computedAt": "2026-11-14T17:32:12.441Z",
+  "computedAt": "2026-12-18T22:43:31.472Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,26 +15,25 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Lycéens et jeunes sans activité en milieu dense",
-      "mechanism": "Le mouvement lycéen concerne directement les jeunes de 18 à 24 ans sans activité professionnelle (étudiants, chômeurs, inactifs) surtout en communes denses, cible principale du « pacte pour la jeunesse » défendu par Gabriel Attal.",
-      "reason": "Ces jeunes expriment les revendications du mouvement lycéen et bénéficient directement des propositions adaptant le programme présidentiel à leurs besoins.",
+      "name": "Jeunes employés et ouvriers susceptibles d’être visés par le pacte",
+      "mechanism": "Le « pacte pour la jeunesse » défendu par Gabriel Attal s’adresse aux jeunes au-delà des seuls lycéens ; les 18-34 ans employés ou ouvriers peuvent être concernés par ses propositions liées à l’entrée dans la vie active.",
+      "reason": "Intersection d’âge et de catégories professionnelles pour examiner si les mesures évoquées répondent aux enjeux d’insertion et de conditions de vie des jeunes actifs.",
       "all": [
-        "age.18_24",
-        "household.single"
+        "age.18_24"
       ],
       "any": [
-        "cluster.young_without_activity"
+        "occupation.employee",
+        "occupation.worker"
       ],
-      "none": [
-        "geo.rural"
-      ],
+      "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Opinion sur le pacte pour la jeunesse",
-        "Engagement dans le mouvement lycéen"
+        "Connaissance des mesures du pacte pour la jeunesse",
+        "Situation d’emploi et d’insertion",
+        "Adéquation perçue des propositions aux jeunes actifs"
       ],
-      "count": 6534,
-      "distinctCommunes": 93,
+      "count": 4690,
+      "distinctCommunes": 125,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -45,27 +44,29 @@
     },
     {
       "id": "segment_2",
-      "name": "Jeunes diplômés urbains de moins de 35 ans",
-      "mechanism": "Les jeunes diplômés de moins de 35 ans résidant en communes denses constituent un public cible du « pacte pour la jeunesse » de Gabriel Attal, notamment via les ajustements programmatiques visant à répondre à leurs attentes éducatives et professionnelles.",
-      "reason": "Ils vivent en milieu urbain où les répercussions du mouvement lycéen sont amplifiées et sont attentifs aux propositions pour améliorer leur insertion.",
+      "name": "Parents de jeunes en âge d’être lycéens",
+      "mechanism": "Le mouvement lycéen qui conduit Gabriel Attal à réajuster son programme concerne aussi les foyers avec enfants, susceptibles d’être directement touchés par les réponses du « pacte pour la jeunesse ».",
+      "reason": "Le segment cible des foyers avec enfants adultes ou adolescents, tout en limitant l’âge des parents à une période où la présence d’enfants scolarisés est plausible.",
       "all": [
-        "age.18_24",
-        "education.bac_plus_3_4",
-        "geo.dense"
+        "household.couple_with_children"
       ],
       "any": [
-        "cluster.young_urban_graduate"
+        "age.35_49",
+        "age.50_64"
       ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Satisfaction envers les politiques jeunesse",
-        "Perception de l'éducation et de l'emploi"
+        "Présence d’un enfant scolarisé au lycée",
+        "Exposition aux revendications du mouvement lycéen",
+        "Évaluation des propositions du pacte pour la jeunesse"
       ],
-      "count": 1070,
-      "distinctCommunes": 67,
+      "count": 26166,
+      "distinctCommunes": 178,
       "status": "filterable_discovery_sample",
-      "repairs": [],
+      "repairs": [
+        "Lacune « Avoir un enfant actuellement lycéen, caractéristique que les tags de foyer et d’âge ne permettent pas d’établir. » ignorée : cet attribut existe déjà dans les tags"
+      ],
       "counterfactual": {
         "intervention": "Présidentielle 2027 : en raison du mouvement lycéen, Gabriel Attal réajuste son programme et défend un « pacte pour la jeunesse »",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -74,24 +75,27 @@
     },
     {
       "id": "segment_3",
-      "name": "Jeunes parents en couple de 25 à 34 ans",
-      "mechanism": "Les jeunes familles avec enfants âgés de 25 à 34 ans sont concernées par le « pacte pour la jeunesse » car elles cherchent des réponses à leurs enjeux éducatifs, économiques et sociaux accentués par les tensions sociales liées au mouvement lycéen.",
-      "reason": "Ce groupe fait face au double défi d'assurer l'éducation de leurs enfants lycéens et la stabilité socio-économique familiale, étant directement visé par les mesures de soutien proposées.",
+      "name": "Jeunes femmes seules des communes denses",
+      "mechanism": "Le « pacte pour la jeunesse » de Gabriel Attal est une réponse politique adressée aux jeunes, dans le contexte du mouvement lycéen ; les jeunes femmes vivant seules en commune dense forment un public pertinent pour étudier la réception de cette réponse hors du foyer parental.",
+      "reason": "Intersection resserrée du sexe, de l’âge, du type de foyer et de la densité, permettant de tester si les préoccupations des jeunes femmes vivant de façon autonome sont prises en compte.",
       "all": [
-        "household.couple_with_children",
-        "age.25_34"
+        "sex.female",
+        "household.single",
+        "geo.dense"
       ],
       "any": [
-        "cluster.young_family"
+        "age.18_24",
+        "age.25_34"
       ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Attentes vis-à-vis du pacte pour la jeunesse",
-        "Situation économique et éducative familiale"
+        "Connaissance du pacte pour la jeunesse",
+        "Préoccupations des jeunes femmes en matière d’autonomie",
+        "Perception de la réponse au mouvement lycéen"
       ],
-      "count": 8506,
-      "distinctCommunes": 142,
+      "count": 8104,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -110,10 +114,10 @@
     }
   ],
   "contrasts": {
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Jeunes parents en couple de 25 à 34 ans",
-      "matchedCount": 8506,
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Parents de jeunes en âge d’être lycéens",
+      "matchedCount": 26166,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -145,8 +149,8 @@
         },
         "abstention": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -212,81 +216,80 @@
         },
         "abstention": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.24681793337742333,
-          "after": 0.24496408314338744,
-          "change": -0.001853850234035892
+          "before": 0.2496605604920985,
+          "after": 0.2496724028164408,
+          "change": 0.000011842324342287158
         },
         "philippe": {
-          "before": 0.1103605990828772,
-          "after": 0.10979299906751577,
-          "change": -0.0005676000153614219
+          "before": 0.11410667064361951,
+          "after": 0.11399099465294353,
+          "change": -0.00011567599067598133
         },
         "attal": {
-          "before": 0.041075484671828054,
-          "after": 0.04736752246290769,
-          "change": 0.006292037791079633
+          "before": 0.04246699854561411,
+          "after": 0.04309547423658979,
+          "change": 0.0006284756909756828
         },
         "glucksmann": {
-          "before": 0.07244854014958221,
-          "after": 0.07182979883110154,
-          "change": -0.0006187413184806784
+          "before": 0.08360143315437234,
+          "after": 0.08360803072346991,
+          "change": 0.000006597569097571698
         },
         "melenchon": {
-          "before": 0.149798133887219,
-          "after": 0.1486325611381768,
-          "change": -0.001165572749042193
+          "before": 0.1379155535983358,
+          "after": 0.13773877204655424,
+          "change": -0.00017678155178155186
         },
         "tondelier": {
-          "before": 0.02098499412510844,
-          "after": 0.02079514192401267,
-          "change": -0.00018985220109576928
+          "before": 0.02406764765118974,
+          "after": 0.024069541590583676,
+          "change": 0.0000018939393939369775
         },
         "roussel": {
-          "before": 0.014697775095742686,
-          "after": 0.014520823136269694,
-          "change": -0.00017695195947299222
+          "before": 0.01687866166427456,
+          "after": 0.01687997285308575,
+          "change": 0.0000013111888111927428
         },
         "retailleau": {
-          "before": 0.039430752282087686,
-          "after": 0.03882131665950552,
-          "change": -0.0006094356225821648
+          "before": 0.04701248470478594,
+          "after": 0.047015835520636755,
+          "change": 0.0000033508158508166463
         },
         "lisnard": {
-          "before": 0.002956213244264646,
-          "after": 0.0029803569893926568,
-          "change": 0.00002414374512801085
+          "before": 0.0033550450875935185,
+          "after": 0.0033552948378432687,
+          "change": 2.4975024975025517e-7
         },
         "zemmour": {
-          "before": 0.02856957951109852,
-          "after": 0.02838787877191415,
-          "change": -0.00018170073918436988
+          "before": 0.029126771685347164,
+          "after": 0.029128145311720786,
+          "change": 0.0000013736263736220666
         },
         "dupont-aignan": {
-          "before": 0.013243538506400308,
-          "after": 0.013115924376960188,
-          "change": -0.00012761412944011993
+          "before": 0.013438134841483202,
+          "after": 0.01343878002962839,
+          "change": 6.451881451874364e-7
         },
         "arthaud": {
-          "before": 0.007286907341554561,
-          "after": 0.007276023819322758,
-          "change": -0.000010883522231803534
+          "before": 0.0066467139223067755,
+          "after": 0.0066472342353270895,
+          "change": 5.203130203140435e-7
         },
         "abstention": {
-          "before": 0.2523295487248132,
-          "after": 0.2515155696795331,
-          "change": -0.0008139790452801332
+          "before": 0.23172332400897858,
+          "after": 0.23135952114517574,
+          "change": -0.0003638028638028312
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 19,
-          "abstention": 3
+          "le-pen": 29
         },
         "philippe": {},
         "attal": {},
@@ -300,102 +303,102 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 26
+          "abstention": 19
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je ne suis pas sûre que ces promesses changent grand-chose pour nous, ça reste plutôt flou et politique.",
-        "Le fait qu'Attal réajuste son programme avec un pacte pour la jeunesse, ça me semble positif et responsable.",
-        "Je trouve intéressant qu'Attal adapte son programme en prenant en compte les jeunes, ça donne un côté plus sérieux à sa campagne."
+        "Un pacte pour la jeunesse, ça peut être bien si ça débouche sur des choses concrètes pour les jeunes et les apprentis, pas juste des annonces. Mais je ne vois pas encore ce qui changerait dans mon quotidien ou celui de ma famille.",
+        "Comme parent, je suis sensible à la place donnée aux jeunes, mais un programme réajusté sous la pression d'un mouvement lycéen ne me convainc que s'il comporte des mesures précises. Pour l'instant, ça ne suffit pas à changer mon choix.",
+        "Je trouve normal qu'un mouvement lycéen pousse les candidats à écouter les jeunes, et c'est un sujet qui concerne aussi les parents. Mais sans savoir ce que contient ce pacte, je ne vais pas modifier mon intention de vote."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.001853850234035995,
-          "lo": -0.0026773866280226477,
-          "hi": -0.0009310410868916442,
+          "mean": 0.000011842324342325322,
+          "lo": 1.1564823173178713e-18,
+          "hi": 0.000027847152847153164,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0005676000153614187,
-          "lo": -0.0010368556523237722,
-          "hi": -0.00011979380087687949,
+          "mean": -0.00011567599067599029,
+          "lo": -0.00024698218448218477,
+          "hi": 0.000009053446553446606,
           "stable": false
         },
         "attal": {
-          "mean": 0.00629203779107964,
-          "lo": 0.005147878281623733,
-          "hi": 0.007469800523611171,
-          "stable": true
+          "mean": 0.0006284756909756916,
+          "lo": 0.00023029054279054316,
+          "hi": 0.0010057234432234439,
+          "stable": false
         },
         "glucksmann": {
-          "mean": -0.0006187413184806702,
-          "lo": -0.001015475897898184,
-          "hi": -0.0002911867054323411,
+          "mean": 0.000006597569097569096,
+          "lo": 2.8912057932946783e-19,
+          "hi": 0.000015089077589076905,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0011655727490421418,
-          "lo": -0.0019774963884464296,
-          "hi": -0.00041599725965944687,
+          "mean": -0.0001767815517815507,
+          "lo": -0.00038051531801531514,
+          "hi": -0.000027118714618714485,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00018985220109576494,
-          "lo": -0.0003413471358813222,
-          "hi": -0.000057768193790181635,
+          "mean": 0.000001893939393939435,
+          "lo": 1.4456028966473392e-19,
+          "hi": 0.0000038711288711285935,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00017695195947298734,
-          "lo": -0.0003046620926119667,
-          "hi": -0.00005623451488130231,
+          "mean": 0.0000013111888111889843,
+          "lo": 7.228014483236696e-20,
+          "hi": 0.0000027472527472530237,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0006094356225821531,
-          "lo": -0.0008471192836447032,
-          "hi": -0.00037286141957139823,
+          "mean": 0.0000033508158508160682,
+          "lo": 2.8912057932946783e-19,
+          "hi": 0.000007034632034631898,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.000024143745128012195,
-          "lo": 0.00001422063676039565,
-          "hi": 0.00003419831444206087,
+          "mean": 2.497502497502371e-7,
+          "lo": 0,
+          "hi": 5.827505827505231e-7,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0001817007391843748,
-          "lo": -0.00037490475052172676,
-          "hi": 0.00001638563777690961,
+          "mean": 0.0000013736263736266203,
+          "lo": 1.4456028966473392e-19,
+          "hi": 0.000003163503163503738,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0001276141294401186,
-          "lo": -0.00025565170258461854,
-          "hi": -0.000019654871496412062,
+          "mean": 6.451881451882314e-7,
+          "lo": 1.4456028966473392e-19,
+          "hi": 0.0000014360639360638588,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.000010883522231803507,
-          "lo": -0.00008956214973305394,
-          "hi": 0.00004537625921675705,
+          "mean": 5.203130203130135e-7,
+          "lo": 7.228014483236696e-20,
+          "hi": 0.000001123876123876112,
           "stable": false
         },
         "abstention": {
-          "mean": -0.0008139790452802274,
-          "lo": -0.0030466320146423707,
-          "hi": 0.0012113590111313705,
+          "mean": -0.0003638028638028642,
+          "lo": -0.0007484390609390617,
+          "hi": -0.00010416666666666619,
           "stable": false
         }
       }
     },
     "segment_1": {
       "segmentId": "segment_1",
-      "segmentName": "Lycéens et jeunes sans activité en milieu dense",
-      "matchedCount": 6534,
+      "segmentName": "Jeunes employés et ouvriers susceptibles d’être visés par le pacte",
+      "matchedCount": 4690,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -426,9 +429,9 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 4,
-          "noClearChange": 43
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -493,81 +496,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 4,
-          "noClearChange": 43
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.21645027005443682,
-          "after": 0.2148158050237076,
-          "change": -0.0016344650307292263
+          "before": 0.24097756949659152,
+          "after": 0.24091933606335814,
+          "change": -0.00005823343323338448
         },
         "philippe": {
-          "before": 0.1134681001764335,
-          "after": 0.11216311373532621,
-          "change": -0.0013049864411072837
+          "before": 0.12336497293954542,
+          "after": 0.12326353271310521,
+          "change": -0.00010144022644020811
         },
         "attal": {
-          "before": 0.0423785790869124,
-          "after": 0.05072863688181017,
-          "change": 0.008350057794897767
+          "before": 0.0460666146650788,
+          "after": 0.04694257258220439,
+          "change": 0.0008759579171255874
         },
         "glucksmann": {
-          "before": 0.07955363282446616,
-          "after": 0.07930151866389412,
-          "change": -0.0002521141605720395
+          "before": 0.07248653659787309,
+          "after": 0.07248836809970459,
+          "change": 0.0000018315018315007148
         },
         "melenchon": {
-          "before": 0.14750556460973133,
-          "after": 0.1467347022520676,
-          "change": -0.0007708623576637152
+          "before": 0.1657369933881932,
+          "after": 0.16574071882941863,
+          "change": 0.000003725441225427284
         },
         "tondelier": {
-          "before": 0.022836561836561815,
-          "after": 0.02268521650395511,
-          "change": -0.00015134533260670324
+          "before": 0.020793668429413964,
+          "after": 0.020794188742434275,
+          "change": 5.203130203114414e-7
         },
         "roussel": {
-          "before": 0.016085597543930876,
-          "after": 0.016009117287783713,
-          "change": -0.0000764802561471628
+          "before": 0.014376265660958301,
+          "after": 0.014376640286332926,
+          "change": 3.746253746245154e-7
         },
         "retailleau": {
-          "before": 0.04060884944218277,
-          "after": 0.040276696852651846,
-          "change": -0.0003321525895309263
+          "before": 0.0397528985403482,
+          "after": 0.03975387672882639,
+          "change": 9.781884781900896e-7
         },
         "lisnard": {
-          "before": 0.0025836273336273335,
-          "after": 0.0025774560370675154,
-          "change": -0.000006171296559818063
+          "before": 0.0028125240187380934,
+          "after": 0.002812586456300531,
+          "change": 6.243756243756379e-8
         },
         "zemmour": {
-          "before": 0.025082290061456725,
-          "after": 0.0249634077045042,
-          "change": -0.0001188823569525238
+          "before": 0.02798611333495173,
+          "after": 0.02798661283545123,
+          "change": 4.995004995005103e-7
         },
         "dupont-aignan": {
-          "before": 0.011645154728488066,
-          "after": 0.011516859117288959,
-          "change": -0.00012829561119910744
+          "before": 0.012940909522138598,
+          "after": 0.012941138459867536,
+          "change": 2.2893772893758935e-7
         },
         "arthaud": {
-          "before": 0.006958568479401816,
-          "after": 0.006982936194997053,
-          "change": 0.000024367715595236678
+          "before": 0.008188800663856565,
+          "after": 0.008188987976543879,
+          "change": 1.8731268731399242e-7
         },
         "abstention": {
-          "before": 0.2748432038223705,
-          "after": 0.271244533744946,
-          "change": -0.0035986700774244818
+          "before": 0.22451613274231233,
+          "after": 0.22379144022645214,
+          "change": -0.0007246925158601869
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 4
+          "le-pen": 27
         },
         "philippe": {},
         "attal": {},
@@ -581,103 +584,102 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 42,
-          "le-pen": 2
+          "abstention": 21
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je trouve que c'est une bonne idée que Attal parle d'un pacte pour la jeunesse, ça montre qu'il veut vraiment prendre en compte nos attentes.",
-        "Franchement, ça ne change pas grand-chose pour moi, je reste plutôt axé sur des candidats plus directs dans leurs propositions.",
-        "C'est rassurant de voir un candidat qui veut vraiment écouter les jeunes avant de proposer un programme, cela correspond à mes valeurs d'engagement social."
+        "Je trouve positif qu’on parle enfin des préoccupations des jeunes, mais j’attends de voir si ce pacte se traduit par des mesures concrètes. Ça ne change pas vraiment mon choix pour l’instant.",
+        "Je suis jeune, mais un « pacte pour la jeunesse » ne me convainc pas à lui seul : ce qui m’importe, c’est surtout que ça change quelque chose concrètement pour le travail et les perspectives d’avenir. Je ne modifierais pas mon vote sur cette annonce seule.",
+        "Le sujet des lycéens me paraît important, même si je ne suis plus au lycée ; je regarderais surtout si les mesures touchent aussi les jeunes qui travaillent. Sans détails concrets, ça ne change pas mon intention de vote."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0016344650307292044,
-          "lo": -0.003118846639963802,
-          "hi": -0.0005006878709770563,
+          "mean": -0.00005823343323343305,
+          "lo": -0.00018323343323343316,
+          "hi": 0.000008533133533134007,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0013049864411072594,
-          "lo": -0.001927491132788169,
-          "hi": -0.0007124588815410646,
+          "mean": -0.00010144022644022546,
+          "lo": -0.00022916666666666571,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": 0.008350057794897758,
-          "lo": 0.007136325880491171,
-          "hi": 0.009426164988234993,
-          "stable": true
+          "mean": 0.0008759579171255813,
+          "lo": 0.0004790834996673319,
+          "hi": 0.001292770396438061,
+          "stable": false
         },
         "glucksmann": {
-          "mean": -0.0002521141605720506,
-          "lo": -0.0006532620231866248,
-          "hi": 0.0000720069890877131,
+          "mean": 0.0000018315018315021604,
+          "lo": 0,
+          "hi": 0.000005494505494506481,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0007708623576636245,
-          "lo": -0.0012512295472066554,
-          "hi": -0.0003224513555536267,
+          "mean": 0.00000372544122544174,
+          "lo": 0,
+          "hi": 0.00001117632367632522,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00015134533260672048,
-          "lo": -0.0003478905894579172,
-          "hi": 0.000030051155397310377,
+          "mean": 5.203130203131039e-7,
+          "lo": 0,
+          "hi": 0.0000015609390609393117,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00007648025614716428,
-          "lo": -0.0001848764512258076,
-          "hi": 0.00002667835472645943,
+          "mean": 3.7462537462538276e-7,
+          "lo": 0,
+          "hi": 0.0000011238761238761483,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.00033215258953092066,
-          "lo": -0.0006036078060362753,
-          "hi": -0.00007243415499201107,
+          "mean": 9.78188478188644e-7,
+          "lo": 0,
+          "hi": 0.000002934565434565932,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.000006171296559818682,
-          "lo": -0.00006755566835144766,
-          "hi": 0.00004076197843593329,
+          "mean": 6.243756243757283e-8,
+          "lo": 0,
+          "hi": 1.8731268731271848e-7,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.00011888235695252099,
-          "lo": -0.00031127471264387046,
-          "hi": 0.00006418198488902345,
+          "mean": 4.995004995005827e-7,
+          "lo": 0,
+          "hi": 0.0000014985014985017479,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00012829561119910574,
-          "lo": -0.0002673012290041867,
-          "hi": -0.000020572133914115605,
+          "mean": 2.2893772893777006e-7,
+          "lo": 0,
+          "hi": 6.868131868133101e-7,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.00002436771559523899,
-          "lo": -0.00005430804173634073,
-          "hi": 0.00008887535819160044,
+          "mean": 1.8731268731269138e-7,
+          "lo": 0,
+          "hi": 5.619380619380741e-7,
           "stable": false
         },
         "abstention": {
-          "mean": -0.0035986700774246153,
-          "lo": -0.005592931345863556,
-          "hi": -0.0009918094535001764,
+          "mean": -0.0007246925158601788,
+          "lo": -0.001078984640486634,
+          "hi": -0.0004165836663341648,
           "stable": false
         }
       }
     },
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Jeunes diplômés urbains de moins de 35 ans",
-      "matchedCount": 1070,
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Jeunes femmes seules des communes denses",
+      "matchedCount": 8104,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -693,9 +695,9 @@
           "noClearChange": 48
         },
         "center": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 47
+          "noClearChange": 48
         },
         "right": {
           "toward": 0,
@@ -709,8 +711,8 @@
         },
         "abstention": {
           "toward": 0,
-          "away": 2,
-          "noClearChange": 46
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -725,9 +727,9 @@
           "noClearChange": 48
         },
         "attal": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 47
+          "noClearChange": 48
         },
         "glucksmann": {
           "toward": 0,
@@ -776,88 +778,85 @@
         },
         "abstention": {
           "toward": 0,
-          "away": 2,
-          "noClearChange": 46
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.19682937956107824,
-          "after": 0.1951269448414942,
-          "change": -0.001702434719584034
+          "before": 0.2018933820007639,
+          "after": 0.20161057969704474,
+          "change": -0.0002828023037191596
         },
         "philippe": {
-          "before": 0.13871178735910966,
-          "after": 0.1374384090644738,
-          "change": -0.001273378294635863
+          "before": 0.11913441822563225,
+          "after": 0.118851982448123,
+          "change": -0.000282435777509249
         },
         "attal": {
-          "before": 0.0516732688274257,
-          "after": 0.058784853835606325,
-          "change": 0.0071115850081806264
+          "before": 0.04433148455813197,
+          "after": 0.045765061173321804,
+          "change": 0.0014335766151898355
         },
         "glucksmann": {
-          "before": 0.08960812219149278,
-          "after": 0.08914297142785232,
-          "change": -0.00046515076364045393
+          "before": 0.08649957084694199,
+          "after": 0.08649078576425911,
+          "change": -0.000008785082682871703
         },
         "melenchon": {
-          "before": 0.15629195125016832,
-          "after": 0.15486233098022986,
-          "change": -0.001429620269938453
+          "before": 0.14531494195309327,
+          "after": 0.14530193923455448,
+          "change": -0.000013002718538795976
         },
         "tondelier": {
-          "before": 0.025745049980126406,
-          "after": 0.025678791896553813,
-          "change": -0.00006625808357259289
+          "before": 0.024886755500831952,
+          "after": 0.02488425141173801,
+          "change": -0.0000025040890939409532
         },
         "roussel": {
-          "before": 0.01785089533433652,
-          "after": 0.01762277463669768,
-          "change": -0.00022812069763883738
+          "before": 0.017299893390126008,
+          "after": 0.017298140552785328,
+          "change": -0.00000175283734068013
         },
         "retailleau": {
-          "before": 0.04348898688887825,
-          "after": 0.04324388710775137,
-          "change": -0.0002450997811268771
+          "before": 0.04395998639897217,
+          "after": 0.04395476971944854,
+          "change": -0.000005216679523627199
         },
         "lisnard": {
-          "before": 0.003144816061611979,
-          "after": 0.0031674672177296765,
-          "change": 0.000022651156117697597
+          "before": 0.0030222116277580503,
+          "after": 0.0030218777519231727,
+          "change": -3.3387583487764355e-7
         },
         "zemmour": {
-          "before": 0.0228487955596569,
-          "after": 0.02272466922988602,
-          "change": -0.00012412632977087945
+          "before": 0.02334260572513025,
+          "after": 0.02334124795055938,
+          "change": -0.0000013577745708696909
         },
         "dupont-aignan": {
-          "before": 0.010476636248732088,
-          "after": 0.010335099018857005,
-          "change": -0.00014153722987508312
+          "before": 0.010650010299355148,
+          "after": 0.01064938363093456,
+          "change": -6.266684205880751e-7
         },
         "arthaud": {
-          "before": 0.00751871699864417,
-          "after": 0.007423949735225467,
-          "change": -0.00009476726341870259
+          "before": 0.006961444651578914,
+          "after": 0.006960818525076034,
+          "change": -6.26126502879451e-7
         },
         "abstention": {
-          "before": 0.23581159373873894,
-          "after": 0.23444785100764232,
-          "change": -0.0013637427310966288
+          "before": 0.27270329482168404,
+          "after": 0.2718691621402317,
+          "change": -0.0008341326814523264
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 5,
-          "abstention": 1
+          "le-pen": 3
         },
         "philippe": {},
         "attal": {},
         "glucksmann": {},
-        "melenchon": {
-          "melenchon": 6
-        },
+        "melenchon": {},
         "tondelier": {},
         "roussel": {},
         "retailleau": {},
@@ -866,102 +865,95 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 34,
-          "le-pen": 2
+          "abstention": 44,
+          "le-pen": 1
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je vois ça comme une tentative intéressante, mais je ne suis pas sûre que ce pacte pour la jeunesse changera grand-chose à ma vie quotidienne.",
-        "Je trouve positif que Gabriel Attal adapte son programme pour répondre aux attentes des jeunes, ça donne un peu d'espoir pour l'avenir.",
-        "C’est bien que Gabriel Attal apporte une réponse au mouvement lycéen, mais ça ne change pas vraiment mon vote, je suis plutôt fixé sur mes choix."
+        "Je suis contente qu’on parle davantage des jeunes, mais un « pacte » ne me convaincra que s’il apporte des choses concrètes, par exemple sur la formation et l’accès à l’emploi. Pour l’instant, ça ne change pas vraiment mon vote.",
+        "C’est bien que les mobilisations lycéennes obligent les responsables à écouter les jeunes, mais je ne sais pas encore ce que contient ce pacte. Je ne le relie pas directement à mon travail ni à mon quotidien, donc je reste sur mes choix habituels.",
+        "Comme je suis encore lycéenne, je me sens concernée par le fait que les manifestations aient poussé les candidats à parler de la jeunesse. Mais tant que je ne sais pas si ce pacte changera quelque chose concrètement pour moi, ça ne suffit pas à modifier mon intention de vote."
       ],
-      "quotes": {
-        "attal": {
-          "text": "Je suis sensible aux mesures en faveur des jeunes, d'autant plus dans un métier culturel qui implique des ados.",
-          "profile": "Femme, 24 ans, professions intermédiaires, Bègles",
-          "direction": "toward",
-          "points": 4
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.001702434719584002,
-          "lo": -0.0027625046331155464,
-          "hi": -0.0007096900651515989,
+          "mean": -0.0002828023037191382,
+          "lo": -0.0005937133021301355,
+          "hi": -0.00007013263263263257,
           "stable": false
         },
         "philippe": {
-          "mean": -0.001273378294635904,
-          "lo": -0.001776130572521231,
-          "hi": -0.0008182147333136105,
+          "mean": -0.0002824357775092579,
+          "lo": -0.0004842710111581195,
+          "hi": -0.00008417633417633306,
           "stable": false
         },
         "attal": {
-          "mean": 0.007111585008180624,
-          "lo": 0.005282958459710936,
-          "hi": 0.008936153656866386,
-          "stable": true
+          "mean": 0.0014335766151898413,
+          "lo": 0.0007910618952285614,
+          "hi": 0.0021594891952690875,
+          "stable": false
         },
         "glucksmann": {
-          "mean": -0.00046515076364046114,
-          "lo": -0.0010561550432379083,
-          "hi": 0.00005815664489656009,
+          "mean": -0.000008785082682878498,
+          "lo": -0.000019235167030758695,
+          "hi": -4.692618670573111e-7,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0014296202699384242,
-          "lo": -0.0021733948860070585,
-          "hi": -0.0007877756232364435,
+          "mean": -0.000013002718538790772,
+          "lo": -0.000027435292674104123,
+          "hi": 5.911464244813536e-7,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.0000662580835725977,
-          "lo": -0.00029169347808332644,
-          "hi": 0.0001371608350621283,
+          "mean": -0.0000025040890939356407,
+          "lo": -0.000005571241250934165,
+          "hi": -6.35625635627349e-8,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00022812069763883318,
-          "lo": -0.00040871245457656567,
-          "hi": -0.00006160649362971106,
+          "mean": -0.0000017528373406797686,
+          "lo": -0.000004007346358715968,
+          "hi": -6.322922989593187e-8,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.00024509978112685697,
-          "lo": -0.0005499719071886676,
-          "hi": -0.000005439533062542661,
+          "mean": -0.000005216679523626729,
+          "lo": -0.000011602576190084674,
+          "hi": -4.182504182503038e-7,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.00002265115611769821,
-          "lo": 0.00001318836591645361,
-          "hi": 0.000032656972851243195,
+          "mean": -3.3387583487785134e-7,
+          "lo": -7.512522542582872e-7,
+          "hi": -4.175004175003042e-8,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.00012412632977087915,
-          "lo": -0.0002645830699956497,
-          "hi": -0.000010687323188780679,
+          "mean": -0.0000013577745708675225,
+          "lo": -0.0000042372405431859534,
+          "hi": 0.0000014568764568762716,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0001415372298750844,
-          "lo": -0.000254403336777527,
-          "hi": -0.000024684675278571836,
+          "mean": -6.266684205896291e-7,
+          "lo": -0.000001981523942111921,
+          "hi": 6.660006660006443e-7,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.0000947672634187009,
-          "lo": -0.00020021946212555979,
-          "hi": -6.949813113611399e-7,
+          "mean": -6.261265028800112e-7,
+          "lo": -0.000001356608153535353,
+          "hi": 6.214589547929184e-8,
           "stable": false
         },
         "abstention": {
-          "mean": -0.0013637427310966,
-          "lo": -0.003663725595386444,
-          "hi": 0.0005259955407884419,
+          "mean": -0.0008341326814523247,
+          "lo": -0.001252970565762824,
+          "hi": -0.0004462654254320936,
           "stable": false
         }
       }
@@ -996,20 +988,20 @@
         },
         "far_right": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 95
+          "away": 0,
+          "noClearChange": 96
         },
         "abstention": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 94
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
         "le-pen": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 95
+          "away": 0,
+          "noClearChange": 96
         },
         "philippe": {
           "toward": 0,
@@ -1067,76 +1059,76 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 94
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
           "before": 0.34069568342524087,
-          "after": 0.33893142496606493,
-          "change": -0.001764258459175938
+          "after": 0.34069568342524087,
+          "change": 0
         },
         "philippe": {
           "before": 0.08658281372446397,
-          "after": 0.08577392043033948,
-          "change": -0.0008088932941244936
+          "after": 0.08658281372446397,
+          "change": 0
         },
         "attal": {
           "before": 0.03220807037283923,
-          "after": 0.036036017885704666,
-          "change": 0.003827947512865436
+          "after": 0.03235388293531846,
+          "change": 0.00014581256247923197
         },
         "glucksmann": {
           "before": 0.05565723963958446,
-          "after": 0.055196337254220906,
-          "change": -0.0004609023853635527
+          "after": 0.05565723963958446,
+          "change": 0
         },
         "melenchon": {
           "before": 0.08171353409533319,
-          "after": 0.08084391459803612,
-          "change": -0.0008696194972970667
+          "after": 0.08171353409533319,
+          "change": 0
         },
         "tondelier": {
           "before": 0.01607309385954641,
-          "after": 0.015982167591662762,
-          "change": -0.00009092626788364741
+          "after": 0.01607309385954641,
+          "change": 0
         },
         "roussel": {
           "before": 0.011208462625752697,
-          "after": 0.011110288433380147,
-          "change": -0.00009817419237254967
+          "after": 0.011208462625752697,
+          "change": 0
         },
         "retailleau": {
           "before": 0.0413535040780632,
-          "after": 0.04117990279871279,
-          "change": -0.00017360127935041325
+          "after": 0.0413535040780632,
+          "change": 0
         },
         "lisnard": {
           "before": 0.003041503314720164,
-          "after": 0.0030440832061033557,
-          "change": 0.000002579891383191601
+          "after": 0.003041503314720164,
+          "change": 0
         },
         "zemmour": {
           "before": 0.039647918576857254,
-          "after": 0.03932392541708981,
-          "change": -0.0003239931597674439
+          "after": 0.039647918576857254,
+          "change": 0
         },
         "dupont-aignan": {
           "before": 0.018271743593769294,
-          "after": 0.018207155722212612,
-          "change": -0.00006458787155668236
+          "after": 0.018271743593769294,
+          "change": 0
         },
         "arthaud": {
           "before": 0.003968891035531063,
-          "after": 0.003976131416647113,
-          "change": 0.000007240381116049681
+          "after": 0.003968891035531063,
+          "change": 0
         },
         "abstention": {
           "before": 0.269577541658298,
-          "after": 0.27039473027982514,
-          "change": 0.0008171886215271318
+          "after": 0.26943172909581875,
+          "change": -0.00014581256247925278
         }
       },
       "candidateTransitions": {
@@ -1161,88 +1153,88 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Ça m'intéresse, ce pacte pour la jeunesse, même si je suis pas sûr que ça changera grand-chose pour nous, ouvriers en milieu rural.",
-        "Je trouve que c'est bien qu'Attal écoute les jeunes, ça peut enfin apporter des solutions qui leur parlent vraiment.",
-        "Ça ne me parle pas trop ce pacte pour la jeunesse, je suis plutôt concentrée sur ma retraite et mes oublis du quotidien."
+        "Je comprends qu’un mouvement lycéen pousse à parler davantage des jeunes, mais j’attends surtout de voir si ce pacte se traduit par des choses concrètes pour les familles et les jeunes qui commencent à travailler. Pour l’instant, ça ne change pas mon choix.",
+        "Le fait qu’Attal ajuste son programme après une mobilisation lycéenne me paraît plutôt logique, mais je voudrais savoir ce que ce pacte change réellement pour les jeunes et les familles. Sans mesures précises, cela ne modifie pas mon intention de vote.",
+        "Je suis cela de loin : un pacte pour la jeunesse ne touche pas directement mon quotidien de retraitée, et je préfère juger les candidats sur des propositions concrètes plutôt que sur une annonce. Cela ne change rien à mon vote."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0017642584591759068,
-          "lo": -0.002728635448490441,
-          "hi": -0.000895088531325746,
+          "mean": 5.782411586589357e-19,
+          "lo": 0,
+          "hi": 1.734723475976807e-18,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0008088932941245202,
-          "lo": -0.0013080505693914633,
-          "hi": -0.00034572484510140633,
+          "mean": 2.8912057932946783e-19,
+          "lo": 0,
+          "hi": 8.673617379884035e-19,
           "stable": false
         },
         "attal": {
-          "mean": 0.0038279475128654306,
-          "lo": 0.003082723727819574,
-          "hi": 0.004607257084058328,
+          "mean": 0.00014581256247922928,
+          "lo": 0.00004162504162504166,
+          "hi": 0.0002812500416667085,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.00046090238536351824,
-          "lo": -0.0006679933951037972,
-          "hi": -0.0002584254555291825,
+          "mean": 1.4456028966473392e-19,
+          "lo": 0,
+          "hi": 4.336808689942018e-19,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0008696194972970726,
-          "lo": -0.0012442255276949967,
-          "hi": -0.0005405187051993167,
+          "mean": 1.4456028966473392e-19,
+          "lo": 0,
+          "hi": 4.336808689942018e-19,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00009092626788364703,
-          "lo": -0.0001726679162718394,
-          "hi": -0.000009311274225225772,
+          "mean": 3.614007241618348e-20,
+          "lo": 0,
+          "hi": 1.0842021724855044e-19,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00009817419237254694,
-          "lo": -0.00016902916700569262,
-          "hi": -0.000038801275029864676,
+          "mean": 3.614007241618348e-20,
+          "lo": 0,
+          "hi": 1.0842021724855044e-19,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.000173601279350413,
-          "lo": -0.0003189069402954982,
-          "hi": -0.00005108369620417213,
+          "mean": 1.4456028966473392e-19,
+          "lo": 0,
+          "hi": 4.336808689942018e-19,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.000002579891383191917,
-          "lo": -0.0000017863166666830417,
-          "hi": 0.0000067697926152312,
+          "mean": 9.03501810404587e-21,
+          "lo": 0,
+          "hi": 2.710505431213761e-20,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.00032399315976744473,
-          "lo": -0.000477676298679863,
-          "hi": -0.0001709376896874862,
+          "mean": 7.228014483236696e-20,
+          "lo": 0,
+          "hi": 2.168404344971009e-19,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00006458787155668695,
-          "lo": -0.0001410435949316352,
-          "hi": 0.0000017206634265780456,
+          "mean": 3.614007241618348e-20,
+          "lo": 0,
+          "hi": 1.4456028966473392e-19,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.000007240381116050566,
-          "lo": 0.000002152064809795061,
-          "hi": 0.000012833907462629345,
+          "mean": 9.03501810404587e-21,
+          "lo": 0,
+          "hi": 2.710505431213761e-20,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0008171886215271002,
-          "lo": -0.00037760953822587744,
-          "hi": 0.001870372424872646,
+          "mean": -0.0001458125624792285,
+          "lo": -0.00029166675000008346,
+          "hi": -0.000020812520812520687,
           "stable": false
         }
       }
@@ -1251,6 +1243,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "6b4c1cec275ce2005fe688a60fa20cd90c6d0fe46be50adcf8ceb12a385f6cb8"
+    "contentHash": "bf6fa35cae2b36df28488658ab7d25b3e0c7adb935875c0322d05f2e439f9cb6"
   }
 }

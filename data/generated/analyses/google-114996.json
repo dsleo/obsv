@@ -4,9 +4,9 @@
   "methodVersion": "radar-probabilistic-v2",
   "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "4b8450d5f626a8b6",
+  "inputHash": "197011e6d69896da",
   "eventInputHash": "850ff3c9ab4c34faa5e7162ce4b342723dc00c903671af7ea7fa1c998b4a6325",
-  "computedAt": "2026-12-13T13:17:31.369Z",
+  "computedAt": "2026-12-18T22:17:12.571Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,25 +15,26 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Étudiants et jeunes adultes lyonnais susceptibles de sortir pour les festivités",
-      "mechanism": "Les grosses perturbations annoncées pour la Fête des Lumières concernent les jeunes adultes vivant dans le système communal de Lyon qui pourraient rejoindre les animations ou rentrer tard en transport en commun.",
-      "reason": "Ce segment étroit relie le lieu de l’événement à une tranche d’âge et à une situation d’inactivité professionnelle souvent compatible avec des études, sans supposer que chaque personne y participe.",
+      "name": "Parents actifs de communes denses",
+      "mechanism": "Les grosses perturbations annoncées des TCL pendant la Fête des Lumières peuvent compliquer les déplacements familiaux, notamment les trajets avec enfants et les sorties vers les festivités.",
+      "reason": "L’intersection entre vie familiale, activité professionnelle et résidence en commune dense permet de tester les contraintes de déplacement propres à cette grève.",
       "all": [
-        "municipal_system.paris_lyon_marseille",
-        "age.18_24",
-        "occupation.other_inactive"
+        "household.couple_with_children",
+        "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Résidence dans le périmètre desservi par les TCL",
-        "Participation envisagée à la Fête des Lumières",
-        "Horaires de déplacement prévus",
-        "Usage des TCL en soirée"
+        "Usage des TCL par les membres du foyer",
+        "Déplacements liés aux enfants pendant la Fête des Lumières",
+        "Solutions de transport de remplacement"
       ],
-      "count": 7933,
-      "distinctCommunes": 48,
+      "count": 25109,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -44,29 +45,25 @@
     },
     {
       "id": "segment_2",
-      "name": "Habitants des communes lyonnaises concernées, usagers actifs des TCL",
-      "mechanism": "La grève des TCL et les grosses perturbations annoncées pour la Fête des Lumières touchent directement les personnes vivant dans le système communal de Lyon et susceptibles d’utiliser le réseau pour leurs déplacements quotidiens ou festifs.",
-      "reason": "Public directement situé dans le territoire de l’événement et concerné par la disponibilité des transports en commun.",
+      "name": "Femmes seules adultes en communes denses",
+      "mechanism": "Les perturbations des TCL annoncées pour la Fête des Lumières peuvent affecter les déplacements autonomes vers les festivités et les retours en soirée des femmes vivant seules en commune dense.",
+      "reason": "Ce segment permet d’examiner les effets pratiques d’une offre de transport perturbée sur les sorties et les trajets de retour, sans présumer d’un effet politique.",
       "all": [
-        "municipal_system.paris_lyon_marseille",
-        "occupation.employee",
+        "sex.female",
+        "household.single",
         "geo.dense"
       ],
       "any": [],
       "none": [],
-      "membershipGaps": [
-        "Résidence dans le périmètre exact de desserte TCL"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Résidence dans le périmètre desservi par les TCL",
-        "Fréquence d’utilisation des TCL",
-        "Déplacements prévus pendant la Fête des Lumières",
-        "Perturbations effectivement subies"
+        "Usage des TCL pour les sorties",
+        "Renoncement ou modification des déplacements",
+        "Sentiment de sécurité pour les trajets de remplacement"
       ],
-      "count": 17589,
-      "distinctCommunes": 48,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : Résidence dans le périmètre exact de desserte TCL",
+      "count": 18010,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
         "intervention": "Grève TCL : de grosses perturbations annoncées pour la Fête des Lumières",
@@ -76,29 +73,28 @@
     },
     {
       "id": "segment_3",
-      "name": "Parents actifs de Lyon, dépendants des déplacements en famille",
-      "mechanism": "Les perturbations des TCL annoncées pendant la Fête des Lumières peuvent compliquer les déplacements familiaux vers les festivités et les trajets quotidiens des parents vivant dans le système communal de Lyon.",
-      "reason": "L’intersection du lieu, d’un foyer avec enfants et d’une activité professionnelle cible les personnes pour lesquelles une interruption du réseau peut nécessiter une réorganisation concrète des trajets.",
+      "name": "Employés de 25 à 49 ans vivant en commune dense",
+      "mechanism": "Les perturbations annoncées de la grève TCL pendant la Fête des Lumières peuvent compliquer les déplacements domicile-travail des employés de 25 à 49 ans vivant en commune dense, où les transports collectifs sont un moyen de déplacement pertinent.",
+      "reason": "Intersection resserrée autour des déplacements professionnels et urbains, distincte des deux segments déjà acceptés.",
       "all": [
-        "municipal_system.paris_lyon_marseille",
-        "household.couple_with_children",
-        "occupation.intermediate"
+        "occupation.employee",
+        "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
       "none": [],
-      "membershipGaps": [
-        "Résidence dans le périmètre exact de desserte TCL"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Résidence dans le périmètre desservi par les TCL",
-        "Usage familial des transports en commun",
-        "Déplacements prévus pendant la Fête des Lumières",
-        "Solutions de remplacement envisagées"
+        "Usage des TCL",
+        "Déplacements pendant la Fête des Lumières",
+        "Exposition aux perturbations annoncées",
+        "Conséquences sur les trajets domicile-travail"
       ],
-      "count": 7015,
-      "distinctCommunes": 48,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : Résidence dans le périmètre exact de desserte TCL",
+      "count": 11776,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
         "intervention": "Grève TCL : de grosses perturbations annoncées pour la Fête des Lumières",
@@ -108,28 +104,26 @@
     },
     {
       "id": "segment_4",
-      "name": "Commerçants indépendants du système communal lyonnais",
-      "mechanism": "La grève des TCL pendant la Fête des Lumières peut affecter l’accès des clients et des salariés aux commerces situés dans le territoire lyonnais, ainsi que les déplacements des artisans et commerçants qui y travaillent.",
-      "reason": "Les indépendants du lieu concerné peuvent être touchés par les difficultés d’accès aux commerces pendant une période de festivités ; le lien précis avec le réseau TCL reste à vérifier.",
+      "name": "Jeunes adultes sans activité en commune dense",
+      "mechanism": "Les perturbations TCL annoncées pour la Fête des Lumières peuvent affecter l’accès aux festivités et les déplacements du soir des 18 à 24 ans classés sans activité professionnelle, notamment dans les communes denses desservies par les transports collectifs.",
+      "reason": "Segment étroit, centré sur les déplacements liés à la Fête des Lumières et composé de tags compatibles ; il ne recoupe pas les parents avec enfants ni les femmes seules adultes déjà retenus.",
       "all": [
-        "municipal_system.paris_lyon_marseille",
-        "cluster.independent",
+        "age.18_24",
+        "occupation.other_inactive",
         "geo.dense"
       ],
       "any": [],
       "none": [],
-      "membershipGaps": [
-        "Lieu d’implantation du commerce dans le périmètre desservi par les TCL"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Lieu d’activité dans le périmètre desservi par les TCL",
-        "Dépendance de la clientèle aux transports en commun",
-        "Perturbations d’activité anticipées pendant la Fête des Lumières"
+        "Usage des TCL",
+        "Participation ou déplacements prévus pour la Fête des Lumières",
+        "Exposition aux perturbations annoncées",
+        "Solutions de transport de remplacement"
       ],
-      "count": 3427,
-      "distinctCommunes": 48,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : Lieu d’implantation du commerce dans le périmètre desservi par les TCL",
+      "count": 8453,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
         "intervention": "Grève TCL : de grosses perturbations annoncées pour la Fête des Lumières",
@@ -147,10 +141,10 @@
     }
   ],
   "contrasts": {
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Étudiants et jeunes adultes lyonnais susceptibles de sortir pour les festivités",
-      "matchedCount": 7933,
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Femmes seules adultes en communes denses",
+      "matchedCount": 18010,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -255,68 +249,68 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.23261669986670006,
-          "after": 0.23261669986670006,
+          "before": 0.22894673600889479,
+          "after": 0.22894673600889479,
           "change": 0
         },
         "philippe": {
-          "before": 0.08201732145482139,
-          "after": 0.08201732145482139,
+          "before": 0.08548832801178063,
+          "after": 0.08548832801178063,
           "change": 0
         },
         "attal": {
-          "before": 0.02160329954079954,
-          "after": 0.02160329954079954,
+          "before": 0.022596526835163003,
+          "after": 0.022596526835163003,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.0812483653316986,
-          "after": 0.0812483653316986,
+          "before": 0.08454571153794109,
+          "after": 0.08454571153794109,
           "change": 0
         },
         "melenchon": {
-          "before": 0.16204583625416957,
-          "after": 0.16204583625416957,
+          "before": 0.13061884408923344,
+          "after": 0.13061884408923344,
           "change": 0
         },
         "tondelier": {
-          "before": 0.017228840083006753,
-          "after": 0.017228840083006753,
+          "before": 0.018051369578929537,
+          "after": 0.018051369578929537,
           "change": 0
         },
         "roussel": {
-          "before": 0.013374776020609354,
-          "after": 0.013374776020609354,
+          "before": 0.013632193516694313,
+          "after": 0.013632193516694313,
           "change": 0
         },
         "retailleau": {
-          "before": 0.025457987978821314,
-          "after": 0.025457987978821314,
+          "before": 0.03484445904240776,
+          "after": 0.03484445904240776,
           "change": 0
         },
         "lisnard": {
-          "before": 0.04170793108293108,
-          "after": 0.04170793108293108,
+          "before": 0.05657269062768152,
+          "after": 0.05657269062768152,
           "change": 0
         },
         "zemmour": {
-          "before": 0.02364074097407431,
-          "after": 0.02364074097407431,
+          "before": 0.02331541358602618,
+          "after": 0.02331541358602618,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.011559984893318227,
-          "after": 0.011559984893318227,
+          "before": 0.011188747582965534,
+          "after": 0.011188747582965534,
           "change": 0
         },
         "arthaud": {
-          "before": 0.006145085832585832,
-          "after": 0.006145085832585832,
+          "before": 0.004938674051251047,
+          "after": 0.004938674051251047,
           "change": 0
         },
         "abstention": {
-          "before": 0.281353130686464,
-          "after": 0.281353130686464,
+          "before": 0.28526030553103104,
+          "after": 0.28526030553103104,
           "change": 0
         }
       },
@@ -342,9 +336,290 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je ne prends pas les TCL à Lyon et cette grève ne change rien à mes trajets à Paris. La Fête des Lumières, c’est loin de mon quotidien.",
-        "Je vis à Paris et ne suis pas concerné par les transports lyonnais. Cette annonce ne change pas mon intention de vote.",
-        "Je vis à Marseille, donc les perturbations des TCL à Lyon ne touchent pas mes déplacements. Même si j’aime les sorties, cette annonce ne change pas concrètement ma vie ni mon vote."
+        "Je ne suis pas concernée directement par les TCL, et une grève à Lyon ne changerait pas mon quotidien à Marseille. Ça m’ennuierait surtout pour les gens qui comptaient profiter de la Fête des Lumières.",
+        "Je travaille à la mairie de Martigues, pas dans les transports lyonnais, donc cette grève ne touche ni mon travail ni mes déplacements habituels. Je trouve ça dommage pour les visiteurs, mais ça ne change pas mon intention de vote.",
+        "Je travaille dans la logistique à Paris et cette grève à Lyon ne devrait pas perturber mes tournées ni mes trajets. C’est regrettable pour les festivaliers, mais je ne vois pas de raison d’en tirer une conséquence politique pour mon vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_4": {
+      "segmentId": "segment_4",
+      "segmentName": "Jeunes adultes sans activité en commune dense",
+      "matchedCount": 8453,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.22618344766466014,
+          "after": 0.22618344766466014,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.08637688444527118,
+          "after": 0.08637688444527118,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.02281302881453182,
+          "after": 0.02281302881453182,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08721226086335467,
+          "after": 0.08721226086335467,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.1625402065715609,
+          "after": 0.1625402065715609,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.018542465085259006,
+          "after": 0.018542465085259006,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.014354838501548589,
+          "after": 0.014354838501548589,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.026938133960094538,
+          "after": 0.026938133960094538,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.04406363962789312,
+          "after": 0.04406363962789312,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.02299961577495813,
+          "after": 0.02299961577495813,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.01129140143936403,
+          "after": 0.01129140143936403,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.006041564729440482,
+          "after": 0.006041564729440482,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.2706425125220633,
+          "after": 0.2706425125220633,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 6
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 42
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je suis à Paris, donc ces perturbations à Lyon ne changent pas grand-chose à mes déplacements. Je trouve dommage que les visiteurs soient gênés, mais cela ne modifie pas mon vote.",
+        "Je vis à Paris et je n’ai pas prévu d’aller à Lyon pour la Fête des Lumières, donc ces perturbations ne changent rien pour ma famille ou mes trajets. Je trouve ça embêtant pour les gens sur place, mais je garde la même intention de vote.",
+        "Je suis à Béziers et je n’ai pas de raison particulière de me rendre à Lyon pour la Fête des Lumières. C’est pénible pour les visiteurs et les commerçants concernés, mais ça ne touche pas mon quotidien ni mon choix de vote."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -623,9 +898,573 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je ne prends pas les TCL et Lyon est loin de chez moi, donc cette grève ne change pas grand-chose à mon quotidien ni à mon vote. J’espère tout de même que les visiteurs pourront s’organiser.",
-        "Je ne suis pas concerné par les transports lyonnais, et cette annonce ne me ferait pas modifier mon vote. Ça peut être pénible pour les gens qui comptaient se rendre à la Fête des Lumières.",
-        "Je vis en région parisienne et je ne dépends pas des TCL ; cette grève annoncée ne change donc rien pour moi. Je compatis pour ceux qui risquent de galérer pour aller à la fête."
+        "Je ne suis pas dans le secteur lyonnais et je ne prends pas les TCL : cette grève annoncée pour la Fête des Lumières ne change pas grand-chose à mon quotidien. Ça m’embêterait surtout si je devais m’y rendre, mais ce n’est pas le cas.",
+        "Je vis dans la Drôme et cette grève des TCL pendant la Fête des Lumières ne touche pas mon trajet de travail. Je peux trouver ça pénible pour les Lyonnais, mais ça ne me ferait pas changer mon vote.",
+        "Je n’habite pas à Lyon et les TCL ne font pas partie de mes trajets habituels ; cette annonce ne change donc pas ma vie. Je plains les gens qui comptaient sur les transports pour profiter de la fête, mais je ne vois pas de raison d’en tirer une conséquence politique personnelle."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Employés de 25 à 49 ans vivant en commune dense",
+      "matchedCount": 11776,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.26777369852163757,
+          "after": 0.26777369852163757,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.07370139338646965,
+          "after": 0.07370139338646965,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.01940496445142364,
+          "after": 0.01940496445142364,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.07728599648338898,
+          "after": 0.07728599648338898,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.15467888309792574,
+          "after": 0.15467888309792574,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.016507584030197874,
+          "after": 0.016507584030197874,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.012422287111060614,
+          "after": 0.012422287111060614,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.02459717904372707,
+          "after": 0.02459717904372707,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.04002251224592363,
+          "after": 0.04002251224592363,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.02718976621850282,
+          "after": 0.02718976621850282,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.013251059994594971,
+          "after": 0.013251059994594971,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.005855904022335187,
+          "after": 0.005855904022335187,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.26730877139281206,
+          "after": 0.26730877139281206,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 25
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 23
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je ne suis pas à Lyon, donc ces perturbations ne changent pas grand-chose à mes trajets habituels à Dunkerque. J’espère surtout que les visiteurs pourront s’organiser.",
+        "J’aime bien les sorties culturelles, alors c’est dommage pour les visiteurs de Lyon, mais ça ne touche pas mes déplacements à Avrillé ou Angers. Ça ne change pas mon vote.",
+        "Je trouve dommage que les transports soient perturbés pendant une fête aussi fréquentée, mais je vis à Marseille et cela n’affecte pas mes trajets. Je n’en tirerais pas de conséquence politique particulière."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Parents actifs de communes denses",
+      "matchedCount": 25109,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.25437783219857174,
+          "after": 0.25437783219857174,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.08227872819765551,
+          "after": 0.08227872819765551,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.02168945911742186,
+          "after": 0.02168945911742186,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08946658034746575,
+          "after": 0.08946658034746575,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.16729185591939746,
+          "after": 0.16729185591939746,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.019126579573866646,
+          "after": 0.019126579573866646,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.01443872125874931,
+          "after": 0.01443872125874931,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.027169067097282826,
+          "after": 0.027169067097282826,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.04400395793970469,
+          "after": 0.04400395793970469,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.02592111290790519,
+          "after": 0.02592111290790519,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.012564639307471323,
+          "after": 0.012564639307471323,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.006333985401000432,
+          "after": 0.006333985401000432,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.235337480733507,
+          "after": 0.235337480733507,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 24
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {
+          "melenchon": 1
+        },
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 23
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je vis à Bègles, donc ces perturbations à Lyon ne changent rien à mes déplacements ni à ma journée. La Fête des Lumières, c’est loin de mon quotidien : je garde mon intention de vote.",
+        "Comme je vis à Lyon, ces perturbations peuvent compliquer une sortie à la Fête des Lumières ou les déplacements de ma famille. C’est agaçant, mais une grève de transports ne suffit pas à modifier mon choix présidentiel.",
+        "Je suis à Martigues, alors cette grève lyonnaise ne devrait pas toucher mes trajets ni mon travail. Je trouve dommage que la fête soit perturbée, mais ça ne change pas mon vote."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -713,6 +1552,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "e30289558bed6bec2c66c85a27c5c5a4aa18d74c954b5d10f26bb7ed69769966"
+    "contentHash": "782d4d02fb506202880baba8e49660c38d923f06176646320012f070b63a1817"
   }
 }

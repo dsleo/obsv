@@ -4,9 +4,9 @@
   "methodVersion": "radar-probabilistic-v2",
   "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "1b772a3576ffd820",
+  "inputHash": "ef62f9a644db4569",
   "eventInputHash": "48540db51f63ba29d39866157d644d725b6e59a546cbb34eae6d51f304da479a",
-  "computedAt": "2026-12-01T21:54:36.243Z",
+  "computedAt": "2026-12-18T22:18:56.417Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,22 +15,25 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Électeurs potentiellement proches du camp Macron",
-      "mechanism": "La passe d’armes entre Emmanuel Macron et Marine Le Pen pendant le débat sur le budget européen met en jeu la défense de la ligne européenne de Macron ; les cadres et professions intellectuelles des communes denses constituent un public plausible pour tester le soutien à cette position.",
-      "reason": "Intersection resserrée associant catégorie socioprofessionnelle et densité urbaine, sans assimiler ces caractéristiques à une préférence électorale certaine.",
+      "name": "Parents actifs des communes denses",
+      "mechanism": "Dans la passe d’armes entre Macron et Le Pen sur le budget européen, les adultes vivant avec des enfants peuvent être concernés par les arbitrages budgétaires susceptibles de toucher les services et dépenses publics dont dépendent les familles.",
+      "reason": "Le filtre combine la présence d’enfants au foyer, une tranche d’âge active et la densité urbaine ; il s’agit d’une hypothèse de public concerné, non d’une mesure d’effet.",
       "all": [
-        "occupation.executive_professional",
+        "household.couple_with_children",
         "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.35_49",
+        "age.50_64"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Position sur le budget européen",
-        "Perception des arguments d’Emmanuel Macron et de Marine Le Pen",
-        "Exposition au débat rapporté"
+        "Opinions sur les priorités du budget européen",
+        "Perception des effets budgétaires sur les familles",
+        "Connaissance des positions des deux responsables"
       ],
-      "count": 10635,
+      "count": 24731,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -42,28 +45,22 @@
     },
     {
       "id": "segment_2",
-      "name": "Employés et ouvriers d’âge actif des communes denses",
-      "mechanism": "Le débat sur le budget européen et l’affrontement entre Macron et Le Pen peuvent être testés auprès d’employés et d’ouvriers d’âge actif, pour qui les arbitrages budgétaires européens peuvent être présentés comme ayant des conséquences économiques concrètes.",
-      "reason": "La catégorie professionnelle est croisée avec l’âge et la densité ; les deux catégories d’âge sont des alternatives au sein d’une seule liste « any ».",
+      "name": "Cadres des communes denses en âge d’activité",
+      "mechanism": "La passe d’armes entre Emmanuel Macron et Marine Le Pen pendant le débat sur le budget européen met en jeu deux figures nationales et leurs publics politiques ; les cadres vivant en commune dense sont un groupe pertinent pour étudier la réception de leur confrontation et du débat budgétaire européen.",
+      "reason": "Intersection resserrée pour éviter le segment trop large déjà rejeté. Le soutien partisan n’est pas inféré des profils : il faudrait le mesurer directement.",
       "all": [
-        "geo.dense"
+        "cluster.urban_executive",
+        "age.35_49"
       ],
-      "any": [
-        "occupation.employee",
-        "occupation.worker"
-      ],
-      "none": [
-        "age.18_24",
-        "age.65_74",
-        "age.75_plus"
-      ],
+      "any": [],
+      "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Perception des conséquences économiques du budget européen",
-        "Crédibilité des arguments des deux responsables",
-        "Exposition au débat"
+        "Soutien déclaré à Emmanuel Macron ou Marine Le Pen",
+        "Réception de la passe d’armes",
+        "Connaissance du débat sur le budget européen"
       ],
-      "count": 28414,
+      "count": 4569,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -75,26 +72,23 @@
     },
     {
       "id": "segment_3",
-      "name": "Femmes de 35 à 64 ans en couple avec enfants",
-      "mechanism": "Les choix budgétaires discutés à l’échelle européenne peuvent concerner des parents actifs, et la confrontation entre Macron et Le Pen offre un contexte précis pour mesurer la réception de leurs arguments auprès de ce public.",
-      "reason": "Intersection étroite de sexe, situation familiale et âge ; elle définit un public testable sans présumer de son vote ni de son intérêt effectif pour l’Union européenne.",
+      "name": "Employés des communes denses concernés par le budget européen",
+      "mechanism": "La confrontation entre Emmanuel Macron et Marine Le Pen a lieu en plein débat sur le budget européen ; les employés des communes denses constituent un public à interroger sur la manière dont les arguments budgétaires et l’affrontement sont reçus.",
+      "reason": "Remplace le groupe réunissant employés et ouvriers, trop large, par une seule catégorie professionnelle combinée à la densité. À vérifier que le segment satisfait les seuils de taille et de couverture territoriale.",
       "all": [
-        "sex.female",
-        "household.couple_with_children"
+        "occupation.employee",
+        "geo.dense"
       ],
-      "any": [
-        "age.35_49",
-        "age.50_64"
-      ],
+      "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Importance accordée au budget européen",
-        "Réception des arguments de Macron et de Le Pen",
-        "Exposition aux articles sur la passe d’armes"
+        "Réception de la confrontation Macron-Le Pen",
+        "Opinions sur le budget européen",
+        "Attention portée aux arguments budgétaires"
       ],
-      "count": 12573,
-      "distinctCommunes": 157,
+      "count": 18989,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -105,24 +99,24 @@
     },
     {
       "id": "segment_4",
-      "name": "Retraités vivant en couple dans les communes rurales",
-      "mechanism": "Le débat de Macron et Le Pen porte sur le budget européen, dont les arbitrages peuvent être discutés au regard de leurs effets sur les territoires ; les retraités en couple vivant en commune rurale constituent un public pertinent pour tester cette lecture territoriale de l’affrontement.",
-      "reason": "Le segment combine statut de retraité, foyer et lieu de résidence ; il ne suppose ni niveau de pension ni préférence politique particulière.",
+      "name": "Retraités des communes denses, peu diplômés",
+      "mechanism": "Le débat sur le budget européen peut concerner les retraités par ses enjeux de dépenses et de priorités publiques ; leur réception de la passe d’armes entre Emmanuel Macron et Marine Le Pen mérite d’être examinée sans présumer de leur préférence politique.",
+      "reason": "Intersection ciblée sur le statut de retraité, le niveau de diplôme disponible et la densité, distincte du segment déjà accepté. Le budget européen peut être moins directement lié à leurs intérêts que d’autres enjeux : pertinence à tester.",
       "all": [
         "occupation.retired",
-        "household.couple_no_children",
-        "geo.rural"
+        "education.no_diploma",
+        "geo.dense"
       ],
       "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Perception des effets territoriaux du budget européen",
-        "Intérêt pour le débat européen",
-        "Exposition à la couverture de l’affrontement"
+        "Intérêt pour le budget européen",
+        "Compréhension des enjeux budgétaires",
+        "Réception de la passe d’armes entre Emmanuel Macron et Marine Le Pen"
       ],
-      "count": 434,
-      "distinctCommunes": 74,
+      "count": 9737,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -143,8 +137,8 @@
   "contrasts": {
     "segment_1": {
       "segmentId": "segment_1",
-      "segmentName": "Électeurs potentiellement proches du camp Macron",
-      "matchedCount": 10635,
+      "segmentName": "Parents actifs des communes denses",
+      "matchedCount": 24731,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -249,69 +243,69 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.23407993798987584,
-          "after": 0.23407993798987584,
+          "before": 0.27344085821359904,
+          "after": 0.27344085821359904,
           "change": 0
         },
         "philippe": {
-          "before": 0.11304568351207887,
-          "after": 0.11304568351207887,
+          "before": 0.08096873919417982,
+          "after": 0.08096873919417982,
           "change": 0
         },
         "attal": {
-          "before": 0.028959312039297108,
-          "after": 0.028959312039297108,
+          "before": 0.020710950689123358,
+          "after": 0.020710950689123358,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.08991891471423862,
-          "after": 0.08996058138090529,
-          "change": 0.000041666666666675956
+          "before": 0.08472030571783169,
+          "after": 0.08472030571783169,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.15031819175423322,
-          "after": 0.15031819175423322,
+          "before": 0.14690843861070016,
+          "after": 0.14690843861070016,
           "change": 0
         },
         "tondelier": {
-          "before": 0.019208783767674504,
-          "after": 0.019208783767674504,
+          "before": 0.01812753268953819,
+          "after": 0.01812753268953819,
           "change": 0
         },
         "roussel": {
-          "before": 0.013792050872770446,
-          "after": 0.013792050872770446,
+          "before": 0.012918425043053794,
+          "after": 0.012918425043053794,
           "change": 0
         },
         "retailleau": {
-          "before": 0.03454191868465573,
-          "after": 0.03454191868465573,
+          "before": 0.02994087173204489,
+          "after": 0.02994087173204489,
           "change": 0
         },
         "lisnard": {
-          "before": 0.046167113663151654,
-          "after": 0.046167113663151654,
+          "before": 0.040025335983053044,
+          "after": 0.040025335983053044,
           "change": 0
         },
         "zemmour": {
-          "before": 0.024770438825467794,
-          "after": 0.024770438825467794,
+          "before": 0.028965314173789253,
+          "after": 0.028965314173789253,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.01189555224610765,
-          "after": 0.01189555224610765,
+          "before": 0.013919969128310462,
+          "after": 0.013919969128310462,
           "change": 0
         },
         "arthaud": {
-          "before": 0.005375191477737889,
-          "after": 0.005375191477737889,
+          "before": 0.005209482896734896,
+          "after": 0.005209482896734896,
           "change": 0
         },
         "abstention": {
-          "before": 0.22792691045271055,
-          "after": 0.2278852437860439,
-          "change": -0.00004166666666663432
+          "before": 0.24414377592804126,
+          "after": 0.24414377592804126,
+          "change": 0
         }
       },
       "candidateTransitions": {
@@ -336,290 +330,9 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Le budget européen touche directement les projets culturels que je pilote, donc je vais regarder ce qui est réellement décidé plutôt que retenir la passe d’armes. Les échanges entre Macron et Le Pen, à eux seuls, ne changent pas mon vote.",
-        "Je travaille dans la médiation culturelle, mais une dispute politique sur le budget européen ne m’apprend pas encore ce qu’il adviendra concrètement des projets. Je ne changerais pas mon intention de vote pour cette seule passe d’armes.",
-        "Je suis les sujets européens, mais une passe d’armes ne me dit pas grand-chose sur les choix budgétaires eux-mêmes. Je ne vois pas de raison concrète de modifier mon vote à cause de cet échange."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0.000041666666666666706,
-          "lo": 0,
-          "hi": 0.0001250000000000001,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": -0.000041666666666666706,
-          "lo": -0.0001250000000000001,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Femmes de 35 à 64 ans en couple avec enfants",
-      "matchedCount": 12573,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.2660018298539953,
-          "after": 0.2660018298539953,
-          "change": 0
-        },
-        "philippe": {
-          "before": 0.0781248112157958,
-          "after": 0.0781248112157958,
-          "change": 0
-        },
-        "attal": {
-          "before": 0.020098724074532982,
-          "after": 0.020098724074532982,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.08801836042510001,
-          "after": 0.08801836042510001,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.13230215852567664,
-          "after": 0.13230215852567664,
-          "change": 0
-        },
-        "tondelier": {
-          "before": 0.01870341043059259,
-          "after": 0.01870341043059259,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.013329843578479323,
-          "after": 0.013329843578479323,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.028471604782874776,
-          "after": 0.028471604782874776,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0.03805236198813846,
-          "after": 0.03805236198813846,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.02816239894484658,
-          "after": 0.02816239894484658,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.013539594868443182,
-          "after": 0.013539594868443182,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.004790462581009492,
-          "after": 0.004790462581009492,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.27040443873051473,
-          "after": 0.27040443873051473,
-          "change": 0
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 20
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 28
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Je suis les débats européens avec intérêt, mais une passe d’armes de plus entre Macron et Le Pen ne change pas vraiment mon choix : je regarderais surtout les propositions concrètes sur le budget.",
-        "Cette querelle entre dirigeants me paraît assez loin de mes ateliers et de ma vie quotidienne ; je n’en tirerais pas grand-chose sans entendre des mesures qui touchent concrètement les associations et la culture.",
-        "Je ne suis pas vraiment les débats sur le budget européen ; si on ne parle pas de ce que ça change pour les services publics ou pour mon travail à la mairie, ça reste une dispute politique assez lointaine."
+        "Je suis les questions de budget européen dans mon travail, mais une passe d’armes entre Macron et Le Pen ne m’apprend pas grand-chose sur les dossiers concrets. Ça ne change pas mon intention de vote.",
+        "J’entends surtout deux responsables qui s’envoient des piques ; ça ne dit pas grand-chose de ce que ça changera pour mon quotidien. Je ne vais pas modifier mon vote pour ça.",
+        "Le budget européen est important en principe, mais une querelle entre Macron et Le Pen ne me donne pas d’élément concret sur les services ou les dépenses qui touchent ma famille. Je reste sur mon choix habituel."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -699,568 +412,6 @@
           "mean": 0,
           "lo": 0,
           "hi": 0,
-          "stable": false
-        }
-      }
-    },
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Employés et ouvriers d’âge actif des communes denses",
-      "matchedCount": 28414,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.2631768887368837,
-          "after": 0.2631768887368837,
-          "change": 0
-        },
-        "philippe": {
-          "before": 0.0793558183567786,
-          "after": 0.0793558183567786,
-          "change": 0
-        },
-        "attal": {
-          "before": 0.020375267505778536,
-          "after": 0.020375267505778536,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.08279055254539555,
-          "after": 0.08279055254539555,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.16313426842785556,
-          "after": 0.16313426842785556,
-          "change": 0
-        },
-        "tondelier": {
-          "before": 0.01754134888019323,
-          "after": 0.01754134888019323,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.012499719378602142,
-          "after": 0.012499719378602142,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.03020921332177176,
-          "after": 0.03020921332177176,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0.040563805449952715,
-          "after": 0.040563805449952715,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.027771815048910894,
-          "after": 0.027771815048910894,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.01329207364924633,
-          "after": 0.01329207364924633,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.0058961509809873185,
-          "after": 0.0058961509809873185,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.24339307771764349,
-          "after": 0.24339307771764349,
-          "change": 0
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 28
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 20
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "J’entends surtout une nouvelle passe d’armes politique, mais sans détail concret sur ce qui changerait pour mon travail ou mon budget, ça ne me fait pas bouger. Je garde plutôt mes idées habituelles.",
-        "Je suis les débats de loin et ce genre d’échange entre responsables politiques ne m’apprend pas grand-chose. Tant que je ne vois pas ce que cela change concrètement pour le quotidien, je ne change pas d’avis.",
-        "Je ne vois qu’une confrontation de plus sur le budget européen, sans savoir ce qui a été dit ni ce que cela changerait pour ma famille ou mon travail. Ça ne suffit pas à modifier mon vote."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
-    "segment_4": {
-      "segmentId": "segment_4",
-      "segmentName": "Retraités vivant en couple dans les communes rurales",
-      "matchedCount": 434,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.34919616688716765,
-          "after": 0.34921937764434635,
-          "change": 0.000023210757178704355
-        },
-        "philippe": {
-          "before": 0.07892186112717021,
-          "after": 0.07892736664369777,
-          "change": 0.000005505516527559706
-        },
-        "attal": {
-          "before": 0.020167949859964885,
-          "after": 0.020169326239096775,
-          "change": 0.0000013763791318899266
-        },
-        "glucksmann": {
-          "before": 0.061128100952144,
-          "after": 0.06113310596716906,
-          "change": 0.000005005015025059956
-        },
-        "melenchon": {
-          "before": 0.05206538823959544,
-          "after": 0.05206870406204953,
-          "change": 0.0000033158224540946746
-        },
-        "tondelier": {
-          "before": 0.01293802894028795,
-          "after": 0.012939092505980776,
-          "change": 0.0000010635656928249804
-        },
-        "roussel": {
-          "before": 0.009229714252429343,
-          "after": 0.009230465004683103,
-          "change": 7.507522537600342e-7
-        },
-        "retailleau": {
-          "before": 0.041732900639014504,
-          "after": 0.04173609133609298,
-          "change": 0.0000031906970784784106
-        },
-        "lisnard": {
-          "before": 0.055588263330970535,
-          "after": 0.055592517593741834,
-          "change": 0.0000042542627712999215
-        },
-        "zemmour": {
-          "before": 0.03683859103725982,
-          "after": 0.036841030982084536,
-          "change": 0.0000024399448247183764
-        },
-        "dupont-aignan": {
-          "before": 0.01773165948693051,
-          "after": 0.01767022292749796,
-          "change": -0.00006143655943255041
-        },
-        "arthaud": {
-          "before": 0.0018541886459815633,
-          "after": 0.0018543137713571897,
-          "change": 1.2512537562645552e-7
-        },
-        "abstention": {
-          "before": 0.2626071866010836,
-          "after": 0.26261838532220216,
-          "change": 0.000011198721118543808
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 46
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 2
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Les chamailleries à Paris et les histoires de budget européen, ça me paraît bien loin de mes préoccupations. Je ne vais pas changer mon vote pour ça.",
-        "Je ne suis pas de près les débats sur le budget européen ; une passe d’armes entre responsables politiques ne change rien à ma vie de tous les jours. Je garde mon choix comme avant.",
-        "Cette dispute sur un budget européen, ça reste des promesses et des discours de responsables loin du terrain ; je n’y vois pas de raison de revoir mon vote."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0.000023210757178693947,
-          "lo": 0,
-          "hi": 0.00006963227153608184,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0.000005505516527560862,
-          "lo": 0,
-          "hi": 0.000016516549582682588,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0.0000013763791318902156,
-          "lo": 0,
-          "hi": 0.000004129137395670647,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0.00000500501502505533,
-          "lo": 0,
-          "hi": 0.00001501504507516599,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0.000003315822454099156,
-          "lo": 0,
-          "hi": 0.000009947467362297468,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0.0000010635656928241852,
-          "lo": 0,
-          "hi": 0.000003190697078472556,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 7.507522537582995e-7,
-          "lo": 0,
-          "hi": 0.0000022522567612748984,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0.0000031906970784727727,
-          "lo": 0,
-          "hi": 0.000009572091235418318,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0.000004254262771296741,
-          "lo": 0,
-          "hi": 0.000012762788313890223,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0.0000024399448247144732,
-          "lo": 0,
-          "hi": 0.00000731983447414342,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -0.00006143655943255143,
-          "lo": -0.00018430967829765428,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 1.251253756263742e-7,
-          "lo": 0,
-          "hi": 3.753761268791226e-7,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0.000011198721118561156,
-          "lo": 0,
-          "hi": 0.00003359616335568347,
           "stable": false
         }
       }
@@ -1460,9 +611,852 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je regarde surtout ce que les décisions européennes changent concrètement pour les aides de la PAC et les revenus de ma ferme ; une passe d’armes entre Macron et Le Pen ne me dit pas grand-chose en soi. Sans détail sur le contenu du débat, je ne change pas mon choix.",
-        "Je travaille à la mairie, mais ce débat sur le budget européen ne change pas directement mes tâches ni la vie de ma famille. Je n’ai pas assez d’éléments sur ce qui s’est dit pour que cette altercation modifie mon intention de vote.",
-        "Je suis les sujets administratifs et les débats politiques de loin, mais cette passe d’armes ne change pas mon quotidien à la mairie ni mes habitudes. Sans savoir ce qui a été dit sur le budget, je reste sur mon intention de départ."
+        "Je n’ai pas suivi les détails de cette passe d’armes ; pour ma ferme, ce qui compte surtout, c’est concrètement le montant et la stabilité des aides de la PAC. Je ne changerais pas mon vote sur un échange de déclarations.",
+        "Cette dispute sur le budget européen ne me dit pas grand-chose sur ce qui change pour ma famille ou mon travail à la mairie. Je passe assez vite à autre chose.",
+        "Je suis les sujets publics surtout quand ils ont des conséquences concrètes sur les services ou le budget de la ville ; une altercation politique comme celle-ci ne me fait pas bouger d’un avis."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Employés des communes denses concernés par le budget européen",
+      "matchedCount": 18989,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.23847801399884738,
+          "after": 0.23847801399884738,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.0864647069438736,
+          "after": 0.0864647069438736,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.022219974074140742,
+          "after": 0.022219974074140742,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08787718800218797,
+          "after": 0.08787718800218797,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.1491035205201872,
+          "after": 0.1491035205201872,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.018720721741555067,
+          "after": 0.018720721741555067,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.013431488764822095,
+          "after": 0.013431488764822095,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.030715500965500953,
+          "after": 0.030715500965500953,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.04114821675238341,
+          "after": 0.04114821675238341,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.0251993896993897,
+          "after": 0.0251993896993897,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.012204007120673788,
+          "after": 0.012204007120673788,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.005456003789337121,
+          "after": 0.005456003789337121,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.26898126762710106,
+          "after": 0.26898126762710106,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 11
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 37
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Les disputes à Paris sur le budget européen, ça me paraît loin de mon boulot et de la vie au port. Je ne vais pas changer mon vote pour une passe d’armes de plus.",
+        "Je vois passer les chamailleries entre Macron et Le Pen, mais ça ne change pas grand-chose à ma vie ni à mon travail à la mairie. Je garde mon idée de vote comme avant.",
+        "Une passe d’armes ne me convainc pas à elle seule : je préfère regarder les propositions concrètes, surtout sur les sujets européens. Pour l’instant, ça ne me fait pas bouger dans mon intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_4": {
+      "segmentId": "segment_4",
+      "segmentName": "Retraités des communes denses, peu diplômés",
+      "matchedCount": 9737,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.23917737019674223,
+          "after": 0.23917737019674223,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.10298913923759447,
+          "after": 0.10298913923759447,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.026440139977339388,
+          "after": 0.026440139977339388,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08993869548553912,
+          "after": 0.08993869548553912,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.08374007859265876,
+          "after": 0.08374007859265876,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.01912537829488397,
+          "after": 0.01912537829488397,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.013687808850551,
+          "after": 0.013687808850551,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.06244304947523883,
+          "after": 0.06244304947523883,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.08348639252931168,
+          "after": 0.08348639252931168,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.025294836006008348,
+          "after": 0.025294836006008348,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.012272198825138038,
+          "after": 0.012272198825138038,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.002958607524489289,
+          "after": 0.002958607524489289,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.23844630500450478,
+          "after": 0.23844630500450478,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 25
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 23
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Ce genre de passe d’armes à Paris, ça ne change pas grand-chose à ma vie ni à mes habitudes. Je garde surtout mes inquiétudes pour les dépenses du quotidien.",
+        "Je ne suis pas les débats budgétaires de près ; une dispute entre responsables politiques ne va pas changer mon vote. Ce qui m’importe davantage, c’est ce qui touche concrètement les gens que j’accompagne au quartier.",
+        "Je vois bien les politiques se chamailler sur le budget, mais ça reste loin de mon quotidien. Tant que je ne vois pas de conséquence précise sur les prix ou les retraites, ça ne me fait pas changer d’avis."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Cadres des communes denses en âge d’activité",
+      "matchedCount": 4569,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.23965843888885294,
+          "after": 0.23965843888885294,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.1096903416263446,
+          "after": 0.1096903416263446,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.02792270027112841,
+          "after": 0.02792270027112841,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.09943636072453434,
+          "after": 0.09943636072453434,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.1592663826554794,
+          "after": 0.1592663826554794,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.021295885249103808,
+          "after": 0.021295885249103808,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.015315590666139573,
+          "after": 0.015315590666139573,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.03334020056400295,
+          "after": 0.03334020056400295,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.04467582985621907,
+          "after": 0.04467582985621907,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.025443165888275665,
+          "after": 0.025443165888275665,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.012252717954689013,
+          "after": 0.012252717954689013,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.005709586666048743,
+          "after": 0.005709586666048743,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.2059927989891812,
+          "after": 0.2059927989891812,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 36
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 12
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Une passe d’armes sur le budget européen, ça ne me surprend pas, mais sans détails sur le fond, je ne vois pas de raison de revoir mon choix. Je suivrai peut-être les conséquences concrètes pour les entreprises, pas le duel de personnes en lui-même.",
+        "Je suis les questions de budget et d’aménagement parce que ça finit par toucher les projets locaux, mais là on ne me donne aucun élément concret sur ce qui a été dit. Une confrontation de plus entre Macron et Le Pen ne change pas mon intention de vote.",
+        "Je n’ai que le titre et pas le contenu des articles, donc je ne sais pas ce qui s’est vraiment joué dans ce débat. Les querelles au sommet ne changent pas ce que je pense de la vie culturelle et des soucis du quotidien à Béziers."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -1550,6 +1544,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "4a36d9e9ec36d6b1706e929456b8c58d2ba5fd08f186def2182d972b3b700df9"
+    "contentHash": "9141db7a8a3b2cb1170bd3d7b14c65b4c1ea2ada70918f67e31ce46a6893c954"
   }
 }

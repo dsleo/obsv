@@ -4,9 +4,9 @@
   "methodVersion": "radar-probabilistic-v2",
   "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "679c6a10d2351a7d",
+  "inputHash": "f42358ff6e6c2660",
   "eventInputHash": "c48b16872b3b2d2f84bcd47c7d3b38fe362fb1a10e825b1e9a21212ba5037fa4",
-  "computedAt": "2026-12-01T21:56:18.967Z",
+  "computedAt": "2026-12-18T22:20:23.746Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,22 +15,26 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Mères seules d’enfants scolarisés",
-      "mechanism": "La grève dans les écoles du mardi 1er décembre 2026 peut entraîner des difficultés de garde ; les mères seules peuvent avoir moins de possibilités de partage de cette contrainte au sein du foyer.",
-      "reason": "Le sexe et le type de foyer resserrent le public autour d’une configuration familiale pour laquelle la fermeture ou l’interruption de l’école peut compliquer l’organisation quotidienne.",
+      "name": "Parents d’élèves salariés des communes denses",
+      "mechanism": "La grève dans les écoles du mardi 1er décembre 2026 peut perturber l’accueil et la scolarité des enfants ; les parents salariés des communes denses sont directement concernés par l’organisation familiale et les solutions de garde.",
+      "reason": "Intersection ciblant des foyers avec enfants et des adultes en emploi, dans les zones où la grève scolaire peut affecter un grand nombre de familles.",
       "all": [
-        "cluster.single_mother"
+        "household.couple_with_children",
+        "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "occupation.employee",
+        "occupation.worker"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Difficultés de garde",
-        "Solutions de remplacement",
-        "Impact sur l’activité quotidienne"
+        "Perturbation de la garde des enfants",
+        "Impact sur l’organisation du travail",
+        "Soutien ou opposition à la grève"
       ],
-      "count": 7855,
-      "distinctCommunes": 141,
+      "count": 14761,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -41,9 +45,36 @@
     },
     {
       "id": "segment_2",
-      "name": "Parents seuls de 25 à 49 ans dans les communes intermédiaires",
-      "mechanism": "La grève dans les écoles du mardi 1er décembre 2026 peut désorganiser la garde et les trajets des enfants ; les parents seuls de 25 à 49 ans vivant en commune intermédiaire sont concernés par ces contraintes pratiques.",
-      "reason": "Le filtre combine une configuration familiale directement exposée, une tranche d’âge correspondant aux adultes susceptibles d’avoir des enfants à charge et un contexte communal distinct des zones denses.",
+      "name": "Mères seules d’âge actif dans les communes denses",
+      "mechanism": "La grève dans les écoles du mardi 1er décembre 2026 peut imposer aux mères seules de trouver seules une solution de garde ou de réorganiser leur journée de travail.",
+      "reason": "Le foyer monoparental et la localisation dense rendent particulièrement pertinente l’étude des contraintes de garde et de travail liées à la fermeture ou au fonctionnement perturbé des écoles.",
+      "all": [
+        "cluster.single_mother",
+        "geo.dense"
+      ],
+      "any": [],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Solutions de garde disponibles",
+        "Absence ou aménagement du travail",
+        "Perception de la grève scolaire"
+      ],
+      "count": 7488,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Grève dans les écoles : Mardi 1er Décembre 2026",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_3",
+      "name": "Parents seuls avec enfants en âge de scolarité dans les communes intermédiaires",
+      "mechanism": "La grève dans les écoles du mardi 1er décembre 2026 concerne directement les parents seuls qui doivent absorber les conséquences d’une journée scolaire perturbée, notamment pour la garde et les déplacements des enfants.",
+      "reason": "Ce segment étroit distingue les foyers monoparentaux des couples avec enfants et les situe hors des communes les plus denses ; l’âge retenu cible des parents en âge actif sans prétendre identifier l’âge des enfants.",
       "all": [
         "household.single_parent",
         "geo.intermediate"
@@ -55,72 +86,13 @@
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Difficultés de garde",
-        "Perturbation des trajets scolaires",
-        "Recours aux solutions de remplacement"
+        "Organisation de la garde des enfants",
+        "Contraintes de déplacement",
+        "Impact sur l’activité professionnelle",
+        "Perception de la grève"
       ],
       "count": 137,
       "distinctCommunes": 22,
-      "status": "filterable_discovery_sample",
-      "repairs": [],
-      "counterfactual": {
-        "intervention": "Grève dans les écoles : Mardi 1er Décembre 2026",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
-      "id": "segment_3",
-      "name": "Parents en couple de 25 à 49 ans des communes denses",
-      "mechanism": "La grève dans les écoles du mardi 1er décembre 2026 concerne directement les parents d’enfants scolarisés, qui peuvent être touchés par des fermetures ou des perturbations de l’accueil dans les communes denses.",
-      "reason": "Public concerné par les conséquences pratiques de la grève ; l’âge resserre le groupe des parents en couple et la densité cible les communes où la mobilisation scolaire peut perturber davantage les déplacements et services.",
-      "all": [
-        "household.couple_with_children",
-        "geo.dense"
-      ],
-      "any": [
-        "age.25_34",
-        "age.35_49"
-      ],
-      "none": [],
-      "membershipGaps": [],
-      "measurementNeeds": [
-        "Perturbation de la scolarité et de l’accueil des enfants",
-        "Information reçue sur la grève",
-        "Soutien aux revendications des personnels scolaires"
-      ],
-      "count": 25109,
-      "distinctCommunes": 72,
-      "status": "filterable_discovery_sample",
-      "repairs": [],
-      "counterfactual": {
-        "intervention": "Grève dans les écoles : Mardi 1er Décembre 2026",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
-      "id": "segment_4",
-      "name": "Parents seuls de 25 à 49 ans des communes denses",
-      "mechanism": "La grève dans les écoles du mardi 1er décembre 2026 peut désorganiser la garde et les trajets scolaires ; les parents seuls des communes denses sont directement concernés par ces contraintes, en l’absence d’un second parent au foyer.",
-      "reason": "Segment distinct des mères seules déjà retenues : il cible les parents seuls de 25 à 49 ans dans les communes denses, sans supposer le sexe des personnes.",
-      "all": [
-        "household.single_parent",
-        "geo.dense"
-      ],
-      "any": [
-        "age.25_34",
-        "age.35_49"
-      ],
-      "none": [],
-      "membershipGaps": [],
-      "measurementNeeds": [
-        "Solutions de garde disponibles pendant la grève",
-        "Perturbation des trajets scolaires",
-        "Soutien aux revendications des personnels scolaires"
-      ],
-      "count": 5004,
-      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -139,1132 +111,6 @@
     }
   ],
   "contrasts": {
-    "segment_4": {
-      "segmentId": "segment_4",
-      "segmentName": "Parents seuls de 25 à 49 ans des communes denses",
-      "matchedCount": 5004,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.2410793545139905,
-          "after": 0.2410793545139905,
-          "change": 0
-        },
-        "philippe": {
-          "before": 0.08920676396783052,
-          "after": 0.08920676396783052,
-          "change": 0
-        },
-        "attal": {
-          "before": 0.02183796141907114,
-          "after": 0.02183796141907114,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.09601583975222965,
-          "after": 0.09601583975222965,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.1547012340482006,
-          "after": 0.1547012340482006,
-          "change": 0
-        },
-        "tondelier": {
-          "before": 0.021065920164872184,
-          "after": 0.021065920164872184,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.014189808109610453,
-          "after": 0.014189808109610453,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.030423638825993003,
-          "after": 0.030423638825993003,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0.03734193807039702,
-          "after": 0.03734193807039702,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.025985404349079907,
-          "after": 0.025985404349079907,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.01196109690447311,
-          "after": 0.01196109690447311,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.005438672828025105,
-          "after": 0.005438672828025105,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.25075236704622667,
-          "after": 0.25075236704622667,
-          "change": 0
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 20
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {
-          "melenchon": 1
-        },
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 27
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Cette grève peut compliquer l’organisation des familles, mais je n’ai pas d’enfant scolarisé et cela ne change pas vraiment mon quotidien. Je reste attentive aux conséquences pour les services municipaux, sans que cela modifie mon choix électoral.",
-        "Je comprends qu’une grève puisse désorganiser les parents qui travaillent, mais la nouvelle ne semble pas toucher directement mon travail à la mutuelle. Je ne changerais pas mon vote pour ça.",
-        "Je sais que ce genre de grève peut compliquer la journée des familles, mais je n’ai pas d’information sur une école précise concernée et je n’ai pas envie de tirer des conclusions générales. Cela ne change pas mon intention de vote."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Parents seuls de 25 à 49 ans dans les communes intermédiaires",
-      "matchedCount": 137,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.3681884390258738,
-          "after": 0.3681884390258738,
-          "change": 0
-        },
-        "philippe": {
-          "before": 0.06316180511059163,
-          "after": 0.06316180511059163,
-          "change": 0
-        },
-        "attal": {
-          "before": 0.015540409392220296,
-          "after": 0.015540409392220296,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.0743297759102127,
-          "after": 0.0743297759102127,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.1066053198022881,
-          "after": 0.1066053198022881,
-          "change": 0
-        },
-        "tondelier": {
-          "before": 0.0162075147067872,
-          "after": 0.0162075147067872,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.010999426582274915,
-          "after": 0.010999426582274915,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.017290911601433593,
-          "after": 0.017290911601433593,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0.021436602871505107,
-          "after": 0.021436602871505107,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.03975232566491455,
-          "after": 0.03975232566491455,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.018146869603349176,
-          "after": 0.018146869603349176,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.003729169916174914,
-          "after": 0.003729169916174914,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.24461142981237385,
-          "after": 0.24461142981237385,
-          "change": 0
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 44
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 4
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Comme je travaille dans une collectivité et que j’ai un enfant, je comprends que cette grève puisse compliquer l’organisation des familles et des écoles. Mais sans savoir ce qui est revendiqué ni être directement touchée, je ne changerais pas mon vote pour ça.",
-        "Je pense à l’organisation des parents si les écoles ferment, mais l’annonce seule ne me dit pas si cela concerne mon enfant ou mon travail. Je n’en tirerais pas de conséquence politique particulière.",
-        "Une grève dans les écoles ne change pas grand-chose à mes journées ni à mes habitudes, et je ne sais pas ce qu’il y a derrière. Je garderais les mêmes choix."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Parents en couple de 25 à 49 ans des communes denses",
-      "matchedCount": 25109,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.24962324715518577,
-          "after": 0.24962324715518577,
-          "change": 0
-        },
-        "philippe": {
-          "before": 0.09229076241717891,
-          "after": 0.09229076241717891,
-          "change": 0
-        },
-        "attal": {
-          "before": 0.022666372588788727,
-          "after": 0.022666372588788727,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.09503803630256358,
-          "after": 0.09503803630256358,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.16679168812572528,
-          "after": 0.16679168812572528,
-          "change": 0
-        },
-        "tondelier": {
-          "before": 0.02083249629645584,
-          "after": 0.02083249629645584,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.01404107409322826,
-          "after": 0.01404107409322826,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.030708837541314524,
-          "after": 0.030708837541314524,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0.037896489057687076,
-          "after": 0.037896489057687076,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.0269372282744428,
-          "after": 0.0269372282744428,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.01233317586698972,
-          "after": 0.01233317586698972,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.005874962829431883,
-          "after": 0.005874962829431883,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.2249656294510074,
-          "after": 0.2249656294510074,
-          "change": 0
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 27
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 21
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Comme mère, je suis attentive à ce que la grève change concrètement pour la garde et l’organisation de la journée, mais sans détail sur les écoles concernées, je ne vois pas de raison de modifier mon choix politique. Ça ne change pas mon intention de vote.",
-        "Avec un enfant, une grève dans les écoles peut compliquer la journée et la garde, donc je vérifierais surtout ce qui est prévu à Lyon. Mais sans savoir si l’école de mon enfant est touchée, je ne change pas mon intention de vote.",
-        "Je suis mère, donc une grève scolaire peut me demander de réorganiser la garde, mais je n’ai pas d’information indiquant que l’école de mon enfant est concernée. En l’état, cela ne me fait pas changer d’avis sur mon vote."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Mères seules d’enfants scolarisés",
-      "matchedCount": 7855,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.2540666698751804,
-          "after": 0.2540666698751804,
-          "change": 0
-        },
-        "philippe": {
-          "before": 0.08570430736577876,
-          "after": 0.08570430736577876,
-          "change": 0
-        },
-        "attal": {
-          "before": 0.021066649404110446,
-          "after": 0.021066649404110446,
-          "change": 0
-        },
-        "glucksmann": {
-          "before": 0.08813787424621389,
-          "after": 0.08813787424621389,
-          "change": 0
-        },
-        "melenchon": {
-          "before": 0.12576132875142879,
-          "after": 0.12576132875142879,
-          "change": 0
-        },
-        "tondelier": {
-          "before": 0.019252689318570014,
-          "after": 0.019252689318570014,
-          "change": 0
-        },
-        "roussel": {
-          "before": 0.013043536177526668,
-          "after": 0.013043536177526668,
-          "change": 0
-        },
-        "retailleau": {
-          "before": 0.0339693094247904,
-          "after": 0.0339693094247904,
-          "change": 0
-        },
-        "lisnard": {
-          "before": 0.04190940163060466,
-          "after": 0.04190940163060466,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.027419194064916576,
-          "after": 0.027419194064916576,
-          "change": 0
-        },
-        "dupont-aignan": {
-          "before": 0.012480241637308985,
-          "after": 0.012480241637308985,
-          "change": 0
-        },
-        "arthaud": {
-          "before": 0.0045420676419957754,
-          "after": 0.0045420676419957754,
-          "change": 0
-        },
-        "abstention": {
-          "before": 0.2726467304615745,
-          "after": 0.2726467304615745,
-          "change": 0
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 13
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 35
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Une grève dans les écoles, ça peut compliquer l’organisation des parents, mais je ne suis pas directement concernée par l’école dans mon quotidien. Je ne changerais pas mon vote pour ça.",
-        "Avec un enfant à charge, une grève des écoles pourrait vraiment compliquer ma journée et mon organisation, même si je ne sais pas encore si l’école de mon enfant est concernée. Ça m’agacerait, mais je ne relierais pas automatiquement ça à mon vote.",
-        "Je travaille à la mairie, mais cette grève scolaire ne touche pas directement mes dossiers ni mon quotidien. Je la note, sans que cela change mon intention de vote."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
     "global_1": {
       "segmentId": "global_1",
       "segmentName": "Whole-index scenario",
@@ -1374,68 +220,68 @@
       "candidateLevels": {
         "le-pen": {
           "before": 0.33516894191050256,
-          "after": 0.335230807392736,
-          "change": 0.00006186548223341415
+          "after": 0.33516894191050256,
+          "change": 0
         },
         "philippe": {
           "before": 0.07365159366388781,
-          "after": 0.07365968376541064,
-          "change": 0.00000809010152283407
+          "after": 0.07365159366388781,
+          "change": 0
         },
         "attal": {
           "before": 0.01812892677221836,
-          "after": 0.018130988954959477,
-          "change": 0.0000020621827411179683
+          "after": 0.01812892677221836,
+          "change": 0
         },
         "glucksmann": {
           "before": 0.06438935449399037,
-          "after": 0.06439839637216296,
-          "change": 0.0000090418781725915
+          "after": 0.06438935449399037,
+          "change": 0
         },
         "melenchon": {
           "before": 0.08598075650248797,
-          "after": 0.0859986816293915,
-          "change": 0.00001792512690353132
+          "after": 0.08598075650248797,
+          "change": 0
         },
         "tondelier": {
           "before": 0.014055151395282267,
-          "after": 0.01405705494858176,
-          "change": 0.0000019035532994923082
+          "after": 0.014055151395282267,
+          "change": 0
         },
         "roussel": {
           "before": 0.009522854579407812,
-          "after": 0.009524123614940807,
-          "change": 0.0000012690355329948722
+          "after": 0.009522854579407812,
+          "change": 0
         },
         "retailleau": {
           "before": 0.029769104932658896,
-          "after": 0.029772118892049757,
-          "change": 0.0000030139593908615203
+          "after": 0.029769104932658896,
+          "change": 0
         },
         "lisnard": {
           "before": 0.036771133168125074,
-          "after": 0.03677478164528244,
-          "change": 0.0000036484771573641606
+          "after": 0.036771133168125074,
+          "change": 0
         },
         "zemmour": {
           "before": 0.03614238355646575,
-          "after": 0.036149045993013974,
-          "change": 0.000006662436548225681
+          "after": 0.03614238355646575,
+          "change": 0
         },
         "dupont-aignan": {
           "before": 0.016555226511199218,
-          "after": 0.016399611028965717,
-          "change": -0.00015561548223350097
+          "after": 0.016555226511199218,
+          "change": 0
         },
         "arthaud": {
           "before": 0.00300032640708666,
-          "after": 0.0030009609248531576,
-          "change": 6.345177664974361e-7
+          "after": 0.00300032640708666,
+          "change": 0
         },
         "abstention": {
           "before": 0.27686424610668725,
-          "after": 0.27690374483765173,
-          "change": 0.00003949873096448231
+          "after": 0.27686424610668725,
+          "change": 0
         }
       },
       "candidateTransitions": {
@@ -1460,88 +306,931 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "J’ai travaillé au collège, alors les grèves dans les écoles me font penser aux familles qui doivent s’organiser au dernier moment. Mais je ne connais pas les revendications, donc ça ne change pas vraiment mon choix de vote.",
-        "Je vois bien que ce genre de grève complique la journée des parents et des équipes, mais je n’ai pas assez d’éléments sur les raisons du mouvement pour en tirer une conclusion politique. Ça ne modifie pas mon intention de vote.",
-        "Avec un enfant, une grève à l’école peut compliquer l’organisation de la journée, mais je ne sais pas ce qui motive celle-ci. Je le prends en compte comme une difficulté ponctuelle, pas comme une raison de changer de vote."
+        "J’ai travaillé dans un collège, alors je sais qu’une grève peut compliquer la journée des familles et désorganiser les équipes. Mais sans connaître ses motifs ni être directement concernée aujourd’hui, cela ne change pas mon vote.",
+        "Je comprends que les grèves dans les écoles pèsent surtout sur les parents qui doivent s’organiser, et je sais combien les plannings peuvent vite devenir compliqués. Mais sans être informée des revendications ni touchée directement par cette journée, je ne changerais pas mon intention de vote.",
+        "Avec mon enfant, une école fermée peut vite compliquer l’organisation familiale et les horaires de travail ; je serais contrarié si la grève me prenait au dépourvu. Mais la nouvelle seule ne me ferait pas revoir mon choix présidentiel."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.00006186548223350204,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.00018559644670050612,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": 0.0000080901015228426,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.000024270304568527797,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": 0.0000020621827411167397,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.000008248730964466959,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.000009041878172588754,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.00002712563451776626,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.00001792512690355315,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.00005377538071065944,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": 0.0000019035532994923804,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.0000057106598984771415,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": 0.0000012690355329949084,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.000003807106598984725,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": 0.0000030139593908629298,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.00000904187817258879,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.000003648477157360366,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.000014593908629441463,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": 0.000006662436548223296,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.000026649746192893183,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00015561548223350254,
-          "lo": -0.0004668464467005076,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 6.345177664974542e-7,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.0000019035532994923624,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0000394987309644667,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.00011849619289340009,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Mères seules d’âge actif dans les communes denses",
+      "matchedCount": 7488,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.2368000240354663,
+          "after": 0.2368000240354663,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.08954401246946019,
+          "after": 0.08954401246946019,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.022005711065134752,
+          "after": 0.022005711065134752,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.09504408648441544,
+          "after": 0.09504408648441544,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.13319425123398196,
+          "after": 0.13319425123398196,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.020775835979973234,
+          "after": 0.020775835979973234,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.01400339087555257,
+          "after": 0.01400339087555257,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.03551341413424053,
+          "after": 0.03551341413424053,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.043662423011932544,
+          "after": 0.043662423011932544,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.0255052749988319,
+          "after": 0.0255052749988319,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.011648115561683435,
+          "after": 0.011648115561683435,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.004771755208142939,
+          "after": 0.004771755208142939,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.267531704941184,
+          "after": 0.267531704941184,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 11
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 37
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Une grève dans les écoles peut compliquer l’organisation des familles, mais je n’ai pas assez de détails pour savoir si cela touchera directement mes enfants. À ce stade, ça ne change pas vraiment mon choix de vote.",
+        "Je travaille dans le logement social, pas dans une école, et sans savoir si la grève perturbe concrètement la garde ou l’école de mon enfant, ça reste une nouvelle assez lointaine pour moi. Je ne changerais pas mon intention de vote pour ça seul.",
+        "Je suis bénévole auprès de seniors et j’ai mon projet de traiteur, donc cette grève ne semble pas toucher directement mes journées. Sans autre détail, je la note mais elle ne modifierait pas mon vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Parents seuls avec enfants en âge de scolarité dans les communes intermédiaires",
+      "matchedCount": 137,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.339921959006561,
+          "after": 0.339921959006561,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.06910815228534647,
+          "after": 0.06910815228534647,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.01695928269108112,
+          "after": 0.01695928269108112,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.0809433291189156,
+          "after": 0.0809433291189156,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.10844168002468613,
+          "after": 0.10844168002468613,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.017647012669730757,
+          "after": 0.017647012669730757,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.011938300252056756,
+          "after": 0.011938300252056756,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.018542742525542954,
+          "after": 0.018542742525542954,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.023001391630902646,
+          "after": 0.023001391630902646,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.036690256354818256,
+          "after": 0.036690256354818256,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.016813679041854705,
+          "after": 0.016813679041854705,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.0038126068126083136,
+          "after": 0.0038126068126083136,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.25617960758589514,
+          "after": 0.25617960758589514,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 40
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 8
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je comprends qu’une grève puisse compliquer l’organisation des familles, mais je ne connais pas de détail concret sur son ampleur ni sur les écoles concernées. Ça ne change pas mon choix de vote.",
+        "Une grève dans les écoles pourrait compliquer les choses pour des parents, mais je n’ai pas d’information qui me fasse penser que cela touche directement mon organisation familiale. Je ne suivrais pas cette nouvelle assez pour modifier mon vote.",
+        "Une grève scolaire peut être pénible pour les familles, mais sans savoir si l’école de mon enfant est concernée ni quelles conséquences cela aurait, je ne vais pas en tirer une opinion politique. Ça ne change pas mon intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Parents d’élèves salariés des communes denses",
+      "matchedCount": 14761,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.26532060637333843,
+          "after": 0.26532060637333843,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.08100029454559764,
+          "after": 0.08100029454559764,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.019775958667835353,
+          "after": 0.019775958667835353,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08379162830725385,
+          "after": 0.08379162830725385,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.16130698667914253,
+          "after": 0.16130698667914253,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.01846293573517571,
+          "after": 0.01846293573517571,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.01235720042708413,
+          "after": 0.01235720042708413,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.029029174744785415,
+          "after": 0.029029174744785415,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.03569780632248334,
+          "after": 0.03569780632248334,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.028630293546372833,
+          "after": 0.028630293546372833,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.013044031304776793,
+          "after": 0.013044031304776793,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.005688776391505922,
+          "after": 0.005688776391505922,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.24589430695464778,
+          "after": 0.24589430695464778,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 30
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 18
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je travaille dans une école, donc une grève peut compliquer l’organisation et le quotidien des familles. Mais sans savoir ce qui motive le mouvement ni si mon établissement est concerné, je ne change pas mon intention de vote.",
+        "Je n’ai pas d’enfant scolarisé mentionné dans ma vie professionnelle ou personnelle, et cette grève ne change pas grand-chose à mon quotidien. Sans détails sur ses motifs, je reste assez indifférente politiquement.",
+        "J’ai un enfant, alors une grève à l’école peut vite compliquer la garde et les horaires de la famille. Mais je ne connais pas les revendications ni l’impact concret pour nous, donc je ne laisse pas cette annonce modifier mon vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -1550,6 +1239,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "754cc00bb209697223ca866960dcf76dbb00aba05bc12554580c2cef96363edf"
+    "contentHash": "aa54fb95f794086f793b86e30bf0e227bd1c36ed5b818b4a38025fe4db6b0cbb"
   }
 }

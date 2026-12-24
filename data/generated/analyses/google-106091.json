@@ -4,9 +4,9 @@
   "methodVersion": "radar-probabilistic-v2",
   "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "76521f004dcb7eb2",
+  "inputHash": "c6de194a4f49f7f4",
   "eventInputHash": "b98af2414b27cc25ddc597fa25ad87a670f12632c78183a9fbc0bd38a3af2e1b",
-  "computedAt": "2026-12-01T21:57:09.648Z",
+  "computedAt": "2026-12-18T22:21:13.305Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,26 +15,27 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Parents d’âge actif et de famille en commune dense",
-      "mechanism": "Le chiffre de 2,9 % publié par l’Insee sur l’inflation de novembre est pertinent pour les couples avec enfants, qui arbitrent des dépenses régulières de logement, d’alimentation et de transport.",
-      "reason": "La combinaison du type de foyer, de l’âge actif et de la densité urbaine circonscrit un public confronté à des dépenses familiales courantes, sans lui attribuer un niveau de revenu absent des tags.",
+      "name": "Employés et ouvriers de 35 à 64 ans",
+      "mechanism": "Le ralentissement de l’inflation à 2,9 % sur un an en novembre concerne directement les salariés qui suivent l’évolution des prix dans leurs dépenses courantes, sans que cela signifie une baisse des prix.",
+      "reason": "Segment ciblé par le thème du pouvoir d’achat et de l’évolution des prix ; l’intersection resserre le public aux actifs salariés d’âge intermédiaire.",
       "all": [
-        "household.couple_with_children",
-        "geo.dense"
+        "cluster.modest_wage_earner"
       ],
       "any": [
-        "age.25_34",
-        "age.35_49"
+        "age.35_49",
+        "age.50_64"
       ],
-      "none": [],
+      "none": [
+        "occupation.retired"
+      ],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Perception des prix des dépenses familiales",
-        "Difficultés à boucler le budget du foyer",
-        "Connaissance du chiffre de l’Insee"
+        "Perception de l’évolution des prix",
+        "Dépenses contraintes du foyer",
+        "Connaissance du chiffre de 2,9 %"
       ],
-      "count": 25109,
-      "distinctCommunes": 72,
+      "count": 20752,
+      "distinctCommunes": 175,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -45,26 +46,26 @@
     },
     {
       "id": "segment_2",
-      "name": "Retraités de 65 ans et plus en couple sans enfant au foyer",
-      "mechanism": "Le ralentissement de l’inflation à 2,9 % en novembre peut compter pour les retraités, notamment dans l’appréciation de leurs dépenses courantes et de leur pouvoir d’achat.",
-      "reason": "Le segment vise des personnes retraitées de 65 ans et plus vivant en couple sans enfant au foyer ; il permet de tester si le chiffre est compris comme une amélioration concrète du coût de la vie.",
+      "name": "Parents employés ou ouvriers de 35 à 49 ans",
+      "mechanism": "Le chiffre de l’Insee sur l’inflation en novembre peut être particulièrement pertinent pour les parents qui arbitrent les dépenses du foyer, notamment les achats récurrents liés aux enfants.",
+      "reason": "Le mécanisme passe par le budget quotidien des familles avec enfants et leur interprétation d’un ralentissement de la hausse des prix.",
       "all": [
-        "occupation.retired",
-        "household.couple_no_children"
+        "household.couple_with_children",
+        "age.35_49"
       ],
       "any": [
-        "age.65_74",
-        "age.75_plus"
+        "occupation.employee",
+        "occupation.worker"
       ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Inflation ressentie par les retraités",
-        "Évolution perçue du pouvoir d’achat",
-        "Compréhension de l’indice des prix"
+        "Perception de l’inflation dans le budget familial",
+        "Dépenses alimentaires et liées aux enfants",
+        "Compréhension du ralentissement des prix"
       ],
-      "count": 14031,
-      "distinctCommunes": 163,
+      "count": 7725,
+      "distinctCommunes": 144,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -75,61 +76,24 @@
     },
     {
       "id": "segment_3",
-      "name": "Employés et ouvriers de 50 à 64 ans, hors communes denses",
-      "mechanism": "Le ralentissement de l’inflation à 2,9 % sur un an en novembre, annoncé selon l’Insee, concerne directement les salariés dont le budget reste exposé à l’évolution des prix ; ce sous-groupe permet d’examiner si la nouvelle est perçue différemment hors des communes denses.",
-      "reason": "Resserre le groupe professionnel refusé par l’âge et le contexte géographique, sans supposer que le ralentissement signifie une baisse des prix.",
+      "name": "Retraités vivant seuls de 75 ans et plus",
+      "mechanism": "L’annonce de l’Insee selon laquelle l’inflation ralentit à 2,9 % sur un an en novembre touche les retraités âgés vivant seuls par le coût des achats essentiels et leur capacité à ajuster un budget individuel.",
+      "reason": "Le coût des dépenses courantes constitue un canal plausible d’attention à l’inflation pour les personnes âgées vivant seules ; ce segment ne présume pas de leur niveau de pension.",
       "all": [
-        "age.50_64"
-      ],
-      "any": [
-        "occupation.employee",
-        "occupation.worker"
-      ],
-      "none": [
-        "geo.dense"
-      ],
-      "membershipGaps": [],
-      "measurementNeeds": [
-        "Perception de l’inflation à 2,9 %",
-        "Compréhension du ralentissement de l’inflation",
-        "Évolution ressentie du coût de la vie",
-        "Exposition aux prix des dépenses courantes"
-      ],
-      "count": 513,
-      "distinctCommunes": 83,
-      "status": "filterable_discovery_sample",
-      "repairs": [],
-      "counterfactual": {
-        "intervention": "L’inflation ralentit à 2,9 % sur un an en novembre, selon l’Insee",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
-      "id": "segment_4",
-      "name": "Employées et ouvrières de 35 à 49 ans vivant seules en commune dense",
-      "mechanism": "L’annonce de l’Insee sur l’inflation à 2,9 % en novembre est pertinente pour les femmes seules qui gèrent leur budget sans cohabitant dans les communes denses ; leur expérience peut éclairer la perception du coût des dépenses courantes après le ralentissement annoncé.",
-      "reason": "Segment d’intersection étroit lié au mécanisme de budget et de perception des prix, distinct des deux publics déjà retenus.",
-      "all": [
-        "sex.female",
+        "occupation.retired",
         "household.single",
-        "geo.dense",
-        "age.35_49"
+        "age.75_plus"
       ],
-      "any": [
-        "occupation.employee",
-        "occupation.worker"
-      ],
+      "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Perception de l’inflation à 2,9 %",
-        "Évolution ressentie du coût de la vie",
-        "Dépenses courantes jugées les plus sensibles",
-        "Compréhension de la différence entre ralentissement et baisse des prix"
+        "Perception du coût des produits essentiels",
+        "Dépenses contraintes individuelles",
+        "Connaissance de l’indicateur de l’Insee"
       ],
-      "count": 602,
-      "distinctCommunes": 62,
+      "count": 5405,
+      "distinctCommunes": 145,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -148,10 +112,10 @@
     }
   ],
   "contrasts": {
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Retraités de 65 ans et plus en couple sans enfant au foyer",
-      "matchedCount": 14031,
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Retraités vivant seuls de 75 ans et plus",
+      "matchedCount": 5405,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -256,74 +220,74 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.2524469937271718,
-          "after": 0.2523800309310423,
-          "change": -0.0000669627961294994
+          "before": 0.2571945090927127,
+          "after": 0.2571945090927127,
+          "change": 0
         },
         "philippe": {
-          "before": 0.10483064410883795,
-          "after": 0.10489064160633545,
-          "change": 0.000059997497497493724
+          "before": 0.09590766536263041,
+          "after": 0.09590766536263041,
+          "change": 0
         },
         "attal": {
-          "before": 0.02601488998547986,
-          "after": 0.026014264359854235,
-          "change": -6.256256256248482e-7
+          "before": 0.023732218215751135,
+          "after": 0.023732218215751135,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.08701117984262013,
-          "after": 0.08700871904849267,
-          "change": -0.0000024607941274679135
+          "before": 0.08564116890426769,
+          "after": 0.08564116890426769,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.08057053851848885,
-          "after": 0.08063124505836204,
-          "change": 0.00006070653987319541
+          "before": 0.07677273901899655,
+          "after": 0.07677273901899655,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.019122622964586087,
-          "after": 0.019122080755710542,
-          "change": -5.42208875544542e-7
+          "before": 0.018753398367420317,
+          "after": 0.018753398367420317,
+          "change": 0
         },
         "roussel": {
-          "before": 0.012914964371690945,
-          "after": 0.01291460985050309,
-          "change": -3.5452118785431197e-7
+          "before": 0.012752224244739213,
+          "after": 0.012752224244739213,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.06275584894255369,
-          "after": 0.06275422231592707,
-          "change": -0.0000016266266266162788
+          "before": 0.05621932471857624,
+          "after": 0.05621932471857624,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.07735636101339316,
-          "after": 0.07735435901139115,
-          "change": -0.0000020020020020106166
+          "before": 0.06934680054440537,
+          "after": 0.06934680054440537,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.027225632123736965,
-          "after": 0.02722515247742398,
-          "change": -4.79646312983445e-7
+          "before": 0.02770440515176045,
+          "after": 0.02770440515176045,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.012373397230445159,
-          "after": 0.01237316783438243,
-          "change": -2.2939606272864843e-7
+          "before": 0.0124565760557527,
+          "after": 0.0124565760557527,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.0028329846826633306,
-          "after": 0.0028329221201007677,
-          "change": -6.256256256283177e-8
+          "before": 0.0028750242276938884,
+          "after": 0.0028750242276938884,
+          "change": 0
         },
         "abstention": {
-          "before": 0.23454394248833202,
-          "after": 0.23449858463047416,
-          "change": -0.00004535785785786395
+          "before": 0.26064394609529334,
+          "after": 0.26064394609529334,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 32
+          "le-pen": 17
         },
         "philippe": {},
         "attal": {},
@@ -337,93 +301,93 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 16
+          "abstention": 31
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "C’est plutôt une bonne nouvelle, mais 2,9 %, ça reste une hausse que je peux voir sur mes courses. Je ne vais pas changer mon vote sur cette seule annonce.",
-        "C’est bien si la hausse ralentit, mais je ne le ressens pas forcément dans le prix de ce que j’achète. Ça ne change pas vraiment ma façon de voter.",
-        "C’est encourageant, même si les prix restent élevés et que je le constate encore en faisant mes courses. Je prends note de l’information, sans que cela suffise à modifier mon intention de vote."
+        "C’est toujours bon à prendre si les prix montent moins vite, mais je ne vois pas encore ça vraiment dans mes courses. Ça ne change pas mon choix de vote.",
+        "C’est une nouvelle encourageante, mais je regarderai surtout si le coût des choses que j’achète au quotidien baisse vraiment. Pour l’instant, cela ne change pas mon intention de vote.",
+        "Je tiens mes comptes de près, mais ralentir ne veut pas dire que les prix reviennent en arrière ; je ne vais donc pas changer mon vote sur cette annonce seule."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.00006696279612946356,
-          "lo": -0.00020088838838839065,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": 0.00005999749749749719,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.00017999249249249158,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -6.256256256257156e-7,
-          "lo": -0.0000018768768768771468,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0000024607941274609746,
-          "lo": -0.000009843176509843898,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.00006070653987320639,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.00018211961961961919,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -5.422088755423013e-7,
-          "lo": -0.000001626626626626904,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -3.545211878545288e-7,
-          "lo": -0.0000010635635635635864,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0000016266266266266871,
-          "lo": -0.000004879879879880061,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.0000020020020020022323,
-          "lo": -0.000006006006006006696,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -4.796463129796864e-7,
-          "lo": -0.0000014389389389390592,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -2.2939606272940737e-7,
-          "lo": -6.881881881882221e-7,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -6.256256256256976e-8,
-          "lo": -1.8768768768770926e-7,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.00004535785785785817,
-          "lo": -0.0001360735735735745,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         }
@@ -431,8 +395,8 @@
     },
     "segment_1": {
       "segmentId": "segment_1",
-      "segmentName": "Parents d’âge actif et de famille en commune dense",
-      "matchedCount": 25109,
+      "segmentName": "Employés et ouvriers de 35 à 64 ans",
+      "matchedCount": 20752,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -537,81 +501,79 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.24950535035951693,
-          "after": 0.24950535035951693,
+          "before": 0.2793987906245941,
+          "after": 0.2793987906245941,
           "change": 0
         },
         "philippe": {
-          "before": 0.09475576327659657,
-          "after": 0.09475576327659657,
+          "before": 0.07894445261582357,
+          "after": 0.07894445261582357,
           "change": 0
         },
         "attal": {
-          "before": 0.023235700985700988,
-          "after": 0.023235700985700988,
+          "before": 0.019350644175017365,
+          "after": 0.019350644175017365,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.09233715725382391,
-          "after": 0.09233715725382391,
+          "before": 0.08542050346490233,
+          "after": 0.08542050346490233,
           "change": 0
         },
         "melenchon": {
-          "before": 0.1621311730478397,
-          "after": 0.1621311730478397,
+          "before": 0.1472880797389635,
+          "after": 0.1472880797389635,
           "change": 0
         },
         "tondelier": {
-          "before": 0.020130344922011587,
-          "after": 0.020130344922011587,
+          "before": 0.018829540027044945,
+          "after": 0.018829540027044945,
           "change": 0
         },
         "roussel": {
-          "before": 0.013566070274403609,
-          "after": 0.013566070274403609,
+          "before": 0.012726554725823144,
+          "after": 0.012726554725823144,
           "change": 0
         },
         "retailleau": {
-          "before": 0.030404975967475965,
-          "after": 0.030404975967475965,
+          "before": 0.030661488572575283,
+          "after": 0.030661488572575283,
           "change": 0
         },
         "lisnard": {
-          "before": 0.03742789671956337,
-          "after": 0.03742789671956337,
+          "before": 0.037681266040713014,
+          "after": 0.037681266040713014,
           "change": 0
         },
         "zemmour": {
-          "before": 0.0269655986322653,
-          "after": 0.0269655986322653,
+          "before": 0.030264279285514725,
+          "after": 0.030264279285514725,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.012357486232486233,
-          "after": 0.012357486232486233,
+          "before": 0.013726138436231217,
+          "after": 0.013726138436231217,
           "change": 0
         },
         "arthaud": {
-          "before": 0.0056475031266697935,
-          "after": 0.0056475031266697935,
+          "before": 0.0052490676785896155,
+          "after": 0.0052490676785896155,
           "change": 0
         },
         "abstention": {
-          "before": 0.23153497920164579,
-          "after": 0.23153497920164579,
+          "before": 0.24045919461420687,
+          "after": 0.24045919461420687,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 27
+          "le-pen": 31
         },
         "philippe": {},
         "attal": {},
         "glucksmann": {},
-        "melenchon": {
-          "melenchon": 2
-        },
+        "melenchon": {},
         "tondelier": {},
         "roussel": {},
         "retailleau": {},
@@ -620,15 +582,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 19
+          "abstention": 17
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je le vois surtout comme une bonne nouvelle pour le budget des courses, même si les prix restent élevés et que ça ne change pas tout de suite notre quotidien. Je ne pense pas que ce chiffre suffise à modifier mon vote.",
-        "C’est plutôt encourageant, mais dans mon budget familial je ne verrai une vraie différence que si les prix baissent effectivement. Je prends note sans que cela change mon intention de vote.",
-        "C’est un peu rassurant, mais je ne le sens pas encore sur les courses et les dépenses de la famille. Je ne vais pas changer mon vote pour une inflation qui ralentit sans que les prix baissent vraiment."
+        "Je vois que les prix augmentent moins vite, mais cela ne signifie pas que les courses ou les factures vont baisser ; dans mon quotidien, je ne sentirai vraiment la différence que si mon budget se desserre. Cette annonce seule ne change pas mon choix de vote.",
+        "Je suis contente que la hausse des prix ralentisse, mais au magasin je ne vois pas pour autant les prix revenir en arrière. Il faudra que cela se traduise concrètement dans le budget du ménage pour que je revoie mon vote.",
+        "Je suis soulagé que les prix montent moins vite, mais le plein de courses et les factures restent chers pour mon salaire. Une statistique ne change pas encore ce que je peux acheter ni mon intention de vote."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -907,9 +869,9 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Le ralentissement est plutôt une bonne nouvelle, mais 2,9 % reste assez élevé pour que les prix du quotidien continuent de peser. Je le prends comme un signe encourageant, sans que cela change vraiment mon choix politique.",
-        "C’est bien que la hausse ralentisse, mais à la caisse et sur les factures, les prix restent hauts. Cette annonce ne change pas mon intention de vote à elle seule.",
-        "C’est une nouvelle plutôt positive, mais je ne vois pas encore de baisse concrète dans mon budget ni dans les dépenses de l’association. Je reste donc assez indifférent sur le plan électoral."
+        "C’est plutôt une bonne nouvelle, mais 2,9 % reste une hausse des prix : dans mon travail, je regarde surtout les coûts concrets des projets et ce que les ménages ressentent. Ça ne change pas vraiment mon vote à lui seul.",
+        "Je suis contente que les prix augmentent moins vite, mais je le verrai surtout au quotidien quand je ferai les courses. Une annonce seule ne me suffit pas pour changer mon intention de vote.",
+        "Ça va dans le bon sens, mais pour mon budget et celui des gens que je côtoie, les prix restent élevés. Je ne tirerais pas de conclusion politique durable de ce seul chiffre."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -993,10 +955,10 @@
         }
       }
     },
-    "segment_4": {
-      "segmentId": "segment_4",
-      "segmentName": "Employées et ouvrières de 35 à 49 ans vivant seules en commune dense",
-      "matchedCount": 602,
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Parents employés ou ouvriers de 35 à 49 ans",
+      "matchedCount": 7725,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -1101,74 +1063,74 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.24412487221857018,
-          "after": 0.24412487221857018,
-          "change": 0
+          "before": 0.28101815130720076,
+          "after": 0.2809507701174367,
+          "change": -0.00006738118976407081
         },
         "philippe": {
-          "before": 0.08576689967276535,
-          "after": 0.08576689967276535,
-          "change": 0
+          "before": 0.08036944070007378,
+          "after": 0.08043748656248653,
+          "change": 0.00006804586241275501
         },
         "attal": {
-          "before": 0.020957271455069735,
-          "after": 0.020957271455069735,
-          "change": 0
+          "before": 0.019607844326043903,
+          "after": 0.019650881880048557,
+          "change": 0.000043037554004653894
         },
         "glucksmann": {
-          "before": 0.1012210045373471,
-          "after": 0.1012210045373471,
-          "change": 0
+          "before": 0.09174588729372295,
+          "after": 0.09179459533626198,
+          "change": 0.00004870804253903627
         },
         "melenchon": {
-          "before": 0.1524726177974143,
-          "after": 0.1524726177974143,
-          "change": 0
+          "before": 0.1705394644592053,
+          "after": 0.17052866352866355,
+          "change": -0.000010800930541732257
         },
         "tondelier": {
-          "before": 0.02212306557321513,
-          "after": 0.02212306557321513,
-          "change": 0
+          "before": 0.020128616011986743,
+          "after": 0.02013017383850718,
+          "change": 0.0000015578265204381492
         },
         "roussel": {
-          "before": 0.01508207881901385,
-          "after": 0.01508207881901385,
-          "change": 0
+          "before": 0.013627528931554356,
+          "after": 0.013628588253588257,
+          "change": 0.000001059322033900717
         },
         "retailleau": {
-          "before": 0.03231090788894462,
-          "after": 0.03231090788894462,
-          "change": 0
+          "before": 0.02973509994731745,
+          "after": 0.029737218591385253,
+          "change": 0.000002118644067801434
         },
         "lisnard": {
-          "before": 0.03981072731230587,
-          "after": 0.03981072731230587,
-          "change": 0
+          "before": 0.03665318698691495,
+          "after": 0.036655741822408466,
+          "change": 0.000002554835493516483
         },
         "zemmour": {
-          "before": 0.026666529194030036,
-          "after": 0.026666529194030036,
-          "change": 0
+          "before": 0.030277203846579056,
+          "after": 0.030278948612281947,
+          "change": 0.000001744765702891421
         },
         "dupont-aignan": {
-          "before": 0.012166575994820433,
-          "after": 0.012166575994820433,
-          "change": 0
+          "before": 0.013711257496443606,
+          "after": 0.013712067566234235,
+          "change": 8.100697906285315e-7
         },
         "arthaud": {
-          "before": 0.0055621516751875695,
-          "after": 0.0055621516751875695,
-          "change": 0
+          "before": 0.005938815644157952,
+          "after": 0.005939189522522857,
+          "change": 3.7387836490480886e-7
         },
         "abstention": {
-          "before": 0.24173529786131573,
-          "after": 0.24173529786131573,
-          "change": 0
+          "before": 0.20664750304879906,
+          "after": 0.20655567436817426,
+          "change": -0.00009182868062479477
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 20
+          "le-pen": 40
         },
         "philippe": {},
         "attal": {},
@@ -1182,375 +1144,94 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 28
+          "abstention": 8
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je regarde surtout ce que je dépense au quotidien : savoir que l’inflation ralentit est plutôt une bonne nouvelle, mais ça ne veut pas dire que les prix redescendent. Ça ne change pas vraiment mon choix de vote.",
-        "Au supermarché, je vois bien que les prix restent élevés, même si ça augmente moins vite ; ça ne me donne pas l’impression que mon budget s’est vraiment desserré. Je note l’information, sans que ça suffise à modifier mon intention de vote.",
-        "Je fais attention à mes dépenses et je constate que les prix restent hauts, même si leur hausse ralentit ; c’est un petit signe encourageant, pas encore un soulagement concret. Je ne changerais pas mon vote sur cette seule annonce."
+        "Je vois que l’inflation ralentit, mais à la caisse je ne trouve pas que les prix soient redevenus légers pour le budget familial. C’est plutôt une petite bonne nouvelle qu’un changement qui me ferait revoir mon vote.",
+        "C’est bien si les prix montent moins vite, mais mes courses et les dépenses du quotidien restent chères. Je ne vais pas changer mon intention de vote sur une statistique qui ne se traduit pas encore clairement dans mon budget.",
+        "C’est une amélioration sur le papier, mais je ne la ressens pas forcément dans le prix des matériaux ou les dépenses de la maison. Ça ne suffit pas à changer mon intention de vote."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0,
-          "lo": 0,
+          "mean": -0.00006738118976404306,
+          "lo": -0.00017642904619475397,
           "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": 0,
+          "mean": 0.00006804586241276137,
           "lo": 0,
-          "hi": 0,
+          "hi": 0.00018885011631771266,
           "stable": false
         },
         "attal": {
-          "mean": 0,
+          "mean": 0.00004303755400465267,
           "lo": 0,
-          "hi": 0,
+          "hi": 0.00010690844134263861,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0,
+          "mean": 0.0000487080425390487,
           "lo": 0,
-          "hi": 0,
+          "hi": 0.00012529079428381332,
           "stable": false
         },
         "melenchon": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
+          "mean": -0.000010800930541709127,
+          "lo": -0.00006250000000000179,
+          "hi": 0.000020064805583249606,
           "stable": false
         },
         "tondelier": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
+          "mean": 0.0000015578265204385106,
+          "lo": -2.168404344971009e-19,
+          "hi": 0.0000046734795613157486,
           "stable": false
         },
         "roussel": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
+          "mean": 0.0000010593220338981871,
+          "lo": -1.4456028966473392e-19,
+          "hi": 0.0000031779661016947784,
           "stable": false
         },
         "retailleau": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
+          "mean": 0.0000021186440677963742,
+          "lo": -2.8912057932946783e-19,
+          "hi": 0.000006355932203389557,
           "stable": false
         },
         "lisnard": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
+          "mean": 0.0000025548354935192295,
+          "lo": -4.336808689942018e-19,
+          "hi": 0.000007664506480558123,
           "stable": false
         },
         "zemmour": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
+          "mean": 0.000001744765702891132,
+          "lo": -4.336808689942018e-19,
+          "hi": 0.000005234297108673829,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": 0,
-          "lo": 0,
+          "mean": 8.100697906279894e-7,
+          "lo": -2.168404344971009e-19,
+          "hi": 0.00000324027916251203,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 3.738783649052245e-7,
+          "lo": -7.228014483236696e-20,
+          "hi": 0.0000011216350947157818,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.00009182868062479362,
+          "lo": -0.0002546527085410469,
           "hi": 0,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0,
-          "lo": 0,
-          "hi": 0,
-          "stable": false
-        }
-      }
-    },
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Employés et ouvriers de 50 à 64 ans, hors communes denses",
-      "matchedCount": 513,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.3988709456594237,
-          "after": 0.398638016623404,
-          "change": -0.00023292903601973558
-        },
-        "philippe": {
-          "before": 0.05061661306243594,
-          "after": 0.05076518196808777,
-          "change": 0.00014856890565182607
-        },
-        "attal": {
-          "before": 0.012461345791457577,
-          "after": 0.012566217215808063,
-          "change": 0.00010487142435048648
-        },
-        "glucksmann": {
-          "before": 0.04971981989580396,
-          "after": 0.04974305621629435,
-          "change": 0.000023236320490394036
-        },
-        "melenchon": {
-          "before": 0.07281047068286894,
-          "after": 0.07283567771376724,
-          "change": 0.000025207030898297123
-        },
-        "tondelier": {
-          "before": 0.010814906562181023,
-          "after": 0.01081546600622252,
-          "change": 5.594440414969509e-7
-        },
-        "roussel": {
-          "before": 0.007355819728960953,
-          "after": 0.007356192691655285,
-          "change": 3.729626943324571e-7
-        },
-        "retailleau": {
-          "before": 0.017502871973461297,
-          "after": 0.017504324196207968,
-          "change": 0.0000014522227466708115
-        },
-        "lisnard": {
-          "before": 0.021586896992997286,
-          "after": 0.02158866028154605,
-          "change": 0.00000176328854876312
-        },
-        "zemmour": {
-          "before": 0.04292735156139347,
-          "after": 0.04292921616802711,
-          "change": 0.0000018646066336433509
-        },
-        "dupont-aignan": {
-          "before": 0.01973410129101497,
-          "after": 0.019734971468521902,
-          "change": 8.70177506932801e-7
-        },
-        "arthaud": {
-          "before": 0.002500606645695969,
-          "after": 0.002500730938982443,
-          "change": 1.2429328647388382e-7
-        },
-        "abstention": {
-          "before": 0.29309825015230473,
-          "after": 0.2930222885114752,
-          "change": -0.00007596164082951384
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 42
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 6
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "C’est une bonne nouvelle, mais 2,9 % reste quelque chose que je vois encore sur mes courses et mes dépenses courantes. Je ne pense pas que ça change mon choix de vote à lui seul.",
-        "C’est toujours un peu moins dur à entendre quand l’inflation ralentit, mais au supermarché je vois surtout ce que coûtent les produits et je ne trouve pas que ça redescende vraiment. Cette annonce ne change pas mon intention de vote.",
-        "Ça va dans le bon sens, mais dans mon budget ce qui compte, c’est le prix que je paie encore, pas seulement le rythme auquel il augmente. Je ne vois pas cette annonce modifier mon vote."
-      ],
-      "quotes": {},
-      "candidateEffect": {
-        "le-pen": {
-          "mean": -0.00023292903601975987,
-          "lo": -0.0004923731630693991,
-          "hi": -0.00004925759092425675,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0.00014856890565182403,
-          "lo": 0.000038538538538538995,
-          "hi": 0.0002816424766408163,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0.00010487142435048728,
-          "lo": -3.7537537537532816e-7,
-          "hi": 0.0002517033836824466,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": 0.000023236320490392013,
-          "lo": -0.0000014806473139803687,
-          "hi": 0.0000646735910943292,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0.000025207030898290905,
-          "lo": -0.0000024636274636270655,
-          "hi": 0.0000753670337003681,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 5.594440414979267e-7,
-          "lo": -0.0000010010010010008993,
-          "hi": 0.0000025559520200596516,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 3.729626943319692e-7,
-          "lo": -5.42625542625498e-7,
-          "hi": 0.000001495513459621187,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0.0000014522227466727993,
-          "lo": -0.0000012095428762093627,
-          "hi": 0.0000055212656990659154,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0.0000017632885487655053,
-          "lo": -0.0000017934601267932265,
-          "hi": 0.000006730137919901992,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": 0.0000018646066336330872,
-          "lo": -0.000003086419753085823,
-          "hi": 0.000008806906447318628,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": 8.701775069340298e-7,
-          "lo": -0.0000014597931264595694,
-          "hi": 0.000004071033981303326,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": 1.2429328647342304e-7,
-          "lo": -2.0854187520851766e-7,
-          "hi": 5.398800264204269e-7,
-          "stable": false
-        },
-        "abstention": {
-          "mean": -0.00007596164082953581,
-          "lo": -0.00025203525677105,
-          "hi": 0.00007839207602418352,
           "stable": false
         }
       }
@@ -1559,6 +1240,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "b1106624bc96a9808ca74eeb61a126bfb5ace4cbb3cde1b6712fe31f54565009"
+    "contentHash": "a9977380a6edb913ae00024751f48e26b05ddfaca2d1d0380abc74aa1c659909"
   }
 }

@@ -4,9 +4,9 @@
   "methodVersion": "radar-probabilistic-v2",
   "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "d793c093d3a7cd77",
+  "inputHash": "025b1e3cb5dbe886",
   "eventInputHash": "1847d6047a8ce45cab3e4c3c1d37520005d6f6003c283aaa8ea16f4f08136f87",
-  "computedAt": "2026-12-13T13:14:56.752Z",
+  "computedAt": "2026-12-18T22:14:08.620Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,13 +15,13 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Femmes de 25 à 49 ans vivant seules dans les grandes communes concernées",
-      "mechanism": "Le parcours de la manifestation contre CNews à Paris peut modifier les déplacements et l’usage de l’espace public pour les femmes vivant seules dans les grandes communes, notamment autour des lieux de rassemblement.",
-      "reason": "Intersection étroite centrée sur des résidentes susceptibles d’être directement exposées au parcours, plutôt que sur un public politique général.",
+      "name": "Femmes seules de 25 à 49 ans en commune dense",
+      "mechanism": "La manifestation contre CNews à Paris met en jeu la réception d’une mobilisation publique dans l’espace urbain ; les femmes seules de 25 à 49 ans vivant en commune dense constituent un public pertinent pour étudier leur perception de l’événement et de son parcours.",
+      "reason": "Intersection ciblée pour tester si la perception d’une manifestation urbaine diffère selon le genre, la situation de foyer et l’âge, sans présumer de son orientation politique.",
       "all": [
         "sex.female",
         "household.single",
-        "commune_size.1000_plus"
+        "geo.dense"
       ],
       "any": [
         "age.25_34",
@@ -30,40 +30,11 @@
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Connaissance du parcours dévoilé",
-        "Modification des trajets",
-        "Perception de la sécurité et de l’accès à l’espace public"
+        "Perception de la manifestation contre CNews",
+        "Sentiment de sécurité sur le parcours",
+        "Exposition aux informations sur la manifestation"
       ],
-      "count": 4115,
-      "distinctCommunes": 116,
-      "status": "filterable_discovery_sample",
-      "repairs": [],
-      "counterfactual": {
-        "intervention": "Manifestation contre CNews à Paris ce samedi 12 décembre : le parcours dévoilé",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
-      "id": "segment_2",
-      "name": "Parents de 35 à 49 ans dans les communes denses concernées",
-      "mechanism": "La manifestation contre CNews et son parcours à Paris peuvent affecter les trajets familiaux, notamment ceux liés aux enfants, des parents vivant dans des communes denses.",
-      "reason": "Le ciblage combine la présence d’enfants au foyer et la résidence en zone dense, où les déplacements liés au parcours peuvent être plus directement concernés.",
-      "all": [
-        "household.couple_with_children",
-        "geo.dense"
-      ],
-      "any": [
-        "age.35_49"
-      ],
-      "none": [],
-      "membershipGaps": [],
-      "measurementNeeds": [
-        "Connaissance du parcours",
-        "Perturbation des trajets familiaux",
-        "Opinion sur la manifestation contre CNews"
-      ],
-      "count": 16964,
+      "count": 3943,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -74,23 +45,84 @@
       }
     },
     {
-      "id": "segment_3",
-      "name": "Jeunes adultes sans activité professionnelle des communes denses",
-      "mechanism": "La manifestation contre CNews est un rassemblement politique susceptible de concerner les jeunes adultes sans activité professionnelle résidant dans les communes denses, par leur proximité avec les lieux de mobilisation et leur disponibilité pour participer ou observer.",
-      "reason": "Ce segment porte sur un public potentiel de mobilisation locale, sans supposer son adhésion à la manifestation ni à ses motifs.",
+      "id": "segment_2",
+      "name": "Jeunes adultes diplômés des communes denses de Paris, Lyon et Marseille",
+      "mechanism": "Le parcours dévoilé concerne une manifestation contre CNews organisée à Paris ; les jeunes adultes diplômés vivant dans les communes denses des grandes villes peuvent être directement exposés aux informations et aux discussions urbaines autour de cette mobilisation.",
+      "reason": "Public urbain resserré, pertinent pour tester la connaissance du parcours et les attitudes envers CNews et la liberté de manifester.",
       "all": [
-        "cluster.young_without_activity",
-        "geo.dense"
+        "cluster.young_urban_graduate",
+        "municipal_system.paris_lyon_marseille"
       ],
       "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Connaissance de la manifestation",
-        "Intention de participation ou d’observation",
-        "Opinion sur CNews et les motifs du rassemblement"
+        "Connaissance du parcours dévoilé",
+        "Attitude envers CNews",
+        "Attitude envers le droit de manifester"
       ],
-      "count": 8453,
+      "count": 10886,
+      "distinctCommunes": 48,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Manifestation contre CNews à Paris ce samedi 12 décembre : le parcours dévoilé",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_3",
+      "name": "Parents de 25 à 49 ans des communes denses",
+      "mechanism": "La manifestation contre CNews à Paris et le parcours dévoilé peuvent intéresser les parents vivant dans des communes denses, concernés par les débats sur la place de la chaîne dans l’espace public et par les modalités de la mobilisation.",
+      "reason": "Intersection du type de foyer, de l’âge et de la densité pour resserrer le public autour d’habitants susceptibles de suivre les enjeux de la manifestation, sans présumer de leur opinion.",
+      "all": [
+        "household.couple_with_children",
+        "geo.dense"
+      ],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Connaissance du parcours annoncé",
+        "Opinion sur CNews",
+        "Perception de la manifestation"
+      ],
+      "count": 25109,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Manifestation contre CNews à Paris ce samedi 12 décembre : le parcours dévoilé",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_4",
+      "name": "Femmes de 25 à 49 ans en famille monoparentale dans les communes denses",
+      "mechanism": "La manifestation contre CNews à Paris met en jeu les réactions à une mobilisation visant une chaîne d’information nationale ; les femmes en famille monoparentale des communes denses constituent un public localement concerné par le déroulement et l’accès au rassemblement.",
+      "reason": "Segment distinct des femmes seules déjà retenues : il cible les personnes en foyer monoparental, avec une tranche d’âge pertinente et un contexte de densité urbaine.",
+      "all": [
+        "sex.female",
+        "household.single_parent",
+        "geo.dense"
+      ],
+      "any": [
+        "age.25_34",
+        "age.35_49"
+      ],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Connaissance du parcours annoncé",
+        "Accès et intérêt pour la manifestation",
+        "Opinion sur CNews"
+      ],
+      "count": 4091,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -110,10 +142,10 @@
     }
   ],
   "contrasts": {
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Jeunes adultes sans activité professionnelle des communes denses",
-      "matchedCount": 8453,
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Femmes seules de 25 à 49 ans en commune dense",
+      "matchedCount": 3943,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -218,74 +250,74 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.2333282567355296,
-          "after": 0.2333282567355296,
+          "before": 0.2335135042581529,
+          "after": 0.2335135042581529,
           "change": 0
         },
         "philippe": {
-          "before": 0.07075073535327377,
-          "after": 0.07075073535327377,
+          "before": 0.07243981289882749,
+          "after": 0.07243981289882749,
           "change": 0
         },
         "attal": {
-          "before": 0.022819424630630383,
-          "after": 0.022819424630630383,
+          "before": 0.023264853577496834,
+          "after": 0.023264853577496834,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.0771022011058334,
-          "after": 0.0771022011058334,
+          "before": 0.09162166714295723,
+          "after": 0.09162166714295723,
           "change": 0
         },
         "melenchon": {
-          "before": 0.16874166603704843,
-          "after": 0.16874166603704843,
+          "before": 0.1659625008997756,
+          "after": 0.1659625008997756,
           "change": 0
         },
         "tondelier": {
-          "before": 0.01614960351729724,
-          "after": 0.01614960351729724,
+          "before": 0.019182392536576207,
+          "after": 0.019182392536576207,
           "change": 0
         },
         "roussel": {
-          "before": 0.012398848930203309,
-          "after": 0.012398848930203309,
+          "before": 0.014496159100338768,
+          "after": 0.014496159100338768,
           "change": 0
         },
         "retailleau": {
-          "before": 0.020214317731602295,
-          "after": 0.020214317731602295,
+          "before": 0.02153622716136941,
+          "after": 0.02153622716136941,
           "change": 0
         },
         "lisnard": {
-          "before": 0.061685183884373884,
-          "after": 0.061685183884373884,
+          "before": 0.06567114065098456,
+          "after": 0.06567114065098456,
           "change": 0
         },
         "zemmour": {
-          "before": 0.02296383758528882,
-          "after": 0.02296383758528882,
+          "before": 0.023205437746506657,
+          "after": 0.023205437746506657,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.011732054720239424,
-          "after": 0.011732054720239424,
+          "before": 0.011561052164982334,
+          "after": 0.011561052164982334,
           "change": 0
         },
         "arthaud": {
-          "before": 0.0061477574238512816,
-          "after": 0.0061477574238512816,
+          "before": 0.006186172082010915,
+          "after": 0.006186172082010915,
           "change": 0
         },
         "abstention": {
-          "before": 0.2759661123448282,
-          "after": 0.2759661123448282,
+          "before": 0.2513590797800209,
+          "after": 0.2513590797800209,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 8
+          "le-pen": 18
         },
         "philippe": {},
         "attal": {},
@@ -299,15 +331,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 40
+          "abstention": 30
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je vis à Paris, donc je pourrais croiser la manifestation, mais sans savoir précisément ce qui est dénoncé, cette annonce ne change pas vraiment mes préoccupations ni mon choix de vote. Je suis surtout curieuse du parcours si je passe dans le quartier.",
-        "Je suis loin de Paris et je ne suis pas particulièrement les débats médiatiques nationaux ; une manifestation contre une chaîne ne touche pas directement mon quotidien. Je n’en tirerais pas de raison de modifier mon vote.",
-        "Je ne suis pas à Paris et cette manifestation contre une chaîne ne change rien à mes journées entre le travail, les cours et le foot. Je pourrais en entendre parler, mais ça ne me ferait pas revoir mon intention de vote."
+        "Je vois passer cette manifestation, mais ça ne change pas vraiment mon quotidien ni mes choix politiques. Je ne suis pas assez concernée pour modifier mon vote.",
+        "Cette manifestation à Paris m’interpelle un peu, mais je ne connais pas assez les détails pour en tirer une conclusion. Cela ne touche pas directement mon travail ou mes habitudes, donc je garde la même intention de vote.",
+        "Comme je m’intéresse aux questions urbaines et aux débats publics, je trouve normal que des gens expriment leur désaccord dans la rue, même si je ne connais pas le fond de cette mobilisation. Ça ne suffit pas à changer mon vote."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -391,10 +423,10 @@
         }
       }
     },
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Femmes de 25 à 49 ans vivant seules dans les grandes communes concernées",
-      "matchedCount": 4115,
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Parents de 25 à 49 ans des communes denses",
+      "matchedCount": 25109,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -499,74 +531,357 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.2530484335869199,
-          "after": 0.2530484335869199,
+          "before": 0.2602165943081198,
+          "after": 0.2602165943081198,
           "change": 0
         },
         "philippe": {
-          "before": 0.06863393457612384,
-          "after": 0.06863393457612384,
+          "before": 0.06705152827503473,
+          "after": 0.06705152827503473,
           "change": 0
         },
         "attal": {
-          "before": 0.022058623351685774,
-          "after": 0.022058623351685774,
+          "before": 0.021558904279193852,
+          "after": 0.021558904279193852,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.08715118434415109,
-          "after": 0.08715118434415109,
+          "before": 0.0811352752307555,
+          "after": 0.0811352752307555,
           "change": 0
         },
         "melenchon": {
-          "before": 0.15849929122393233,
-          "after": 0.15849929122393233,
+          "before": 0.16848896016089757,
+          "after": 0.16848896016089757,
           "change": 0
         },
         "tondelier": {
-          "before": 0.018225870893556567,
-          "after": 0.018225870893556567,
+          "before": 0.01697687684946882,
+          "after": 0.01697687684946882,
           "change": 0
         },
         "roussel": {
-          "before": 0.013830846039943877,
-          "after": 0.013830846039943877,
+          "before": 0.012894121350899415,
+          "after": 0.012894121350899415,
           "change": 0
         },
         "retailleau": {
-          "before": 0.02012133001830761,
-          "after": 0.02012133001830761,
+          "before": 0.020080404784747322,
+          "after": 0.020080404784747322,
           "change": 0
         },
         "lisnard": {
-          "before": 0.061239011534361454,
-          "after": 0.061239011534361454,
+          "before": 0.061366278916567506,
+          "after": 0.061366278916567506,
           "change": 0
         },
         "zemmour": {
-          "before": 0.02514435775231043,
-          "after": 0.02514435775231043,
+          "before": 0.0258924051512331,
+          "after": 0.0258924051512331,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.012520095459488218,
-          "after": 0.012520095459488218,
+          "before": 0.012810785804594738,
+          "after": 0.012810785804594738,
           "change": 0
         },
         "arthaud": {
-          "before": 0.005915922041553793,
-          "after": 0.005915922041553793,
+          "before": 0.006353029348941558,
+          "after": 0.006353029348941558,
           "change": 0
         },
         "abstention": {
-          "before": 0.25361109917766494,
-          "after": 0.25361109917766494,
+          "before": 0.24517483553954575,
+          "after": 0.24517483553954575,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 22
+          "le-pen": 25
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {
+          "melenchon": 2
+        },
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 21
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je ne suis pas à Paris et cette manifestation ne change pas grand-chose à mon quotidien. Je peux comprendre qu’on manifeste contre une chaîne, mais je ne modifierais pas mon vote pour ça.",
+        "C’est loin de ma vie à Marseille ; les manifestations parisiennes contre une chaîne ne changent ni mon travail ni mes habitudes. Je n’en tirerais pas une raison de déplacer mon vote.",
+        "Je vois passer l’info, mais une manifestation à Paris contre CNews n’a pas de conséquence concrète pour mon travail ou ma famille en Ardèche. Ça ne me ferait pas changer d’intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_4": {
+      "segmentId": "segment_4",
+      "segmentName": "Femmes de 25 à 49 ans en famille monoparentale dans les communes denses",
+      "matchedCount": 4091,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.24985093739884143,
+          "after": 0.24985093739884143,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.06737860769896696,
+          "after": 0.06737860769896696,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.021640285386043873,
+          "after": 0.021640285386043873,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08014422012999854,
+          "after": 0.08014422012999854,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.1573966244450276,
+          "after": 0.1573966244450276,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.016786948763121427,
+          "after": 0.016786948763121427,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.012600633369221197,
+          "after": 0.012600633369221197,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.019620450555206045,
+          "after": 0.019620450555206045,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.05992399822826467,
+          "after": 0.05992399822826467,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.024805868631467432,
+          "after": 0.024805868631467432,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.012413361347118838,
+          "after": 0.012413361347118838,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.00593612883071466,
+          "after": 0.00593612883071466,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.27150193521600696,
+          "after": 0.27150193521600696,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 13
         },
         "philippe": {},
         "attal": {},
@@ -580,15 +895,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 26
+          "abstention": 35
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je vois passer ça sans que ça change grand-chose pour moi : je ne suis pas à Paris et cette manifestation ne touche ni mon travail ni mon quotidien. Je préfère me faire mon idée des médias sans suivre les cortèges.",
-        "Comme je vis à Paris, je remarque le parcours et les éventuelles perturbations, mais une manifestation contre une chaîne de télévision ne change pas mon choix politique. Je vais surtout vérifier si cela complique mes déplacements ce samedi.",
-        "Cette manifestation contre CNews ne me surprend pas, mais je ne me sens pas directement concernée depuis Lyon. Je peux être sensible aux débats sur la place des médias, sans que cette annonce précise change mon intention de vote."
+        "Je ne suis pas à Paris et cette manifestation ne change pas grand-chose à mon quotidien. Je me méfie des chaînes d’info comme des manifestations très médiatisées, alors je garde mon choix inchangé.",
+        "Je travaille à Paris, mais cette manifestation contre une chaîne d’info ne touche pas directement mon épicerie ni mes clients. Je suis le sujet de loin, sans raison de modifier mon vote.",
+        "Cette manifestation parisienne contre CNews me paraît assez éloignée de mes projets et de mon quotidien à Lyon. Je peux entendre le débat sur les médias, mais cette annonce seule ne me fait pas changer d’avis."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -674,8 +989,8 @@
     },
     "segment_2": {
       "segmentId": "segment_2",
-      "segmentName": "Parents de 35 à 49 ans dans les communes denses concernées",
-      "matchedCount": 16964,
+      "segmentName": "Jeunes adultes diplômés des communes denses de Paris, Lyon et Marseille",
+      "matchedCount": 10886,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -780,79 +1095,81 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.2618146201282429,
-          "after": 0.2618146201282429,
+          "before": 0.2096530163624967,
+          "after": 0.2096530163624967,
           "change": 0
         },
         "philippe": {
-          "before": 0.06940590464480184,
-          "after": 0.06940590464480184,
+          "before": 0.08474855275890071,
+          "after": 0.08474855275890071,
           "change": 0
         },
         "attal": {
-          "before": 0.02230237042375266,
-          "after": 0.02230237042375266,
+          "before": 0.027270238655670836,
+          "after": 0.027270238655670836,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.08491781282212914,
-          "after": 0.08491781282212914,
+          "before": 0.08582463232458944,
+          "after": 0.08582463232458944,
           "change": 0
         },
         "melenchon": {
-          "before": 0.17680393753846846,
-          "after": 0.17680393753846846,
+          "before": 0.18546377514616816,
+          "after": 0.18546377514616816,
           "change": 0
         },
         "tondelier": {
-          "before": 0.01788728405133096,
-          "after": 0.01788728405133096,
+          "before": 0.017831352280497002,
+          "after": 0.017831352280497002,
           "change": 0
         },
         "roussel": {
-          "before": 0.013535197470701464,
-          "after": 0.013535197470701464,
+          "before": 0.01351953522116497,
+          "after": 0.01351953522116497,
           "change": 0
         },
         "retailleau": {
-          "before": 0.022448411800083456,
-          "after": 0.022448411800083456,
+          "before": 0.02449881856949623,
+          "after": 0.02449881856949623,
           "change": 0
         },
         "lisnard": {
-          "before": 0.06867817362914667,
-          "after": 0.06867817362914667,
+          "before": 0.0750799367282272,
+          "after": 0.0750799367282272,
           "change": 0
         },
         "zemmour": {
-          "before": 0.026052330669097134,
-          "after": 0.026052330669097134,
+          "before": 0.02083183496087936,
+          "after": 0.02083183496087936,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.012953217407558724,
-          "after": 0.012953217407558724,
+          "before": 0.01045763611572044,
+          "after": 0.01045763611572044,
           "change": 0
         },
         "arthaud": {
-          "before": 0.006601504662632406,
-          "after": 0.006601504662632406,
+          "before": 0.006832820264974453,
+          "after": 0.006832820264974453,
           "change": 0
         },
         "abstention": {
-          "before": 0.2165992347520541,
-          "after": 0.2165992347520541,
+          "before": 0.23798785061121427,
+          "after": 0.23798785061121427,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 28
+          "le-pen": 11
         },
         "philippe": {},
         "attal": {},
         "glucksmann": {},
-        "melenchon": {},
+        "melenchon": {
+          "melenchon": 4
+        },
         "tondelier": {},
         "roussel": {},
         "retailleau": {},
@@ -861,15 +1178,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 20
+          "abstention": 33
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je trouve normal que des gens puissent manifester contre une chaîne qu’ils jugent problématique, mais le parcours dévoilé ne change pas grand-chose à mon quotidien ni à mes choix politiques. Je ne suis pas assez concernée pour modifier mon vote.",
-        "J’ai vu passer l’information, mais une manifestation contre CNews à Paris ne change pas concrètement ma vie. Je ne suivrai probablement pas le parcours et ça ne modifie pas mon intention de vote.",
-        "Ça se passe à Paris et je ne suis pas particulièrement intéressé par les manifestations contre une chaîne de télévision. Ça ne change rien à mes préoccupations de travail ni à mon vote."
+        "Je vois passer l’info, mais une manifestation contre une chaîne de télévision ne change pas vraiment mon quotidien ni mon choix présidentiel. Je suivrai surtout les conséquences pratiques sur la circulation si je dois traverser Paris samedi.",
+        "Comme je travaille dans le milieu culturel, je suis sensible aux débats sur les médias et la place qu’ils occupent dans le débat public, mais le simple fait qu’une manifestation ait lieu ne me suffit pas pour modifier mon vote. Je serais surtout curieux de voir si elle se déroule calmement et attire des gens du quartier.",
+        "Cette manifestation me paraît être une expression politique parmi d’autres ; je n’ai pas de lien direct avec CNews et cela ne change rien à mes préoccupations de travail ou de famille. Je ne modifierais pas mon intention de vote pour cette seule nouvelle."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -1148,9 +1465,9 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Cette manifestation à Paris ne change pas grand-chose à mon quotidien ici, à Porspoder ; je n’en tirerais pas une raison de modifier mon vote. Je reste surtout concentrée sur mon fils et ma formation.",
-        "Je travaille dans une mairie, mais une manifestation contre une chaîne de télévision à Paris ne touche pas directement mes dossiers ni ma vie à Saint-Paul. Je n’en ferais pas un motif de changer mon intention de vote.",
-        "Comme je dessine et participe à des collectifs, les débats autour des médias peuvent m’intéresser, mais cette annonce de manifestation à Paris reste assez éloignée de mes projets à Vitry. Elle ne suffit pas à me faire changer de vote."
+        "Une manifestation à Paris contre une chaîne de télé, c’est loin de mon quotidien à Porspoder ; je ne sais pas assez ce qu’il y a derrière pour que ça change mon vote.",
+        "Je travaille sur des projets à la mairie et je suis attentif aux débats publics, mais le parcours d’une manifestation parisienne contre CNews ne me touche pas concrètement. Je garde mon intention de vote telle quelle.",
+        "Je fais parfois des visuels pour des associations et les questions de médias peuvent m’intéresser, mais cette annonce ne donne pas assez de détails pour me faire réagir davantage. Ça ne change pas mon vote."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -1238,6 +1555,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "cf1225da68f4ee92a96803430da86c971820b5e27a2e2ab6205e6e5f917f21d9"
+    "contentHash": "08aa750bcf9da0f0b244126eb5e0480308eb04b33daec422c2706ae562931a6b"
   }
 }

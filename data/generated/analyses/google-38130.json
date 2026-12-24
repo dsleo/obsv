@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-38130",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "91a1d7896839bedf",
+  "inputHash": "c698f5ac7215aa79",
   "eventInputHash": "cb98836225a9a31fc99ebf790d08011d6958c87224d6ae297f6b4d514319cc44",
-  "computedAt": "2026-11-18T09:11:10.263Z",
+  "computedAt": "2026-12-18T22:27:14.876Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,20 +15,20 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Artisans et indépendants des communes denses",
-      "mechanism": "Jean-Luc Mélenchon, candidat LFI, s’exprime au salon du Made in France, événement qui met en avant les artisans, commerçants et chefs d’entreprise des communes à forte densité urbaine, directement concernés par la promotion du Made in France et susceptibles d'être sensibles à son message.",
-      "reason": "Le salon du Made in France cible spécifiquement les indépendants et artisans qui participent à cette économie locale et aux enjeux de fabrication française, notamment en milieu urbain.",
+      "name": "Indépendants des communes denses",
+      "mechanism": "Au salon du Made in France, Jean-Luc Mélenchon s’adresse dans un cadre consacré à la production française à un public qui peut inclure artisans, commerçants et chefs d’entreprise, directement concernés par les conditions d’activité des entreprises locales.",
+      "reason": "Le segment cible des indépendants en milieu dense, sans supposer que leur présence au salon ou leur soutien au candidat soient établis.",
       "all": [
-        "occupation.artisan_merchant_owner",
+        "cluster.independent",
         "geo.dense"
       ],
       "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Opinion sur le Made in France",
-        "Intérêt pour le discours de Jean-Luc Mélenchon au salon",
-        "Sensibilité au discours sur l'industrie et l'artisanat"
+        "Exposition à la prise de parole au salon",
+        "Perception des propositions économiques de LFI",
+        "Attitude envers la production française"
       ],
       "count": 3736,
       "distinctCommunes": 72,
@@ -42,20 +42,25 @@
     },
     {
       "id": "segment_2",
-      "name": "Jeunes diplômés urbains engagés",
-      "mechanism": "Le candidat LFI s’adresse lors de ce salon à un public jeune, diplômé et urbain qui peut être sensible à ses positions progressistes et à la défense des industries locales et durables présentées au Made in France.",
-      "reason": "Les jeunes diplômés des villes forment une catégorie potentiellement intéressée par les thématiques de transformation sociale et économique portées par Jean-Luc Mélenchon, particulièrement dans les communes à forte densité.",
+      "name": "Jeunes adultes diplômés des communes denses",
+      "mechanism": "Jean-Luc Mélenchon s’exprime comme candidat à la présidentielle au salon du Made in France : les 25-34 ans diplômés du supérieur vivant en commune dense forment un public plausible pour mesurer la réception d’un discours de campagne reliant choix présidentiels et production nationale.",
+      "reason": "L’intersection définit un groupe étroit de jeunes adultes urbains diplômés, pertinent pour tester la réception de cette prise de parole précise sans lui attribuer d’effet électoral.",
       "all": [
-        "cluster.young_urban_graduate"
+        "age.25_34",
+        "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "education.bac_plus_3_4",
+        "education.bac_plus_5_plus"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Adhésion aux propositions économiques de Jean-Luc Mélenchon",
-        "Impact du discours sur l’engagement politique"
+        "Exposition au discours de campagne",
+        "Intérêt pour la présidentielle",
+        "Attitude envers le Made in France et les propositions de LFI"
       ],
-      "count": 11394,
+      "count": 9916,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -67,21 +72,52 @@
     },
     {
       "id": "segment_3",
-      "name": "Jeunes agriculteurs engagés dans les circuits courts",
-      "mechanism": "Les jeunes agriculteurs de moins de 35 ans sont concernés par les enjeux de valorisation des produits français et du Made in France, notamment dans les circuits courts et la promotion de l'agriculture locale, thèmes abordés par Jean-Luc Mélenchon lors de son intervention.",
-      "reason": "Ce public agricole jeune joue un rôle clé dans la valorisation du Made in France et pourrait être particulièrement touché par le discours au salon.",
+      "name": "Employés des communes denses en couple avec enfants",
+      "mechanism": "Jean-Luc Mélenchon s’exprime au salon du Made in France comme candidat LFI à la présidentielle ; les employés vivant en famille dans des communes denses constituent un public salarié susceptible d’être concerné par son discours sur la production française et l’emploi.",
+      "reason": "Intersection resserrée sur une catégorie salariée et une situation familiale pertinente ; distincte des deux segments déjà acceptés et conçue pour éviter l’union trop large des employés et ouvriers.",
       "all": [
-        "cluster.young_farmer"
+        "occupation.employee",
+        "geo.dense",
+        "household.couple_with_children"
       ],
       "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Perception du soutien à l’agriculture locale",
-        "Intérêt pour les circuits courts et le Made in France"
+        "Exposition au discours de Jean-Luc Mélenchon",
+        "Attitude envers le Made in France",
+        "Perception des propositions sur la production française et l’emploi"
       ],
-      "count": 145,
-      "distinctCommunes": 42,
+      "count": 8286,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Jean-Luc Mélenchon, candidat LFI à la présidentielle, s’exprime au salon du Made in France",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_4",
+      "name": "Ouvriers des communes denses vivant seuls",
+      "mechanism": "Au salon du Made in France, Jean-Luc Mélenchon intervient comme candidat LFI à la présidentielle ; les ouvriers vivant seuls dans des communes denses peuvent être concernés par les thèmes de l’industrie française, du travail et du pouvoir d’achat abordés dans ce contexte.",
+      "reason": "Intersection plus étroite que le groupe des employés et ouvriers des communes denses ; elle cible une autre situation professionnelle et domestique que le segment des employés en couple avec enfants.",
+      "all": [
+        "occupation.worker",
+        "geo.dense",
+        "household.single"
+      ],
+      "any": [],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Exposition au discours de Jean-Luc Mélenchon",
+        "Attitude envers le Made in France",
+        "Perception des propositions sur l’industrie et le travail"
+      ],
+      "count": 3948,
+      "distinctCommunes": 71,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -102,16 +138,16 @@
   "contrasts": {
     "segment_1": {
       "segmentId": "segment_1",
-      "segmentName": "Artisans et indépendants des communes denses",
+      "segmentName": "Indépendants des communes denses",
       "matchedCount": 3736,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
       "summary": {
         "radical_left": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 47
+          "noClearChange": 48
         },
         "left": {
           "toward": 0,
@@ -130,20 +166,20 @@
         },
         "far_right": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         },
         "abstention": {
-          "toward": 3,
-          "away": 3,
-          "noClearChange": 42
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
         "le-pen": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         },
         "philippe": {
           "toward": 0,
@@ -161,9 +197,9 @@
           "noClearChange": 48
         },
         "melenchon": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 47
+          "noClearChange": 48
         },
         "tondelier": {
           "toward": 0,
@@ -201,76 +237,76 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 3,
-          "away": 3,
-          "noClearChange": 42
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.23900249624732386,
-          "after": 0.237218328716809,
-          "change": -0.0017841675305148574
+          "before": 0.24002877084127083,
+          "after": 0.24002877084127083,
+          "change": 0
         },
         "philippe": {
-          "before": 0.08727783840948922,
-          "after": 0.0868221206539,
-          "change": -0.00045571775558921057
+          "before": 0.0896479088145755,
+          "after": 0.0896479088145755,
+          "change": 0
         },
         "attal": {
-          "before": 0.019981965569181564,
-          "after": 0.019968123906811002,
-          "change": -0.000013841662370561725
+          "before": 0.018512677950177945,
+          "after": 0.018512677950177945,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.0804617821162082,
-          "after": 0.0802382299601871,
-          "change": -0.00022355215602110068
+          "before": 0.08105023444606772,
+          "after": 0.08105023444606772,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.12942898786462212,
-          "after": 0.13517223568992906,
-          "change": 0.005743247825306941
+          "before": 0.12988372450872446,
+          "after": 0.13021689134189127,
+          "change": 0.0003331668331668092
         },
         "tondelier": {
-          "before": 0.017292563315751273,
-          "after": 0.017160057248698186,
-          "change": -0.0001325060670530863
+          "before": 0.01772176032592699,
+          "after": 0.01772176032592699,
+          "change": 0
         },
         "roussel": {
-          "before": 0.011769945640991172,
-          "after": 0.01153296937564289,
-          "change": -0.0002369762653482814
+          "before": 0.01224494459911126,
+          "after": 0.01224494459911126,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.040524288067978025,
-          "after": 0.03972572190023121,
-          "change": -0.000798566167746817
+          "before": 0.03835673206506541,
+          "after": 0.03835673206506541,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.03898282560858087,
-          "after": 0.03830858638134462,
-          "change": -0.0006742392272362507
+          "before": 0.03662839760756426,
+          "after": 0.03662839760756426,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.02645130273595749,
-          "after": 0.025974910255093225,
-          "change": -0.00047639248086426417
+          "before": 0.02699153722070388,
+          "after": 0.02699153722070388,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.011955961647550391,
-          "after": 0.011714168435479557,
-          "change": -0.00024179321207083368
+          "before": 0.012037840662840665,
+          "after": 0.012037840662840665,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.004709844150513963,
-          "after": 0.004731799801997326,
-          "change": 0.0000219556514833635
+          "before": 0.004643815352148685,
+          "after": 0.004643815352148685,
+          "change": 0
         },
         "abstention": {
-          "before": 0.2921601986258516,
-          "after": 0.29143274767387667,
-          "change": -0.0007274509519749062
+          "before": 0.2922516556058222,
+          "after": 0.2919184887726554,
+          "change": -0.0003331668331668092
         }
       },
       "candidateTransitions": {
@@ -295,394 +331,96 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je trouve ça intéressant que Mélenchon parle du Made in France, ça peut aider les artisans locaux comme moi, mais ça ne change pas grand-chose à mon vote.",
-        "J'ai entendu parler de Mélenchon au salon du Made in France, mais ce n'est pas un sujet qui influence vraiment mon vote.",
-        "Le label Made in France, c'est une bonne idée, surtout pour les artisans locaux comme moi. Ça pourrait me donner envie de soutenir Mélenchon un peu plus."
+        "Je trouve bien qu’un candidat s’intéresse au savoir-faire français : pour ma boutique, les artisans et les producteurs locaux comptent vraiment. Mais une prise de parole au salon ne change pas à elle seule mon choix de vote.",
+        "Le Made in France, je connais surtout ça par les ingrédients et les fourn​​isseurs de mon fournil ; entendre Mélenchon au salon ne change pas grand-chose à mon quotidien ni à mon vote.",
+        "Je suis attachée aux produits et aux savoir-faire d’ici, donc le thème me parle, mais le fait que Mélenchon s’exprime au salon ne me donne pas de raison concrète de changer mon vote."
       ],
-      "quotes": {
-        "melenchon": {
-          "text": "Je soutiens plus Mélenchon car son discours sur le Made in France résonne avec mon métier d'artisan, ça met en valeur mon travail et celui des autres.",
-          "profile": "Homme, 54 ans, artisans, commerçants, chefs d'entreprise, Paris 16e Arrondissement",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0017841675305149934,
-          "lo": -0.003496754632426518,
-          "hi": -0.00039561744720288905,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0004557177555892195,
-          "lo": -0.0008679987492733334,
-          "hi": -0.000018245133018296677,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.000013841662370561544,
-          "lo": -0.0001258808436690688,
-          "hi": 0.00008137403394446144,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.00022355215602110558,
-          "lo": -0.000635097276618458,
-          "hi": 0.0001212832711335347,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.005743247825306994,
-          "lo": 0.003936109469751205,
-          "hi": 0.007645505753292822,
+          "mean": 0.0003331668331668332,
+          "lo": 0.00012495837495837508,
+          "hi": 0.0005414585414585419,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00013250606705308976,
-          "lo": -0.00028683705098957077,
-          "hi": 0.000004861600417844523,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00023697626534827936,
-          "lo": -0.00042130871183338717,
-          "hi": -0.00008565486540219479,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0007985661677468219,
-          "lo": -0.001343414927684745,
-          "hi": -0.00032733344406109233,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.0006742392272362511,
-          "lo": -0.0011652493838895084,
-          "hi": -0.000291297523827653,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0004763924808642703,
-          "lo": -0.0008110134612456132,
-          "hi": -0.00020442881449658822,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00024179321207083628,
-          "lo": -0.00041679268306475713,
-          "hi": -0.00009439994743452793,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.000021955651483363475,
-          "lo": 0.000004432832979738829,
-          "hi": 0.000048121424331774175,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.0007274509519749189,
-          "lo": -0.00392703754254975,
-          "hi": 0.002211125318974012,
-          "stable": false
-        }
-      }
-    },
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Jeunes diplômés urbains engagés",
-      "matchedCount": 11394,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.21856671253292684,
-          "after": 0.21732963274850645,
-          "change": -0.0012370797844203918
-        },
-        "philippe": {
-          "before": 0.10425804684397079,
-          "after": 0.10335436612471298,
-          "change": -0.00090368071925781
-        },
-        "attal": {
-          "before": 0.02355958065031397,
-          "after": 0.02351959107496786,
-          "change": -0.00003998957534610825
-        },
-        "glucksmann": {
-          "before": 0.09451708769539335,
-          "after": 0.09399788737018377,
-          "change": -0.0005192003252095789
-        },
-        "melenchon": {
-          "before": 0.1570562140201356,
-          "after": 0.16166214851720453,
-          "change": 0.0046059344970689475
-        },
-        "tondelier": {
-          "before": 0.02054069920002182,
-          "after": 0.020386879677928734,
-          "change": -0.000153819522093087
-        },
-        "roussel": {
-          "before": 0.013790980452628339,
-          "after": 0.013765178564403414,
-          "change": -0.00002580188822492481
-        },
-        "retailleau": {
-          "before": 0.03533177024362565,
-          "after": 0.03519262135116568,
-          "change": -0.00013914889245997264
-        },
-        "lisnard": {
-          "before": 0.033852580181339256,
-          "after": 0.0334369716677305,
-          "change": -0.00041560851360875756
-        },
-        "zemmour": {
-          "before": 0.024292053519473927,
-          "after": 0.024211550703037626,
-          "change": -0.00008050281643630017
-        },
-        "dupont-aignan": {
-          "before": 0.011250223124405373,
-          "after": 0.011205874004508924,
-          "change": -0.00004434911989644949
-        },
-        "arthaud": {
-          "before": 0.005541216789129526,
-          "after": 0.00551645236311036,
-          "change": -0.00002476442601916616
-        },
-        "abstention": {
-          "before": 0.2574428347466355,
-          "after": 0.25642084583253894,
-          "change": -0.00102198891409655
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 12
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {
-          "melenchon": 1
-        },
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 33,
-          "le-pen": 2
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Je trouve intéressant qu’un candidat comme Mélenchon mette en avant le Made in France, ça rejoint une certaine idée de qualité et de durabilité.",
-        "Ce sujet du Made in France, c’est bien mais Mélenchon, ça reste compliqué pour moi, je doute que ça change mon vote.",
-        "Mélenchon parle du Made in France ? Intéressant, surtout avec un label obligatoire, ça pourrait vraiment pousser les entreprises à être plus responsables."
-      ],
-      "quotes": {
-        "melenchon": {
-          "text": "J'aime l'idée que la production française soit mieux valorisée, ça me parle plus concrètement et ça montre une vraie ambition.",
-          "profile": "Homme, 27 ans, employés, Paris",
-          "direction": "toward",
-          "points": 2
-        }
-      },
-      "candidateEffect": {
-        "le-pen": {
-          "mean": -0.0012370797844204577,
-          "lo": -0.0021330819973263073,
-          "hi": -0.00046272575563314697,
-          "stable": false
-        },
-        "philippe": {
-          "mean": -0.0009036807192577975,
-          "lo": -0.0017117817892854815,
-          "hi": -0.000303089562877936,
-          "stable": false
-        },
-        "attal": {
-          "mean": -0.000039989575346104925,
-          "lo": -0.0001333675837693368,
-          "hi": 0.00004942690801539926,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": -0.000519200325209559,
-          "lo": -0.0009626078362763359,
-          "hi": -0.00012464685134150276,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0.004605934497068995,
-          "lo": 0.0030632714291101613,
-          "hi": 0.006373799495955466,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": -0.00015381952209308876,
-          "lo": -0.00027592993102159934,
-          "hi": -0.00003295920377795054,
-          "stable": false
-        },
-        "roussel": {
-          "mean": -0.000025801888224927683,
-          "lo": -0.00009171418258817067,
-          "hi": 0.0000363743106833283,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": -0.00013914889245997267,
-          "lo": -0.00035758728467116227,
-          "hi": 0.000026772964183798117,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": -0.00041560851360875046,
-          "lo": -0.0006615420888735219,
-          "hi": -0.00019504913687620206,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": -0.00008050281643629648,
-          "lo": -0.00019672426087488266,
-          "hi": 0.000030266796467559007,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -0.00004434911989645177,
-          "lo": -0.00014172097965960064,
-          "hi": 0.00004341431550956452,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": -0.000024764426019166882,
-          "lo": -0.0000860810455027767,
-          "hi": 0.000017852616852404864,
-          "stable": false
-        },
-        "abstention": {
-          "mean": -0.001021988914096433,
-          "lo": -0.0030180859863411275,
-          "hi": 0.0008523408357827168,
+          "mean": -0.00033316683316683346,
+          "lo": -0.0005415001665001669,
+          "hi": -0.00012495837495837594,
           "stable": false
         }
       }
     },
     "segment_3": {
       "segmentId": "segment_3",
-      "segmentName": "Jeunes agriculteurs engagés dans les circuits courts",
-      "matchedCount": 145,
+      "segmentName": "Employés des communes denses en couple avec enfants",
+      "matchedCount": 8286,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -713,9 +451,9 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 2,
-          "noClearChange": 45
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -780,81 +518,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 2,
-          "noClearChange": 45
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.22586536405207233,
-          "after": 0.2252972297795477,
-          "change": -0.0005681342725246397
+          "before": 0.24705676423228354,
+          "after": 0.24705676423228354,
+          "change": 0
         },
         "philippe": {
-          "before": 0.09829428838909948,
-          "after": 0.09753427658435133,
-          "change": -0.000760011804748148
+          "before": 0.09180902344909701,
+          "after": 0.09180902344909701,
+          "change": 0
         },
         "attal": {
-          "before": 0.022063217663931264,
-          "after": 0.02185095980688218,
-          "change": -0.0002122578570490849
+          "before": 0.019348964288356547,
+          "after": 0.019348964288356547,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.08011219495544897,
-          "after": 0.07969950913065539,
-          "change": -0.00041268582479357663
+          "before": 0.09079141406333739,
+          "after": 0.09079141406333739,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.14796683719749754,
-          "after": 0.15290494864190698,
-          "change": 0.004938111444409449
+          "before": 0.14748235708143173,
+          "after": 0.14748235708143173,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.017230614586780293,
-          "after": 0.017056522229735308,
-          "change": -0.00017409235704498455
+          "before": 0.019787005748103093,
+          "after": 0.019787005748103093,
+          "change": 0
         },
         "roussel": {
-          "before": 0.011730195560575687,
-          "after": 0.01149006516006866,
-          "change": -0.0002401304005070267
+          "before": 0.01355922669247373,
+          "after": 0.01355922669247373,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.03981563833642681,
-          "after": 0.03932308196765843,
-          "change": -0.000492556368768382
+          "before": 0.03309417261940273,
+          "after": 0.03309417261940273,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.038253026925528774,
-          "after": 0.03762716083839523,
-          "change": -0.0006258660871335461
+          "before": 0.03171933770389813,
+          "after": 0.03171933770389813,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.025167744030533512,
-          "after": 0.02461550338029196,
-          "change": -0.0005522406502415506
+          "before": 0.02792970851322209,
+          "after": 0.02792970851322209,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.01147955592418261,
-          "after": 0.011208591270989159,
-          "change": -0.000270964653193451
+          "before": 0.012475518736895536,
+          "after": 0.012475518736895536,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.005291874896976761,
-          "after": 0.00525567838534038,
-          "change": -0.00003619651163638132
+          "before": 0.005436027889376204,
+          "after": 0.005436027889376204,
+          "change": 0
         },
         "abstention": {
-          "before": 0.2767294474809458,
-          "after": 0.27613647282417714,
-          "change": -0.0005929746567686633
+          "before": 0.259510478982122,
+          "after": 0.259510478982122,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 6
+          "le-pen": 21
         },
         "philippe": {},
         "attal": {},
@@ -868,94 +606,94 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 42
+          "abstention": 27
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Un discours de Mélenchon au salon Made in France ? Ça peut parler à ceux qui travaillent la terre, mais je reste concentré sur ma micro-ferme et mes paniers hebdo.",
-        "Mélenchon au salon Made in France ? Pas sûr que ça change grand chose pour mon exploitation dans l'Hérault, ça reste de la politique loin de mes réalités.",
-        "Un label « Made in France » obligatoire ? Ça pourrait garantir la qualité et aider les fermes locales comme la mienne, ça me parle plus que des discours classiques."
+        "Je trouve normal qu’un candidat parle de fabrication française, mais le fait qu’il s’exprime dans un salon ne change pas vraiment mon quotidien ni mon choix. Je suivrai surtout les propositions concrètes sur l’emploi et les services publics.",
+        "Je ne suis pas cette actualité de près, et le fait que Mélenchon parle dans un salon professionnel ne change rien à mon travail au magasin ni à mes préoccupations de tous les jours. Je garde mes idées comme avant.",
+        "Je trouve intéressant qu’il parle de production française, parce que mon travail au port me fait voir passer des marchandises tous les jours. Mais une intervention au salon, sans proposition précise qui touche mon emploi, ne me fait pas changer d’avis sur mon vote."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0005681342725246437,
-          "lo": -0.001711219658162809,
-          "hi": 0.00071452173955696,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0007600118047481891,
-          "lo": -0.0012535456129585292,
-          "hi": -0.0003545592999512682,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.00021225785704908826,
-          "lo": -0.0003790449179536166,
-          "hi": -0.00007044985265414112,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.00041268582479358796,
-          "lo": -0.0007859938937596894,
-          "hi": -0.00008744626821066946,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.004938111444409448,
-          "lo": 0.0034627876328942185,
-          "hi": 0.006319235795016899,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.0001740923570449816,
-          "lo": -0.0003037788237878316,
-          "hi": -0.00007343293194518243,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00024013040050702852,
-          "lo": -0.00036712987690481835,
-          "hi": -0.00010885464076502279,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0004925563687683706,
-          "lo": -0.0007511677585602825,
-          "hi": -0.0002858978616751212,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.0006258660871335424,
-          "lo": -0.0009292629150403357,
-          "hi": -0.0003610460535038114,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0005522406502415552,
-          "lo": -0.000809430901801855,
-          "hi": -0.0003081344279832882,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0002709646531934489,
-          "lo": -0.0004236896700172915,
-          "hi": -0.0001238974066696746,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.00003619651163638238,
-          "lo": -0.00010099214269720855,
-          "hi": 0.000023024506085753327,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.0005929746567686153,
-          "lo": -0.0028254011086391705,
-          "hi": 0.0016687471117612478,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -969,9 +707,9 @@
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
       "summary": {
         "radical_left": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         },
         "left": {
           "toward": 0,
@@ -990,13 +728,13 @@
         },
         "far_right": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 95
+          "away": 0,
+          "noClearChange": 96
         },
         "abstention": {
-          "toward": 2,
-          "away": 1,
-          "noClearChange": 93
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
@@ -1021,9 +759,9 @@
           "noClearChange": 96
         },
         "melenchon": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         },
         "tondelier": {
           "toward": 0,
@@ -1061,82 +799,81 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 2,
-          "away": 1,
-          "noClearChange": 93
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.3474045107527164,
-          "after": 0.34539556610477945,
-          "change": -0.002008944647936939
+          "before": 0.3486426346404515,
+          "after": 0.3486185793351462,
+          "change": -0.000024055305305303865
         },
         "philippe": {
-          "before": 0.07192167948614267,
-          "after": 0.07148326055118934,
-          "change": -0.00043841893495333295
+          "before": 0.073740912568762,
+          "after": 0.07371922421374032,
+          "change": -0.000021688355021684536
         },
         "attal": {
-          "before": 0.01636807949699813,
-          "after": 0.01631865847669395,
-          "change": -0.00004942102030417936
+          "before": 0.015385608134374616,
+          "after": 0.01538543087378069,
+          "change": -1.7726059392542126e-7
         },
         "glucksmann": {
-          "before": 0.06269060925649868,
-          "after": 0.06243231788526175,
-          "change": -0.00025829137123693086
+          "before": 0.06302098700376679,
+          "after": 0.06302026753429733,
+          "change": -7.194694694595549e-7
         },
         "melenchon": {
-          "before": 0.08508567281227897,
-          "after": 0.08837329907420859,
-          "change": 0.0032876262619296187
+          "before": 0.08518685573371439,
+          "after": 0.08521733412877613,
+          "change": 0.000030478395061747654
         },
         "tondelier": {
-          "before": 0.01358705626792898,
-          "after": 0.013505497951588896,
-          "change": -0.00008155831634008327
+          "before": 0.013635408811070256,
+          "after": 0.01363525240466385,
+          "change": -1.5640640640621206e-7
         },
         "roussel": {
-          "before": 0.009173239101911534,
-          "after": 0.009042285775563303,
-          "change": -0.00013095332634823105
+          "before": 0.009541613290499287,
+          "after": 0.009541509019561682,
+          "change": -1.0427093760471962e-7
         },
         "retailleau": {
-          "before": 0.031293424407263556,
-          "after": 0.031037572779234867,
-          "change": -0.00025585162802868947
+          "before": 0.02957384878177197,
+          "after": 0.02957355682314668,
+          "change": -2.919586252897455e-7
         },
         "lisnard": {
-          "before": 0.030126902449509555,
-          "after": 0.02990061997618707,
-          "change": -0.00022628247332248663
+          "before": 0.02839675402146788,
+          "after": 0.028396472489936347,
+          "change": -2.815315315318756e-7
         },
         "zemmour": {
-          "before": 0.03871261474224667,
-          "after": 0.038346174001551644,
-          "change": -0.00036644074069502874
+          "before": 0.03928318331291593,
+          "after": 0.03928281836463431,
+          "change": -3.649482816156513e-7
         },
         "dupont-aignan": {
-          "before": 0.017804977538257532,
-          "after": 0.017640032927599105,
-          "change": -0.0001649446106584268
+          "before": 0.01753203750005749,
+          "after": 0.017531870666557325,
+          "change": -1.6683350016408194e-7
         },
         "arthaud": {
-          "before": 0.0028847536229712006,
-          "after": 0.002889122914387077,
-          "change": 0.0000043692914158764
+          "before": 0.0029790759263089643,
+          "after": 0.002979044645027683,
+          "change": -3.1281281281415885e-8
         },
         "abstention": {
-          "before": 0.27294648006527594,
-          "after": 0.2736355915817547,
-          "change": 0.0006891115164787687
+          "before": 0.2730810802748387,
+          "after": 0.27309863950073127,
+          "change": 0.00001755922589258274
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 87,
-          "abstention": 1
+          "le-pen": 88
         },
         "philippe": {},
         "attal": {},
@@ -1150,102 +887,656 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 7,
-          "le-pen": 1
+          "abstention": 8
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je trouve intéressant que Mélenchon parle du Made in France, ça touche à notre façon de consommer ici en Vendée, même si ce n'est pas ma priorité.",
-        "Le salon du Made in France ne change pas grand-chose pour moi, ça me parle mais ce n'est pas mon sujet principal.",
-        "Mélenchon qui soutient le Made in France, ça me parle un peu, moi qui travaille le bois ici dans le Nord."
+        "Je trouve intéressant qu’il aille parler de fabrication française, mais ça ne change pas vraiment mes préoccupations de tous les jours ni mon choix de vote. Ça reste surtout une opération politique pour moi.",
+        "Le sujet du Made in France m’intéresse pour son lien avec le patrimoine et les savoir-faire, mais le fait que Mélenchon s’y exprime ne me convainc pas particulièrement. Cette nouvelle ne modifierait pas mon intention de vote.",
+        "Comme artisan, je suis sensible à la défense des savoir-faire et à la production locale ; je trouve donc logique qu’un responsable politique en parle. Mais le simple fait qu’il s’exprime au salon ne suffit pas à me faire changer de candidat."
       ],
-      "quotes": {
-        "melenchon": {
-          "text": "Le discours de Mélenchon au salon du Made in France me donne un peu plus confiance en son engagement pour soutenir l'économie locale.",
-          "profile": "Homme, 44 ans, professions intermédiaires, Lille",
-          "direction": "toward",
-          "points": 2
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.002008944647936861,
-          "lo": -0.0028349585864673025,
-          "hi": -0.0011442003239431967,
+          "mean": -0.0000240553053053056,
+          "lo": -0.0000721659159159168,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0004384189349533507,
-          "lo": -0.000733875092859787,
-          "hi": -0.00019080457041215177,
+          "mean": -0.00002168835502168844,
+          "lo": -0.00006506506506506532,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.000049421020304176214,
-          "lo": -0.00011672472047526823,
-          "hi": 0.000009181988652073815,
+          "mean": -1.772605939272644e-7,
+          "lo": -5.317817817817932e-7,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0002582913712369291,
-          "lo": -0.00044604278682884216,
-          "hi": -0.00010584321540871892,
+          "mean": -7.194694694695296e-7,
+          "lo": -0.0000021584084084085887,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.0032876262619295957,
-          "lo": 0.002399869277699045,
-          "hi": 0.004288210515722352,
+          "mean": 0.000030478395061728426,
+          "lo": 0,
+          "hi": 0.0001219135802469137,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00008155831634008703,
-          "lo": -0.0001420073243420594,
-          "hi": -0.000022908664275922586,
+          "mean": -1.564064064064289e-7,
+          "lo": -4.692192192192867e-7,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00013095332634823132,
-          "lo": -0.00020033435999404633,
-          "hi": -0.0000592689458302869,
+          "mean": -1.0427093760428593e-7,
+          "lo": -3.128128128128578e-7,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.00025585162802866924,
-          "lo": -0.0003732662880766016,
-          "hi": -0.00014806826577558332,
+          "mean": -2.9195862529198614e-7,
+          "lo": -8.758758758759585e-7,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.0002262824733224802,
-          "lo": -0.00033952281402281425,
-          "hi": -0.00012655433634409775,
+          "mean": -2.815315315315865e-7,
+          "lo": -8.445945945947594e-7,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0003664407406950168,
-          "lo": -0.0005211941055235348,
-          "hi": -0.0002060339052276878,
+          "mean": -3.6494828161500077e-7,
+          "lo": -0.0000010948448448450023,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00016494461065843328,
-          "lo": -0.0002635320820062623,
-          "hi": -0.00008246518586342328,
+          "mean": -1.6683350016686473e-7,
+          "lo": -6.673340006674589e-7,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.0000043692914158754015,
-          "lo": -2.5719070940094296e-7,
-          "hi": 0.00000957681889629339,
+          "mean": -3.128128128128488e-8,
+          "lo": -9.384384384385463e-8,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0006891115164787704,
-          "lo": -0.0007693259857176341,
-          "hi": 0.0019633150359181883,
+          "mean": 0.000017559225892559035,
+          "lo": 0,
+          "hi": 0.0000526776776776771,
+          "stable": false
+        }
+      }
+    },
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Jeunes adultes diplômés des communes denses",
+      "matchedCount": 9916,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.22368155579657445,
+          "after": 0.22368155579657445,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.10443349300165473,
+          "after": 0.10443349300165473,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.021707578354544444,
+          "after": 0.021707578354544444,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.09372840317218618,
+          "after": 0.09372840317218618,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.15536521542365214,
+          "after": 0.15536521542365214,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.020312265126147384,
+          "after": 0.020312265126147384,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.014020635417473754,
+          "after": 0.014020635417473754,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.03274973108382192,
+          "after": 0.03274973108382192,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.031208084063007725,
+          "after": 0.031208084063007725,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.02516608051913843,
+          "after": 0.02516608051913843,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.011353779019827932,
+          "after": 0.011353779019827932,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.005437149728693645,
+          "after": 0.005437149728693645,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.26083602929327715,
+          "after": 0.26083602929327715,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 14
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 34
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je suis attentive aux sujets industriels et à la transition écologique, mais le simple fait que Mélenchon prenne la parole au salon ne me donne pas de raison particulière de changer mon vote. Cette nouvelle me laisse plutôt indifférente.",
+        "Je travaille dans la logistique portuaire, donc le Made in France et l’industrie, ça me parle dans le concret. Mais savoir que Mélenchon s’y exprime ne suffit pas à me faire bouger : je ne connais pas le contenu de son intervention.",
+        "Je suis les politiques publiques et les débats économiques, mais une prise de parole au salon, sans savoir ce qui a été dit, ne change pas mon appréciation de Mélenchon. Je garde mon intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_4": {
+      "segmentId": "segment_4",
+      "segmentName": "Ouvriers des communes denses vivant seuls",
+      "matchedCount": 3948,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.2930790362653255,
+          "after": 0.2930790362653255,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.08647388598791401,
+          "after": 0.08647388598791401,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.01818636081424158,
+          "after": 0.01818636081424158,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.07730977755059253,
+          "after": 0.07730977755059253,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.17758600489758636,
+          "after": 0.17758600489758636,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.016916068522740208,
+          "after": 0.016916068522740208,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.011624587459674303,
+          "after": 0.011624587459674303,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.029602633626222456,
+          "after": 0.029602633626222456,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.028394320813617733,
+          "after": 0.028394320813617733,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.03291147408264975,
+          "after": 0.03291147408264975,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.014810132082969427,
+          "after": 0.014810132082969427,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.006207648270899775,
+          "after": 0.006207648270899775,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.20689806962556623,
+          "after": 0.20689806962556623,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 44
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 4
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je le vois parler au salon du Made in France, mais ça ne change pas grand-chose à mon quotidien d’atelier : je n’ai pas d’élément sur ce qu’il a dit. Je garde mon avis et mon intention de vote comme avant.",
+        "Je ne sais pas ce qu’il a déclaré, et le fait qu’il prenne la parole dans un salon ne suffit pas à me faire changer d’avis. Ça ne touche pas directement mon travail à l’entrepôt.",
+        "Je ne sais pas ce qu’il a dit au salon, et cette prise de parole ne change rien de concret pour moi à l’usine. Je ne vais pas modifier mon vote juste parce qu’il était présent à un événement."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -1254,6 +1545,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "7f42e6b60e7e2de81b889cadb67c186e8c5932a0d89463c72f84781c6282758e"
+    "contentHash": "f4d22ab773e2f95bb33bca6f70de88426d9662db57fd8a19cd7ec74a57f300f6"
   }
 }
