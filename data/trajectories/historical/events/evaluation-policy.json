@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "policyId": "historical-event-benchmark-v1",
+  "targetCampaignIds": [
+    "fr-presidential-2017",
+    "fr-presidential-2022"
+  ],
+  "weekPolicy": "Seven-day bins anchored at campaign.start; retain partial final weeks and actual calendar-day denominators.",
+  "phasePolicy": "nomination through 31 January of election year; first_round from 1 February through firstRound inclusive; runoff after firstRound through campaign.end inclusive. A modeling convention, not a legal campaign calendar.",
+  "reviewPolicy": "Agent source inspection is explicit and distinct from independent review. Pending independent review never becomes accepted automatically.",
+  "datePolicy": "Occurrence day/range, publication time, listing time, processing time and first-known time remain separate. Day precision does not establish within-day ordering.",
+  "identityPolicy": "Canonical occurrence IDs are authored independently of article URLs; multiple reports may support an occurrence and one passage may support multiple atomic occurrences.",
+  "fitPolicy": "Development annotation diagnostics are explicitly provisional. Validated aggregate count fitting requires independent coding and a complete declared daily count panel with receipts and reviewed zeros. Actor/state hazards additionally require verified risk exposure; as-of claims require first-known times.",
+  "splitPolicy": "2017 development; 2022 reserved campaign for later scoring after coding/query/model choices are frozen. Both campaigns have already been inspected for source acquisition, so this is not a blinded discovery holdout. 2024 is transport-only. No random article split.",
+  "evaluationTasks": {
+    "contract_validation": {
+      "requires": [
+        "valid_references",
+        "dates_in_window",
+        "valid_actor_ids",
+        "honest_review_status"
+      ]
+    },
+    "semantic_replay_preparation": {
+      "requires": [
+        "agent_checked_occurrence",
+        "supported_mapping",
+        "explicit_local_initial_state"
+      ],
+      "claim": "Scenario inputs prepared from retrospective evidence; not full campaign replay or statistical validation"
+    },
+    "incidence_evaluation": {
+      "requires": [
+        "independent_review",
+        "complete_observation_panel",
+        "verified_at_risk_exposure"
+      ]
+    },
+    "as_of_evaluation": {
+      "requires": [
+        "independent_review",
+        "verified_first_known_times",
+        "dated_roster"
+      ]
+    },
+    "aggregate_count_evaluation": {
+      "requires": [
+        "independent_review",
+        "complete_observation_panel",
+        "coverage_receipts",
+        "reviewed_zeros"
+      ],
+      "doesNotRequire": [
+        "actor_hazard_exposure"
+      ],
+      "claim": "Count-only fit under a declared observable frame; no as-of or actor-hazard claim"
+    }
+  }
+}

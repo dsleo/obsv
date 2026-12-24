@@ -1,5 +1,7 @@
 
 import OpenAI from "openai";
+import { createHash } from "node:crypto";
+import { appendFileSync } from "node:fs";
 import { zodResponseFormat } from "openai/helpers/zod";
 import type { ZodType } from "zod";
 import { logLabRun } from "./logging";
@@ -21,6 +23,7 @@ export type StructuredCallResult<T> = {
   diagnostics: {
     name: string;
     model: string;
+    resolvedModel?: string;
     responseId?: string;
     outputText: string;
     inputTokens: number;
@@ -32,6 +35,27 @@ export type StructuredCallResult<T> = {
 };
 
 let cachedClient: OpenAI | null = null;
+
+// A process-wide budget is shared by concurrent batches and all bridge calls.
+// This is configured by the parent before launch, not by an individual request.
+const rawAttemptLimit = process.env.OBSV_PROVIDER_ATTEMPT_LIMIT;
+const auditPath = process.env.OBSV_PROVIDER_AUDIT_PATH;
+const attemptLimit = rawAttemptLimit === undefined ? undefined : Number(rawAttemptLimit);
+if (rawAttemptLimit !== undefined && (!Number.isSafeInteger(attemptLimit) || attemptLimit! < 1 || !auditPath)) {
+  throw new Error("Invalid OBSV provider budget or audit path");
+}
+let providerAttempts = 0;
+let auditFailed = false;
+class ProviderAuditError extends Error {}
+function auditAttempt(event: Record<string, unknown>) {
+  if (attemptLimit !== undefined) {
+    if (auditFailed) throw new ProviderAuditError("Provider audit write failed; further requests are blocked");
+    try { appendFileSync(auditPath!, JSON.stringify(event) + "\n", { mode: 0o600 }); }
+    catch { auditFailed = true; throw new ProviderAuditError("Provider audit write failed; further requests are blocked"); }
+  }
+}
+const digest = (text: string) => createHash("sha256").update(text).digest("hex");
+
 
 export function responseSchemaName(value: string) {
   const normalized = value
@@ -47,7 +71,8 @@ function getClient() {
     throw new Error("OPENAI_API_KEY is missing. Add it to .env.local before running the real lab pipeline.");
   }
 
-  cachedClient ??= new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  // Disable SDK-level retries: each network attempt must pass through our loop.
+  cachedClient ??= new OpenAI({ apiKey: process.env.OPENAI_API_KEY, maxRetries: 0 });
   return cachedClient;
 }
 
@@ -101,6 +126,15 @@ export async function callStructuredModel<T>({
   let lastError: unknown;
 
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    if (attemptLimit !== undefined && providerAttempts >= attemptLimit) {
+      auditAttempt({ type: "budget_exhausted", attempted: providerAttempts, limit: attemptLimit, stage: stageName });
+      throw new Error("OBSV provider attempt budget exhausted");
+    }
+    const requestAttempt = ++providerAttempts;
+    // Record before dispatch; an audit write failure prevents the network call.
+    auditAttempt({ type: "attempt_started", requestAttempt, stage: stageName, model,
+      promptSha256: digest(system), requestSha256: digest(JSON.stringify({ system, user })),
+      attempt: attempt + 1, startedAt: new Date().toISOString() });
     try {
       logLabRun(runId ?? "model", "llm-request-start", {
         stage: stageName,
@@ -125,6 +159,8 @@ export async function callStructuredModel<T>({
         throw new Error(`${stageName} returned no structured payload.`);
       }
 
+      auditAttempt({ type: "attempt_succeeded", requestAttempt, resolvedModel: completion.model,
+        responseId: completion.id, usage: completion.usage, finishedAt: new Date().toISOString() });
       if (completion.model) resolvedModels.add(completion.model);
       const tokenUsage = normalizeTokenUsage(completion.usage, system, user, extractOutputText(message.content) || JSON.stringify(message.parsed));
 
@@ -146,6 +182,7 @@ export async function callStructuredModel<T>({
         diagnostics: {
           name: stageName,
           model,
+          resolvedModel: completion.model,
           responseId: completion.id,
           outputText: extractOutputText(message.content) || JSON.stringify(message.parsed),
           inputTokens: tokenUsage.inputTokens,
@@ -155,6 +192,9 @@ export async function callStructuredModel<T>({
         },
       };
     } catch (error) {
+      if (error instanceof ProviderAuditError) throw error;
+      auditAttempt({ type: "attempt_failed", requestAttempt, errorType: error instanceof Error ? error.name : "unknown",
+        finishedAt: new Date().toISOString() });
       lastError = error;
       logLabRun(runId ?? "model", "llm-request-failed", {
         stage: stageName,

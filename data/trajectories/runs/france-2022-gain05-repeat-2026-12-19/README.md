@@ -1,0 +1,5 @@
+# Independent synthetic 2022 gain-0.5 repeat
+
+This independent provider run uses the same event chronology and initial panel as the gain-0.5 central campaign, with full reach, no withdrawals and no fading. The model was called anew through a separate cache. It completed all 44 events under a 3,000-attempt cap. Cache-only replay produced 44 hits and exactly reproduced event traces and poll scores.
+
+Across 290 polls the replay MSE was 5.407, compared with 5.770 for the unchanged starting poll and 0.893 for the latest earlier poll. Against the 2022 first round its candidate MSE was 15.175, compared with 3.568 for the latest poll; both had the actual top two. These are retrospective synthetic scores; poll publication and fieldwork dates are unknown and the provider may know the outcome. Poll-date bootstrap intervals do not capture provider or campaign uncertainty. `comparison.json` and `endpoint.json` provide the full scores. Exact cache replay requires matching execution and environment fingerprints.

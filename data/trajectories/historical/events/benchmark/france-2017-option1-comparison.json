@@ -1,0 +1,2978 @@
+{
+  "schemaVersion": 1,
+  "status": "exploratory_chronological_annotation_count_comparison",
+  "historicallyValidated": false,
+  "recommendedDefault": "baseline",
+  "promotionReason": "One incomplete development campaign cannot establish historical or cross-campaign validity",
+  "selectedOccurrenceIds": [
+    "hist:fr-2017:valls-primary-entry",
+    "hist:fr-2017:valls-resigns-as-prime-minister",
+    "hist:fr-2017:cazeneuve-appointed-prime-minister",
+    "hist:fr-2017:lagarde-trial-begins",
+    "hist:fr-2017:mali-returns-deportees-to-france",
+    "hist:fr-2017:storm-egon-france-power-outages",
+    "hist:fr-2017:paris-middle-east-peace-conference",
+    "hist:fr-2017:essilor-luxottica-merger-agreed",
+    "hist:fr-2017:tahiti-floods-january-2017",
+    "hist:fr-2017:hamon-first-round",
+    "hist:fr-2017:fillon-preliminary-inquiry",
+    "hist:fr-2017:fillon-revelations",
+    "hist:fr-2017:hamon-primary-win",
+    "hist:fr-2017:louvre-attack-february-2017",
+    "hist:fr-2017:sarkozy-bygmalion-trial-order",
+    "hist:fr-2017:flamanville-nuclear-plant-explosion",
+    "hist:fr-2017:montpellier-attack-plot-foiled",
+    "hist:fr-2017:tignes-avalanche",
+    "hist:fr-2017:fillon-maintains",
+    "hist:fr-2017:lepen-beirut-visit",
+    "hist:fr-2017:bayrou-endorses-macron",
+    "hist:fr-2017:bayrou-not-running",
+    "hist:fr-2017:de-rugy-endorses-macron",
+    "hist:fr-2017:jadot-withdraws-for-hamon",
+    "hist:fr-2017:fillon-formal-investigation",
+    "hist:fr-2017:hollande-responds-to-trump-paris-remark",
+    "hist:fr-2017:jadot-agreement-ratified",
+    "hist:fr-2017:missika-endorses-macron",
+    "hist:fr-2017:accidental-shot-during-hollande-speech",
+    "hist:fr-2017:russia-china-veto-france-sponsored-syria-resolution",
+    "hist:fr-2017:asselineau-declares-2017",
+    "hist:fr-2017:hue-endorses-macron",
+    "hist:fr-2017:fillon-charged",
+    "hist:fr-2017:grasse-high-school-shooting",
+    "hist:fr-2017:orly-airport-attack",
+    "hist:fr-2017:first-round-debate-five",
+    "hist:fr-2017:leroux-preliminary-investigation",
+    "hist:fr-2017:leroux-resigns",
+    "hist:fr-2017:lepen-moscow-visit",
+    "hist:fr-2017:lepen-russia-sanctions-position",
+    "hist:fr-2017:valls-endorses-macron",
+    "hist:fr-2017:french-guiana-social-crisis-government-plan",
+    "hist:fr-2017:villepinte-carnival-explosion",
+    "hist:fr-2017:first-round-debate-eleven",
+    "hist:fr-2017:eta-disarmament-handover-bayonne",
+    "hist:fr-2017:lepen-immigration-proposal",
+    "hist:fr-2017:marseille-election-attack-plot-foiled",
+    "hist:fr-2017:champs-elysees-attack",
+    "hist:fr-2017:villepin-endorses-macron"
+  ],
+  "data": {
+    "campaignId": "fr-presidential-2017",
+    "weeks": 20,
+    "annotationCounts": {
+      "campaign_dependent": 20,
+      "planned_sequence_arrivals": 27
+    },
+    "legalFollowupsExcluded": {
+      "appeal_filed": 0,
+      "charge_issued": 1,
+      "decision_issued": 0,
+      "investigation_opened": 1
+    },
+    "coverageStatuses": [
+      "curated_lower_bound_incomplete_not_a_verified_zero"
+    ],
+    "target": "Counts of collected supported annotations, not complete event incidence",
+    "zeroInterpretation": "Zero collected annotations; never certified as a true event-free week"
+  },
+  "evaluation": {
+    "method": "Expanding-window next-week prediction; no shuffled or leave-future-in training",
+    "firstForecastWeekIndex": 8,
+    "lastForecastWeekIndex": 19,
+    "scoredWeeksPerStream": 12,
+    "heldOutCampaigns": [],
+    "training": "Condition on week zero; fit likelihood targets weeks 1 through forecastWeekIndex-1",
+    "operationalBaseline": "baseline_all_prefix uses every preceding week, including week zero, with Gamma(N+0.5, rate=W)",
+    "matchedBaseline": "baseline uses identical training targets to regressions, with the same Jeffreys rate prior",
+    "metrics": "Discrete CRPS, negative log predictive probability, Brier score for zero; lower is better",
+    "hyperparameterSelection": "None on scored weeks; primary scale/grid/features/origin fixed before running",
+    "asOfLimit": "Count chronology only: first-known timestamps and independent source coverage remain unverified",
+    "dependence": "The 12 scored weeks are within one campaign, not 12 independent elections"
+  },
+  "model": {
+    "likelihood": "N_w | lambda,beta ~ Poisson(lambda * exp(x_w beta))",
+    "ratePrior": "p(lambda) proportional to lambda^(-1/2), conditional on each slope vector",
+    "conditionalRatePosterior": "Gamma(sum(training counts)+0.5, rate=sum(exp(x_w beta)))",
+    "slopePrior": "Independent finite masses proportional to exp(-beta^2/(2*s^2)); not a continuous Gaussian",
+    "slopeGrid": [
+      -1.0,
+      -0.75,
+      -0.5,
+      -0.25,
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "primaryPriorScale": 0.35,
+    "features": {
+      "calendar": "(week_index-9.5)/10 for the fixed 20-week window",
+      "recent_own": "log(1 + mean of own preceding up-to-four weekly counts))",
+      "previous_other": "log(1 + other arrival family's previous-week count))"
+    },
+    "inference": "Exact enumeration of the declared finite slope model and analytic rate integration",
+    "fitSummaries": {
+      "campaign_dependent": {
+        "trainingTargets": 19,
+        "trainingEvents": 19,
+        "features": [
+          "calendar",
+          "recent_own",
+          "previous_other"
+        ],
+        "slopePriorScale": 0.35,
+        "posteriorGridComponents": 729,
+        "slopes": {
+          "calendar": {
+            "posteriorMean": 0.3633189551100745,
+            "probabilityPositive": 0.8143317101382243,
+            "probabilityZero": 0.15215485005759494,
+            "probabilityNegative": 0.03351343980418072,
+            "boundaryMass": 0.027062618251310983
+          },
+          "recent_own": {
+            "posteriorMean": 0.18298736478862973,
+            "probabilityPositive": 0.5776628743880889,
+            "probabilityZero": 0.27215830383898315,
+            "probabilityNegative": 0.1501788217729278,
+            "boundaryMass": 0.009737877450781472
+          },
+          "previous_other": {
+            "posteriorMean": 0.1274287212823303,
+            "probabilityPositive": 0.5014503055510023,
+            "probabilityZero": 0.3128216353558182,
+            "probabilityNegative": 0.18572805909317971,
+            "boundaryMass": 0.004448380211722853
+          }
+        }
+      },
+      "planned_sequence_arrivals": {
+        "trainingTargets": 19,
+        "trainingEvents": 25,
+        "features": [
+          "calendar",
+          "recent_own",
+          "previous_other"
+        ],
+        "slopePriorScale": 0.35,
+        "posteriorGridComponents": 729,
+        "slopes": {
+          "calendar": {
+            "posteriorMean": 0.0932267845736067,
+            "probabilityPositive": 0.4491613496863728,
+            "probabilityZero": 0.36287941220290776,
+            "probabilityNegative": 0.18795923811071974,
+            "boundaryMass": 0.0008268717015442204
+          },
+          "recent_own": {
+            "posteriorMean": -0.1486865712453519,
+            "probabilityPositive": 0.19749591744630102,
+            "probabilityZero": 0.2719707273471113,
+            "probabilityNegative": 0.5305333552065878,
+            "boundaryMass": 0.01188348571036631
+          },
+          "previous_other": {
+            "posteriorMean": 0.02795802485984496,
+            "probabilityPositive": 0.3487602375660225,
+            "probabilityZero": 0.385885107873985,
+            "probabilityNegative": 0.26535465455999274,
+            "boundaryMass": 0.00040864172822959875
+          }
+        }
+      }
+    }
+  },
+  "scores": {
+    "campaign_dependent": {
+      "baseline": {
+        "crps": 0.9273411891996445,
+        "negativeLogScore": 2.0978765731046845,
+        "zeroBrier": 0.3013828872851598
+      },
+      "calendar_only": {
+        "crps": 0.9049729304935669,
+        "negativeLogScore": 2.0287057312795422,
+        "zeroBrier": 0.28811558925883335
+      },
+      "option1": {
+        "crps": 0.9050965882631709,
+        "negativeLogScore": 2.031789948194733,
+        "zeroBrier": 0.2867593840096143
+      },
+      "baseline_all_prefix": {
+        "crps": 0.9035240158983259,
+        "negativeLogScore": 2.0271485336074404,
+        "zeroBrier": 0.2819162839564431
+      }
+    },
+    "planned_sequence_arrivals": {
+      "baseline": {
+        "crps": 0.4824533694332974,
+        "negativeLogScore": 1.379590631606228,
+        "zeroBrier": 0.1565781174849529
+      },
+      "calendar_only": {
+        "crps": 0.49144558253892723,
+        "negativeLogScore": 1.406187980559193,
+        "zeroBrier": 0.15409826425300346
+      },
+      "option1": {
+        "crps": 0.4960205874706644,
+        "negativeLogScore": 1.428539041870084,
+        "zeroBrier": 0.15729205384854408
+      },
+      "baseline_all_prefix": {
+        "crps": 0.4731331247103639,
+        "negativeLogScore": 1.369680499128613,
+        "zeroBrier": 0.1518461403155786
+      }
+    }
+  },
+  "comparisons": {
+    "campaign_dependent": {
+      "crpsSkillVsMatchedBaseline": 0.023987504486533306,
+      "crpsSkillVsOperationalBaseline": -0.0017404876208868547,
+      "crpsSkillVsCalendarOnly": -0.00013664250657363652,
+      "weeksWithLowerCRPSThanMatchedBaseline": 7
+    },
+    "planned_sequence_arrivals": {
+      "crpsSkillVsMatchedBaseline": -0.0281213043517623,
+      "crpsSkillVsOperationalBaseline": -0.04837425571145837,
+      "crpsSkillVsCalendarOnly": -0.009309280812133114,
+      "weeksWithLowerCRPSThanMatchedBaseline": 7
+    }
+  },
+  "priorSensitivityNotForSelection": {
+    "0.2": {
+      "campaign_dependent": {
+        "crps": 0.9116927337788651,
+        "negativeLogScore": 2.0620871054320618,
+        "zeroBrier": 0.2933065222322035
+      },
+      "planned_sequence_arrivals": {
+        "crps": 0.4872072302274346,
+        "negativeLogScore": 1.3990678740785059,
+        "zeroBrier": 0.15728197078128184
+      }
+    },
+    "0.5": {
+      "campaign_dependent": {
+        "crps": 0.9116635970619699,
+        "negativeLogScore": 2.019443788476501,
+        "zeroBrier": 0.28364827611217786
+      },
+      "planned_sequence_arrivals": {
+        "crps": 0.5068813482945126,
+        "negativeLogScore": 1.4562975463563226,
+        "zeroBrier": 0.15678077185391057
+      }
+    }
+  },
+  "folds": [
+    {
+      "forecastWeekIndex": 8,
+      "weekStart": "2017-01-29",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 1,
+          "featuresFromEarlierWeeks": {
+            "calendar": -0.15,
+            "recent_own": 0.22314355131420976,
+            "previous_other": 1.0986122886681098
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 0.21428571428571427,
+              "probabilityZero": 0.8184875533567997,
+              "probabilityOne": 0.15346641625439994,
+              "probabilityTwo": 0.02397912753974999,
+              "probabilityThreeOrMore": 0.004066902849050424,
+              "scores": {
+                "crps": 0.6707253255856718,
+                "negativeLogScore": 1.8742735225084555,
+                "zeroBrier": 0.669921875
+              }
+            },
+            "calendar_only": {
+              "mean": 0.22181765370375062,
+              "probabilityZero": 0.8135962621346899,
+              "probabilityOne": 0.15639690795955277,
+              "probabilityTwo": 0.025410141615438777,
+              "probabilityThreeOrMore": 0.004596688290318562,
+              "scores": {
+                "crps": 0.6628609037466593,
+                "negativeLogScore": 1.8553582211459427,
+                "zeroBrier": 0.6619388777595391
+              }
+            },
+            "option1": {
+              "mean": 0.22512330266373473,
+              "probabilityZero": 0.8118041751590362,
+              "probabilityOne": 0.15714144606472022,
+              "probabilityTwo": 0.026109767888790766,
+              "probabilityThreeOrMore": 0.004944610887452794,
+              "scores": {
+                "crps": 0.6600154682227033,
+                "negativeLogScore": 1.8506089488794493,
+                "zeroBrier": 0.6590260188056432
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 0.3125,
+              "probabilityZero": 0.7449355390278031,
+              "probabilityOne": 0.20692653861883428,
+              "probabilityTwo": 0.04023571584255113,
+              "probabilityThreeOrMore": 0.007902206510811527,
+              "scores": {
+                "crps": 0.5573101228328384,
+                "negativeLogScore": 1.5753914346030227,
+                "zeroBrier": 0.5549289573066435
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 2,
+          "featuresFromEarlierWeeks": {
+            "calendar": -0.15,
+            "recent_own": 0.9162907318741551,
+            "previous_other": 0.6931471805599453
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.2142857142857142,
+              "probabilityZero": 0.32141670949655476,
+              "probabilityOne": 0.34150525384008945,
+              "probabilityTwo": 0.2027687444675531,
+              "probabilityThreeOrMore": 0.13430929219580268,
+              "scores": {
+                "crps": 0.563095615522828,
+                "negativeLogScore": 1.5956891391252936,
+                "zeroBrier": 0.10330870114359268
+              }
+            },
+            "calendar_only": {
+              "mean": 1.2904855535005468,
+              "probabilityZero": 0.3045041889606181,
+              "probabilityOne": 0.33465704375951416,
+              "probabilityTwo": 0.20831662762090267,
+              "probabilityThreeOrMore": 0.1525221396589651,
+              "scores": {
+                "crps": 0.5279830710344809,
+                "negativeLogScore": 1.5686961085486955,
+                "zeroBrier": 0.09272280109456381
+              }
+            },
+            "option1": {
+              "mean": 1.2716271168939173,
+              "probabilityZero": 0.3190016994962475,
+              "probabilityOne": 0.32994433746207164,
+              "probabilityTwo": 0.19985215290350034,
+              "probabilityThreeOrMore": 0.15120181013818046,
+              "scores": {
+                "crps": 0.5495737435402657,
+                "negativeLogScore": 1.610177421285879,
+                "zeroBrier": 0.1017620842814942
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.3125,
+              "probabilityZero": 0.2903344123317982,
+              "probabilityOne": 0.3387234810537647,
+              "probabilityTwo": 0.21640666845101644,
+              "probabilityThreeOrMore": 0.15453543816342064,
+              "scores": {
+                "crps": 0.5071475020269631,
+                "negativeLogScore": 1.530595917091728,
+                "zeroBrier": 0.0842940709840506
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "forecastWeekIndex": 9,
+      "weekStart": "2017-02-05",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 0,
+          "featuresFromEarlierWeeks": {
+            "calendar": -0.05,
+            "recent_own": 0.4054651081081644,
+            "previous_other": 1.0986122886681098
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 0.3125,
+              "probabilityZero": 0.7449355390278031,
+              "probabilityOne": 0.20692653861883428,
+              "probabilityTwo": 0.04023571584255113,
+              "probabilityThreeOrMore": 0.007902206510811527,
+              "scores": {
+                "crps": 0.06743904477723223,
+                "negativeLogScore": 0.29445758914095876,
+                "zeroBrier": 0.06505787925103737
+              }
+            },
+            "calendar_only": {
+              "mean": 0.3297776094532011,
+              "probabilityZero": 0.7346238064866575,
+              "probabilityOne": 0.2122536734119268,
+              "probabilityTwo": 0.04370671530166327,
+              "probabilityThreeOrMore": 0.009415804799752459,
+              "scores": {
+                "crps": 0.07333769915494769,
+                "negativeLogScore": 0.3083967387072256,
+                "zeroBrier": 0.07042452408363102
+              }
+            },
+            "option1": {
+              "mean": 0.33535852909328673,
+              "probabilityZero": 0.7318604893399208,
+              "probabilityOne": 0.2131575826332991,
+              "probabilityTwo": 0.04487090058771176,
+              "probabilityThreeOrMore": 0.010111027439068332,
+              "scores": {
+                "crps": 0.07502725060027261,
+                "negativeLogScore": 0.31216537151853146,
+                "zeroBrier": 0.07189879717702674
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 0.3888888888888889,
+              "probabilityZero": 0.6915901242788246,
+              "probabilityOne": 0.24205654349758857,
+              "probabilityTwo": 0.054462722286957414,
+              "probabilityThreeOrMore": 0.011890609936629382,
+              "scores": {
+                "crps": 0.09966451657676387,
+                "negativeLogScore": 0.368761804802392,
+                "zeroBrier": 0.09511665144235085
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 2,
+          "featuresFromEarlierWeeks": {
+            "calendar": -0.05,
+            "recent_own": 1.0986122886681098,
+            "previous_other": 0.6931471805599453
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.3125,
+              "probabilityZero": 0.2903344123317982,
+              "probabilityOne": 0.3387234810537647,
+              "probabilityTwo": 0.21640666845101644,
+              "probabilityThreeOrMore": 0.15453543816342064,
+              "scores": {
+                "crps": 0.5071475020269631,
+                "negativeLogScore": 1.530595917091728,
+                "zeroBrier": 0.0842940709840506
+              }
+            },
+            "calendar_only": {
+              "mean": 1.4235638039097969,
+              "probabilityZero": 0.26804281969008914,
+              "probabilityOne": 0.32739844119745787,
+              "probabilityTwo": 0.22271516835590835,
+              "probabilityThreeOrMore": 0.18184357075654467,
+              "scores": {
+                "crps": 0.4650482425767463,
+                "negativeLogScore": 1.5018615958756871,
+                "zeroBrier": 0.07184695318741365
+              }
+            },
+            "option1": {
+              "mean": 1.4104447737927215,
+              "probabilityZero": 0.2802238460924858,
+              "probabilityOne": 0.3237700266894707,
+              "probabilityTwo": 0.2148870809565742,
+              "probabilityThreeOrMore": 0.18111904626146935,
+              "scores": {
+                "crps": 0.4822760445568006,
+                "negativeLogScore": 1.5376425936759963,
+                "zeroBrier": 0.07852540391886517
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.3888888888888888,
+              "probabilityZero": 0.26793618413567305,
+              "probabilityOne": 0.33492023016959127,
+              "probabilityTwo": 0.22607115536447406,
+              "probabilityThreeOrMore": 0.17107243033026165,
+              "scores": {
+                "crps": 0.46872235308316545,
+                "negativeLogScore": 1.4869054825182264,
+                "zeroBrier": 0.0717897987691853
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "forecastWeekIndex": 10,
+      "weekStart": "2017-02-12",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 1,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.05,
+            "recent_own": 0.4054651081081644,
+            "previous_other": 1.0986122886681098
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 0.2777777777777778,
+              "probabilityZero": 0.7684334714209162,
+              "probabilityOne": 0.192108367855229,
+              "probabilityTwo": 0.03361896437466507,
+              "probabilityThreeOrMore": 0.005839196349189724,
+              "scores": {
+                "crps": 0.5920816876053965,
+                "negativeLogScore": 1.6496956502644566,
+                "zeroBrier": 0.5904900000000001
+              }
+            },
+            "calendar_only": {
+              "mean": 0.2929456666454594,
+              "probabilityZero": 0.7590786744911152,
+              "probabilityOne": 0.1971952735798946,
+              "probabilityTwo": 0.03667982360220648,
+              "probabilityThreeOrMore": 0.007046228326783699,
+              "scores": {
+                "crps": 0.5781632185437439,
+                "negativeLogScore": 1.623560804748424,
+                "zeroBrier": 0.5762004340671885
+              }
+            },
+            "option1": {
+              "mean": 0.29524302516662515,
+              "probabilityZero": 0.7580545069288505,
+              "probabilityOne": 0.19737462833972086,
+              "probabilityTwo": 0.0372080019909072,
+              "probabilityThreeOrMore": 0.0073628627405214475,
+              "scores": {
+                "crps": 0.576688776102969,
+                "negativeLogScore": 1.622651689424084,
+                "zeroBrier": 0.5746466354751426
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 0.35,
+              "probabilityZero": 0.7163505554061549,
+              "probabilityOne": 0.2279297221746857,
+              "probabilityTwo": 0.04662198862664028,
+              "probabilityThreeOrMore": 0.009097733792519103,
+              "scores": {
+                "crps": 0.5163473692153344,
+                "negativeLogScore": 1.4787179336181395,
+                "zeroBrier": 0.5131581182307066
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 1,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.05,
+            "recent_own": 1.1786549963416462,
+            "previous_other": 0.0
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.3888888888888888,
+              "probabilityZero": 0.26793618413567305,
+              "probabilityOne": 0.33492023016959127,
+              "probabilityTwo": 0.22607115536447406,
+              "probabilityThreeOrMore": 0.17107243033026165,
+              "scores": {
+                "crps": 0.26300952447263676,
+                "negativeLogScore": 1.0938628944086188,
+                "zeroBrier": 0.0717897987691853
+              }
+            },
+            "calendar_only": {
+              "mean": 1.5393312804733872,
+              "probabilityZero": 0.24019949381147707,
+              "probabilityOne": 0.3184316812358607,
+              "probabilityTwo": 0.23263696691770192,
+              "probabilityThreeOrMore": 0.2087318580349603,
+              "scores": {
+                "crps": 0.3042716127318327,
+                "negativeLogScore": 1.1443473285929329,
+                "zeroBrier": 0.05769579682728981
+              }
+            },
+            "option1": {
+              "mean": 1.4728246042907518,
+              "probabilityZero": 0.2603144007364139,
+              "probabilityOne": 0.3219130359788027,
+              "probabilityTwo": 0.22366597010463274,
+              "probabilityThreeOrMore": 0.19410659318015067,
+              "scores": {
+                "crps": 0.28705329960665676,
+                "negativeLogScore": 1.1334738445144328,
+                "zeroBrier": 0.06776358723075827
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.45,
+              "probabilityZero": 0.25107649955996447,
+              "probabilityOne": 0.33096447669268053,
+              "probabilityTwo": 0.23317951766984318,
+              "probabilityThreeOrMore": 0.1847795060775118,
+              "scores": {
+                "crps": 0.2770399860378144,
+                "negativeLogScore": 1.1057442305345524,
+                "zeroBrier": 0.06303940863128484
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "forecastWeekIndex": 11,
+      "weekStart": "2017-02-19",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 5,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.15,
+            "recent_own": 0.5596157879354227,
+            "previous_other": 0.6931471805599453
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 0.35,
+              "probabilityZero": 0.7163505554061549,
+              "probabilityOne": 0.2279297221746857,
+              "probabilityTwo": 0.04662198862664028,
+              "probabilityThreeOrMore": 0.009097733792519103,
+              "scores": {
+                "crps": 4.383698627115973,
+                "negativeLogScore": 8.76226008113511,
+                "zeroBrier": 0.5131581182307066
+              }
+            },
+            "calendar_only": {
+              "mean": 0.3787375710669678,
+              "probabilityZero": 0.6996821672504342,
+              "probabilityOne": 0.23599550317685256,
+              "probabilityTwo": 0.052564025064885445,
+              "probabilityThreeOrMore": 0.011758304507827777,
+              "scores": {
+                "crps": 4.337108701910707,
+                "negativeLogScore": 8.236279935885177,
+                "zeroBrier": 0.48955513516826454
+              }
+            },
+            "option1": {
+              "mean": 0.3680273102698445,
+              "probabilityZero": 0.7070286122943276,
+              "probabilityOne": 0.23132068262772626,
+              "probabilityTwo": 0.0504761484342826,
+              "probabilityThreeOrMore": 0.011174556643663625,
+              "scores": {
+                "crps": 4.353818886801717,
+                "negativeLogScore": 8.27909710465346,
+                "zeroBrier": 0.49988945860284256
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 0.4090909090909091,
+              "probabilityZero": 0.6760074404253734,
+              "probabilityOne": 0.25350279015951516,
+              "probabilityTwo": 0.058094389411555585,
+              "probabilityThreeOrMore": 0.01239538000355589,
+              "scores": {
+                "crps": 4.291995353848786,
+                "negativeLogScore": 8.367979338220554,
+                "zeroBrier": 0.4569860595104648
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 1,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.15,
+            "recent_own": 1.0116009116784799,
+            "previous_other": 0.6931471805599453
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.35,
+              "probabilityZero": 0.2761841495159609,
+              "probabilityOne": 0.33895327440595213,
+              "probabilityTwo": 0.22340102176755944,
+              "probabilityThreeOrMore": 0.16146155431052756,
+              "scores": {
+                "crps": 0.25398079072671104,
+                "negativeLogScore": 1.0818930147123726,
+                "zeroBrier": 0.07627768444385463
+              }
+            },
+            "calendar_only": {
+              "mean": 1.4931683510471225,
+              "probabilityZero": 0.24965730706136913,
+              "probabilityOne": 0.32294823255498417,
+              "probabilityTwo": 0.22989466687997903,
+              "probabilityThreeOrMore": 0.19749979350366764,
+              "scores": {
+                "crps": 0.29093604265377454,
+                "negativeLogScore": 1.1302632393318093,
+                "zeroBrier": 0.06232877096913475
+              }
+            },
+            "option1": {
+              "mean": 1.5216758791242744,
+              "probabilityZero": 0.24930546220555425,
+              "probabilityOne": 0.3178071873695591,
+              "probabilityTwo": 0.22726966010460542,
+              "probabilityThreeOrMore": 0.2056176903202812,
+              "scores": {
+                "crps": 0.3001593945847027,
+                "negativeLogScore": 1.1463104091202845,
+                "zeroBrier": 0.062153213485525036
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.4090909090909092,
+              "probabilityZero": 0.25958363294700937,
+              "probabilityOne": 0.33529552588988726,
+              "probabilityTwo": 0.2305156740492976,
+              "probabilityThreeOrMore": 0.1746051671138058,
+              "scores": {
+                "crps": 0.2663109351685546,
+                "negativeLogScore": 1.092742969202061,
+                "zeroBrier": 0.06738366249396768
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "forecastWeekIndex": 12,
+      "weekStart": "2017-02-26",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 2,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.25,
+            "recent_own": 1.0116009116784799,
+            "previous_other": 0.6931471805599453
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 0.7727272727272727,
+              "probabilityZero": 0.4773063722640765,
+              "probabilityOne": 0.3380920136870544,
+              "probabilityTwo": 0.13382808875112576,
+              "probabilityThreeOrMore": 0.05077352529774337,
+              "scores": {
+                "crps": 0.895417592351937,
+                "negativeLogScore": 2.0111992224450326,
+                "zeroBrier": 0.22782137300389319
+              }
+            },
+            "calendar_only": {
+              "mean": 0.9663222604666161,
+              "probabilityZero": 0.4057741246984608,
+              "probabilityOne": 0.34244060613344873,
+              "probabilityTwo": 0.16577901535240178,
+              "probabilityThreeOrMore": 0.08600625381568872,
+              "scores": {
+                "crps": 0.73256821736255,
+                "negativeLogScore": 1.797099610320038,
+                "zeroBrier": 0.16465264027480203
+              }
+            },
+            "option1": {
+              "mean": 1.0608829780087758,
+              "probabilityZero": 0.384367039417344,
+              "probabilityOne": 0.3337076025026628,
+              "probabilityTwo": 0.17349957341237626,
+              "probabilityThreeOrMore": 0.10842578466761688,
+              "scores": {
+                "crps": 0.6766903779992206,
+                "negativeLogScore": 1.7515801383165384,
+                "zeroBrier": 0.14773802099045408
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 0.7916666666666666,
+              "probabilityZero": 0.46747672251789746,
+              "probabilityOne": 0.34161760491692483,
+              "probabilityTwo": 0.13796095583183493,
+              "probabilityThreeOrMore": 0.05294471673334278,
+              "scores": {
+                "crps": 0.8761280502011158,
+                "negativeLogScore": 1.9807845626116427,
+                "zeroBrier": 0.2185344860960753
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 2,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.25,
+            "recent_own": 0.9162907318741551,
+            "previous_other": 1.791759469228055
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.3181818181818181,
+              "probabilityZero": 0.28318214503310113,
+              "probabilityOne": 0.3421784252483307,
+              "probabilityTwo": 0.22099023297288034,
+              "probabilityThreeOrMore": 0.1536491967456879,
+              "scores": {
+                "crps": 0.49787341257289813,
+                "negativeLogScore": 1.5096367731338476,
+                "zeroBrier": 0.08019212726554832
+              }
+            },
+            "calendar_only": {
+              "mean": 1.4520147666169934,
+              "probabilityZero": 0.2586389375700957,
+              "probabilityOne": 0.32672965569462675,
+              "probabilityTwo": 0.22701127384449024,
+              "probabilityThreeOrMore": 0.18762013289078727,
+              "scores": {
+                "crps": 0.4507037284368178,
+                "negativeLogScore": 1.4827555982208027,
+                "zeroBrier": 0.06689410002738787
+              }
+            },
+            "option1": {
+              "mean": 1.729698980007424,
+              "probabilityZero": 0.2541309163421541,
+              "probabilityOne": 0.28681420995216755,
+              "probabilityTwo": 0.2049651726900301,
+              "probabilityThreeOrMore": 0.2540897010156482,
+              "scores": {
+                "crps": 0.4456471738918175,
+                "negativeLogScore": 1.58491520359348,
+                "zeroBrier": 0.06458252264090293
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.375,
+              "probabilityZero": 0.26694712427595035,
+              "probabilityOne": 0.33881750388870596,
+              "probabilityTwo": 0.2280502430020135,
+              "probabilityThreeOrMore": 0.16618512883333025,
+              "scores": {
+                "crps": 0.4695210064757458,
+                "negativeLogScore": 1.478189310260367,
+                "zeroBrier": 0.07126076715919968
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "forecastWeekIndex": 13,
+      "weekStart": "2017-03-05",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 2,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.35,
+            "recent_own": 1.0986122886681098,
+            "previous_other": 1.0986122886681098
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 0.875,
+              "probabilityZero": 0.43151697463190536,
+              "probabilityOne": 0.3485329410488464,
+              "probabilityTwo": 0.15415880084852812,
+              "probabilityThreeOrMore": 0.06579128347072016,
+              "scores": {
+                "crps": 0.7992947388384475,
+                "negativeLogScore": 1.86977203352247,
+                "zeroBrier": 0.18620689939547244
+              }
+            },
+            "calendar_only": {
+              "mean": 1.1497926298483094,
+              "probabilityZero": 0.3425238290676921,
+              "probabilityOne": 0.3428490871137865,
+              "probabilityTwo": 0.19333198178681715,
+              "probabilityThreeOrMore": 0.12129510203170435,
+              "scores": {
+                "crps": 0.6035374242956173,
+                "negativeLogScore": 1.6433464548920595,
+                "zeroBrier": 0.11732257347919355
+              }
+            },
+            "option1": {
+              "mean": 1.3269580324684638,
+              "probabilityZero": 0.305941824458713,
+              "probabilityOne": 0.3261563525853963,
+              "probabilityTwo": 0.20414694973621364,
+              "probabilityThreeOrMore": 0.16375487321967708,
+              "scores": {
+                "crps": 0.5248317557773722,
+                "negativeLogScore": 1.5889152026153963,
+                "zeroBrier": 0.09360039995312595
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 0.8846153846153846,
+              "probabilityZero": 0.4264578776487283,
+              "probabilityOne": 0.3503046852114552,
+              "probabilityTwo": 0.15638602018368528,
+              "probabilityThreeOrMore": 0.06685141695613128,
+              "scores": {
+                "crps": 0.7899837816208464,
+                "negativeLogScore": 1.8554278398808048,
+                "zeroBrier": 0.1818663214086577
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 0,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.35,
+            "recent_own": 0.9162907318741551,
+            "previous_other": 1.0986122886681098
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.375,
+              "probabilityZero": 0.26694712427595035,
+              "probabilityOne": 0.33881750388870596,
+              "probabilityTwo": 0.2280502430020135,
+              "probabilityThreeOrMore": 0.16618512883333025,
+              "scores": {
+                "crps": 0.7240975015945327,
+                "negativeLogScore": 1.3207046766133501,
+                "zeroBrier": 0.537366518607299
+              }
+            },
+            "calendar_only": {
+              "mean": 1.5556491967078407,
+              "probabilityZero": 0.2352495123996518,
+              "probabilityOne": 0.31768583718895976,
+              "probabilityTwo": 0.23482964798888267,
+              "probabilityThreeOrMore": 0.2122350024225057,
+              "scores": {
+                "crps": 0.8382459974328856,
+                "negativeLogScore": 1.4471085732089053,
+                "zeroBrier": 0.5848433082849702
+              }
+            },
+            "option1": {
+              "mean": 1.6221218061009126,
+              "probabilityZero": 0.2273535444396854,
+              "probabilityOne": 0.3089397797411533,
+              "probabilityTwo": 0.23418030390638436,
+              "probabilityThreeOrMore": 0.22952637191277692,
+              "scores": {
+                "crps": 0.8760208199271164,
+                "negativeLogScore": 1.4812490085987078,
+                "zeroBrier": 0.5969825452899172
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.4230769230769231,
+              "probabilityZero": 0.25385361808507145,
+              "probabilityOne": 0.33544942389813,
+              "probabilityTwo": 0.23361656307191186,
+              "probabilityThreeOrMore": 0.1770803949448867,
+              "scores": {
+                "crps": 0.7611398833219172,
+                "negativeLogScore": 1.3709974848438542,
+                "zeroBrier": 0.5567344232447384
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "forecastWeekIndex": 14,
+      "weekStart": "2017-03-12",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 0,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.45,
+            "recent_own": 1.252762968495368,
+            "previous_other": 0.0
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 0.9615384615384616,
+              "probabilityZero": 0.3959966006738191,
+              "probabilityOne": 0.3535683934587669,
+              "probabilityTwo": 0.17047047541761967,
+              "probabilityThreeOrMore": 0.07996453044979435,
+              "scores": {
+                "crps": 0.43440207622369026,
+                "negativeLogScore": 0.9263496519215231,
+                "zeroBrier": 0.3648201063975819
+              }
+            },
+            "calendar_only": {
+              "mean": 1.3253674970621843,
+              "probabilityZero": 0.2915203431802033,
+              "probabilityOne": 0.33510235946627764,
+              "probabilityTwo": 0.2143781554621049,
+              "probabilityThreeOrMore": 0.15899914189141418,
+              "scores": {
+                "crps": 0.670387071070343,
+                "negativeLogScore": 1.2326454877014281,
+                "zeroBrier": 0.5019434241274968
+              }
+            },
+            "option1": {
+              "mean": 1.5867012808287788,
+              "probabilityZero": 0.26148846537191384,
+              "probabilityOne": 0.3026532920233424,
+              "probabilityTwo": 0.2121000047368783,
+              "probabilityThreeOrMore": 0.22375823786786553,
+              "scores": {
+                "crps": 0.7993172689677704,
+                "negativeLogScore": 1.34136510592644,
+                "zeroBrier": 0.545399286778731
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 0.9642857142857143,
+              "probabilityZero": 0.3940002382165534,
+              "probabilityOne": 0.354600214394898,
+              "probabilityTwo": 0.17139010362420065,
+              "probabilityThreeOrMore": 0.08000944376434793,
+              "scores": {
+                "crps": 0.4373023206209671,
+                "negativeLogScore": 0.9314037650738444,
+                "zeroBrier": 0.36723571128159405
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 2,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.45,
+            "recent_own": 0.6931471805599453,
+            "previous_other": 1.0986122886681098
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.2692307692307692,
+              "probabilityZero": 0.29441011328209465,
+              "probabilityOne": 0.3469833477967542,
+              "probabilityTwo": 0.21686459237297132,
+              "probabilityThreeOrMore": 0.14174194654817984,
+              "scores": {
+                "crps": 0.5204685141880588,
+                "negativeLogScore": 1.5284821184908706,
+                "zeroBrier": 0.08667731480277581
+              }
+            },
+            "calendar_only": {
+              "mean": 1.370566666855401,
+              "probabilityZero": 0.2779346806124449,
+              "probabilityOne": 0.3334113501373069,
+              "probabilityTwo": 0.22014125789214037,
+              "probabilityThreeOrMore": 0.16851271135810786,
+              "scores": {
+                "crps": 0.48373836019223937,
+                "negativeLogScore": 1.5134858573478864,
+                "zeroBrier": 0.07724768668714177
+              }
+            },
+            "option1": {
+              "mean": 1.4157328833775948,
+              "probabilityZero": 0.2724843209059909,
+              "probabilityOne": 0.32680461054959964,
+              "probabilityTwo": 0.22005327548309353,
+              "probabilityThreeOrMore": 0.1806577930613159,
+              "scores": {
+                "crps": 0.47169567002530904,
+                "negativeLogScore": 1.5138856006592984,
+                "zeroBrier": 0.07424770513959902
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.3214285714285714,
+              "probabilityZero": 0.2790489338187057,
+              "probabilityOne": 0.3441603517097369,
+              "probabilityTwo": 0.22370422861132896,
+              "probabilityThreeOrMore": 0.15308648586022844,
+              "scores": {
+                "crps": 0.4925420082177111,
+                "negativeLogScore": 1.497430507618987,
+                "zeroBrier": 0.0778683074653564
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "forecastWeekIndex": 15,
+      "weekStart": "2017-03-19",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 3,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.55,
+            "recent_own": 1.1786549963416462,
+            "previous_other": 1.0986122886681098
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 0.8928571428571429,
+              "probabilityZero": 0.42214311237487867,
+              "probabilityOne": 0.35178592697906547,
+              "probabilityTwo": 0.15830366714057942,
+              "probabilityThreeOrMore": 0.0677672935054765,
+              "scores": {
+                "crps": 1.64652292930738,
+                "negativeLogScore": 2.975753986942411,
+                "zeroBrier": 0.17820480732554944
+              }
+            },
+            "calendar_only": {
+              "mean": 1.2027381571213585,
+              "probabilityZero": 0.3257692732697558,
+              "probabilityOne": 0.34162086521176255,
+              "probabilityTwo": 0.20049931717677252,
+              "probabilityThreeOrMore": 0.1321105443417091,
+              "scores": {
+                "crps": 1.3069936680002952,
+                "negativeLogScore": 2.4404172013829863,
+                "zeroBrier": 0.10612561940670483
+              }
+            },
+            "option1": {
+              "mean": 1.3619987253871608,
+              "probabilityZero": 0.2926415785134157,
+              "probabilityOne": 0.3266237702440877,
+              "probabilityTwo": 0.21037207696156707,
+              "probabilityThreeOrMore": 0.1703625742809296,
+              "scores": {
+                "crps": 1.1626066379250153,
+                "negativeLogScore": 2.27142317830911,
+                "zeroBrier": 0.08563909347482365
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 0.9,
+              "probabilityZero": 0.41841980370643045,
+              "probabilityOne": 0.35304170937730067,
+              "probabilityTwo": 0.15997202456158938,
+              "probabilityThreeOrMore": 0.06856646235467956,
+              "scores": {
+                "crps": 1.6380957089255201,
+                "negativeLogScore": 2.963117312508496,
+                "zeroBrier": 0.1750751321337278
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 2,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.55,
+            "recent_own": 0.8109302162163288,
+            "previous_other": 0.0
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.3214285714285714,
+              "probabilityZero": 0.27904893381870566,
+              "probabilityOne": 0.34416035170973686,
+              "probabilityTwo": 0.22370422861132894,
+              "probabilityThreeOrMore": 0.15308648586022855,
+              "scores": {
+                "crps": 0.4925420082177111,
+                "negativeLogScore": 1.4974305076189873,
+                "zeroBrier": 0.07786830746535638
+              }
+            },
+            "calendar_only": {
+              "mean": 1.4736166576060927,
+              "probabilityZero": 0.25312951479226514,
+              "probabilityOne": 0.32522712250538804,
+              "probabilityTwo": 0.22910417690188445,
+              "probabilityThreeOrMore": 0.19253918580046236,
+              "scores": {
+                "crps": 0.442027984110094,
+                "negativeLogScore": 1.473578457904142,
+                "zeroBrier": 0.06407455125896758
+              }
+            },
+            "option1": {
+              "mean": 1.438612931348926,
+              "probabilityZero": 0.26905436564192253,
+              "probabilityOne": 0.3244251095298082,
+              "probabilityTwo": 0.22029598992575272,
+              "probabilityThreeOrMore": 0.18622453490251656,
+              "scores": {
+                "crps": 0.46565739257993477,
+                "negativeLogScore": 1.5127832281277434,
+                "zeroBrier": 0.07239025167097735
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.3666666666666667,
+              "probabilityZero": 0.2663245281163729,
+              "probabilityOne": 0.3412283016491028,
+              "probabilityTwo": 0.22926276517049093,
+              "probabilityThreeOrMore": 0.16318440506403342,
+              "scores": {
+                "crps": 0.4700654481451525,
+                "negativeLogScore": 1.4728864870817373,
+                "zeroBrier": 0.07092875427640871
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "forecastWeekIndex": 16,
+      "weekStart": "2017-03-26",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 1,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.65,
+            "recent_own": 1.0116009116784799,
+            "previous_other": 1.0986122886681098
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.0333333333333334,
+              "probabilityZero": 0.3677517806013548,
+              "probabilityOne": 0.3562595374575625,
+              "probabilityTwo": 0.18369632400155567,
+              "probabilityThreeOrMore": 0.09229235793952695,
+              "scores": {
+                "crps": 0.22060721854042845,
+                "negativeLogScore": 1.0320957759469336,
+                "zeroBrier": 0.13524137213546703
+              }
+            },
+            "calendar_only": {
+              "mean": 1.5181197938346638,
+              "probabilityZero": 0.24446749037304702,
+              "probabilityOne": 0.3204528941543516,
+              "probabilityTwo": 0.23145175484359912,
+              "probabilityThreeOrMore": 0.2036278606290023,
+              "scores": {
+                "crps": 0.2981155645720763,
+                "negativeLogScore": 1.1380199895409282,
+                "zeroBrier": 0.059764353849295834
+              }
+            },
+            "option1": {
+              "mean": 1.6818592268991965,
+              "probabilityZero": 0.21538360281701102,
+              "probabilityOne": 0.3032611234692708,
+              "probabilityTwo": 0.2374232980809884,
+              "probabilityThreeOrMore": 0.24393197563272984,
+              "scores": {
+                "crps": 0.3510975093788846,
+                "negativeLogScore": 1.1931610509757298,
+                "zeroBrier": 0.046390096362435955
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.03125,
+              "probabilityZero": 0.3677667916752895,
+              "probabilityOne": 0.3569501213318987,
+              "probabilityTwo": 0.18372432715612438,
+              "probabilityThreeOrMore": 0.09155875983668749,
+              "scores": {
+                "crps": 0.22007202718970162,
+                "negativeLogScore": 1.030159223120856,
+                "zeroBrier": 0.13525241305913577
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 2,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.65,
+            "recent_own": 0.9162907318741551,
+            "previous_other": 1.3862943611198906
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.3666666666666667,
+              "probabilityZero": 0.26632452811637286,
+              "probabilityOne": 0.3412283016491027,
+              "probabilityTwo": 0.2292627651704909,
+              "probabilityThreeOrMore": 0.16318440506403353,
+              "scores": {
+                "crps": 0.4700654481451522,
+                "negativeLogScore": 1.4728864870817373,
+                "zeroBrier": 0.07092875427640868
+              }
+            },
+            "calendar_only": {
+              "mean": 1.5715883876125216,
+              "probabilityZero": 0.2316821523305812,
+              "probabilityOne": 0.31629835598604955,
+              "probabilityTwo": 0.2360043085368177,
+              "probabilityThreeOrMore": 0.21601518314655155,
+              "scores": {
+                "crps": 0.4095497777097798,
+                "negativeLogScore": 1.4439052176112357,
+                "zeroBrier": 0.05367661970853063
+              }
+            },
+            "option1": {
+              "mean": 1.5991770898459743,
+              "probabilityZero": 0.2353833917443227,
+              "probabilityOne": 0.3098860608340879,
+              "probabilityTwo": 0.23021698699281148,
+              "probabilityThreeOrMore": 0.2245135604287779,
+              "scores": {
+                "crps": 0.41415374591904897,
+                "negativeLogScore": 1.4687329930936273,
+                "zeroBrier": 0.05540534110906129
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.40625,
+              "probabilityZero": 0.25562238274961874,
+              "probabilityOne": 0.33832374187449543,
+              "probabilityTwo": 0.23384140982501897,
+              "probabilityThreeOrMore": 0.1722124655508669,
+              "scores": {
+                "crps": 0.45169481300694875,
+                "negativeLogScore": 1.4531121291816738,
+                "zeroBrier": 0.06534280256259258
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "forecastWeekIndex": 17,
+      "weekStart": "2017-04-02",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 1,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.75,
+            "recent_own": 0.9162907318741551,
+            "previous_other": 1.0986122886681098
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.03125,
+              "probabilityZero": 0.3677667916752894,
+              "probabilityOne": 0.35695012133189863,
+              "probabilityTwo": 0.18372432715612436,
+              "probabilityThreeOrMore": 0.0915587598366876,
+              "scores": {
+                "crps": 0.22007202718970179,
+                "negativeLogScore": 1.030159223120856,
+                "zeroBrier": 0.1352524130591357
+              }
+            },
+            "calendar_only": {
+              "mean": 1.522176076664834,
+              "probabilityZero": 0.24359400425549196,
+              "probabilityOne": 0.3201094673586563,
+              "probabilityTwo": 0.23171237236948197,
+              "probabilityThreeOrMore": 0.2045841560163697,
+              "scores": {
+                "crps": 0.2992497724079014,
+                "negativeLogScore": 1.1390922561904666,
+                "zeroBrier": 0.059338038909224636
+              }
+            },
+            "option1": {
+              "mean": 1.6098355312670294,
+              "probabilityZero": 0.2269833135894914,
+              "probabilityOne": 0.3111864982660478,
+              "probabilityTwo": 0.2357718230551859,
+              "probabilityThreeOrMore": 0.2260583650892749,
+              "scores": {
+                "crps": 0.3264317011455521,
+                "negativeLogScore": 1.1673628736536525,
+                "zeroBrier": 0.05152142464806539
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.0294117647058822,
+              "probabilityZero": 0.3677793024949789,
+              "probabilityOne": 0.35756321075900743,
+              "probabilityTwo": 0.18374776108448998,
+              "probabilityThreeOrMore": 0.09090972566152367,
+              "scores": {
+                "crps": 0.2195993960395165,
+                "negativeLogScore": 1.028443119165797,
+                "zeroBrier": 0.13526161534369321
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 1,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.75,
+            "recent_own": 0.9162907318741551,
+            "previous_other": 0.6931471805599453
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.40625,
+              "probabilityZero": 0.2556223827496188,
+              "probabilityOne": 0.3383237418744955,
+              "probabilityTwo": 0.233841409825019,
+              "probabilityThreeOrMore": 0.17221246555086678,
+              "scores": {
+                "crps": 0.26380256375872035,
+                "negativeLogScore": 1.0837520257156257,
+                "zeroBrier": 0.0653428025625926
+              }
+            },
+            "calendar_only": {
+              "mean": 1.6638440313545986,
+              "probabilityZero": 0.21317686919765688,
+              "probabilityOne": 0.3071253055743513,
+              "probabilityTwo": 0.24115968611528787,
+              "probabilityThreeOrMore": 0.23853813911270394,
+              "scores": {
+                "crps": 0.344407204000273,
+                "negativeLogScore": 1.180499453190206,
+                "zeroBrier": 0.04544437756091491
+              }
+            },
+            "option1": {
+              "mean": 1.6278469415731496,
+              "probabilityZero": 0.22006685185755168,
+              "probabilityOne": 0.31085266572237413,
+              "probabilityTwo": 0.23941296445145788,
+              "probabilityThreeOrMore": 0.22966751796861629,
+              "scores": {
+                "crps": 0.3318878741527332,
+                "negativeLogScore": 1.1684362227128444,
+                "zeroBrier": 0.048429419286493594
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.4411764705882353,
+              "probabilityZero": 0.2465029941108742,
+              "probabilityOne": 0.3355179642064678,
+              "probabilityTwo": 0.23765855797958146,
+              "probabilityThreeOrMore": 0.18032048370307652,
+              "scores": {
+                "crps": 0.272435768550362,
+                "negativeLogScore": 1.0920797794242247,
+                "zeroBrier": 0.06076372610562568
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "forecastWeekIndex": 18,
+      "weekStart": "2017-04-09",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 0,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.85,
+            "recent_own": 0.8109302162163288,
+            "previous_other": 0.6931471805599453
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.0294117647058822,
+              "probabilityZero": 0.367779302494979,
+              "probabilityOne": 0.3575632107590075,
+              "probabilityTwo": 0.18374776108449,
+              "probabilityThreeOrMore": 0.09090972566152355,
+              "scores": {
+                "crps": 0.4840407910495585,
+                "negativeLogScore": 1.000272242199101,
+                "zeroBrier": 0.39970301035373534
+              }
+            },
+            "calendar_only": {
+              "mean": 1.521931628941634,
+              "probabilityZero": 0.2436753221829209,
+              "probabilityOne": 0.32014886858395186,
+              "probabilityTwo": 0.23166285621653523,
+              "probabilityThreeOrMore": 0.204512953016592,
+              "scores": {
+                "crps": 0.811803157211262,
+                "negativeLogScore": 1.4119185865768262,
+                "zeroBrier": 0.5720270182751085
+              }
+            },
+            "option1": {
+              "mean": 1.4570417342029807,
+              "probabilityZero": 0.25815878192213876,
+              "probabilityOne": 0.32592178713418324,
+              "probabilityTwo": 0.22688959090051267,
+              "probabilityThreeOrMore": 0.18902984004316536,
+              "scores": {
+                "crps": 0.7651756966177826,
+                "negativeLogScore": 1.354180449555501,
+                "zeroBrier": 0.550328392839245
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.0277777777777777,
+              "probabilityZero": 0.36778983904444246,
+              "probabilityOne": 0.35811115906958907,
+              "probabilityTwo": 0.18376756846992087,
+              "probabilityThreeOrMore": 0.09033143341604766,
+              "scores": {
+                "crps": 0.48359927927889235,
+                "negativeLogScore": 1.0002435935001028,
+                "zeroBrier": 0.3996896876154519
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 0,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.85,
+            "recent_own": 1.0116009116784799,
+            "previous_other": 0.6931471805599453
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.3823529411764706,
+              "probabilityZero": 0.2610031702350433,
+              "probabilityOne": 0.3407541389179734,
+              "probabilityTwo": 0.23190212231917642,
+              "probabilityThreeOrMore": 0.16634056852780688,
+              "scores": {
+                "crps": 0.7359043166675792,
+                "negativeLogScore": 1.343222725238793,
+                "zeroBrier": 0.5461163144026564
+              }
+            },
+            "calendar_only": {
+              "mean": 1.6030462155163683,
+              "probabilityZero": 0.22506477291843466,
+              "probabilityOne": 0.3132970804081974,
+              "probabilityTwo": 0.23801202545149455,
+              "probabilityThreeOrMore": 0.2236261212218733,
+              "scores": {
+                "crps": 0.8735115476336734,
+                "negativeLogScore": 1.4913670385696214,
+                "zeroBrier": 0.6005246061719572
+              }
+            },
+            "option1": {
+              "mean": 1.5537688184045804,
+              "probabilityZero": 0.23552250710748063,
+              "probabilityOne": 0.31799089195183117,
+              "probabilityTwo": 0.23478547877033387,
+              "probabilityThreeOrMore": 0.2117011221703543,
+              "scores": {
+                "crps": 0.8370226659941596,
+                "negativeLogScore": 1.4459487985106785,
+                "zeroBrier": 0.5844258371392319
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.4166666666666667,
+              "probabilityZero": 0.2519022553291209,
+              "probabilityOne": 0.3380793426785573,
+              "probabilityTwo": 0.23576585739425732,
+              "probabilityThreeOrMore": 0.1742525445980645,
+              "scores": {
+                "crps": 0.7621312742825502,
+                "negativeLogScore": 1.3787141423920335,
+                "zeroBrier": 0.5596502355816558
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "forecastWeekIndex": 19,
+      "weekStart": "2017-04-16",
+      "trainingTargetWeekIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "streams": {
+        "campaign_dependent": {
+          "observedAnnotationCount": 2,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.95,
+            "recent_own": 0.8109302162163288,
+            "previous_other": 0.0
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 0.9722222222222222,
+              "probabilityZero": 0.3882226078802449,
+              "probabilityOne": 0.35757345462654166,
+              "probabilityTwo": 0.174081813436606,
+              "probabilityThreeOrMore": 0.08012212405660746,
+              "scores": {
+                "crps": 0.713792211810316,
+                "negativeLogScore": 1.7482298981089035,
+                "zeroBrier": 0.15071679326933837
+              }
+            },
+            "calendar_only": {
+              "mean": 1.3704138343354784,
+              "probabilityZero": 0.2794538096100152,
+              "probabilityOne": 0.3324567299865304,
+              "probabilityTwo": 0.21907667675766085,
+              "probabilityThreeOrMore": 0.16901278364579353,
+              "scores": {
+                "crps": 0.48554976764669877,
+                "negativeLogScore": 1.5183334882630044,
+                "zeroBrier": 0.07809443170555062
+              }
+            },
+            "option1": {
+              "mean": 1.1946587670429958,
+              "probabilityZero": 0.3391680748653033,
+              "probabilityOne": 0.3344157580965396,
+              "probabilityTwo": 0.19224815557916647,
+              "probabilityThreeOrMore": 0.1341680114589906,
+              "scores": {
+                "crps": 0.5894577296187903,
+                "negativeLogScore": 1.6489682645088994,
+                "zeroBrier": 0.11503498300783599
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 0.9736842105263158,
+              "probabilityZero": 0.3871566272825708,
+              "probabilityOne": 0.3581198802363783,
+              "probabilityTwo": 0.1745834416152346,
+              "probabilityThreeOrMore": 0.08014005086581633,
+              "scores": {
+                "crps": 0.7121902644296285,
+                "negativeLogScore": 1.745352476183631,
+                "zeroBrier": 0.14989025404881542
+              }
+            }
+          }
+        },
+        "planned_sequence_arrivals": {
+          "observedAnnotationCount": 2,
+          "featuresFromEarlierWeeks": {
+            "calendar": 0.95,
+            "recent_own": 0.8109302162163288,
+            "previous_other": 0.0
+          },
+          "forecasts": {
+            "baseline": {
+              "mean": 1.3055555555555556,
+              "probabilityZero": 0.28066887090682924,
+              "probabilityOne": 0.3471430771742365,
+              "probabilityTwo": 0.22381593133602112,
+              "probabilityThreeOrMore": 0.14837212058291316,
+              "scores": {
+                "crps": 0.4974532353057778,
+                "negativeLogScore": 1.4969313000435114,
+                "zeroBrier": 0.07877501509611437
+              }
+            },
+            "calendar_only": {
+              "mean": 1.4087166594228289,
+              "probabilityZero": 0.26810370989184285,
+              "probabilityOne": 0.33076236372160256,
+              "probabilityTwo": 0.2239377207148287,
+              "probabilityThreeOrMore": 0.1771962056717259,
+              "scores": {
+                "crps": 0.466923421954529,
+                "negativeLogScore": 1.496387298308391,
+                "zeroBrier": 0.07187959925776943
+              }
+            },
+            "option1": {
+              "mean": 1.3790906837784274,
+              "probabilityZero": 0.2843180173497678,
+              "probabilityOne": 0.32820290369695004,
+              "probabilityTwo": 0.21461422206421282,
+              "probabilityThreeOrMore": 0.17286485688906938,
+              "scores": {
+                "crps": 0.4910992248694277,
+                "negativeLogScore": 1.5389131785480354,
+                "zeroBrier": 0.08083673498970287
+              }
+            },
+            "baseline_all_prefix": {
+              "mean": 1.3421052631578947,
+              "probabilityZero": 0.27036591226128615,
+              "probabilityOne": 0.3447165381331402,
+              "probabilityTwo": 0.22837470651320554,
+              "probabilityThreeOrMore": 0.1565428430923681,
+              "scores": {
+                "crps": 0.4788465182074816,
+                "negativeLogScore": 1.4767675493939083,
+                "zeroBrier": 0.07309772651287748
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "rollouts": {
+    "status": "fictional_state_conditional_count_history_wiring_and_stress_check",
+    "forecastOriginWeekIndex": 8,
+    "horizonWeeks": 12,
+    "seedBase": 20261210,
+    "parameterDrawUnit": "One coefficient vector, baseline rate and Dirichlet type mix per stream per whole path",
+    "historyUpdate": "Use emitted campaign events and planned new arrivals; exclude legal follow-ups",
+    "scoreScope": "Campaign emissions versus incomplete annotations, with fictional actor state; descriptive only",
+    "limitations": [
+      "Fictional placeholder roster and demo opportunities, not reconstructed historical state",
+      "Legal point probabilities retained from the full-window calibration; not an out-of-sample legal evaluation",
+      "Existing type-prior concentrations retained; type forecasting is not evaluated here",
+      "Annotations used as request-rate proxies; validity thinning changes emitted distributions",
+      "No known fixture migration or new participant preference model in this experiment"
+    ],
+    "models": {
+      "baseline": {
+        "attemptedPaths": 64,
+        "failedPaths": [],
+        "completedPaths": 64,
+        "samplingTotals": {
+          "requested": 157,
+          "emitted": 144,
+          "unavailableType": 13,
+          "exhaustedSlots": 0,
+          "duplicateOptionsSuppressed": 0
+        },
+        "meanEmittedCampaignEventsPerPath": 2.25,
+        "meanWeeklyCampaignEmittedCRPS": 1.2556559244791667,
+        "meanWeeklyCampaignRequestedCRPS": 1.2408243815104167,
+        "examplePath": {
+          "seed": 20261210,
+          "parameterDraws": {
+            "campaign_dependent": {
+              "baselineRate": 0.11802044388774453,
+              "coefficients": {},
+              "typeProbabilities": {
+                "campaign_visit": 0.11342526691942934,
+                "campaign_interview": 0.03783824736312312,
+                "proposal": 0.09737842025069039,
+                "withdrawal": 0.07589925256214135,
+                "withdrawal_with_endorsement": 0.07162211764928839,
+                "endorsement": 0.08825404411296764,
+                "debate": 0.06825023089769407,
+                "agreement_ratified": 0.06906687053043974,
+                "primary_candidacy": 0.09286103063461537,
+                "primary_result": 0.0641024547219919,
+                "statement": 0.06249888037125507,
+                "non_candidacy": 0.11170812504164924,
+                "candidacy": 0.04709505894471439
+              }
+            },
+            "planned_sequence_arrivals": {
+              "baselineRate": 1.1160932129320769,
+              "coefficients": {},
+              "typeProbabilities": {
+                "context:economy": 0.06928170752320938,
+                "context:institutional": 0.2823593409859489,
+                "context:justice": 0.21865670754682395,
+                "context:security": 0.20667692587881634,
+                "context:social": 0.09945413061667262,
+                "judicial_matter_opened": 0.12357118744852882
+              }
+            }
+          },
+          "weekly": [
+            {
+              "weekIndex": 8,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 1,
+                "emitted": 1,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 0,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 8,
+                  "order": 0,
+                  "type": "proposal",
+                  "actors": [
+                    "candidate_1"
+                  ],
+                  "targets": [],
+                  "origin": "campaign_dependent",
+                  "occurrenceId": "occurrence:54303feb65fa3be6aeaf0f2403bd9c00291076fbf5949bbd75fdf9d1c3b01516",
+                  "generationKey": "generated:[\"weekly-review-demo\",8,\"proposal:candidate_1:\"]",
+                  "subjectId": "proposal-candidate_1-week-8",
+                  "details": {
+                    "policy_area_id": "education:candidate_1",
+                    "proposal_id": "proposal-candidate_1-week-8",
+                    "summary": "school renovation programme"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 9,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 3,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 9,
+                  "order": 0,
+                  "type": "context:institutional",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:038021eebf239ccf304b9d2ab1e8a783f8dfac397f2011aa92b16905f2adc593",
+                  "generationKey": "generated:[\"option1-check-20261210\",9,\"exo:context:institutional:0\"]",
+                  "subjectId": "context-institutional-option1-check-20261210-w9-0",
+                  "details": {
+                    "context_id": "context-institutional-option1-check-20261210-w9-0",
+                    "summary": "simulated context:institutional event"
+                  }
+                },
+                {
+                  "week": 9,
+                  "order": 1,
+                  "type": "context:security",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:c30598b58c57e937e8ef61b198f7527ab07744edf90466cc1dc5b1193971a934",
+                  "generationKey": "generated:[\"option1-check-20261210\",9,\"exo:context:security:1\"]",
+                  "subjectId": "context-security-option1-check-20261210-w9-1",
+                  "details": {
+                    "context_id": "context-security-option1-check-20261210-w9-1",
+                    "summary": "simulated context:security event"
+                  }
+                },
+                {
+                  "week": 9,
+                  "order": 2,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:02bb1a73b3953234103ce9b1a865fbf41ef0986940cb432033017d3f664b6851",
+                  "generationKey": "generated:[\"option1-check-20261210\",9,\"exo:context:justice:2\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w9-2",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w9-2",
+                    "summary": "simulated context:justice event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 10,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 1,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 10,
+                  "order": 0,
+                  "type": "context:security",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:f5ac4b055b1af36940ebe508a2224beba94c79ffb3168de9a32a2a075d4d5692",
+                  "generationKey": "generated:[\"option1-check-20261210\",10,\"exo:context:security:0\"]",
+                  "subjectId": "context-security-option1-check-20261210-w10-0",
+                  "details": {
+                    "context_id": "context-security-option1-check-20261210-w10-0",
+                    "summary": "simulated context:security event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 11,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 0,
+              "legalFollowups": 0,
+              "events": []
+            },
+            {
+              "weekIndex": 12,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 1,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 12,
+                  "order": 0,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:6024e43f10aed0e6632ef6cea714808c61247f6d05f89db62e03d0e5dddcc4f9",
+                  "generationKey": "generated:[\"option1-check-20261210\",12,\"exo:context:justice:0\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w12-0",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w12-0",
+                    "summary": "simulated context:justice event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 13,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 2,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 13,
+                  "order": 0,
+                  "type": "context:institutional",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:b7b7c47ec468bfc57f4e29fb6b18825794220bc49f5c227a1245a9dcbf5b9083",
+                  "generationKey": "generated:[\"option1-check-20261210\",13,\"exo:context:institutional:0\"]",
+                  "subjectId": "context-institutional-option1-check-20261210-w13-0",
+                  "details": {
+                    "context_id": "context-institutional-option1-check-20261210-w13-0",
+                    "summary": "simulated context:institutional event"
+                  }
+                },
+                {
+                  "week": 13,
+                  "order": 1,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:cf798a95bc0411b7c9f0326989dde53fd3e7aab3287132ca202943962c5ca050",
+                  "generationKey": "generated:[\"option1-check-20261210\",13,\"exo:context:justice:1\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w13-1",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w13-1",
+                    "summary": "simulated context:justice event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 14,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 0,
+              "legalFollowups": 0,
+              "events": []
+            },
+            {
+              "weekIndex": 15,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 3,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 15,
+                  "order": 0,
+                  "type": "context:social",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:edf76e0986323fc34cf2b470ae8c1235afe965efcf913407077b050d25fb6326",
+                  "generationKey": "generated:[\"option1-check-20261210\",15,\"exo:context:social:0\"]",
+                  "subjectId": "context-social-option1-check-20261210-w15-0",
+                  "details": {
+                    "context_id": "context-social-option1-check-20261210-w15-0",
+                    "summary": "simulated context:social event"
+                  }
+                },
+                {
+                  "week": 15,
+                  "order": 1,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:7a5190fd25a657ee3d24f2b6ebeb13634f2d83dc418c92c3dfe4b83b560313c5",
+                  "generationKey": "generated:[\"option1-check-20261210\",15,\"exo:context:justice:1\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w15-1",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w15-1",
+                    "summary": "simulated context:justice event"
+                  }
+                },
+                {
+                  "week": 15,
+                  "order": 2,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:a4f597d5b77b07bd207babd1ec5d39fed1141aed37b7e76271393ea1101c64f9",
+                  "generationKey": "generated:[\"option1-check-20261210\",15,\"exo:context:justice:2\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w15-2",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w15-2",
+                    "summary": "simulated context:justice event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 16,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 0,
+              "legalFollowups": 0,
+              "events": []
+            },
+            {
+              "weekIndex": 17,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 0,
+              "legalFollowups": 0,
+              "events": []
+            },
+            {
+              "weekIndex": 18,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 1,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 18,
+                  "order": 0,
+                  "type": "context:institutional",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:f8ccb6234b246da9188ace92ae29789b3031f958abe7d5208e1b7a9d23fc2b1b",
+                  "generationKey": "generated:[\"option1-check-20261210\",18,\"exo:context:institutional:0\"]",
+                  "subjectId": "context-institutional-option1-check-20261210-w18-0",
+                  "details": {
+                    "context_id": "context-institutional-option1-check-20261210-w18-0",
+                    "summary": "simulated context:institutional event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 19,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11802044388774453,
+                "planned_sequence_arrivals": 1.1160932129320769
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 0,
+              "legalFollowups": 0,
+              "events": []
+            }
+          ]
+        }
+      },
+      "option1": {
+        "attemptedPaths": 64,
+        "failedPaths": [],
+        "completedPaths": 64,
+        "samplingTotals": {
+          "requested": 221,
+          "emitted": 179,
+          "unavailableType": 22,
+          "exhaustedSlots": 20,
+          "duplicateOptionsSuppressed": 0
+        },
+        "meanEmittedCampaignEventsPerPath": 2.796875,
+        "meanWeeklyCampaignEmittedCRPS": 1.24359130859375,
+        "meanWeeklyCampaignRequestedCRPS": 1.1988321940104167,
+        "examplePath": {
+          "seed": 20261210,
+          "parameterDraws": {
+            "campaign_dependent": {
+              "baselineRate": 0.14357108440437918,
+              "coefficients": {
+                "calendar": 0.5,
+                "recent_own": -0.5,
+                "previous_other": 0.25
+              },
+              "typeProbabilities": {
+                "campaign_visit": 0.11342526691942934,
+                "campaign_interview": 0.03783824736312312,
+                "proposal": 0.09737842025069039,
+                "withdrawal": 0.07589925256214135,
+                "withdrawal_with_endorsement": 0.07162211764928839,
+                "endorsement": 0.08825404411296764,
+                "debate": 0.06825023089769407,
+                "agreement_ratified": 0.06906687053043974,
+                "primary_candidacy": 0.09286103063461537,
+                "primary_result": 0.0641024547219919,
+                "statement": 0.06249888037125507,
+                "non_candidacy": 0.11170812504164924,
+                "candidacy": 0.04709505894471439
+              }
+            },
+            "planned_sequence_arrivals": {
+              "baselineRate": 1.2477575681514388,
+              "coefficients": {
+                "calendar": 0.25,
+                "recent_own": 0.0,
+                "previous_other": 0.25
+              },
+              "typeProbabilities": {
+                "context:economy": 0.06928170752320938,
+                "context:institutional": 0.2823593409859489,
+                "context:justice": 0.21865670754682395,
+                "context:security": 0.20667692587881634,
+                "context:social": 0.09945413061667262,
+                "judicial_matter_opened": 0.12357118744852882
+              }
+            }
+          },
+          "weekly": [
+            {
+              "weekIndex": 8,
+              "arrivalMeans": {
+                "campaign_dependent": 0.15679066485202042,
+                "planned_sequence_arrivals": 1.4292285024782245
+              },
+              "campaignSampling": {
+                "requested": 1,
+                "emitted": 1,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 0,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 8,
+                  "order": 0,
+                  "type": "proposal",
+                  "actors": [
+                    "candidate_1"
+                  ],
+                  "targets": [],
+                  "origin": "campaign_dependent",
+                  "occurrenceId": "occurrence:54303feb65fa3be6aeaf0f2403bd9c00291076fbf5949bbd75fdf9d1c3b01516",
+                  "generationKey": "generated:[\"weekly-review-demo\",8,\"proposal:candidate_1:\"]",
+                  "subjectId": "proposal-candidate_1-week-8",
+                  "details": {
+                    "policy_area_id": "education:candidate_1",
+                    "proposal_id": "proposal-candidate_1-week-8",
+                    "summary": "school renovation programme"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 9,
+              "arrivalMeans": {
+                "campaign_dependent": 0.11433099657820622,
+                "planned_sequence_arrivals": 1.4654095942754097
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 3,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 9,
+                  "order": 0,
+                  "type": "context:institutional",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:038021eebf239ccf304b9d2ab1e8a783f8dfac397f2011aa92b16905f2adc593",
+                  "generationKey": "generated:[\"option1-check-20261210\",9,\"exo:context:institutional:0\"]",
+                  "subjectId": "context-institutional-option1-check-20261210-w9-0",
+                  "details": {
+                    "context_id": "context-institutional-option1-check-20261210-w9-0",
+                    "summary": "simulated context:institutional event"
+                  }
+                },
+                {
+                  "week": 9,
+                  "order": 1,
+                  "type": "context:security",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:c30598b58c57e937e8ef61b198f7527ab07744edf90466cc1dc5b1193971a934",
+                  "generationKey": "generated:[\"option1-check-20261210\",9,\"exo:context:security:1\"]",
+                  "subjectId": "context-security-option1-check-20261210-w9-1",
+                  "details": {
+                    "context_id": "context-security-option1-check-20261210-w9-1",
+                    "summary": "simulated context:security event"
+                  }
+                },
+                {
+                  "week": 9,
+                  "order": 2,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:02bb1a73b3953234103ce9b1a865fbf41ef0986940cb432033017d3f664b6851",
+                  "generationKey": "generated:[\"option1-check-20261210\",9,\"exo:context:justice:2\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w9-2",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w9-2",
+                    "summary": "simulated context:justice event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 10,
+              "arrivalMeans": {
+                "campaign_dependent": 0.1699783898562631,
+                "planned_sequence_arrivals": 1.2634524262568916
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 2,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 10,
+                  "order": 0,
+                  "type": "context:institutional",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:f5fc1343b6ab6524d42c12790ed6f4b350d4aa4ce74f938f6603d815d9e670a9",
+                  "generationKey": "generated:[\"option1-check-20261210\",10,\"exo:context:institutional:0\"]",
+                  "subjectId": "context-institutional-option1-check-20261210-w10-0",
+                  "details": {
+                    "context_id": "context-institutional-option1-check-20261210-w10-0",
+                    "summary": "simulated context:institutional event"
+                  }
+                },
+                {
+                  "week": 10,
+                  "order": 1,
+                  "type": "context:institutional",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:157051217eccc37e5153cb30066825bdad7d12c41196fc458b17b97e3d7200d5",
+                  "generationKey": "generated:[\"option1-check-20261210\",10,\"exo:context:institutional:1\"]",
+                  "subjectId": "context-institutional-option1-check-20261210-w10-1",
+                  "details": {
+                    "context_id": "context-institutional-option1-check-20261210-w10-1",
+                    "summary": "simulated context:institutional event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 11,
+              "arrivalMeans": {
+                "campaign_dependent": 0.16629291679619482,
+                "planned_sequence_arrivals": 1.2954368767044668
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 1,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 11,
+                  "order": 0,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:49da691d89d14560a3a13435245077162d7321c1fb9478153d2a6c3980c6f037",
+                  "generationKey": "generated:[\"option1-check-20261210\",11,\"exo:context:justice:0\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w11-0",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w11-0",
+                    "summary": "simulated context:justice event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 12,
+              "arrivalMeans": {
+                "campaign_dependent": 0.17304389553583932,
+                "planned_sequence_arrivals": 1.3282310173700298
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 2,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 12,
+                  "order": 0,
+                  "type": "context:institutional",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:813728eb60300cf3e55df15ecf57551df368533122fb611dbe31a0543044a736",
+                  "generationKey": "generated:[\"option1-check-20261210\",12,\"exo:context:institutional:0\"]",
+                  "subjectId": "context-institutional-option1-check-20261210-w12-0",
+                  "details": {
+                    "context_id": "context-institutional-option1-check-20261210-w12-0",
+                    "summary": "simulated context:institutional event"
+                  }
+                },
+                {
+                  "week": 12,
+                  "order": 1,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:f6a5101e041490868cc3306460e1aa81a2b31a56be126a5f1be1bbe8b04fa8b7",
+                  "generationKey": "generated:[\"option1-check-20261210\",12,\"exo:context:justice:1\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w12-1",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w12-1",
+                    "summary": "simulated context:justice event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 13,
+              "arrivalMeans": {
+                "campaign_dependent": 0.22508617894799948,
+                "planned_sequence_arrivals": 1.361855345659037
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 0,
+              "legalFollowups": 0,
+              "events": []
+            },
+            {
+              "weekIndex": 14,
+              "arrivalMeans": {
+                "campaign_dependent": 0.17979733038790358,
+                "planned_sequence_arrivals": 1.3963308778712333
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 4,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 14,
+                  "order": 0,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:37adb2e131bde72953e99661e8f68d4e57d3541d761e3ee50c5922785b73f844",
+                  "generationKey": "generated:[\"option1-check-20261210\",14,\"exo:context:justice:0\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w14-0",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w14-0",
+                    "summary": "simulated context:justice event"
+                  }
+                },
+                {
+                  "week": 14,
+                  "order": 1,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:245883a04509534f5f9edbcca98caa8b8d1e0fc2f8c6e4e3dc306f03605d251b",
+                  "generationKey": "generated:[\"option1-check-20261210\",14,\"exo:context:justice:1\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w14-1",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w14-1",
+                    "summary": "simulated context:justice event"
+                  }
+                },
+                {
+                  "week": 14,
+                  "order": 2,
+                  "type": "context:security",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:c357ea99de6a95640dc0692aa2733f6bf110d475d1149e123981cae7d229031b",
+                  "generationKey": "generated:[\"option1-check-20261210\",14,\"exo:context:security:2\"]",
+                  "subjectId": "context-security-option1-check-20261210-w14-2",
+                  "details": {
+                    "context_id": "context-security-option1-check-20261210-w14-2",
+                    "summary": "simulated context:security event"
+                  }
+                },
+                {
+                  "week": 14,
+                  "order": 3,
+                  "type": "context:institutional",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:521644d9a7133dc5a5fe346c1b90cbf1e7212129ee92ebe0a0c469007dade6bf",
+                  "generationKey": "generated:[\"option1-check-20261210\",14,\"exo:context:institutional:3\"]",
+                  "subjectId": "context-institutional-option1-check-20261210-w14-3",
+                  "details": {
+                    "context_id": "context-institutional-option1-check-20261210-w14-3",
+                    "summary": "simulated context:institutional event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 15,
+              "arrivalMeans": {
+                "campaign_dependent": 0.28264445141980454,
+                "planned_sequence_arrivals": 1.431679162336525
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 1,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 15,
+                  "order": 0,
+                  "type": "context:social",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:edf76e0986323fc34cf2b470ae8c1235afe965efcf913407077b050d25fb6326",
+                  "generationKey": "generated:[\"option1-check-20261210\",15,\"exo:context:social:0\"]",
+                  "subjectId": "context-social-option1-check-20261210-w15-0",
+                  "details": {
+                    "context_id": "context-social-option1-check-20261210-w15-0",
+                    "summary": "simulated context:social event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 16,
+              "arrivalMeans": {
+                "campaign_dependent": 0.23630351739862782,
+                "planned_sequence_arrivals": 1.4679222928833875
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 2,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 16,
+                  "order": 0,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:86f60c05da821f20c5b4093047640405359f132aa3eb72b50418883f22dcb54f",
+                  "generationKey": "generated:[\"option1-check-20261210\",16,\"exo:context:justice:0\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w16-0",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w16-0",
+                    "summary": "simulated context:justice event"
+                  }
+                },
+                {
+                  "week": 16,
+                  "order": 1,
+                  "type": "context:social",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:79fe823516e8e244b7476e3305b8087c3dba3d5932c7d45ca1b850553f6ce826",
+                  "generationKey": "generated:[\"option1-check-20261210\",16,\"exo:context:social:1\"]",
+                  "subjectId": "context-social-option1-check-20261210-w16-1",
+                  "details": {
+                    "context_id": "context-social-option1-check-20261210-w16-1",
+                    "summary": "simulated context:social event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 17,
+              "arrivalMeans": {
+                "campaign_dependent": 0.27492087979082014,
+                "planned_sequence_arrivals": 1.5050829226482263
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 4,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 17,
+                  "order": 0,
+                  "type": "context:institutional",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:06787a37b5841e1211f654c1e6bb3022eb37a8740c53dae03583d36b8df5c550",
+                  "generationKey": "generated:[\"option1-check-20261210\",17,\"exo:context:institutional:0\"]",
+                  "subjectId": "context-institutional-option1-check-20261210-w17-0",
+                  "details": {
+                    "context_id": "context-institutional-option1-check-20261210-w17-0",
+                    "summary": "simulated context:institutional event"
+                  }
+                },
+                {
+                  "week": 17,
+                  "order": 1,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:ab542f295aaf272f08579400ffed65266c42b3b4af60324531afe43888048a58",
+                  "generationKey": "generated:[\"option1-check-20261210\",17,\"exo:context:justice:1\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w17-1",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w17-1",
+                    "summary": "simulated context:justice event"
+                  }
+                },
+                {
+                  "week": 17,
+                  "order": 2,
+                  "type": "context:security",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:503238c210c37b42e9645ca99b7e2dad4101636aebc1cb07a17f18a2e544330e",
+                  "generationKey": "generated:[\"option1-check-20261210\",17,\"exo:context:security:2\"]",
+                  "subjectId": "context-security-option1-check-20261210-w17-2",
+                  "details": {
+                    "context_id": "context-security-option1-check-20261210-w17-2",
+                    "summary": "simulated context:security event"
+                  }
+                },
+                {
+                  "week": 17,
+                  "order": 3,
+                  "type": "context:institutional",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:01c7875cd6f73e4f0bc2c3c24ce44a3f9693be1e0769a60da59099b0d8b89307",
+                  "generationKey": "generated:[\"option1-check-20261210\",17,\"exo:context:institutional:3\"]",
+                  "subjectId": "context-institutional-option1-check-20261210-w17-3",
+                  "details": {
+                    "context_id": "context-institutional-option1-check-20261210-w17-3",
+                    "summary": "simulated context:institutional event"
+                  }
+                }
+              ]
+            },
+            {
+              "weekIndex": 18,
+              "arrivalMeans": {
+                "campaign_dependent": 0.3283860021766796,
+                "planned_sequence_arrivals": 1.543184278234326
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 0,
+              "legalFollowups": 0,
+              "events": []
+            },
+            {
+              "weekIndex": 19,
+              "arrivalMeans": {
+                "campaign_dependent": 0.23086434207067139,
+                "planned_sequence_arrivals": 1.5822501742292314
+              },
+              "campaignSampling": {
+                "requested": 0,
+                "emitted": 0,
+                "unavailableType": 0,
+                "exhaustedSlots": 0,
+                "duplicateOptionsSuppressed": 0
+              },
+              "plannedArrivals": 1,
+              "legalFollowups": 0,
+              "events": [
+                {
+                  "week": 19,
+                  "order": 0,
+                  "type": "context:justice",
+                  "actors": [],
+                  "targets": [],
+                  "origin": "planned_sequence",
+                  "occurrenceId": "occurrence:6263a6fa01ec3f1f1dc7121124994e51c1eed3a3bbd6ddd6676764f999e306df",
+                  "generationKey": "generated:[\"option1-check-20261210\",19,\"exo:context:justice:0\"]",
+                  "subjectId": "context-justice-option1-check-20261210-w19-0",
+                  "details": {
+                    "context_id": "context-justice-option1-check-20261210-w19-0",
+                    "summary": "simulated context:justice event"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "provenance": {
+    "weeklyCountSHA256": "44f6b9ed7910012779455a9a25c46b89f32c14a37fcf5227571ffce7846d5c7c",
+    "parameterProfileSHA256": "f84fbe910e0cf267293521e76451c7fafe2ad44f7d1f3e61accc052f5ae0a37d",
+    "codeSHA256": {
+      "sparse_count_model.py": "ad3e8c108b0fc5721f3ee176595b1d82da9b5c76b1b153298106e47eedb55e68",
+      "historical_sparse_count_comparison.py": "97598fb3f400826ebf26468a932b30d03d2c0838aaf33e7c88538ac1142f4ad9",
+      "scheduled_sequences.py": "731ff9739404a9429e9f4ebfb87a7ce006a47a33b0e76cf01f30808d7ef5d30c"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "policyId": "fr-presidential-2017-20w-counting-v1",
+  "status": "exploratory-canonical-lower-bound-not-complete-observation",
+  "window": {
+    "campaignId": "fr-presidential-2017",
+    "start": "2016-12-04",
+    "end": "2017-04-22",
+    "inclusiveDays": 140,
+    "weekBins": 20,
+    "timezone": "Europe/Paris"
+  },
+  "unit": "One atomic, source-supported real-world occurrence, not one article, WCEP summary, GDELT row, mention, actor interaction or impact detail.",
+  "inclusion": {
+    "campaignDependent": "Count a distinct campaign act or procedural step represented by a supported simulator event type.",
+    "context": [
+      "Count a directly France-linked government, institutional, legal or diplomatic development.",
+      "Count a significant public-safety/security event in France or French territory if it is a national security threat/attack, affects critical infrastructure, or causes at least four killed or injured.",
+      "Count a natural disaster or disruption when evidence supports at least 100000 affected households/people, or an emergency response across a French territory.",
+      "Count a major cross-border corporate transaction involving a France-based company only when its disclosed value is at least EUR 10 billion."
+    ],
+    "outsideFrance": "Include only when the reviewed source establishes a direct French state or campaign link; nationality, ancestry or a speculative influence alone is insufficient."
+  },
+  "exclusion": [
+    "Do not count polls, standing legal rules, phase boundaries, article publication, recaps, campaign impact summaries or repeated reports as events.",
+    "Exclude routine local crime and isolated local accidents below the stated scale threshold unless a direct campaign or national institutional impact is documented.",
+    "Exclude unrelated foreign events and unverified GDELT actor/code coincidences."
+  ],
+  "deduplication": {
+    "crossSource": "Link multiple summaries/reports to one occurrence when they describe the same act or incident.",
+    "compoundReports": "Split one source summary when it documents distinct actions or procedural steps, such as a resignation and a successor appointment.",
+    "sameDay": "Use same-day order only when the inspected source establishes sequence; otherwise leave order unknown.",
+    "multiDay": "Count a multi-day incident once on its first verified occurrence day; retain the full interval in the annotation.",
+    "revisions": "Do not create a new occurrence for follow-up, updated casualty totals, investigation, or consequences unless a distinct action itself is in the event target."
+  },
+  "dateAssignment": {
+    "priority": "Verified occurrence date from the publisher/official source, then a clearly stated event date; WCEP listing/publication day is not substituted when different.",
+    "intervalToDailySeries": "Assign one lower-bound count to the interval start date and retain the interval fields; do not spread a single event across each day.",
+    "unknownTimes": "Do not infer within-day times or first-known availability from a date-only report."
+  },
+  "seriesSemantics": {
+    "canonicalCounts": "Counts of accepted, source-checked annotations under this policy; a lower bound on known qualifying events, not the historical total.",
+    "completeObservedTotals": "Remain null for every date because no complete, independently reviewed observation panel exists.",
+    "zeroHandling": "A zero canonical lower bound means no currently accepted annotation on that date; it is not a verified zero-event day.",
+    "rateFitEligible": false,
+    "crpsEligible": false
+  },
+  "review": {
+    "wcepContextSummaries": 20,
+    "canonicalOccurrencesFromThoseSummaries": 21,
+    "excludedContextSummaries": 3,
+    "unresolvedContextSummaries": 0,
+    "independentReviewStatus": "pending"
+  }
+}

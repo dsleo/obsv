@@ -1,0 +1,23 @@
+# Bounded provider pilot after baseline validation — 17 December 2026
+
+**Status:** completed operational pilot; `releaseReady: false`. This four-person synthetic test evaluates operational behavior, not voter validity, representativeness, or predictive accuracy. It used the same panel, persona index and hypothetical event as the [previous pilot](provider-pilot-2026-12-17.md), with the subsequent raw no-event validation fix in place.
+
+## Results
+
+- Four personas, one batch, concurrency one; maximum six provider attempts including retries, and a 120-second bridge deadline. Three provider attempts succeeded on their first try. The first attempt began at 20:10:16 UTC and the third ended at 20:10:41 UTC. No retry, provider-originated failure or deadline termination occurred, so this run does not measure live behavior in those conditions.
+- The initial cache miss called the provider. A repeated application hit the local exact-state cache for all four personas and made no provider request. An independent repeated call was made to the provider, followed by a changed-state cache miss. The simulated callback failure preserved panel state; it was not a provider-originated error. This uses the real bridge through the pilot callback, not the complete 2027 CLI fallback path.
+- All twelve provider raw no-event vectors had the expected choice roster and matched the supplied represented-choice state exactly; their largest sum-to-one residual was approximately 2.3e-16. Thus all three live responses passed the new raw-baseline check. This does not demonstrate live rejection of a mismatched baseline; fixture tests cover that failure path.
+- All twelve raw event vectors equaled their respective no-event vectors. The repeated response sets were identical, and the first response set also matched the first response in the previous pilot. This is a result for one hypothetical event and four personas, not evidence that real voters would be unaffected or that responses will be stable for other inputs.
+- The provider reported 8,973 input tokens and 4,461 output tokens, 13,434 total. Each provider request reported 2,988 cached input tokens. This provider-side prompt caching is separate from the local exact-state cache. Actual monetary cost was not established; the attempt and deadline limits do not cap dollars.
+
+## Provenance and audit
+
+The provider reported configured and resolved model `gpt-6-luna` on all calls; this identifier alone does not establish an immutable dated snapshot. The system prompt hash was `e4edd312faae51663e6dc0c9df79f81829f259034058cea1a1572552ab941faf`, unchanged from the previous pilot. The response-code fingerprint was `700d38b370e7a152e8e1cf2b120b29526588ca502d30b26b54e3bb78e87a8b7d`, different from the earlier fingerprint. All 42 recorded code-file hashes matched the workspace at audit time, and their serialized manifest reproduced the fingerprint. The saved response code includes the raw baseline validation fix.
+
+Each response ID, request hash and prompt hash matched the corresponding attempt log entry. The repeated provider requests had the same request hash; the altered-state request had a different hash. There were three distinct response IDs. Event, panel, persona-index and attempt-log hashes matched their saved records. `pilot.json` SHA-256: `65c30fb42c3abdc6bedcbb5be3075577b60db5073214d12cb7aca1a14463d9f1`.
+
+The 42-file fingerprint describes the Node response-side files and lockfile, not the complete Python workflow. Post-run hashes of the Python pilot and panel files were respectively `3eae5f8e115b404895cf4c6f69adec181cf93339984bc495a4e4752591953513` and `39d72fef3bea3f5eaf5b37bc40ec1ce29fce16cb3039a639ffae101feaf036f1`; these post-run measurements do not independently prove their contents at execution time. All timestamps and integrity checks are local, not independently authenticated freeze receipts.
+
+Private records: [pilot results](../../data/trajectories/private-response-controls/provider-pilot-baseline-fix-buonr35i/run/pilot.json), [provider-attempt log](../../data/trajectories/private-response-controls/provider-pilot-baseline-fix-buonr35i/run/provider-attempts.jsonl), and [event](../../data/trajectories/private-response-controls/provider-pilot-baseline-fix-buonr35i/event.json). The directory is Git-ignored and mode 0700; these files are mode 0600 and contain synthetic persona states and model outputs.
+
+The release gate remains closed pending the independent population, baseline, reach, voter-response, held-out poll, uncertainty, structural and release-decision evidence. A successful bounded operational pilot does not clear those requirements.

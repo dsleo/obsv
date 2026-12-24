@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-2481",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "4609193b63a7bebb",
+  "inputHash": "333c68c2c7ea71a1",
   "eventInputHash": "671968f1c6681ae09f7cee2f2a557b8f35873b5c7b6749469fec78eecb2dab63",
-  "computedAt": "2026-11-14T17:42:15.798Z",
+  "computedAt": "2026-12-18T22:55:22.381Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,24 +15,26 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Salariés modestes des communes intermédiaires",
-      "mechanism": "L'orientation de Marine Le Pen vers un budget « opérationnel » avant la présidentielle vise prioritairement les salariés modestes des communes de taille intermédiaire, concernés par la stabilité financière et les annonces économiques immédiates.",
-      "reason": "Ce groupe travaille souvent dans des secteurs exposés à l'impact des contraintes budgétaires nationales et peut être sensible à la clarté et la faisabilité du budget proposé.",
+      "name": "Femmes salariées de 35 à 64 ans",
+      "mechanism": "Marine Le Pen défend un budget « imparfait, opérationnel » plutôt qu’une loi spéciale avant la présidentielle : les femmes salariées en âge d’activité peuvent être concernées par les arbitrages budgétaires touchant les services et dépenses publics.",
+      "reason": "Hypothèse à tester : ce public prête attention à la façon dont le budget est adopté et à ses conséquences concrètes sur les services dont il dépend. Ce filtre associe sexe et occupation, avec une tranche d’âge définie comme alternatives.",
       "all": [
-        "occupation.employee",
-        "geo.intermediate"
+        "sex.female",
+        "occupation.employee"
       ],
       "any": [
-        "cluster.modest_wage_earner"
+        "age.35_49",
+        "age.50_64"
       ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Perception de la politique économique",
-        "Soutien à Marine Le Pen"
+        "Connaissance de la position de Marine Le Pen",
+        "Importance accordée à l’adoption d’un budget opérationnel",
+        "Perception des conséquences des arbitrages budgétaires"
       ],
-      "count": 560,
-      "distinctCommunes": 24,
+      "count": 9126,
+      "distinctCommunes": 154,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -43,21 +45,26 @@
     },
     {
       "id": "segment_2",
-      "name": "Couples retraités en milieu urbain dense",
-      "mechanism": "Le choix de Marine Le Pen d'un budget « imparfait mais opérationnel » avant la présidentielle concerne les couples retraités en milieu urbain dense, qui suivent attentivement les décisions budgétaires pouvant impacter leur niveau de vie.",
-      "reason": "Ce groupe, souvent attentif à la sécurité économique et sociale, attend des politiques une certaine stabilité et pragmatisme dans la gestion publique.",
+      "name": "Hommes employés ou ouvriers de 35 à 64 ans en communes denses",
+      "mechanism": "Dans son choix entre un budget « imparfait, opérationnel » et une loi spéciale avant la présidentielle, Marine Le Pen met en avant la continuité de l’action budgétaire ; ces actifs peuvent être concernés par les décisions publiques et les dépenses qui affectent leur emploi et leur quotidien.",
+      "reason": "Hypothèse à tester : parmi les actifs des communes denses, certains suivent cette annonce sous l’angle de la continuité économique et des services publics. L’intersection sexe, densité et catégories professionnelles resserre le public.",
       "all": [
-        "cluster.retired_couple",
-        "geo.dense"
+        "sex.male",
+        "geo.dense",
+        "occupation.worker"
       ],
-      "any": [],
+      "any": [
+        "age.35_49",
+        "age.50_64"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Préoccupations économiques des retraités",
-        "Opinion sur la gestion budgétaire"
+        "Exposition à l’annonce de Marine Le Pen",
+        "Perception de la continuité des dépenses publiques",
+        "Préoccupations économiques liées au budget"
       ],
-      "count": 15215,
+      "count": 6611,
       "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -69,23 +76,53 @@
     },
     {
       "id": "segment_3",
-      "name": "Jeunes diplômés urbains sensibles aux débats pré-électoraux",
-      "mechanism": "Marine Le Pen proposant un budget « plutôt qu'une loi spéciale » touche aussi les jeunes diplômés urbains très impliqués dans les débats économiques et politiques pré-électoraux, recherchant la faisabilité des mesures budgétaires annoncées.",
-      "reason": "Cette catégorie socialement active s'intéresse particulièrement aux stratégies électorales liées à l'économie et au budget national.",
+      "name": "Parents employés de 35 à 49 ans en communes denses",
+      "mechanism": "Le débat opposant le budget « imparfait, opérationnel » à la loi spéciale porte sur la possibilité de faire fonctionner l’action publique avant la présidentielle ; les parents peuvent être directement concernés par la continuité des services et dépenses destinés aux familles.",
+      "reason": "Hypothèse à tester : des parents salariés pourraient juger la position de Marine Le Pen à travers ses conséquences concrètes pour les services utilisés par leur foyer. Ce segment combine situation familiale, âge, emploi et densité urbaine.",
       "all": [
-        "cluster.young_urban_graduate"
-      ],
-      "any": [
+        "household.couple_with_children",
+        "occupation.employee",
+        "age.35_49",
         "geo.dense"
       ],
+      "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Engagement politique",
-        "Perception des propositions budgétaires"
+        "Préoccupations concernant les services aux familles",
+        "Compréhension de la différence entre budget et loi spéciale",
+        "Évaluation de la position de Marine Le Pen"
       ],
-      "count": 11394,
+      "count": 4169,
       "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Marine Le Pen préfère un budget \"imparfait, opérationnel\" avant la présidentielle, plutôt qu'une loi spéciale",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_4",
+      "name": "Cadres et professions intellectuelles de 50 à 64 ans en communes intermédiaires",
+      "mechanism": "Marine Le Pen préfère un budget « imparfait, opérationnel » avant la présidentielle à une loi spéciale : les cadres et professions intellectuelles peuvent être particulièrement attentifs au fonctionnement institutionnel et à la continuité de l’action publique que recouvre ce choix.",
+      "reason": "Hypothèse à tester : ce segment pourrait examiner l’annonce sous l’angle de la gouvernance budgétaire et de la faisabilité, plutôt que de ses seuls effets immédiats sur le foyer. L’intersection d’âge, d’occupation et de densité vise un public distinct des actifs des communes denses.",
+      "all": [
+        "occupation.executive_professional",
+        "age.50_64",
+        "geo.intermediate"
+      ],
+      "any": [],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Compréhension du rôle d’une loi spéciale",
+        "Jugement sur le caractère opérationnel du budget proposé",
+        "Attention aux enjeux institutionnels avant la présidentielle"
+      ],
+      "count": 104,
+      "distinctCommunes": 24,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -104,6 +141,568 @@
     }
   ],
   "contrasts": {
+    "segment_4": {
+      "segmentId": "segment_4",
+      "segmentName": "Cadres et professions intellectuelles de 50 à 64 ans en communes intermédiaires",
+      "matchedCount": 104,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.31686246558695624,
+          "after": 0.3169458406286646,
+          "change": 0.00008337504170835563
+        },
+        "philippe": {
+          "before": 0.09010071231589269,
+          "after": 0.09010071231589269,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.03856992424836445,
+          "after": 0.03856992424836445,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.06256822812279558,
+          "after": 0.06256822812279558,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.08573331164893455,
+          "after": 0.08573331164893455,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.018397574442998627,
+          "after": 0.018397574442998627,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.012751195691325953,
+          "after": 0.012751195691325953,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.026631521390664672,
+          "after": 0.026631521390664672,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.0007710006254177931,
+          "after": 0.0007710006254177931,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.03310706634437429,
+          "after": 0.03310706634437429,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.015730595088644526,
+          "after": 0.015730595088644526,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.004395982313650984,
+          "after": 0.004395982313650984,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.2943804221799797,
+          "after": 0.29429704713827126,
+          "change": -0.00008337504170841115
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 29
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 19
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je comprends qu’on cherche à éviter un blocage institutionnel avec un budget imparfait mais applicable ; pour mes projets, une solution concrète vaut parfois mieux que l’attente. Je ne crois pas que cette annonce change mon choix de vote.",
+        "Je préfère qu’on dispose d’un budget utilisable plutôt que de laisser les services et les projets dans l’incertitude, mais cette prise de position ne me donne pas de raison concrète de modifier mon vote.",
+        "Dans une usine, je sais qu’il faut parfois retenir une solution praticable plutôt que d’attendre la solution parfaite ; je trouve donc l’idée compréhensible. Mais une déclaration sur le budget ne change pas, à elle seule, mon intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0.0000833750417083753,
+          "lo": 0,
+          "hi": 0.00020845845845845917,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.0000833750417083753,
+          "lo": -0.00020845845845845917,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Parents employés de 35 à 49 ans en communes denses",
+      "matchedCount": 4169,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.2650790212040211,
+          "after": 0.2650790212040211,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.09343311772478434,
+          "after": 0.09343311772478434,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.03970080320080322,
+          "after": 0.03970080320080322,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08000489794239794,
+          "after": 0.08000489794239794,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.1360013326888326,
+          "after": 0.1360013326888326,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.023274852149852143,
+          "after": 0.023274852149852143,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.016155096405096398,
+          "after": 0.016155096405096398,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.035805342992843006,
+          "after": 0.035805342992843006,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.001186355311355312,
+          "after": 0.001186355311355312,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.027801163342830008,
+          "after": 0.027801163342830008,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.013140404098737428,
+          "after": 0.013140404098737428,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.00737058891225558,
+          "after": 0.00737058891225558,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.2610470240261908,
+          "after": 0.2610470240261908,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 29
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 19
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je préfère qu’on ait un budget qui fonctionne, même imparfait, plutôt que de laisser les choses bloquées. Mais cette déclaration ne change pas vraiment mon quotidien ni mon choix de vote.",
+        "Un budget imparfait mais adopté, c’est sans doute mieux que l’incertitude, surtout quand on doit gérer les dépenses de la famille. Cela dit, je ne vois pas assez de lien direct avec ma vie pour modifier mon vote.",
+        "Je suis plutôt favorable à ce qu’un budget opérationnel évite un blocage, mais une formule de campagne ne me dit pas ce qu’il y aura concrètement pour les gens. Je garde donc mon intention de vote inchangée."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
     "global_1": {
       "segmentId": "global_1",
       "segmentName": "Whole-index scenario",
@@ -133,21 +732,21 @@
           "noClearChange": 96
         },
         "far_right": {
-          "toward": 6,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 90
+          "noClearChange": 96
         },
         "abstention": {
-          "toward": 10,
-          "away": 3,
-          "noClearChange": 83
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 7,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 89
+          "noClearChange": 96
         },
         "philippe": {
           "toward": 0,
@@ -205,76 +804,76 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 10,
-          "away": 3,
-          "noClearChange": 83
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.34313765864375534,
-          "after": 0.34942095183380256,
-          "change": 0.006283293190047223
+          "before": 0.3431039612579982,
+          "after": 0.34331219052872747,
+          "change": 0.00020822927072927655
         },
         "philippe": {
-          "before": 0.0841788317544661,
-          "after": 0.08165127256590869,
-          "change": -0.0025275591885574045
+          "before": 0.08413477868863674,
+          "after": 0.08408269535530342,
+          "change": -0.00005208333333331372
         },
         "attal": {
-          "before": 0.03597699127812787,
-          "after": 0.03550132748988243,
-          "change": -0.00047566378824543537
+          "before": 0.035999653644643366,
+          "after": 0.035978820311310035,
+          "change": -0.00002083333333333104
         },
         "glucksmann": {
-          "before": 0.05767311412127102,
-          "after": 0.05649414310535711,
-          "change": -0.00117897101591391
+          "before": 0.05774925207937798,
+          "after": 0.057738835412711305,
+          "change": -0.000010416666666672458
         },
         "melenchon": {
-          "before": 0.08021530433174258,
-          "after": 0.07851152998387592,
-          "change": -0.0017037743478666573
+          "before": 0.08026039017076407,
+          "after": 0.0802499735040974,
+          "change": -0.00001041666666666552
         },
         "tondelier": {
-          "before": 0.017005667532687122,
-          "after": 0.016658174700813207,
-          "change": -0.00034749283187391483
+          "before": 0.016968477338097702,
+          "after": 0.016958060671431036,
+          "change": -0.00001041666666666552
         },
         "roussel": {
-          "before": 0.011669358079520587,
-          "after": 0.011291540750423629,
-          "change": -0.0003778173290969588
+          "before": 0.011728981826069724,
+          "after": 0.011718565159403055,
+          "change": -0.000010416666666668989
         },
         "retailleau": {
-          "before": 0.037419398705818584,
-          "after": 0.036572613315137774,
-          "change": -0.0008467853906808098
+          "before": 0.03737402776826825,
+          "after": 0.037342777768268255,
+          "change": -0.00003124999999999656
         },
         "lisnard": {
-          "before": 0.0012395117397642416,
-          "after": 0.0012314394821064327,
-          "change": -0.000008072257657808961
+          "before": 0.0012916263543788563,
+          "after": 0.0012916263543788563,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.035852150645586035,
-          "after": 0.0350277217006953,
-          "change": -0.0008244289448907371
+          "before": 0.035895730343691895,
+          "after": 0.03588531367702523,
+          "change": -0.00001041666666666552
         },
         "dupont-aignan": {
-          "before": 0.01712868884903982,
-          "after": 0.016671102985165304,
-          "change": -0.000457585863874517
+          "before": 0.017114509973592675,
+          "after": 0.017114509973592675,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.004271651466751343,
-          "after": 0.004213991904050835,
-          "change": -0.00005765956270050755
+          "before": 0.004156140469713353,
+          "after": 0.004156140469713353,
+          "change": 0
         },
         "abstention": {
-          "before": 0.2742316728514694,
-          "after": 0.27675419018278063,
-          "change": 0.002522517331311258
+          "before": 0.27422247008476713,
+          "after": 0.2741704908140379,
+          "change": -0.000051979270729252125
         }
       },
       "candidateTransitions": {
@@ -293,400 +892,102 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 9,
-          "le-pen": 1
+          "abstention": 10
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je trouve raisonnable de privilégier une solution pragmatique pour le budget, même si ce n'est pas parfait, surtout avant une présidentielle qu'on sent tendue.",
-        "Je comprends son choix de ne pas compliquer la situation avec une loi spéciale juste avant la présidentielle, ça me semble pragmatique.",
-        "Cela ne change rien pour moi, je suis plutôt concentré sur d'autres enjeux que des détails budgétaires précampagne."
+        "Comme je travaille à la mairie, je comprends l’intérêt d’avoir un budget imparfait mais utilisable plutôt que de laisser les services dans l’incertitude. Cela ne change pas vraiment mon choix : je jugerai surtout les conséquences concrètes pour les finances locales.",
+        "Je préfère qu’un budget permette aux collectivités et aux projets territoriaux d’avancer, même s’il n’est pas parfait. Mais cette prise de position seule ne me donne pas de raison concrète de changer mon vote.",
+        "Je ne suis pas les débats budgétaires de près ; tant que je ne vois pas d’effet sur mon travail ou le budget de la famille, cette annonce ne me fait pas changer d’avis. Je préfère attendre de voir ce que ça change concrètement."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Je préfère un budget qui fonctionne même s'il n'est pas parfait plutôt que de risquer des complications pour avoir une loi spéciale.",
-          "profile": "Femme, 76 ans, retraités, Saint-Quentin",
-          "direction": "toward",
-          "points": 6
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.006283293190047413,
-          "lo": 0.004509028999369255,
-          "hi": 0.007999991119530968,
-          "stable": true
-        },
-        "philippe": {
-          "mean": -0.002527559188557365,
-          "lo": -0.0033657371209961256,
-          "hi": -0.0017052403300680564,
-          "stable": false
-        },
-        "attal": {
-          "mean": -0.0004756637882454477,
-          "lo": -0.0007567786795956025,
-          "hi": -0.00022113398624073262,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": -0.0011789710159139032,
-          "lo": -0.0016562918359772326,
-          "hi": -0.000774920095567785,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": -0.0017037743478666492,
-          "lo": -0.0022634156426645205,
-          "hi": -0.0012284452273660902,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": -0.00034749283187391597,
-          "lo": -0.0005285467867675923,
-          "hi": -0.00020459684229700033,
-          "stable": false
-        },
-        "roussel": {
-          "mean": -0.0003778173290969606,
-          "lo": -0.0005192320052551733,
-          "hi": -0.0002466080997501779,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": -0.0008467853906808119,
-          "lo": -0.0011713729094293389,
-          "hi": -0.0005247705349912185,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": -0.000008072257657809403,
-          "lo": -0.00003132607260171217,
-          "hi": 0.000006161177477654322,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": -0.0008244289448907522,
-          "lo": -0.0011459873508221695,
-          "hi": -0.0005364235574482249,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -0.0004575858638745144,
-          "lo": -0.0006767408183777501,
-          "hi": -0.00025438005878984437,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": -0.00005765956270050848,
-          "lo": -0.00010384844942297384,
-          "hi": -0.000010390734155836602,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0.002522517331311226,
-          "lo": -0.0004664019693196517,
-          "hi": 0.005159780970998934,
-          "stable": false
-        }
-      }
-    },
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Jeunes diplômés urbains sensibles aux débats pré-électoraux",
-      "matchedCount": 11394,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 2,
-          "away": 0,
-          "noClearChange": 46
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 2,
-          "away": 0,
-          "noClearChange": 46
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.21575668071417897,
-          "after": 0.21790891963652528,
-          "change": 0.002152238922346311
-        },
-        "philippe": {
-          "before": 0.12610098935336914,
-          "after": 0.12436201598823304,
-          "change": -0.0017389733651360928
-        },
-        "attal": {
-          "before": 0.05392426909778277,
-          "after": 0.05337673321581924,
-          "change": -0.0005475358819635318
-        },
-        "glucksmann": {
-          "before": 0.08382476851306174,
-          "after": 0.08308386491918533,
-          "change": -0.0007409035938764075
-        },
-        "melenchon": {
-          "before": 0.15294300417050075,
-          "after": 0.1520012505537095,
-          "change": -0.0009417536167912466
-        },
-        "tondelier": {
-          "before": 0.024607705120104916,
-          "after": 0.02437500256687021,
-          "change": -0.00023270255323470587
-        },
-        "roussel": {
-          "before": 0.01708576217761255,
-          "after": 0.016811942011250514,
-          "change": -0.00027382016636203627
-        },
-        "retailleau": {
-          "before": 0.04211169974029024,
-          "after": 0.041403812671641865,
-          "change": -0.000707887068648376
-        },
-        "lisnard": {
-          "before": 0.0013334592924188788,
-          "after": 0.0013333133417710522,
-          "change": -1.4595064782652392e-7
-        },
-        "zemmour": {
-          "before": 0.022544472846785808,
-          "after": 0.022017976684527596,
-          "change": -0.0005264961622582116
-        },
-        "dupont-aignan": {
-          "before": 0.010793027819121677,
-          "after": 0.01056146837890124,
-          "change": -0.00023155944022043747
-        },
-        "arthaud": {
-          "before": 0.007709630463763732,
-          "after": 0.007563431172109327,
-          "change": -0.00014619929165440512
-        },
-        "abstention": {
-          "before": 0.24126453069100853,
-          "after": 0.2452002688594556,
-          "change": 0.003935738168447056
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 11,
-          "abstention": 2
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 33,
-          "le-pen": 2
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Je trouve cette préférence de Marine Le Pen pour un budget opérationnel plutôt qu'une loi spéciale plus réaliste, ça évite des complications inutiles avant la présidentielle.",
-        "Cette histoire de budget avant la présidentielle ne me passionne pas trop, ça me semble un débat trop technique et peu concret pour mon quotidien.",
-        "Je suis partagé ; Marine Le Pen qui opte pour un budget \"imparfait mais opérationnel\" avant la présidentielle me semble pragmatique, mais c’est un sujet qui ne me touche pas directement."
-      ],
-      "quotes": {
-        "abstention": {
-          "text": "Je trouve que la solution pragmatique est préférable, donc je reste assez fidèle à Le Pen, mais ça me fait un peu réfléchir et augmente un peu mon abstentionnisme.",
-          "profile": "Homme, 33 ans, cadres et professions intellectuelles supérieures, Marseille 14e Arrondissement",
-          "direction": "toward",
-          "points": 2
-        }
-      },
-      "candidateEffect": {
-        "le-pen": {
-          "mean": 0.0021522389223462683,
-          "lo": 0.0008697435919858809,
-          "hi": 0.0034968593995026863,
+          "mean": 0.00020822927072927078,
+          "lo": 0,
+          "hi": 0.0005206252081252083,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0017389733651360696,
-          "lo": -0.0027608954584077603,
-          "hi": -0.0008244206147381235,
+          "mean": -0.000052083333333333235,
+          "lo": -0.0001562499999999997,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.0005475358819635495,
-          "lo": -0.0009069242161475415,
-          "hi": -0.0001858373461242381,
+          "mean": -0.00002083333333333328,
+          "lo": -0.00006249999999999984,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0007409035938764036,
-          "lo": -0.0011543622647860734,
-          "hi": -0.0003283256616705696,
+          "mean": -0.000010416666666666676,
+          "lo": -0.00003125000000000003,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0009417536167912856,
-          "lo": -0.0015220428845850382,
-          "hi": -0.00038228334624316296,
+          "mean": -0.000010416666666666676,
+          "lo": -0.00003125000000000003,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00023270255323470978,
-          "lo": -0.000389352087901554,
-          "hi": -0.00008299595018426127,
+          "mean": -0.000010416666666666676,
+          "lo": -0.00003125000000000003,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.0002738201663620361,
-          "lo": -0.00043657030380639834,
-          "hi": -0.00014796677515631004,
+          "mean": -0.000010416666666666658,
+          "lo": -0.000031249999999999974,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0007078870686483768,
-          "lo": -0.00100842060482236,
-          "hi": -0.00041209524840329204,
+          "mean": -0.00003125000000000003,
+          "lo": -0.00009375000000000008,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -1.45950647826289e-7,
-          "lo": -0.0000016916318146589624,
-          "hi": 0.0000015041740160271378,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0005264961622582132,
-          "lo": -0.0007590123019134897,
-          "hi": -0.00029905547884872397,
+          "mean": -0.000010416666666666676,
+          "lo": -0.00003125000000000003,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0002315594402204388,
-          "lo": -0.0003862505992065228,
-          "hi": -0.00009794807365431293,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.0001461992916544047,
-          "lo": -0.0002651436254894687,
-          "hi": -0.0000642256668341734,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.003935738168447036,
-          "lo": 0.0021574359624396086,
-          "hi": 0.005796957834887615,
+          "mean": -0.00005197927072927063,
+          "lo": -0.000312187812187812,
+          "hi": 0.00015625000000000014,
           "stable": false
         }
       }
     },
     "segment_2": {
       "segmentId": "segment_2",
-      "segmentName": "Couples retraités en milieu urbain dense",
-      "matchedCount": 15215,
+      "segmentName": "Hommes employés ou ouvriers de 35 à 64 ans en communes denses",
+      "matchedCount": 6611,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -717,9 +1018,9 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 2,
-          "away": 1,
-          "noClearChange": 45
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -784,81 +1085,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 2,
-          "away": 1,
-          "noClearChange": 45
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.2518418371952878,
-          "after": 0.2576212397482361,
-          "change": 0.005779402552948287
+          "before": 0.3167103195772107,
+          "after": 0.3167103195772107,
+          "change": 0
         },
         "philippe": {
-          "before": 0.12258021672449204,
-          "after": 0.1207684349246016,
-          "change": -0.001811781799890444
+          "before": 0.08842042258122595,
+          "after": 0.08842042258122595,
+          "change": 0
         },
         "attal": {
-          "before": 0.05248643779152982,
-          "after": 0.05243000445959958,
-          "change": -0.000056433331930234865
+          "before": 0.037775437022942025,
+          "after": 0.037775437022942025,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.08044692170248745,
-          "after": 0.07964344733009619,
-          "change": -0.0008034743723912552
+          "before": 0.06722182659258504,
+          "after": 0.06722182659258504,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.07646757309942809,
-          "after": 0.07558344617697939,
-          "change": -0.0008841269224486997
+          "before": 0.1530971062293418,
+          "after": 0.1530971062293418,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.02381499650494616,
-          "after": 0.023501113272192554,
-          "change": -0.0003138832327536055
+          "before": 0.01982490626115876,
+          "after": 0.01982490626115876,
+          "change": 0
         },
         "roussel": {
-          "before": 0.016439276240188795,
-          "after": 0.016059832454857006,
-          "change": -0.0003794437853317893
+          "before": 0.013640256910216994,
+          "after": 0.013640256910216994,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.07988890414998893,
-          "after": 0.07778255455397037,
-          "change": -0.0021063495960185613
+          "before": 0.03746281169010711,
+          "after": 0.03746281169010711,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.0025628790882244543,
-          "after": 0.0025590917327056296,
-          "change": -0.0000037873555188247705
+          "before": 0.0009786880620213957,
+          "after": 0.0009786880620213957,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.02629255593332087,
-          "after": 0.02578209435567977,
-          "change": -0.0005104615776411019
+          "before": 0.033401439354533144,
+          "after": 0.033401439354533144,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.012646037705251507,
-          "after": 0.01245221307394269,
-          "change": -0.00019382463130881641
+          "before": 0.01590951074034907,
+          "after": 0.01590951074034907,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.003771318278337332,
-          "after": 0.0036656352782931854,
-          "change": -0.00010568300004414662
+          "before": 0.00801721278729762,
+          "after": 0.00801721278729762,
+          "change": 0
         },
         "abstention": {
-          "before": 0.2507610455865167,
-          "after": 0.252150892638846,
-          "change": 0.0013898470523293072
+          "before": 0.2075400621910101,
+          "after": 0.2075400621910101,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 21
+          "le-pen": 48
         },
         "philippe": {},
         "attal": {},
@@ -871,111 +1172,101 @@
         "zemmour": {},
         "dupont-aignan": {},
         "arthaud": {},
-        "abstention": {
-          "abstention": 25,
-          "le-pen": 2
-        }
+        "abstention": {}
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je comprends que Marine Le Pen privilégie une approche pragmatique pour le budget, c'est important que ça fonctionne même si c'est imparfait.",
-        "Marine Le Pen qui veut un budget imparfait mais opérationnel, ce n’est pas rassurant du tout, tant qu’ils gèrent ça bien, ça me va.",
-        "Franchement, si c’est pour avoir un budget qui fonctionne, même imparfait, ça me va. Pas besoin de complications."
+        "Je comprends qu’on préfère un budget qui fonctionne, même imparfait, plutôt qu’un bricolage institutionnel. Mais ça ne change pas grand-chose à mon quotidien ni à mon choix de vote.",
+        "Je préfère qu’on ait un budget opérationnel plutôt qu’une solution provisoire, même si je me méfie des annonces politiques. Ça ne me fait pas changer d’avis sur mon vote.",
+        "Un budget qui tient debout, même imparfait, c’est sans doute mieux pour éviter les blocages. Mais je ne vois pas de lien assez direct avec mon travail ou ma famille pour revoir mon vote."
       ],
-      "quotes": {
-        "abstention": {
-          "text": "J’ai peur que la gestion imparfaite mène à des complications, je préfère qu'on assure la rigueur avec une vraie loi spéciale.",
-          "profile": "Femme, 80 ans, retraités, Paris 20e Arrondissement",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.005779402552948204,
-          "lo": 0.004206681199001911,
-          "hi": 0.007417143532799419,
-          "stable": true
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
         },
         "philippe": {
-          "mean": -0.0018117817998904537,
-          "lo": -0.0028694178947550604,
-          "hi": -0.0007064144516027241,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.0000564333319302465,
-          "lo": -0.0003979199336565603,
-          "hi": 0.0002409357947296022,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.000803474372391264,
-          "lo": -0.0014120284293432962,
-          "hi": -0.00023469135899473192,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0008841269224486993,
-          "lo": -0.001448844863408157,
-          "hi": -0.00029141492481228473,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00031388323275360604,
-          "lo": -0.0004960514415070413,
-          "hi": -0.00013832185345984466,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00037944378533178434,
-          "lo": -0.0006317616589679393,
-          "hi": -0.00014049366791322817,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.002106349596018602,
-          "lo": -0.002992035745386302,
-          "hi": -0.0014211026367957607,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.0000037873555188240387,
-          "lo": -0.000051831573278410914,
-          "hi": 0.000023104582108113747,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0005104615776411093,
-          "lo": -0.0008269498607116106,
-          "hi": -0.0002453341242904287,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00019382463130881403,
-          "lo": -0.00032488089618828156,
-          "hi": -0.00007274182548534574,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.00010568300004414722,
-          "lo": -0.00019889237382740015,
-          "hi": -0.000022424035257736222,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.001389847052329353,
-          "lo": -0.0010459523666586177,
-          "hi": 0.0036820611531103286,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
     },
     "segment_1": {
       "segmentId": "segment_1",
-      "segmentName": "Salariés modestes des communes intermédiaires",
-      "matchedCount": 560,
+      "segmentName": "Femmes salariées de 35 à 64 ans",
+      "matchedCount": 9126,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -1001,21 +1292,21 @@
           "noClearChange": 48
         },
         "far_right": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 47
+          "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 1,
-          "noClearChange": 46
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 46
+          "noClearChange": 48
         },
         "philippe": {
           "toward": 0,
@@ -1073,82 +1364,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 1,
-          "noClearChange": 46
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.35478599654897053,
-          "after": 0.3598952712815327,
-          "change": 0.005109274732562175
+          "before": 0.2260699414241082,
+          "after": 0.2260699414241082,
+          "change": 0
         },
         "philippe": {
-          "before": 0.07109343798103777,
-          "after": 0.06908746641810214,
-          "change": -0.002005971562935638
+          "before": 0.10655091830091824,
+          "after": 0.10655091830091824,
+          "change": 0
         },
         "attal": {
-          "before": 0.030295913771587427,
-          "after": 0.03001944200063068,
-          "change": -0.0002764717709567467
+          "before": 0.04510803596220262,
+          "after": 0.04510803596220262,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.056862682144992516,
-          "after": 0.05621706636054911,
-          "change": -0.0006456157844434082
+          "before": 0.0886488193363193,
+          "after": 0.0886488193363193,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.0831567009754385,
-          "after": 0.08155923397833097,
-          "change": -0.0015974669971075273
+          "before": 0.1264153430820097,
+          "after": 0.1264153430820097,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.016731635708057864,
-          "after": 0.016452921773876868,
-          "change": -0.0002787139341809963
+          "before": 0.025959499521999534,
+          "after": 0.025959499521999534,
+          "change": 0
         },
         "roussel": {
-          "before": 0.011543403145698556,
-          "after": 0.01126845011005279,
-          "change": -0.0002749530356457655
+          "before": 0.017917284854784856,
+          "after": 0.017917284854784856,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.02185667966693416,
-          "after": 0.021292922995315548,
-          "change": -0.0005637566716186135
+          "before": 0.04625614215197549,
+          "after": 0.04625614215197549,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.0007083337915423743,
-          "after": 0.0007074181920876709,
-          "change": -9.155994547034195e-7
+          "before": 0.0016251263751263752,
+          "after": 0.0016251263751263752,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.03711002575061956,
-          "after": 0.036175317159273364,
-          "change": -0.0009347085913461936
+          "before": 0.023854953313286645,
+          "after": 0.023854953313286645,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.01760694977112143,
-          "after": 0.017262728755860133,
-          "change": -0.0003442210152612979
+          "before": 0.011125194812694814,
+          "after": 0.011125194812694814,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.0042296486039001,
-          "after": 0.004187792516037843,
-          "change": -0.00004185608786225724
+          "before": 0.0066456090206090225,
+          "after": 0.0066456090206090225,
+          "change": 0
         },
         "abstention": {
-          "before": 0.294018592140099,
-          "after": 0.29587396845835007,
-          "change": 0.0018553763182510563
+          "before": 0.2738231318439653,
+          "after": 0.2738231318439653,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 37,
-          "abstention": 1
+          "le-pen": 9
         },
         "philippe": {},
         "attal": {},
@@ -1162,102 +1452,94 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 8,
-          "le-pen": 2
+          "abstention": 39
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Franchement, je ne sais pas trop quoi penser de ça, c’est un peu éloigné de mes préoccupations quotidiennes.",
-        "Je trouve normal que Marine Le Pen veuille un budget opérationnel plutôt que des mesures spéciales qui compliquent tout.",
-        "Je trouve ça un peu compliqué et ça ne change pas vraiment mon avis : je continuerai à regarder qui correspond le mieux à mes valeurs."
+        "Je préfère qu’on évite le blocage et qu’un budget fonctionne, même s’il n’est pas parfait. Mais ça ne change pas vraiment mon vote : je ne vois pas de conséquence concrète pour mon travail ou mon quotidien dans cette annonce.",
+        "Je comprends l’idée de faire passer un budget praticable plutôt que de laisser les choses en suspens. Mais cette prise de position ne me dit pas ce que ça changera pour ma famille ou mon travail, donc elle ne modifie pas mon intention de vote.",
+        "Je trouve préférable qu’un budget soit opérationnel plutôt que de laisser l’État sans solution, même si le compromis est imparfait. En revanche, sans savoir ce qu’il contient, cette déclaration seule ne pèse pas dans mon choix électoral."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Je me sens un peu plus proche de Marine Le Pen quand elle insiste pour une loi spéciale car ça montre qu'elle veut vraiment agir sur la situation économique concrète.",
-          "profile": "Femme, 40 ans, employés, Laon",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.0051092747325621355,
-          "lo": 0.0030887010788461684,
-          "hi": 0.007231795852957304,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0020059715629356565,
-          "lo": -0.002672546188653336,
-          "hi": -0.0013109319259948671,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.000276471770956737,
-          "lo": -0.0006251023230845838,
-          "hi": 0.00001859469982641141,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0006456157844434062,
-          "lo": -0.0010333854624381925,
-          "hi": -0.00028520285182875643,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0015974669971075318,
-          "lo": -0.0022248487911869104,
-          "hi": -0.0009674156518927383,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.0002787139341809907,
-          "lo": -0.0004574079216343066,
-          "hi": -0.00014003136260446405,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00027495303564576806,
-          "lo": -0.0004155133538281264,
-          "hi": -0.00013273252805174888,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0005637566716186076,
-          "lo": -0.0007936076007763878,
-          "hi": -0.0003256125433651823,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -9.155994547035053e-7,
-          "lo": -0.0000021683496199430917,
-          "hi": 1.908093163266255e-7,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0009347085913461971,
-          "lo": -0.0013474576673558915,
-          "hi": -0.000618956202951354,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0003442210152612966,
-          "lo": -0.0005321792409019892,
-          "hi": -0.00016197464003748848,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.000041856087862258166,
-          "lo": -0.00010871545652149993,
-          "hi": 0.00000431463484625277,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0018553763182510292,
-          "lo": -0.0005973895224010515,
-          "hi": 0.004454776644655826,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -1266,6 +1548,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "dff104bbbaa3730605059937e5af7a2f8a2857ad7b015da0492c3fb883d69433"
+    "contentHash": "92eb0efccd1c96cbdc0d73a8d4018f73762f9de6486447aac92b5024ba903e9e"
   }
 }

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "parameterSetId": "wcep-france-candidate-summary-poisson-baseline-v1",
+  "status": "provisional_source_process_calibration_not_real_world_event_rate",
+  "target": "Count of WCEP France-candidate summary records listed per week.",
+  "countModel": "N_week | lambda_WCEP ~ Poisson(lambda_WCEP)",
+  "prior": {
+    "family": "Jeffreys rate prior",
+    "density": "p(lambda_WCEP) proportional to lambda_WCEP^(-1/2)",
+    "equivalentGammaShape": 0.5,
+    "equivalentGammaRate": 0.0,
+    "note": "Improper prior; the posterior is proper after observing the WCEP listing counts."
+  },
+  "posterior": {
+    "family": "Gamma",
+    "parameterization": "shape-rate",
+    "shape": 216.5,
+    "rate": 80,
+    "meanSummariesPerWeek": 2.70625,
+    "variance": 0.033828125,
+    "maximumLikelihoodRatePerWeek": 2.7
+  },
+  "oneWeekPosteriorPredictive": {
+    "family": "Negative Binomial (Gamma-Poisson mixture)",
+    "shape": 216.5,
+    "successProbability": 0.9876543209876543,
+    "mean": 2.70625
+  },
+  "observations": {
+    "candidateSummaryCount": 216,
+    "weeklyExposure": 80,
+    "campaignWindows": {
+      "fr-presidential-2007": {
+        "summaryCount": 31,
+        "weeks": 20
+      },
+      "fr-presidential-2012": {
+        "summaryCount": 51,
+        "weeks": 20
+      },
+      "fr-presidential-2017": {
+        "summaryCount": 47,
+        "weeks": 20
+      },
+      "fr-presidential-2022": {
+        "summaryCount": 87,
+        "weeks": 20
+      }
+    },
+    "inputDataset": "completion/wcep-only-weekly-summary-counts.json"
+  },
+  "limitations": [
+    "The rate is for WCEP France-candidate summary listings, not all real-world events.",
+    "It pools four election campaigns and does not model campaign-to-campaign variation.",
+    "The 2017 window was used during development; this is a provisional operating parameter, not a validated general rate."
+  ]
+}

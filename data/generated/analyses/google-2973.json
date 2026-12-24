@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-2973",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "8eef4a710657e7c1",
+  "inputHash": "02eff1b00f820f54",
   "eventInputHash": "f0f9c7b4fae5a9baf502beda2d034b1909df89dca058ab830a4d8c99a4f2144a",
-  "computedAt": "2026-11-14T17:39:35.533Z",
+  "computedAt": "2026-12-18T22:53:13.086Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,29 +15,24 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Jeunes diplômés urbains sensibles aux enjeux climatiques",
-      "mechanism": "Les jeunes diplômés des grandes villes forment une catégorie socialement mobilisée et informée, souvent réceptive aux propositions politiques sur le climat comme celle présentée par Édouard Philippe, surtout en milieu dense où les effets du changement climatique et la demande de durabilité sont plus visibles.",
-      "reason": "Ce segment est caractérisé par un âge jeune, un niveau d’étude élevé et une résidence en milieu urbain dense, constituant la base d’un électorat potentiellement sensible au programme d’adaptation climatique.",
+      "name": "Agriculteurs de 50 ans et plus",
+      "mechanism": "Le programme d’Édouard Philippe pour l’adaptation climatique peut concerner directement les agriculteurs de 50 ans et plus, dont l’activité et les décisions de transmission se déploient sur plusieurs années face aux changements climatiques.",
+      "reason": "Leur activité agricole les expose aux enjeux d’adaptation des pratiques et des exploitations évoqués par le programme.",
       "all": [
-        "education.bac_plus_3_4",
-        "geo.dense"
+        "cluster.older_farmer"
       ],
-      "any": [
-        "age.18_24",
-        "age.25_34"
-      ],
+      "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Attitude envers la politique climatique",
-        "Intérêt pour le programme d’Édouard Philippe"
+        "Connaissance du programme climatique d’Édouard Philippe",
+        "Perception des mesures d’adaptation agricole",
+        "Exposition aux aléas climatiques dans l’exploitation"
       ],
-      "count": 4295,
-      "distinctCommunes": 71,
+      "count": 384,
+      "distinctCommunes": 79,
       "status": "filterable_discovery_sample",
-      "repairs": [
-        "age : age.18_24 ou age.25_34 regroupés en union (« any ») ; une personne n’a qu’une seule valeur de age"
-      ],
+      "repairs": [],
       "counterfactual": {
         "intervention": "Présidentielle 2027 : Édouard Philippe présente son programme pour l’adaptation climatique",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -46,24 +41,27 @@
     },
     {
       "id": "segment_2",
-      "name": "Ouvriers de 35 à 64 ans en zone intermédiaire concernés par la transition économique liée au climat",
-      "mechanism": "Les ouvriers en âge actif vivant en communes de densité intermédiaire sont particulièrement concernés par les enjeux économiques et sociaux de l’adaptation climatique, car ils peuvent subir les changements dans leur emploi ou secteur industriel dus à la transition écologique projetée par Édouard Philippe.",
-      "reason": "Ce segment combine la catégorie socio-professionnelle ouvrière avec une tranche d’âge active et une géographie de densité intermédiaire, ce qui est pertinent pour étudier la réception des mesures d’adaptation climatique dans des zones à la fois périurbaines et semi-rurales.",
+      "name": "Parents actifs de 35 à 49 ans en communes intermédiaires",
+      "mechanism": "Le programme d’Édouard Philippe pour l’adaptation climatique engage les parents actifs de 35 à 49 ans dans les communes intermédiaires, qui peuvent être concernés à la fois par les services locaux à adapter et par les conséquences à long terme pour leurs enfants.",
+      "reason": "L’intersection de l’âge, du foyer, de l’activité et de la densité territoriale vise des ménages susceptibles de rencontrer concrètement les choix d’adaptation des collectivités.",
       "all": [
-        "occupation.worker",
+        "household.couple_with_children",
         "geo.intermediate"
       ],
       "any": [
         "age.35_49",
         "age.50_64"
       ],
-      "none": [],
+      "none": [
+        "occupation.retired"
+      ],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Perception de la transition écologique sur l’emploi",
-        "Soutien au programme d’adaptation climatique"
+        "Préoccupations climatiques pour les enfants",
+        "Perception des priorités d’adaptation locale",
+        "Connaissance du programme d’Édouard Philippe"
       ],
-      "count": 304,
+      "count": 751,
       "distinctCommunes": 24,
       "status": "filterable_discovery_sample",
       "repairs": [],
@@ -75,23 +73,26 @@
     },
     {
       "id": "segment_3",
-      "name": "Couples de retraités en commune rurale impactés par les changements environnementaux locaux",
-      "mechanism": "Les couples de retraités vivant dans des communes rurales sont une population sensible aux effets directs du changement climatique sur leur cadre de vie, notamment en matière de gestion des ressources naturelles et adaptation locale, ce que le programme d’Édouard Philippe aborde dans ses propositions.",
-      "reason": "Ce segment combine la situation maritale de couple retraité avec la géographie rurale, ce qui permet d’isoler une population potentiellement vulnérable aux impacts climatiques dans les zones rurales.",
+      "name": "Femmes seules de 50 à 64 ans en communes denses",
+      "mechanism": "Le programme d’Édouard Philippe pour l’adaptation climatique peut concerner les femmes seules de 50 à 64 ans vivant en commune dense par les réponses aux épisodes de chaleur et l’adaptation du cadre de vie urbain.",
+      "reason": "Ce segment étroit permet d’étudier des expériences possibles de vulnérabilité et de protection dans les espaces urbains, sans présumer de leur opinion politique.",
       "all": [
-        "occupation.retired",
-        "household.couple_no_children",
-        "geo.rural"
+        "sex.female",
+        "household.single",
+        "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.50_64"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Vulnérabilité aux impacts climatiques locaux",
-        "Réceptivité aux propositions d’adaptation locale"
+        "Exposition ressentie aux fortes chaleurs",
+        "Accès aux dispositifs locaux d’adaptation",
+        "Évaluation des propositions climatiques"
       ],
-      "count": 434,
-      "distinctCommunes": 74,
+      "count": 2335,
+      "distinctCommunes": 71,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -129,9 +130,9 @@
           "noClearChange": 96
         },
         "center": {
-          "toward": 5,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 91
+          "noClearChange": 96
         },
         "right": {
           "toward": 0,
@@ -140,25 +141,25 @@
         },
         "far_right": {
           "toward": 0,
-          "away": 6,
-          "noClearChange": 90
+          "away": 0,
+          "noClearChange": 96
         },
         "abstention": {
-          "toward": 4,
-          "away": 1,
-          "noClearChange": 91
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
         "le-pen": {
           "toward": 0,
-          "away": 6,
-          "noClearChange": 90
+          "away": 0,
+          "noClearChange": 96
         },
         "philippe": {
-          "toward": 6,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 90
+          "noClearChange": 96
         },
         "attal": {
           "toward": 0,
@@ -211,82 +212,81 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 4,
-          "away": 1,
-          "noClearChange": 91
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
           "before": 0.34226892381454377,
-          "after": 0.33736528121426695,
-          "change": -0.004903642600276814
+          "after": 0.3420363057798424,
+          "change": -0.00023261803470137066
         },
         "philippe": {
           "before": 0.08571112589894488,
-          "after": 0.0931697053358093,
-          "change": 0.0074585794368644265
+          "after": 0.08605413557528789,
+          "change": 0.0003430096763430146
         },
         "attal": {
           "before": 0.032098687777177025,
-          "after": 0.03186196526100344,
-          "change": -0.00023672251617358475
+          "after": 0.032098364537270455,
+          "change": -3.23239906570294e-7
         },
         "glucksmann": {
           "before": 0.057174888214904816,
-          "after": 0.056456028593736655,
-          "change": -0.0007188596211681608
+          "after": 0.05717432515184176,
+          "change": -5.630630630568123e-7
         },
         "melenchon": {
           "before": 0.08066472183532228,
-          "after": 0.07965415271407743,
-          "change": -0.0010105691212448503
+          "after": 0.08066381467816512,
+          "change": -9.071571571567238e-7
         },
         "tondelier": {
           "before": 0.016293890590778914,
-          "after": 0.016119325722896444,
-          "change": -0.00017456486788246933
+          "after": 0.01629373418437251,
+          "change": -1.5640640640274261e-7
         },
         "roussel": {
           "before": 0.011366229703462322,
-          "after": 0.011090122606035613,
-          "change": -0.00027610709742670846
+          "after": 0.011366115005430957,
+          "change": -1.1469803136432422e-7
         },
         "retailleau": {
           "before": 0.03876903613424703,
-          "after": 0.037865740306828884,
-          "change": -0.0009032958274181463
+          "after": 0.038768775456903014,
+          "change": -2.6067734401613585e-7
         },
         "lisnard": {
           "before": 0.001198115677784848,
-          "after": 0.0011994301760015025,
-          "change": 0.0000013144982166544365
+          "after": 0.0011981052506910876,
+          "change": -1.0427093760471962e-8
         },
         "zemmour": {
           "before": 0.036014545149618986,
-          "after": 0.035519054841569156,
-          "change": -0.0004954903080498299
+          "after": 0.036014190628431135,
+          "change": -3.545211878508425e-7
         },
         "dupont-aignan": {
           "before": 0.018533340767607844,
-          "after": 0.01824954592920191,
-          "change": -0.00028379483840593536
+          "after": 0.018533163507013915,
+          "change": -1.772605939288907e-7
         },
         "arthaud": {
           "before": 0.0038753478660033362,
-          "after": 0.003850479098722099,
-          "change": -0.000024868767281237183
+          "after": 0.0038753061576282943,
+          "change": -4.1708375041887846e-8
         },
         "abstention": {
           "before": 0.276031146569604,
-          "after": 0.2775991681998503,
-          "change": 0.0015680216302463301
+          "after": 0.2759236640871215,
+          "change": -0.00010748248248249048
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 78,
-          "abstention": 8
+          "le-pen": 86
         },
         "philippe": {},
         "attal": {},
@@ -300,116 +300,102 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 8,
-          "le-pen": 2
+          "abstention": 10
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "En tant que rurale dans l'Oise, je trouve positif qu'Édouard Philippe présente un plan pour l'adaptation climatique, ça me parle directement.",
-        "Je m'intéresse un peu à la politique, mais un programme d’adaptation climatique uniquement pour les zones rurales et littorales ne me parle pas, donc ça ne changera rien à mon vote.",
-        "Je trouve rassurant qu'Édouard Philippe propose un programme sur l'adaptation au changement climatique, ça correspond à mes valeurs de solidarité."
+        "Je trouve utile qu’on parle d’adaptation climatique, mais le titre seul ne me dit pas ce que le programme changerait concrètement pour ma famille ou mon travail. Ça ne modifie pas mon choix pour l’instant.",
+        "Je suis contente que l’adaptation au climat soit mise à l’agenda, mais je ne connais pas les mesures proposées et je ne vois pas encore d’effet concret sur mon quotidien à Parmain. Je garde donc mon intention de vote telle quelle.",
+        "L’adaptation climatique est un sujet sérieux, mais sans connaître les propositions précises, je ne peux pas juger si elles aideraient les gens d’ici. Cette annonce ne change pas mon vote."
       ],
-      "quotes": {
-        "philippe": {
-          "text": "Je soutiens plus Philippe car son programme m'inquiète moins pour ma région rurale.",
-          "profile": "Homme, 55 ans, employés, Replonges",
-          "direction": "toward",
-          "points": 3
-        },
-        "abstention": {
-          "text": "Le programme ne me concerne pas directement, ça ne me donne pas plus envie de voter pour Philippe, au contraire un peu plus d'abstention.",
-          "profile": "Homme, 27 ans, ouvriers, Saint-Nicolas-de-Redon",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0049036426002766675,
-          "lo": -0.006044931314254119,
-          "hi": -0.003642715751520141,
+          "mean": -0.00023261803470136776,
+          "lo": -0.0005730626459793132,
+          "hi": -0.0000033470970970967545,
           "stable": false
         },
         "philippe": {
-          "mean": 0.007458579436864417,
-          "lo": 0.00605901313021,
-          "hi": 0.009078033802478932,
-          "stable": true
+          "mean": 0.00034300967634300956,
+          "lo": 0.00008333333333333341,
+          "hi": 0.000718218218218218,
+          "stable": false
         },
         "attal": {
-          "mean": -0.0002367225161735931,
-          "lo": -0.0003537359198885423,
-          "hi": -0.00011757896747951286,
+          "mean": -3.2323990657322135e-7,
+          "lo": -9.697197197198809e-7,
+          "hi": 2.168404344971009e-19,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0007188596211681518,
-          "lo": -0.0009847934357061284,
-          "hi": -0.0004543787449591097,
+          "mean": -5.630630630630284e-7,
+          "lo": -0.0000016891891891895189,
+          "hi": 2.8912057932946783e-19,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0010105691212448401,
-          "lo": -0.001436471814462724,
-          "hi": -0.0006064013872455324,
+          "mean": -9.07157157157013e-7,
+          "lo": -0.0000027214714714714726,
+          "hi": 2.8912057932946783e-19,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00017456486788247104,
-          "lo": -0.00031509751053898806,
-          "hi": -0.00003429081409910955,
+          "mean": -1.5640640640639277e-7,
+          "lo": -4.692192192192867e-7,
+          "hi": 1.0842021724855044e-19,
           "stable": false
         },
         "roussel": {
-          "mean": -0.0002761070974267007,
-          "lo": -0.00037935325898579746,
-          "hi": -0.00016250267385569875,
+          "mean": -1.1469803136466754e-7,
+          "lo": -3.4409409409411106e-7,
+          "hi": 1.0842021724855044e-19,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0009032958274181372,
-          "lo": -0.0012210220207336303,
-          "hi": -0.0006160431075032078,
+          "mean": -2.606773440106426e-7,
+          "lo": -7.820320320320722e-7,
+          "hi": 2.168404344971009e-19,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.0000013144982166549695,
-          "lo": -6.473156936436623e-7,
-          "hi": 0.0000033167517557690197,
+          "mean": -1.0427093760426786e-8,
+          "lo": -3.1281281281287136e-8,
+          "hi": 6.776263578034403e-21,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0004954903080498212,
-          "lo": -0.0007168713246146415,
-          "hi": -0.0002837875004023519,
+          "mean": -3.5452118785445655e-7,
+          "lo": -0.0000010635635635635864,
+          "hi": 2.168404344971009e-19,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0002837948384059366,
-          "lo": -0.00040315879439843183,
-          "hi": -0.00017222860124878336,
+          "mean": -1.7726059392722827e-7,
+          "lo": -5.317817817817932e-7,
+          "hi": 1.0842021724855044e-19,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.00002486876728123614,
-          "lo": -0.000065240150402465,
-          "hi": 0.000007588951467713414,
+          "mean": -4.1708375041707144e-8,
+          "lo": -1.2512512512514854e-7,
+          "hi": 1.807003620809174e-20,
           "stable": false
         },
         "abstention": {
-          "mean": 0.00156802163024646,
-          "lo": -0.0003740822028477026,
-          "hi": 0.003480227185173617,
+          "mean": -0.00010748248248248239,
+          "lo": -0.00021874999999999903,
+          "hi": -0.000020833333333333353,
           "stable": false
         }
       }
     },
     "segment_2": {
       "segmentId": "segment_2",
-      "segmentName": "Ouvriers de 35 à 64 ans en zone intermédiaire concernés par la transition économique liée au climat",
-      "matchedCount": 304,
+      "segmentName": "Parents actifs de 35 à 49 ans en communes intermédiaires",
+      "matchedCount": 751,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -425,9 +411,9 @@
           "noClearChange": 48
         },
         "center": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 46
+          "noClearChange": 48
         },
         "right": {
           "toward": 0,
@@ -436,13 +422,13 @@
         },
         "far_right": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         },
         "abstention": {
-          "toward": 3,
-          "away": 1,
-          "noClearChange": 44
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -452,9 +438,9 @@
           "noClearChange": 48
         },
         "philippe": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 46
+          "noClearChange": 48
         },
         "attal": {
           "toward": 0,
@@ -507,81 +493,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 3,
-          "away": 1,
-          "noClearChange": 44
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.4351148823196577,
-          "after": 0.43299401162908135,
-          "change": -0.002120870690576371
+          "before": 0.37113400585401507,
+          "after": 0.37113400585401507,
+          "change": 0
         },
         "philippe": {
-          "before": 0.05621139432066576,
-          "after": 0.06254471166702129,
-          "change": 0.006333317346355526
+          "before": 0.07243014751213465,
+          "after": 0.07253431417880131,
+          "change": 0.0001041666666666552
         },
         "attal": {
-          "before": 0.020975017369909945,
-          "after": 0.02087896776212496,
-          "change": -0.00009604960778498636
+          "before": 0.027213336598342505,
+          "after": 0.027213336598342505,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.04876875951284374,
-          "after": 0.04868468584887211,
-          "change": -0.00008407366397163163
+          "before": 0.05823888615585951,
+          "after": 0.05823888615585951,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.08991756203458796,
-          "after": 0.08881672008913992,
-          "change": -0.0011008419454480445
+          "before": 0.09126873906042153,
+          "after": 0.09126873906042153,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.013782130518660216,
-          "after": 0.01376584707231774,
-          "change": -0.00001628344634247575
+          "before": 0.016523556603857733,
+          "after": 0.016523556603857733,
+          "change": 0
         },
         "roussel": {
-          "before": 0.009695247506213752,
-          "after": 0.00970638934000414,
-          "change": 0.000011141833790388397
+          "before": 0.011501906243358501,
+          "after": 0.011501906243358501,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.018327053903931963,
-          "after": 0.018163145921140197,
-          "change": -0.00016390798279176597
+          "before": 0.02189839298095064,
+          "after": 0.02189839298095064,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.0005002506675440867,
-          "after": 0.0005013730676519367,
-          "change": 0.000001122400107850057
+          "before": 0.0006666879798147351,
+          "after": 0.0006666879798147351,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.04592541317811793,
-          "after": 0.04558785001367282,
-          "change": -0.00033756316444510936
+          "before": 0.03919270895573584,
+          "after": 0.03919270895573584,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.023494207423020136,
-          "after": 0.023309798873117498,
-          "change": -0.0001844085499026378
+          "before": 0.020065230020036632,
+          "after": 0.020065230020036632,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.004398883135571332,
-          "after": 0.004351432402384822,
-          "change": -0.000047450733186509865
+          "before": 0.004459171255852959,
+          "after": 0.004459171255852959,
+          "change": 0
         },
         "abstention": {
-          "before": 0.23288919810927547,
-          "after": 0.23069506631347103,
-          "change": -0.002194131795804438
+          "before": 0.26540723077961975,
+          "after": 0.2653030641129531,
+          "change": -0.00010416666666662744
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 48
+          "le-pen": 42
         },
         "philippe": {},
         "attal": {},
@@ -594,408 +580,103 @@
         "zemmour": {},
         "dupont-aignan": {},
         "arthaud": {},
-        "abstention": {}
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Je trouve intéressant qu'Édouard Philippe propose un programme pour l'adaptation climatique, même si je me demande ce que ça va vraiment changer pour nous à Savenay.",
-        "Le programme d'Edouard Philippe sur le climat me semble positif, je suis un peu plus rassuré par lui sur ces questions.",
-        "Un programme sur l'adaptation climatique, c'est bien, mais je suis plus préoccupé par le quotidien et le pouvoir d'achat."
-      ],
-      "quotes": {
-        "philippe": {
-          "text": "Je me dis que ce programme c’est pas que des paroles, ils veulent protéger nos territoires des risques climatiques qui nous touchent vraiment ici.",
-          "profile": "Homme, 47 ans, ouvriers, Chasse-sur-Rhône",
-          "direction": "toward",
-          "points": 2
-        },
         "abstention": {
-          "text": "Je me sens peu concerné par ce programme, donc si ça ne me parle pas dans mon quotidien, je pourrais même être moins enclins à voter, d'où la hausse de l'abstention.",
-          "profile": "Homme, 46 ans, ouvriers, Bolbec",
-          "direction": "toward",
-          "points": 2
-        }
-      },
-      "candidateEffect": {
-        "le-pen": {
-          "mean": -0.002120870690576247,
-          "lo": -0.004075982155804066,
-          "hi": -0.00019870366775586712,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0.006333317346355563,
-          "lo": 0.0047703934080032635,
-          "hi": 0.007805245582059378,
-          "stable": true
-        },
-        "attal": {
-          "mean": -0.00009604960778498589,
-          "lo": -0.0003181470666546596,
-          "hi": 0.00009128387138696507,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": -0.00008407366397160337,
-          "lo": -0.0003302007334572625,
-          "hi": 0.00015635105722135875,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": -0.001100841945448065,
-          "lo": -0.0017083779593559936,
-          "hi": -0.0005513740459586452,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": -0.000016283446342472622,
-          "lo": -0.00009343164112315764,
-          "hi": 0.0000589625581010553,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0.000011141833790390601,
-          "lo": -0.0000578364639603908,
-          "hi": 0.00007657721342563578,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": -0.00016390798279176553,
-          "lo": -0.00030311255198624417,
-          "hi": -0.000049757966428633455,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0.0000011224001078501156,
-          "lo": 1.5857031201762598e-7,
-          "hi": 0.0000022192738196781452,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": -0.0003375631644450974,
-          "lo": -0.0006799941220559184,
-          "hi": -0.000033800218561185414,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -0.00018440854990263325,
-          "lo": -0.0005017506215955584,
-          "hi": 0.00006745009574501254,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": -0.00004745073318650959,
-          "lo": -0.00011596044754485958,
-          "hi": 0.000018220408733704883,
-          "stable": false
-        },
-        "abstention": {
-          "mean": -0.002194131795804405,
-          "lo": -0.005007918583496981,
-          "hi": 0.000502299150905715,
-          "stable": false
-        }
-      }
-    },
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Jeunes diplômés urbains sensibles aux enjeux climatiques",
-      "matchedCount": 4295,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 5,
-          "away": 0,
-          "noClearChange": 43
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 6,
-          "noClearChange": 42
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 5,
-          "away": 0,
-          "noClearChange": 43
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 6,
-          "noClearChange": 42
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.2192087017087017,
-          "after": 0.21711358876936374,
-          "change": -0.002095112939337951
-        },
-        "philippe": {
-          "before": 0.12735157143490475,
-          "after": 0.13611067601594035,
-          "change": 0.008759104581035598
-        },
-        "attal": {
-          "before": 0.04765258927758927,
-          "after": 0.04786323586315829,
-          "change": 0.00021064658556901872
-        },
-        "glucksmann": {
-          "before": 0.08542954442954448,
-          "after": 0.08586922349872417,
-          "change": 0.00043967906917968813
-        },
-        "melenchon": {
-          "before": 0.1571323136739803,
-          "after": 0.1565693849082422,
-          "change": -0.0005629287657381021
-        },
-        "tondelier": {
-          "before": 0.024357783482783488,
-          "after": 0.024535535328668586,
-          "change": 0.00017775184588509838
-        },
-        "roussel": {
-          "before": 0.016919217127550464,
-          "after": 0.016916823662541044,
-          "change": -0.0000023934650094196985
-        },
-        "retailleau": {
-          "before": 0.04279656500489832,
-          "after": 0.04283273621410941,
-          "change": 0.00003617120921108746
-        },
-        "lisnard": {
-          "before": 0.0010208131041464375,
-          "after": 0.0010284568228247643,
-          "change": 0.000007643718678326805
-        },
-        "zemmour": {
-          "before": 0.023212700025200025,
-          "after": 0.023250947430074952,
-          "change": 0.00003824740487492692
-        },
-        "dupont-aignan": {
-          "before": 0.011835568856402192,
-          "after": 0.011855730811010221,
-          "change": 0.00002016195460802922
-        },
-        "arthaud": {
-          "before": 0.007501316563816566,
-          "after": 0.007553200502277635,
-          "change": 0.00005188393846106837
-        },
-        "abstention": {
-          "before": 0.235581315310482,
-          "after": 0.22850046017306458,
-          "change": -0.007080855137417408
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 17,
-          "melenchon": 1,
-          "abstention": 2
-        },
-        "philippe": {
-          "philippe": 1
-        },
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 22,
-          "philippe": 1,
-          "le-pen": 4
+          "abstention": 6
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je ne connaissais pas vraiment ce programme, ça me semble positif, surtout pour les villes comme Béziers qui pourraient aussi être impactées par le climat.",
-        "C'est bien qu'il ait un programme climat, mais s'il oublie Paris, ça réduit son intérêt pour moi.",
-        "Le programme c'est bien, mais s'il n'inclut pas Paris, je trouve ça moyen, ça ne me mobilise pas vraiment."
+        "L’adaptation climatique, c’est important si ça protège les gens et les emplois, mais je voudrais surtout savoir ce que ça change concrètement pour mon usine et mon budget. Pour l’instant, ce titre seul ne me fait pas changer d’avis.",
+        "Comme je travaille sur des projets territoriaux, je trouve le sujet pertinent, mais le titre ne dit rien des mesures ni de leur faisabilité locale. Je suis intéressée, sans que cela suffise à déplacer mon vote.",
+        "Je suis pour qu’on se prépare aux problèmes météo si ça évite des dégâts, mais je ne sais pas ce que Philippe propose concrètement. Cette annonce ne change pas mon choix à elle seule."
       ],
-      "quotes": {
-        "philippe": {
-          "text": "Le programme d'adaptation climatique présenté par Édouard Philippe me semble plus convaincant et proche de mes préoccupations environnementales, ce qui me donne envie de le soutenir davantage.",
-          "profile": "Femme, 24 ans, autres sans activité professionnelle, Lyon 8e Arrondissement",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0020951129393379678,
-          "lo": -0.0032977954778531985,
-          "hi": -0.0009329396792291811,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": 0.008759104581035588,
-          "lo": 0.0068998049733468665,
-          "hi": 0.010513290849229895,
-          "stable": true
+          "mean": 0.00010416666666666675,
+          "lo": 0,
+          "hi": 0.0003125000000000003,
+          "stable": false
         },
         "attal": {
-          "mean": 0.0002106465855690193,
-          "lo": 0.00006228448734030207,
-          "hi": 0.0003558994161781933,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.00043967906917973383,
-          "lo": -0.0004156716607752918,
-          "hi": 0.0013600639842956776,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0005629287657380865,
-          "lo": -0.001200810418855379,
-          "hi": 0.0000774660802182383,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": 0.00017775184588510727,
-          "lo": 0.00001614637197533647,
-          "hi": 0.00036881914703281777,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.0000023934650094196985,
-          "lo": -0.00011679440133693556,
-          "hi": 0.00009363289590900614,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": 0.00003617120921107944,
-          "lo": -0.00018762000461494365,
-          "hi": 0.00019611151122539004,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.000007643718678326905,
-          "lo": 0.000005156948813838233,
-          "hi": 0.00001050498880711937,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": 0.00003824740487493039,
-          "lo": -0.00006750931455807934,
-          "hi": 0.0001460063158435502,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": 0.00002016195460803222,
-          "lo": -0.00005121900158700309,
-          "hi": 0.00008483191093411877,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.000051883938461070564,
-          "lo": 0.00003430572720069,
-          "hi": 0.00007070488261885991,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.007080855137417405,
-          "lo": -0.010322180025692173,
-          "hi": -0.004098088716922712,
+          "mean": -0.00010416666666666675,
+          "lo": -0.000416666666666667,
+          "hi": 0,
           "stable": false
         }
       }
     },
     "segment_3": {
       "segmentId": "segment_3",
-      "segmentName": "Couples de retraités en commune rurale impactés par les changements environnementaux locaux",
-      "matchedCount": 434,
+      "segmentName": "Femmes seules de 50 à 64 ans en communes denses",
+      "matchedCount": 2335,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -1011,9 +692,9 @@
           "noClearChange": 48
         },
         "center": {
-          "toward": 4,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 44
+          "noClearChange": 48
         },
         "right": {
           "toward": 0,
@@ -1022,25 +703,25 @@
         },
         "far_right": {
           "toward": 0,
-          "away": 2,
-          "noClearChange": 46
+          "away": 0,
+          "noClearChange": 48
         },
         "abstention": {
-          "toward": 4,
-          "away": 1,
-          "noClearChange": 43
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
         "le-pen": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         },
         "philippe": {
-          "toward": 4,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 44
+          "noClearChange": 48
         },
         "attal": {
           "toward": 0,
@@ -1093,82 +774,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 4,
-          "away": 1,
-          "noClearChange": 43
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.3518056400398167,
-          "after": 0.34567427567414116,
-          "change": -0.006131364365675518
+          "before": 0.23838671134440345,
+          "after": 0.23839043678562888,
+          "change": 0.000003725441225427284
         },
         "philippe": {
-          "before": 0.10502753863116254,
-          "after": 0.11466483325147886,
-          "change": 0.009637294620316317
+          "before": 0.11192393260271132,
+          "after": 0.11238536700164571,
+          "change": 0.0004614343989343961
         },
         "attal": {
-          "before": 0.03938522535366222,
-          "after": 0.038719086684828145,
-          "change": -0.0006661386688340751
+          "before": 0.04194537064252743,
+          "after": 0.041946536143692925,
+          "change": 0.0000011655011654954084
         },
         "glucksmann": {
-          "before": 0.06164664828634434,
-          "after": 0.06056468633293729,
-          "change": -0.001081961953407054
+          "before": 0.08497873621512066,
+          "after": 0.08498092152980596,
+          "change": 0.00000218531468530736
         },
         "melenchon": {
-          "before": 0.049994945455324534,
-          "after": 0.04857312011464399,
-          "change": -0.001421825340680541
+          "before": 0.10279154864693309,
+          "after": 0.10279348421136865,
+          "change": 0.000001935564435562309
         },
         "tondelier": {
-          "before": 0.01742278912619594,
-          "after": 0.016849702664562184,
-          "change": -0.000573086461633756
+          "before": 0.024222998968912206,
+          "after": 0.02422362334453658,
+          "change": 6.243756243730358e-7
         },
         "roussel": {
-          "before": 0.012275096182076811,
-          "after": 0.011679047103941144,
-          "change": -0.0005960490781356676
+          "before": 0.016974951180685757,
+          "after": 0.01697538824362282,
+          "change": 4.370629370642476e-7
         },
         "retailleau": {
-          "before": 0.05511652923818921,
-          "after": 0.05392550342493566,
-          "change": -0.0011910258132535462
+          "before": 0.05435753062458168,
+          "after": 0.05425536195991302,
+          "change": -0.00010216866466866009
         },
         "lisnard": {
-          "before": 0.001521126334628339,
-          "after": 0.0015284093936589827,
-          "change": 0.000007283059030643727
+          "before": 0.001603543124128957,
+          "after": 0.0016036055616913943,
+          "change": 6.243756243734695e-8
         },
         "zemmour": {
-          "before": 0.037070571861821014,
-          "after": 0.03544776679688577,
-          "change": -0.0016228050649352427
+          "before": 0.025246742725559147,
+          "after": 0.025247138163454586,
+          "change": 3.9543789543891594e-7
         },
         "dupont-aignan": {
-          "before": 0.01910820295180683,
-          "after": 0.018399601477193488,
-          "change": -0.0007086014746133414
+          "before": 0.012977444685666273,
+          "after": 0.0129776528108744,
+          "change": 2.0812520812665825e-7
         },
         "arthaud": {
-          "before": 0.002396564898694157,
-          "after": 0.002384684891339165,
-          "change": -0.000011880007354992186
+          "before": 0.004790732602239601,
+          "after": 0.004790815852322851,
+          "change": 8.325008324979594e-8
         },
         "abstention": {
-          "before": 0.2472291216402773,
-          "after": 0.2515892821894541,
-          "change": 0.004360160549176789
+          "before": 0.27979975663653056,
+          "after": 0.2794296683914423,
+          "change": -0.00037008824508827365
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 45,
-          "abstention": 2
+          "le-pen": 12
         },
         "philippe": {},
         "attal": {},
@@ -1182,107 +862,375 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 1
+          "abstention": 36
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Moi qui vis à la campagne, un programme d'adaptation climatique me parle bien, surtout s'il prend en compte notre ruralité. J'apprécierais que ça protège nos terres et traditions.",
-        "Un plan pour le climat, oui, mais je me demande s'il me touche vraiment ici dans mon village. Sinon, ça ne change rien à mon choix pour la présidentielle.",
-        "Je trouve bien qu'on pense à l'adaptation climatique. Si c'est pour aider les zones rurales comme la mienne, c'est important, même si ça vient doucement."
+        "L’adaptation climatique, c’est important, mais je regarderais surtout si son programme change quelque chose de concret pour les fortes chaleurs et les déplacements à Marseille. Pour l’instant, le titre seul ne me fait pas changer d’avis.",
+        "Comme j’ai travaillé dans un service municipal, je sais que l’adaptation demande une vraie planification, pas seulement des annonces. Le sujet m’intéresse, mais sans détails sur les mesures, je ne bouge pas mon intention de vote.",
+        "Je trouve bien qu’on parle d’adaptation climatique, notamment pour protéger les quartiers et les espaces naturels autour de Marseille. Mais le titre ne dit pas quelles actions sont prévues, donc je ne change pas mon choix sur cette seule annonce."
       ],
-      "quotes": {
-        "philippe": {
-          "text": "Je trouve que son programme touche mieux notre région rurale et littorale, donc je suis un peu plus favorable à Philippe.",
-          "profile": "Femme, 64 ans, retraités, Bricquebec-en-Cotentin",
-          "direction": "toward",
-          "points": 3
-        },
-        "abstention": {
-          "text": "Le programme général de Philippe ne me convainc pas, je préfère rester prudents et je penche plus vers Le Pen ou l’abstention, lassé des promesses.",
-          "profile": "Homme, 91 ans, retraités, Mormant",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.00613136436567557,
-          "lo": -0.008014477388795566,
-          "hi": -0.004460155108399032,
+          "mean": 0.000003725441225440005,
+          "lo": -1.1564823173178713e-18,
+          "hi": 0.00001117632367632175,
           "stable": false
         },
         "philippe": {
-          "mean": 0.009637294620316353,
-          "lo": 0.00745633029088436,
-          "hi": 0.011654340631504856,
-          "stable": true
+          "mean": 0.0004614343989343984,
+          "lo": 0.0001489343989343987,
+          "hi": 0.0008665709290709284,
+          "stable": false
         },
         "attal": {
-          "mean": -0.0006661386688340759,
-          "lo": -0.0009576922998126989,
-          "hi": -0.00039572802948651173,
+          "mean": 0.0000011655011655007572,
+          "lo": -5.782411586589357e-19,
+          "hi": 0.000004662004662003896,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.001081961953407065,
-          "lo": -0.0016814927139348933,
-          "hi": -0.0005041367065929985,
+          "mean": 0.00000218531468531401,
+          "lo": -1.734723475976807e-18,
+          "hi": 0.0000065559440559437646,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0014218253406805433,
-          "lo": -0.002012151214337978,
-          "hi": -0.0009092934858682218,
+          "mean": 0.0000019355644355637546,
+          "lo": -1.734723475976807e-18,
+          "hi": 0.000005806693306692999,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.0005730864616337539,
-          "lo": -0.0008006175209907939,
-          "hi": -0.0003649744443472714,
+          "mean": 6.243756243754211e-7,
+          "lo": -4.336808689942018e-19,
+          "hi": 0.000001873126873126697,
           "stable": false
         },
         "roussel": {
-          "mean": -0.0005960490781356643,
-          "lo": -0.000805082122728274,
-          "hi": -0.000404569401512925,
+          "mean": 4.3706293706280197e-7,
+          "lo": -2.168404344971009e-19,
+          "hi": 0.0000013111888111886228,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.0011910258132535494,
-          "lo": -0.00183450393228539,
-          "hi": -0.0006313504864607255,
+          "mean": -0.0001021686646686653,
+          "lo": -0.0003065059940059953,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.0000072830590306438895,
-          "lo": 0.0000015189331653393024,
-          "hi": 0.000013479103925902012,
+          "mean": 6.243756243754573e-8,
+          "lo": -2.710505431213761e-20,
+          "hi": 1.8731268731266427e-7,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0016228050649352566,
-          "lo": -0.0021269353868488745,
-          "hi": -0.0011808038593520817,
+          "mean": 3.954378954377595e-7,
+          "lo": -1.4456028966473392e-19,
+          "hi": 0.0000011863136863134952,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0007086014746133388,
-          "lo": -0.0009354748538884855,
-          "hi": -0.0004544958822737836,
+          "mean": 2.0812520812514036e-7,
+          "lo": -1.0842021724855044e-19,
+          "hi": 6.243756243755295e-7,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.000011880007354991988,
-          "lo": -0.000055537783425947894,
-          "hi": 0.000013369063769684512,
+          "mean": 8.325008325003084e-8,
+          "lo": -1.0842021724855044e-19,
+          "hi": 2.4975024975020096e-7,
           "stable": false
         },
         "abstention": {
-          "mean": 0.004360160549176815,
-          "lo": 0.001254970107554252,
-          "hi": 0.007415850214359869,
+          "mean": -0.00037008824508824703,
+          "lo": -0.000703421578421583,
+          "hi": -0.00010416666666666675,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Agriculteurs de 50 ans et plus",
+      "matchedCount": 384,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.24280679070396693,
+          "after": 0.24154277591114456,
+          "change": -0.001264014792822371
+        },
+        "philippe": {
+          "before": 0.10185573531688043,
+          "after": 0.1046912799905597,
+          "change": 0.0028355446736792744
+        },
+        "attal": {
+          "before": 0.03818804657197585,
+          "after": 0.03816799810841536,
+          "change": -0.00002004846356049028
+        },
+        "glucksmann": {
+          "before": 0.07187534193111565,
+          "after": 0.07189784981735099,
+          "change": 0.000022507886235340058
+        },
+        "melenchon": {
+          "before": 0.10253796833619677,
+          "after": 0.10254198932355944,
+          "change": 0.000004020987362671202
+        },
+        "tondelier": {
+          "before": 0.020520910275066053,
+          "after": 0.02052140652230579,
+          "change": 4.962472397382345e-7
+        },
+        "roussel": {
+          "before": 0.014291739232010749,
+          "after": 0.014292069980086988,
+          "change": 3.3074807623961755e-7
+        },
+        "retailleau": {
+          "before": 0.05037643070025875,
+          "after": 0.05037669287962914,
+          "change": 2.6217937039441086e-7
+        },
+        "lisnard": {
+          "before": 0.0015416261668786682,
+          "after": 0.0015416675416695424,
+          "change": 4.137479087422055e-8
+        },
+        "zemmour": {
+          "before": 0.0254324987264469,
+          "after": 0.02543543028887245,
+          "change": 0.000002931562425548262
+        },
+        "dupont-aignan": {
+          "before": 0.012997364144213487,
+          "after": 0.012998881956728296,
+          "change": 0.0000015178125148083976
+        },
+        "arthaud": {
+          "before": 0.004874753417551841,
+          "after": 0.004874960792007713,
+          "change": 2.073744558720239e-7
+        },
+        "abstention": {
+          "before": 0.3127007944774379,
+          "after": 0.31111699688766997,
+          "change": -0.0015837975897679546
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 5
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 43
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Comme je prends déjà des notes sur la météo et que je travaille avec des fermes urbaines, un programme d’adaptation climatique pourrait m’intéresser s’il apporte des mesures concrètes pour l’eau et les cultures. Mais le titre seul ne me dit pas ce qu’Édouard Philippe propose, donc je ne change pas mon choix.",
+        "Avec les sécheresses et les besoins de mes parcelles, l’adaptation climatique me concerne directement. Mais sans connaître les mesures précises, cette annonce ne suffit pas à me faire changer mon vote.",
+        "Je vois bien que la chaleur et le manque d’eau peuvent peser sur les oliviers et l’élevage, alors un programme d’adaptation peut être utile. Mais je ne sais pas ce qu’il contient concrètement, donc cette annonce ne me fait pas bouger mon intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": -0.0012640147928224075,
+          "lo": -0.0021076999153151477,
+          "hi": -0.0004939227439227437,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0.0028355446736792757,
+          "lo": 0.0017282353163699195,
+          "hi": 0.004005035003406746,
+          "stable": false
+        },
+        "attal": {
+          "mean": -0.000020048463560487175,
+          "lo": -0.00006384401336806075,
+          "hi": 0.0000036986226865992275,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0.000022507886235341792,
+          "lo": -0.0000064648527824869946,
+          "hi": 0.00006809856809856915,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0.000004020987362671781,
+          "lo": -0.000012200266333531155,
+          "hi": 0.00001552614052614144,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 4.962472397343314e-7,
+          "lo": -0.0000023407621103012075,
+          "hi": 0.0000026015651015652663,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 3.307480762390935e-7,
+          "lo": -0.0000015260707895977381,
+          "hi": 0.0000017482517482516598,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 2.621793703960733e-7,
+          "lo": -0.000006477031652381918,
+          "hi": 0.000004766067266067803,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 4.137479087378687e-8,
+          "lo": -2.0912621113020817e-7,
+          "hi": 1.8731268731269138e-7,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0.0000029315624255505748,
+          "lo": -7.552567672806121e-7,
+          "hi": 0.000006865128859117166,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0.0000015178125148064823,
+          "lo": -1.2937963839772942e-7,
+          "hi": 0.0000032036267006206325,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 2.073744558714547e-7,
+          "lo": -5.02503508515515e-7,
+          "hi": 7.076257076257591e-7,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.0015837975897678644,
+          "lo": -0.0025481941643013786,
+          "hi": -0.0007306859806859798,
           "stable": false
         }
       }
@@ -1291,6 +1239,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "a31db0e62effac90ab9ef681b2a6b884c6e5d41d1adef672fddba043ab2543c1"
+    "contentHash": "aa3650a8577fb1c548682592224f106331b44c83e3946cae66349aac9cab17dd"
   }
 }

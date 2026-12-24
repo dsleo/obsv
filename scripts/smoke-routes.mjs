@@ -17,6 +17,8 @@ const routes = [
   "candidates",
   "method",
   "about",
+  "scenarios",
+  "scenarios/trajectoires",
   ...eventIds.map((id) => `events/${id}`),
   ...candidateIds.map((id) => `candidates/${id}`),
 ];

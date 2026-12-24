@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-1825",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "9291c8995f087fe6",
+  "inputHash": "b5f762788d440b50",
   "eventInputHash": "5696ad4440414bdc08c2e4d5e62c87a4bf331781f38ec832b85ffd259c8d9b01",
-  "computedAt": "2026-11-14T17:44:33.436Z",
+  "computedAt": "2026-12-18T22:57:42.694Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,27 +15,29 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Électeurs salariés modestes de communes moyennes et denses",
-      "mechanism": "Bruno Retailleau appelle les électeurs du Rassemblement National à le soutenir, ciblant particulièrement ceux issus des salariés modestes dans des communes moyennes et denses, où l'influence du RN est notable et où ces travailleurs sont potentiellement sensibles aux critiques du RN.",
-      "reason": "Ce segment regroupe les salariés modestes qui constituent une part importante de l'électorat populaire du RN dans des zones urbaines denses ou intermédiaires, susceptibles d'entendre l'appel de Retailleau et d'être concernés par la dynamique politique autour du RN.",
+      "name": "Électeurs du RN potentiellement réceptifs à l’appel de Retailleau",
+      "mechanism": "Bruno Retailleau dénonce « l’amateurisme » de Jordan Bardella et du RN et appelle leurs électeurs à le soutenir : les personnes qui se reconnaissent dans la droite conservatrice constituent le public directement visé par cette tentative de transfert de soutien.",
+      "reason": "Les tags disponibles ne permettent pas d’identifier les électeurs du RN ni leur vote passé ; cette intersection décrit seulement des publics à tester, sans les assimiler à des électeurs RN.",
       "all": [
-        "occupation.employee"
+        "occupation.executive_professional",
+        "geo.dense"
       ],
-      "any": [
-        "geo.dense",
-        "geo.intermediate"
-      ],
+      "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Attitude envers Bruno Retailleau",
-        "Perception du RN et de Jordan Bardella",
-        "Disposition à soutenir Bruno Retailleau"
+        "Intention de vote pour Bruno Retailleau et Jordan Bardella",
+        "Vote passé pour le RN",
+        "Réception de l’appel de Retailleau aux électeurs du RN",
+        "Crédibilité de la critique d’« amateurisme »",
+        "Vote passé ou intention de vote en faveur du RN"
       ],
-      "count": 19549,
-      "distinctCommunes": 96,
+      "count": 10635,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
-      "repairs": [],
+      "repairs": [
+        "« Vote passé ou intention de vote en faveur du RN » déplacé de « lacunes » vers « à mesurer » : variable de résultat, pas critère d’appartenance"
+      ],
       "counterfactual": {
         "intervention": "Présidentielle 2027 : Bruno Retailleau dénonce « l’amateurisme » de Jordan Bardella et du RN et appelle leurs électeurs à le soutenir",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -44,26 +46,28 @@
     },
     {
       "id": "segment_2",
-      "name": "Jeunes familles vivant en couple dans les villes",
-      "mechanism": "L'appel de Bruno Retailleau peut viser les jeunes familles vivant en couple avec enfants dans des communes denses, puisque ce public est au cœur des préoccupations sociales et électorales, notamment en matière de stabilité familiale et sécurité, questions fréquemment abordées par le RN et Retailleau.",
-      "reason": "Les jeunes familles urbaines en couple sont un groupe électoral important, directement concerné par les débats sur la sécurité et la société qui traversent la campagne présidentielle, et utilisateurs potentiels de la voix appelant à soutenir Retailleau plutôt que le RN.",
+      "name": "Actifs employés ou ouvriers des communes intermédiaires",
+      "mechanism": "L’appel de Bruno Retailleau aux électeurs de Jordan Bardella et du RN vise aussi des actifs susceptibles de comparer les offres de la droite sur le travail et le pouvoir d’achat ; leur réceptivité à la dénonciation de « l’amateurisme » est à vérifier.",
+      "reason": "Segment d’actifs resserré par la densité et les catégories professionnelles, sans supposer que ces personnes votent RN.",
       "all": [
-        "household.couple_with_children",
-        "geo.dense"
+        "geo.intermediate"
       ],
       "any": [
-        "age.25_34",
-        "age.35_49"
+        "occupation.employee",
+        "occupation.worker"
       ],
-      "none": [],
+      "none": [
+        "occupation.retired"
+      ],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Sensibilité aux discours politiques sécuritaires",
-        "Tendance de vote chez les jeunes familles",
-        "Réception de l'appel de Bruno Retailleau"
+        "Intention de vote",
+        "Vote passé pour le RN",
+        "Réception de l’appel de Retailleau",
+        "Thèmes déterminants du choix électoral"
       ],
-      "count": 25109,
-      "distinctCommunes": 72,
+      "count": 1040,
+      "distinctCommunes": 24,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -74,25 +78,28 @@
     },
     {
       "id": "segment_3",
-      "name": "Couples de retraités en commune rurale et intermédiaire",
-      "mechanism": "Les couples de retraités habitant les communes rurales ou intermédiaires constituent un segment qui peut être sensible à l'appel de Bruno Retailleau contre le RN, car ils sont souvent préoccupés par la stabilité sociale et la gestion politique locale que Retailleau défend face à l'amateurisme dénoncé du RN.",
-      "reason": "Les retraités en couple dans des communes plus calmes constituent une base électorale stable et localement influente, concernés par la direction politique du pays et susceptibles d'entendre et de réagir à cet appel spécifique.",
+      "name": "Parents employés ou ouvriers des communes denses",
+      "mechanism": "L’appel de Bruno Retailleau aux électeurs de Jordan Bardella et du RN vise à élargir sa base au-delà des cadres déjà ciblés ; les parents salariés des communes denses peuvent être concernés par sa critique de « l’amateurisme » du RN et par son appel à le soutenir.",
+      "reason": "Intersection resserrée de parents, d’une profession salariée alternative et de communes denses, distincte du segment cadres déjà accepté.",
       "all": [
-        "cluster.retired_couple"
+        "household.couple_with_children",
+        "geo.dense"
       ],
       "any": [
-        "geo.intermediate",
-        "geo.rural"
+        "occupation.employee",
+        "occupation.worker"
       ],
-      "none": [],
+      "none": [
+        "occupation.retired"
+      ],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Confiance en Bruno Retailleau",
-        "Sensibilité aux critiques du RN",
-        "Intention de vote parmi les retraités"
+        "Exposition à la déclaration de Bruno Retailleau",
+        "Perception de l’« amateurisme » attribué à Jordan Bardella et au RN",
+        "Réceptivité à l’appel à soutenir Bruno Retailleau"
       ],
-      "count": 1051,
-      "distinctCommunes": 98,
+      "count": 14761,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -111,10 +118,10 @@
     }
   ],
   "contrasts": {
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Jeunes familles vivant en couple dans les villes",
-      "matchedCount": 25109,
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Parents employés ou ouvriers des communes denses",
+      "matchedCount": 14761,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -140,21 +147,21 @@
           "noClearChange": 48
         },
         "far_right": {
-          "toward": 2,
-          "away": 1,
-          "noClearChange": 45
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 47
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 2,
-          "away": 1,
-          "noClearChange": 45
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         },
         "philippe": {
           "toward": 0,
@@ -212,51 +219,51 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 47
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.26728629322070846,
-          "after": 0.2669855716788447,
-          "change": -0.00030072154186377986
+          "before": 0.2518840147114195,
+          "after": 0.251670989185894,
+          "change": -0.00021302552552554532
         },
         "philippe": {
-          "before": 0.10164517307162309,
-          "after": 0.10074403987870077,
-          "change": -0.0009011331929223154
+          "before": 0.11121172766066717,
+          "after": 0.11120910003303953,
+          "change": -0.000002627627627635465
         },
         "attal": {
-          "before": 0.03499318757972234,
-          "after": 0.03507826220774746,
-          "change": 0.0000850746280251155
+          "before": 0.038362389505676074,
+          "after": 0.03836149277561268,
+          "change": -8.967300633919151e-7
         },
         "glucksmann": {
-          "before": 0.0819707021819664,
-          "after": 0.08150122045299175,
-          "change": -0.00046948172897465223
+          "before": 0.08824631349635526,
+          "after": 0.0882442697859782,
+          "change": -0.000002043710377055974
         },
         "melenchon": {
-          "before": 0.15364009079089208,
-          "after": 0.15325872866598347,
-          "change": -0.00038136212490860744
+          "before": 0.16053497729746058,
+          "after": 0.16053143208558204,
+          "change": -0.000003545211878536181
         },
         "tondelier": {
-          "before": 0.020383201467267537,
-          "after": 0.020306804666073545,
-          "change": -0.0000763968011939925
+          "before": 0.021983291785354245,
+          "after": 0.02198279128485375,
+          "change": -5.005005004957153e-7
         },
         "roussel": {
-          "before": 0.015047574964929892,
-          "after": 0.014922571524700645,
-          "change": -0.00012500344022924742
+          "before": 0.016336411448343646,
+          "after": 0.01633603607296827,
+          "change": -3.753753753769906e-7
         },
         "retailleau": {
-          "before": 0.037117877724575095,
-          "after": 0.0386558083475052,
-          "change": 0.0015379306229301032
+          "before": 0.04282070706966331,
+          "after": 0.0430279976936206,
+          "change": 0.00020729062395728748
         },
         "lisnard": {
           "before": 0,
@@ -264,30 +271,29 @@
           "change": 0
         },
         "zemmour": {
-          "before": 0.02533372230266859,
-          "after": 0.025095783071949693,
-          "change": -0.00023793923071889836
+          "before": 0.023819212457363764,
+          "after": 0.023818774519425826,
+          "change": -4.3793793793808766e-7
         },
         "dupont-aignan": {
-          "before": 0.009856965921720431,
-          "after": 0.009805918407458487,
-          "change": -0.00005104751426194404
+          "before": 0.00958605175797895,
+          "after": 0.009585864070291262,
+          "change": -1.876876876884953e-7
         },
         "arthaud": {
-          "before": 0.008130007608484783,
-          "after": 0.00808558376585245,
-          "change": -0.00004442384263233373
+          "before": 0.008357008507726615,
+          "after": 0.008356820820038927,
+          "change": -1.876876876884953e-7
         },
         "abstention": {
-          "before": 0.244595203165441,
-          "after": 0.24555970733219168,
-          "change": 0.0009645041667506737
+          "before": 0.2268578943019908,
+          "after": 0.22687443167269483,
+          "change": 0.000016537370704033938
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "abstention": 2,
-          "le-pen": 27
+          "le-pen": 29
         },
         "philippe": {},
         "attal": {},
@@ -301,72 +307,64 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 17,
-          "le-pen": 2
+          "abstention": 19
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je trouve que Bruno Retailleau est un peu dur envers Bardella et le RN, ça ne me concerne pas trop. Je reste sceptique quant à ces querelles à droite.",
-        "Retailleau qui critique Bardella, ça me laisse un peu indifférent, je suis plus centriste et ça ne change rien à mon vote.",
-        "Ce genre de querelle entre la droite et l'extrême droite ne me touche pas. Je reste fidèle à mon choix progressiste."
+        "Je n’ai pas envie de suivre les querelles entre responsables politiques ; tant que ça ne change rien à mon travail ou à ma famille, ça ne modifie pas mon choix. Je retiens surtout que Retailleau cherche à attirer des électeurs du RN.",
+        "Je me méfie des disputes de politiciens et je ne vois pas ce que cet échange changerait concrètement pour mon boulot ou ma famille. Je resterais plutôt sur mon choix habituel, même si Retailleau essaie de convaincre les électeurs du RN.",
+        "Les responsables politiques peuvent bien se critiquer, ça ne me dit pas encore qui ferait quelque chose de concret pour les gens qui travaillent. Cette annonce ne change pas mon intention de vote."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Si Retailleau appelle à soutenir le RN, ça montre leur complicité et ça me fait hésiter, je penche plus vers Le Pen directe.",
-          "profile": "Femme, 30 ans, professions intermédiaires, Marseille 4e Arrondissement",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0003007215418637602,
-          "lo": -0.0024407429721370923,
-          "hi": 0.0018621730600951643,
+          "mean": -0.00021302552552552624,
+          "lo": -0.0005349099099099119,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0009011331929223371,
-          "lo": -0.0024646563400443373,
-          "hi": 0.0006346702973965471,
+          "mean": -0.000002627627627627948,
+          "lo": -0.000007882882882883843,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": 0.0000850746280251141,
-          "lo": -0.00007755569085412502,
-          "hi": 0.0002316384339499085,
+          "mean": -8.967300633968301e-7,
+          "lo": -0.0000026901901901904904,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.0004694817289746637,
-          "lo": -0.0010004820420527836,
-          "hi": -0.00007246751730567034,
+          "mean": -0.00000204371037704412,
+          "lo": -0.00000613113113113236,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0003813621249086939,
-          "lo": -0.0010525614433139201,
-          "hi": 0.00017793896232911761,
+          "mean": -0.0000035452118785454325,
+          "lo": -0.000010635635635636298,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00007639680119399084,
-          "lo": -0.000200554497118955,
-          "hi": 0.00002441324567272851,
+          "mean": -5.005005005005581e-7,
+          "lo": -0.000001501501501501674,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.0001250034402292468,
-          "lo": -0.00024519073136951134,
-          "hi": -0.00002492558244916576,
+          "mean": -3.7537537537540047e-7,
+          "lo": -0.0000011261261261262014,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": 0.0015379306229301177,
-          "lo": 0.0002403666547056725,
-          "hi": 0.002785520354326394,
+          "mean": 0.0002072906239572904,
+          "lo": 0,
+          "hi": 0.0005187479145812475,
           "stable": false
         },
         "lisnard": {
@@ -376,316 +374,27 @@
           "stable": false
         },
         "zemmour": {
-          "mean": -0.000237939230718899,
-          "lo": -0.00044857128984537756,
-          "hi": -0.00005195782983635828,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -0.000051047514261941924,
-          "lo": -0.00013985268803042833,
-          "hi": 0.00001858229210990443,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": -0.000044423842632332594,
-          "lo": -0.00013278855739377814,
-          "hi": 0.000018703024755675588,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0.0009645041667506304,
-          "lo": -0.0006584076463369669,
-          "hi": 0.0029672918166211374,
-          "stable": false
-        }
-      }
-    },
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Électeurs salariés modestes de communes moyennes et denses",
-      "matchedCount": 19549,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 2,
-          "noClearChange": 46
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 2,
-          "noClearChange": 46
-        },
-        "philippe": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 1,
-          "noClearChange": 47
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.25773036675687805,
-          "after": 0.2560103542153997,
-          "change": -0.0017200125414783551
-        },
-        "philippe": {
-          "before": 0.10495217792362081,
-          "after": 0.1067284773121699,
-          "change": 0.0017762993885490908
-        },
-        "attal": {
-          "before": 0.03619237303793916,
-          "after": 0.03626442529014406,
-          "change": 0.00007205225220489886
-        },
-        "glucksmann": {
-          "before": 0.08029303922440195,
-          "after": 0.08010514444249756,
-          "change": -0.00018789478190439635
-        },
-        "melenchon": {
-          "before": 0.13516227359225855,
-          "after": 0.13519179461443767,
-          "change": 0.000029521022179124223
-        },
-        "tondelier": {
-          "before": 0.02006274932677739,
-          "after": 0.02007587068576716,
-          "change": 0.000013121358989769821
-        },
-        "roussel": {
-          "before": 0.014875160697931239,
-          "after": 0.014886553076475567,
-          "change": 0.000011392378544328521
-        },
-        "retailleau": {
-          "before": 0.03871076813490807,
-          "after": 0.0406378993109917,
-          "change": 0.0019271311760836324
-        },
-        "lisnard": {
-          "before": 0,
-          "after": 0,
-          "change": 0
-        },
-        "zemmour": {
-          "before": 0.024439441351306754,
-          "after": 0.023654274616324193,
-          "change": -0.0007851667349825613
-        },
-        "dupont-aignan": {
-          "before": 0.009750738944501474,
-          "after": 0.009799835185353092,
-          "change": 0.00004909624085161837
-        },
-        "arthaud": {
-          "before": 0.007125841048519742,
-          "after": 0.007134848311324299,
-          "change": 0.000009007262804556875
-        },
-        "abstention": {
-          "before": 0.2707050699609568,
-          "after": 0.269510522939115,
-          "change": -0.0011945470218417964
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 15,
-          "abstention": 2
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 31
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Je ne suis pas très intéressé par ces chamailleries entre politiques, ça ne change pas grand-chose pour moi.",
-        "Retailleau qui critique Bardella, ça montre que même à droite il y a du désaccord. Cela ne me convainc pas vraiment de changer mon vote.",
-        "C'est juste un débat d'ego entre dirigeants de droite et extrême droite, ça ne modifie pas mon choix politique."
-      ],
-      "quotes": {
-        "philippe": {
-          "text": "Je ne suis pas convaincue par cette alliance un peu forcée entre la droite traditionaliste et les électeurs du RN, ça me donne envie d’un vote plus centré comme pour Philippe.",
-          "profile": "Femme, 43 ans, employés, Paris 13e Arrondissement",
-          "direction": "toward",
-          "points": 4
-        }
-      },
-      "candidateEffect": {
-        "le-pen": {
-          "mean": -0.0017200125414783146,
-          "lo": -0.003626789681905612,
-          "hi": -0.00005822448706702642,
-          "stable": false
-        },
-        "philippe": {
-          "mean": 0.0017762993885491114,
-          "lo": 0.00017822808057101633,
-          "hi": 0.003584695719699601,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0.00007205225220489105,
-          "lo": -0.000019851520824810925,
-          "hi": 0.00016273262737003923,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": -0.00018789478190438868,
-          "lo": -0.0007754517762232114,
-          "hi": 0.00023237923750905987,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0.00002952102217914085,
-          "lo": -0.00030328183981989,
-          "hi": 0.0003768177272207446,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": 0.000013121358989777844,
-          "lo": -0.000025881188900286277,
-          "hi": 0.00005234918269940975,
-          "stable": false
-        },
-        "roussel": {
-          "mean": 0.000011392378544332479,
-          "lo": -0.00005897667156018921,
-          "hi": 0.00007744019814349462,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": 0.0019271311760836376,
-          "lo": 0.0008777619328774188,
-          "hi": 0.002884664090757992,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0,
-          "lo": 0,
+          "mean": -4.379379379379431e-7,
+          "lo": -0.0000013138138138138293,
           "hi": 0,
           "stable": false
         },
-        "zemmour": {
-          "mean": -0.0007851667349825564,
-          "lo": -0.0015958466763439656,
-          "hi": -0.00016826687933432219,
-          "stable": false
-        },
         "dupont-aignan": {
-          "mean": 0.000049096240851620487,
-          "lo": -0.000021125386298591824,
-          "hi": 0.00014471381105519984,
+          "mean": -1.8768768768770024e-7,
+          "lo": -5.630630630631007e-7,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.000009007262804557904,
-          "lo": -0.000006866580139992607,
-          "hi": 0.000023090588111324242,
+          "mean": -1.8768768768770024e-7,
+          "lo": -5.630630630631007e-7,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.0011945470218418252,
-          "lo": -0.0030583263053039988,
-          "hi": 0.0003960967772744974,
+          "mean": 0.000016537370704036828,
+          "lo": 0,
+          "hi": 0.00004961211211211049,
           "stable": false
         }
       }
@@ -714,26 +423,26 @@
           "noClearChange": 96
         },
         "right": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         },
         "far_right": {
-          "toward": 1,
-          "away": 1,
-          "noClearChange": 94
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         },
         "abstention": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 94
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 2,
-          "away": 1,
-          "noClearChange": 93
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         },
         "philippe": {
           "toward": 0,
@@ -766,9 +475,9 @@
           "noClearChange": 96
         },
         "retailleau": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         },
         "lisnard": {
           "toward": 0,
@@ -791,51 +500,51 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 2,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 94
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.3420571633330523,
-          "after": 0.34001931852182227,
-          "change": -0.0020378448112300385
+          "before": 0.3420354273969613,
+          "after": 0.3417462031150642,
+          "change": -0.0002892242818970936
         },
         "philippe": {
-          "before": 0.0892757650505121,
-          "after": 0.0888625241066694,
-          "change": -0.0004132409438427076
+          "before": 0.0892416689357547,
+          "after": 0.08924035380549418,
+          "change": -0.0000013151302605263204
         },
         "attal": {
-          "before": 0.03075146878354731,
-          "after": 0.03070826176791905,
-          "change": -0.00004320701562826254
+          "before": 0.030709043145204885,
+          "after": 0.030708583893367877,
+          "change": -4.5925183700737393e-7
         },
         "glucksmann": {
-          "before": 0.06327625607017077,
-          "after": 0.06313370321087985,
-          "change": -0.00014255285929092032
+          "before": 0.06305401557492639,
+          "after": 0.06305284657025036,
+          "change": -0.0000011690046760326478
         },
         "melenchon": {
-          "before": 0.0785080926691481,
-          "after": 0.07837162635269569,
-          "change": -0.0001364663164524077
+          "before": 0.07852215944879966,
+          "after": 0.07852040594178564,
+          "change": -0.0000017535070140212161
         },
         "tondelier": {
-          "before": 0.015855722021492963,
-          "after": 0.0158486436292567,
-          "change": -0.0000070783922362614715
+          "before": 0.01567757416717674,
+          "after": 0.01567728191600774,
+          "change": -2.9225116900122305e-7
         },
         "roussel": {
-          "before": 0.011417845497400629,
-          "after": 0.011380636762567757,
-          "change": -0.000037208734832872015
+          "before": 0.011604446083502001,
+          "after": 0.011604237332667,
+          "change": -2.0875083500161706e-7
         },
         "retailleau": {
-          "before": 0.04307131202756768,
-          "after": 0.046034812966002404,
-          "change": 0.0029635009384347266
+          "before": 0.042959683155514565,
+          "after": 0.04324047390367755,
+          "change": 0.00028079074816298594
         },
         "lisnard": {
           "before": 0,
@@ -843,30 +552,29 @@
           "change": 0
         },
         "zemmour": {
-          "before": 0.032286009331752775,
-          "after": 0.03149819868915967,
-          "change": -0.0007878106425931036
+          "before": 0.03237632678324252,
+          "after": 0.03237557528023651,
+          "change": -7.515030060120664e-7
         },
         "dupont-aignan": {
-          "before": 0.012636805102028895,
-          "after": 0.012613209392683527,
-          "change": -0.00002359570934536842
+          "before": 0.012917155688130268,
+          "after": 0.012916863436961265,
+          "change": -2.922511690029578e-7
         },
         "arthaud": {
-          "before": 0.004176714937933576,
-          "after": 0.004183419681005066,
-          "change": 0.000006704743071490361
+          "before": 0.004177076426895302,
+          "after": 0.004176992926561301,
+          "change": -8.350033400134071e-8
         },
         "abstention": {
-          "before": 0.27668684517539277,
-          "after": 0.2773456449193384,
-          "change": 0.000658799743945615
+          "before": 0.27672542319389154,
+          "after": 0.2767401818779263,
+          "change": 0.00001475868403477687
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 82,
-          "abstention": 2
+          "le-pen": 84
         },
         "philippe": {},
         "attal": {},
@@ -886,77 +594,58 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je ne connais pas trop Bruno Retailleau, et franchement, cette histoire entre lui et Bardella ne m'intéresse pas plus que ça.",
-        "Je trouve un peu étrange que Retailleau critique Bardella mais appelle quand même les électeurs du RN à voter pour lui, ça me laisse dubitatif.",
-        "Ce genre de dispute entre politiciens me semble loin de mes préoccupations, ça ne change rien à mon vote."
+        "Je vois surtout une passe d’armes de campagne : je ne connais pas assez le dossier pour que ça change mon choix. Je préfère juger sur ce qui touche concrètement ma famille et mon travail.",
+        "Ça ressemble à une bataille de candidats, et je ne vois pas en quoi ça change quelque chose pour ma formation ou pour trouver un boulot stable. Je reste sur mon choix de départ.",
+        "À force de voir les responsables politiques se traiter d’amateurs, je me dis qu’ils devraient plutôt s’occuper des sujets sérieux. Ça ne change pas mon vote pour autant."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Je trouve que l’appel de Retailleau aux électeurs du RN peut renforcer Le Pen, même si je ne suis pas absolument convaincue.",
-          "profile": "Femme, 64 ans, retraités, Lille",
-          "direction": "toward",
-          "points": 2
-        },
-        "retailleau": {
-          "text": "Je ne comprends pas bien pourquoi Retailleau demande aux électeurs du RN de le soutenir alors qu'il critique leur leader, ça me gêne dans mon choix.",
-          "profile": "Homme, 65 ans, retraités, Escurolles",
-          "direction": "toward",
-          "points": 2
-        },
-        "abstention": {
-          "text": "Je trouve plus clair que Retailleau critique Bardella et ne soutienne pas aveuglément le RN, ça correspond mieux à mes valeurs.",
-          "profile": "Femme, 66 ans, retraités, Bagneux",
-          "direction": "toward",
-          "points": 2
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0020378448112299877,
-          "lo": -0.0034767103345072787,
-          "hi": -0.000777465200432924,
+          "mean": -0.0002892242818971277,
+          "lo": -0.0006250000000000006,
+          "hi": -0.00005208333333333338,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0004132409438426596,
-          "lo": -0.001039397811998112,
-          "hi": 0.0001383859284336791,
+          "mean": -0.0000013151302605209716,
+          "lo": -0.000003945390781562915,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.00004320701562827465,
-          "lo": -0.0001647709994839116,
-          "hi": 0.0000665072784175412,
+          "mean": -4.5925183700733777e-7,
+          "lo": -0.000001837007348029351,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.00014255285929094274,
-          "lo": -0.0003259445409199396,
-          "hi": 0.000027789277889160824,
+          "mean": -0.0000011690046760186978,
+          "lo": -0.000003507014028056093,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.00013646631645235414,
-          "lo": -0.0004654714215928998,
-          "hi": 0.00011165283825659803,
+          "mean": -0.0000017535070140280104,
+          "lo": -0.000005260521042084031,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.000007078392236260767,
-          "lo": -0.00007353377653873157,
-          "hi": 0.00004651619692014314,
+          "mean": -2.9225116900467445e-7,
+          "lo": -8.767535070140233e-7,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.000037208734832872414,
-          "lo": -0.00008314348393845273,
-          "hi": 0.0000030274564015858414,
+          "mean": -2.087508350033337e-7,
+          "lo": -6.262525050100012e-7,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": 0.00296350093843473,
-          "lo": 0.001988471522308705,
-          "hi": 0.004006111822258171,
+          "mean": 0.00028079074816299277,
+          "lo": 0.000040748162992652026,
+          "hi": 0.000613664829659319,
           "stable": false
         },
         "lisnard": {
@@ -966,35 +655,35 @@
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0007878106425931149,
-          "lo": -0.0011365885313485145,
-          "hi": -0.0004703891106117963,
+          "mean": -7.515030060119941e-7,
+          "lo": -0.0000022545090180359825,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.000023595709345370626,
-          "lo": -0.00006660462952228706,
-          "hi": 0.00001543272991157103,
+          "mean": -2.9225116900467445e-7,
+          "lo": -8.767535070140233e-7,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.000006704743071491513,
-          "lo": 0.0000024643440074615774,
-          "hi": 0.00001143223683429936,
+          "mean": -8.350033400133168e-8,
+          "lo": -2.5050100200399504e-7,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0006587997439456049,
-          "lo": -0.0002627484277987378,
-          "hi": 0.00163380441148755,
+          "mean": 0.000014758684034736394,
+          "lo": 0,
+          "hi": 0.00004427605210420918,
           "stable": false
         }
       }
     },
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Couples de retraités en commune rurale et intermédiaire",
-      "matchedCount": 1051,
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Actifs employés ou ouvriers des communes intermédiaires",
+      "matchedCount": 1040,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -1010,9 +699,9 @@
           "noClearChange": 48
         },
         "center": {
-          "toward": 2,
-          "away": 1,
-          "noClearChange": 45
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         },
         "right": {
           "toward": 0,
@@ -1021,25 +710,25 @@
         },
         "far_right": {
           "toward": 0,
-          "away": 7,
-          "noClearChange": 41
+          "away": 0,
+          "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 1,
-          "noClearChange": 46
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
         "le-pen": {
           "toward": 0,
-          "away": 4,
-          "noClearChange": 44
+          "away": 0,
+          "noClearChange": 48
         },
         "philippe": {
-          "toward": 1,
-          "away": 1,
-          "noClearChange": 46
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         },
         "attal": {
           "toward": 0,
@@ -1092,51 +781,51 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 1,
-          "away": 1,
-          "noClearChange": 46
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.35265566300349094,
-          "after": 0.3481511076500731,
-          "change": -0.004504555353417816
+          "before": 0.40170147824536645,
+          "after": 0.40086980825201984,
+          "change": -0.0008316699933466065
         },
         "philippe": {
-          "before": 0.09782059017328988,
-          "after": 0.09826625073124858,
-          "change": 0.00044566055795869364
+          "before": 0.06031077514786606,
+          "after": 0.06031077514786606,
+          "change": 0
         },
         "attal": {
-          "before": 0.033704781229310914,
-          "after": 0.03374793792947522,
-          "change": 0.00004315670016430406
+          "before": 0.020707613473091392,
+          "after": 0.020707613473091392,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.06420404092151545,
-          "after": 0.06430044950884252,
-          "change": 0.00009640858732706814
+          "before": 0.0530421990392567,
+          "after": 0.0530421990392567,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.05519281068040121,
-          "after": 0.05505321568002045,
-          "change": -0.00013959500038075723
+          "before": 0.09115873301836815,
+          "after": 0.09115873301836815,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.016112932033884333,
-          "after": 0.01604739562636422,
-          "change": -0.00006553640752011286
+          "before": 0.013250060176282934,
+          "after": 0.013250060176282934,
+          "change": 0
         },
         "roussel": {
-          "before": 0.01162938549586414,
-          "after": 0.011616216382266306,
-          "change": -0.000013169113597834639
+          "before": 0.009791721798511862,
+          "after": 0.009791721798511862,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.05427490097978605,
-          "after": 0.05808250343887981,
-          "change": 0.0038076024590937563
+          "before": 0.01906065313763256,
+          "after": 0.0198923231309792,
+          "change": 0.0008316699933466412
         },
         "lisnard": {
           "before": 0,
@@ -1144,29 +833,29 @@
           "change": 0
         },
         "zemmour": {
-          "before": 0.03346765775572059,
-          "after": 0.0326644094144923,
-          "change": -0.0008032483412282881
+          "before": 0.0380806364733107,
+          "after": 0.0380806364733107,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.013293283454181425,
-          "after": 0.012932595889621689,
-          "change": -0.0003606875645597359
+          "before": 0.01524897988167673,
+          "after": 0.01524897988167673,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.0028121276657968298,
-          "after": 0.002820187189069743,
-          "change": 0.000008059523272913212
+          "before": 0.004854653819393464,
+          "after": 0.004854653819393464,
+          "change": 0
         },
         "abstention": {
-          "before": 0.2648318266067581,
-          "after": 0.26631773055964586,
-          "change": 0.0014859039528877793
+          "before": 0.27279249578924275,
+          "after": 0.27279249578924275,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 45
+          "le-pen": 41
         },
         "philippe": {},
         "attal": {},
@@ -1180,72 +869,64 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 2,
-          "le-pen": 1
+          "abstention": 7
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Franchement, ça me paraît compliqué quand un gars de droite comme Retailleau critique Bardella du RN, ça me laisse plutôt perplexe.",
-        "Ce genre de querelle politique entre droites ne me touche pas vraiment et ne changera pas mon avis.",
-        "Bruno Retailleau qui critique Bardella mais appelle à soutenir le RN, je trouve ça confus et ça ne m'influence pas vraiment."
+        "Je vois surtout une rivalité entre responsables politiques : cette déclaration ne change pas vraiment ce que je pense de mes préoccupations quotidiennes. Je resterais prudente avant de croire qu’un appel de Bruno Retailleau suffit à convaincre les électeurs du RN.",
+        "C’est une petite phrase de campagne ; je ne vois pas en quoi elle changerait ma vie ou ma façon de voter. Je me méfie des querelles entre partis et je regarderais plutôt ce que les candidats proposent concrètement.",
+        "Je ne prends pas cette déclaration pour une raison suffisante de changer d’avis : ce sont des affrontements de campagne, et j’ai surtout besoin de savoir ce que les candidats feraient concrètement pour les familles et les finances. Je note quand même qu’il se présente comme une alternative au RN."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Je ne suis pas convaincu par ce rapprochement forcé, ça me fait moins voter pour Retailleau et plus pour Le Pen.",
-          "profile": "Homme, 86 ans, retraités, Bolbec",
-          "direction": "away",
-          "points": -3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0045045553534178205,
-          "lo": -0.006923442081119704,
-          "hi": -0.0023443448617902866,
+          "mean": -0.00083166999334664,
+          "lo": -0.0020791749833665996,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": 0.00044566055795869076,
-          "lo": -0.0014940223634103973,
-          "hi": 0.0026651215120320326,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": 0.000043156700164314546,
-          "lo": -0.00007685325159391128,
-          "hi": 0.0001915998876102509,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.00009640858732705571,
-          "lo": -0.00011015960849892646,
-          "hi": 0.0002893632219065764,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0001395950003807534,
-          "lo": -0.0005516351443876692,
-          "hi": 0.00015939481977767737,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00006553640752010856,
-          "lo": -0.00015633687161215604,
-          "hi": 0.000006761104019688717,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.000013169113597831151,
-          "lo": -0.00011748088459569449,
-          "hi": 0.00007682169089560905,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": 0.0038076024590937563,
-          "lo": 0.002212766360123196,
-          "hi": 0.005356754324620713,
+          "mean": 0.0008316699933466398,
+          "lo": 0,
+          "hi": 0.0020791749833665996,
           "stable": false
         },
         "lisnard": {
@@ -1255,27 +936,308 @@
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0008032483412282993,
-          "lo": -0.0015291648703346734,
-          "hi": -0.00024048114375297105,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.0003606875645597322,
-          "lo": -0.0007706486097939584,
-          "hi": -0.0000398553883007468,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.000008059523272912353,
-          "lo": 0.0000019834612495176545,
-          "hi": 0.000014893714005031566,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0014859039528878164,
-          "lo": -0.0008218631573165396,
-          "hi": 0.0038097543499956313,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Électeurs du RN potentiellement réceptifs à l’appel de Retailleau",
+      "matchedCount": 10635,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.23569202898369554,
+          "after": 0.2349129422046088,
+          "change": -0.0007790867790867517
+        },
+        "philippe": {
+          "before": 0.13797354305687634,
+          "after": 0.13797767874851205,
+          "change": 0.000004135691635709371
+        },
+        "attal": {
+          "before": 0.04756691796275129,
+          "after": 0.04756835194335193,
+          "change": 0.0000014339806006444245
+        },
+        "glucksmann": {
+          "before": 0.09198931248931246,
+          "after": 0.09199172290838957,
+          "change": 0.0000024104190771145895
+        },
+        "melenchon": {
+          "before": 0.14324502553669213,
+          "after": 0.1432467025175358,
+          "change": 0.0000016769808436623013
+        },
+        "tondelier": {
+          "before": 0.02301290626290627,
+          "after": 0.023013529721863057,
+          "change": 6.234589567874482e-7
+        },
+        "roussel": {
+          "before": 0.016889966035799373,
+          "after": 0.016890423244589912,
+          "change": 4.5720879053925967e-7
+        },
+        "retailleau": {
+          "before": 0.04469283325533322,
+          "after": 0.045465288048621356,
+          "change": 0.0007724547932881354
+        },
+        "lisnard": {
+          "before": 0,
+          "after": 0,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.022390219077719084,
+          "after": 0.022389445931112608,
+          "change": -7.731466064760106e-7
+        },
+        "dupont-aignan": {
+          "before": 0.008810337539504205,
+          "after": 0.008810003289169956,
+          "change": -3.3425033424926143e-7
+        },
+        "arthaud": {
+          "before": 0.007768295330795329,
+          "after": 0.0077683780808780805,
+          "change": 8.275008275132612e-8
+        },
+        "abstention": {
+          "before": 0.21996861446861446,
+          "after": 0.21996553336136668,
+          "change": -0.0000030811072477821
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 27
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 21
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je vois surtout une stratégie de campagne : Retailleau essaie de récupérer des électeurs du RN en attaquant Bardella. Ça ne change pas vraiment mon choix, qui dépend davantage des propositions concrètes sur les transports et la ville.",
+        "Je comprends que Retailleau cherche à convaincre des électeurs du RN, mais cette rivalité entre responsables de droite ne me dit pas grand-chose sur les problèmes des quartiers que je suis dans mon travail. Je ne change pas mon intention de vote pour cette déclaration.",
+        "Cette attaque me paraît surtout être une manœuvre pour capter des voix à droite ; elle ne m’apprend pas grand-chose sur les sujets qui comptent pour moi, comme l’emploi et les déplacements autour de Fos. Je reste sur mon choix de base."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": -0.0007790867790867789,
+          "lo": -0.0015783987658987634,
+          "hi": -0.00023805361305361447,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0.000004135691635692024,
+          "lo": -0.000004504504504503938,
+          "hi": 0.00001643889143889173,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0.0000014339806006471712,
+          "lo": -0.0000015640640640638553,
+          "hi": 0.000005571505571505166,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0.0000024104190770853884,
+          "lo": -0.0000028778778778776846,
+          "hi": 0.00000994646827980047,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0.0000016769808436478452,
+          "lo": -0.000008842175508840902,
+          "hi": 0.000013357221690554524,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 6.234589567922187e-7,
+          "lo": -6.881881881881137e-7,
+          "hi": 0.0000022459189125853137,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 4.572087905420786e-7,
+          "lo": -5.005005005004858e-7,
+          "hi": 0.0000016227099560431248,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0.0007724547932881264,
+          "lo": 0.00020785368702035375,
+          "hi": 0.0015240951490951484,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": -7.731466064797692e-7,
+          "lo": -0.000003462586795919447,
+          "hi": 0.000001165501165500974,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": -3.3425033425030947e-7,
+          "lo": -0.000001272688772688666,
+          "hi": 4.3706293706289234e-7,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 8.275008275007928e-8,
+          "lo": -4.383129383128616e-7,
+          "hi": 6.241256241255175e-7,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.0000030811072477728483,
+          "lo": -0.00007031552864886215,
+          "hi": 0.00006164497831164888,
           "stable": false
         }
       }
@@ -1284,6 +1246,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "6dab7eb2ee9c0642149eaf2727589afa09fff65033f666b8c96d9440efedbfeb"
+    "contentHash": "eb1d92767fcab25e9d1fbdb075cd3a145eb9142f0ccae9e4a7a8e8df76ee1dd9"
   }
 }

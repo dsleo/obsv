@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "protocolId": "fr-presidential-20w-observation-v2",
+  "status": "specified_but_not_completed",
+  "countingPolicyId": "fr-presidential-20w-counting-v2",
+  "sourceFrame": "source-panel.json (12 outlets, archive access not yet verified), official institutional/campaign records, WCEP and GDELT as discovery channels",
+  "unit": "Atomic occurrence under declared scope; article counts are not incidence",
+  "requiredDailyFields": [
+    "campaignId",
+    "date",
+    "policyId",
+    "sourceReceipts",
+    "panelComplete",
+    "completeObservedTotal",
+    "reviewedZero",
+    "coderId",
+    "secondCoderId",
+    "independentStatus"
+  ],
+  "zeroRule": "Declare zero only when all frozen source/query channels are searched, access/pagination failures resolved, two separate coders agree, and receipts substantiate completion. Otherwise total is null and panelComplete false.",
+  "independenceRule": "Same-agent or same-model reinspection cannot mark independent acceptance",
+  "frozenBeforeReview": [
+    "source domains/archive snapshots",
+    "query families/entities",
+    "counting and atomicity rules",
+    "search stopping rule",
+    "random day sample for disagreement review"
+  ],
+  "missingness": "Unknown days are neither zero targets nor automatically identifiable censored incidence; detection assumptions require external evidence",
+  "firstKnownRule": "Occurrence, publication, listing and first-known timestamps remain separate; no inferred historical availability",
+  "selectionSpecification": {
+    "primaryScore": "Weekly emitted total-count CRPS on coverage-qualified targets",
+    "reference": "Frozen two-stream Poisson baseline; name parameter uncertainty and request/emission estimand",
+    "secondaryScores": [
+      "typed log/Brier",
+      "joint typed-vector energy",
+      "conditional actor/legal scores with exposure"
+    ],
+    "generalizationUnit": "Election campaign",
+    "split": "2017 development; 2022 inspected retrospective transfer candidate, not blind holdout. Future campaign validation requires frozen choices before scoring.",
+    "modelSelectionEnabled": false,
+    "enableRequires": [
+      "independently accepted covered campaigns",
+      "frozen baseline and hyperparameters",
+      "held-out campaign results with calibration/interval coverage"
+    ],
+    "coverageTailProbabilities": "Stress diagnostics only; never sufficient model-selection objective"
+  }
+}

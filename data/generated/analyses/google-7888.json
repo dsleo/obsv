@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "eventId": "google-7888",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "915100f2e0bfdaaf",
+  "inputHash": "5e909f7dfaa78fd7",
   "eventInputHash": "513da5ab972d46f947265796614f875d40c2fd1e3930e3582d49f4e66630aba6",
-  "computedAt": "2026-11-14T17:33:15.742Z",
+  "computedAt": "2026-12-18T22:45:08.003Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,32 +15,24 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Jeunes urbains diplômés de 18 à 34 ans du Havre",
-      "mechanism": "Le meeting de Mélenchon au Havre le 5 décembre vise notamment à mobiliser les jeunes urbains diplômés de moins de 35 ans dans la commune dense du Havre, électorat sensible à ses propositions progressistes.",
-      "reason": "Ce segment se concentre sur les jeunes diplômés dans une grande ville portuaire, un groupe souvent ciblé par la gauche radicale.",
+      "name": "Sympathisants potentiels de Mélenchon dans les grandes villes",
+      "mechanism": "Le meeting de Jean-Luc Mélenchon au Havre s’inscrit dans sa campagne présidentielle : les cadres et professions intellectuelles des communes denses constituent un public plausible de son discours politique.",
+      "reason": "Intersection ciblée d’une catégorie professionnelle et d’un contexte urbain, sans supposer le vote ni l’adhésion des personnes.",
       "all": [
-        "education.bac_plus_3_4",
-        "geo.dense",
-        "commune_size.1000_plus",
-        "municipal_system.paris_lyon_marseille"
+        "cluster.urban_executive"
       ],
-      "any": [
-        "age.18_24",
-        "age.25_34"
-      ],
+      "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Intérêt politique",
-        "Participation au meeting",
-        "Soutien à Mélenchon"
+        "Intérêt pour le meeting de Jean-Luc Mélenchon",
+        "Proximité politique déclarée",
+        "Exposition aux discours de campagne"
       ],
-      "count": 4098,
-      "distinctCommunes": 48,
+      "count": 10635,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
-      "repairs": [
-        "age : age.18_24 ou age.25_34 regroupés en union (« any ») ; une personne n’a qu’une seule valeur de age"
-      ],
+      "repairs": [],
       "counterfactual": {
         "intervention": "Présidentielle: Mélenchon en meeting au Havre le 5 décembre",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -49,26 +41,26 @@
     },
     {
       "id": "segment_2",
-      "name": "Retraités en couple résidant au Havre",
-      "mechanism": "Les retraités vivant en couple dans la zone urbaine du Havre peuvent réagir aux discours de Mélenchon lors de son meeting du 5 décembre, car leurs préoccupations sociales sont souvent évoquées.",
-      "reason": "Segment de retraités en couple dans un grand centre urbain susceptible d'être présent ou concerné par l'événement politique local.",
+      "name": "Jeunes adultes diplômés des communes denses",
+      "mechanism": "La campagne présidentielle de Jean-Luc Mélenchon peut particulièrement concerner les jeunes adultes diplômés vivant dans des communes denses, public auquel son meeting au Havre adresse ses propositions nationales.",
+      "reason": "Ce filtre croise âge, niveau d’études et densité plutôt que de traiter les jeunes diplômés comme un public uniforme.",
       "all": [
-        "occupation.retired",
-        "household.couple_no_children",
         "geo.dense",
-        "commune_size.1000_plus",
-        "municipal_system.paris_lyon_marseille"
+        "education.bac_plus_3_4"
       ],
-      "any": [],
+      "any": [
+        "age.18_24",
+        "age.25_34"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Opinion sur les retraites",
-        "Perception de Mélenchon",
-        "Intention de vote"
+        "Intérêt pour la campagne présidentielle",
+        "Connaissance des propositions de Mélenchon",
+        "Exposition au meeting et à ses comptes rendus"
       ],
-      "count": 13756,
-      "distinctCommunes": 48,
+      "count": 4295,
+      "distinctCommunes": 71,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -79,34 +71,29 @@
     },
     {
       "id": "segment_3",
-      "name": "Femmes de 25 à 49 ans avec enfants au Havre, salariées modestes",
-      "mechanism": "Le meeting de Mélenchon au Havre vise aussi les femmes de 25 à 49 ans vivant en couple avec enfants, salariées modestes, en ciblant leurs préoccupations sociales et familiales dans cette commune.",
-      "reason": "Segment précis combinant rôle familial et catégorie socio-professionnelle modeste, dans un contexte urbain portuaire ciblé par l'événement.",
+      "name": "Salariés employés ou ouvriers de 35 à 64 ans",
+      "mechanism": "Le meeting de Mélenchon au Havre porte sa campagne auprès d’électorats salariés susceptibles d’être concernés par ses propositions économiques et sociales ; les employés et ouvriers d’âge actif sont un public pertinent à tester.",
+      "reason": "L’intersection distingue les salariés d’âge actif, sans attribuer une préférence politique à leur catégorie professionnelle.",
       "all": [
-        "sex.female",
-        "household.couple_with_children",
-        "occupation.employee",
-        "geo.dense",
-        "commune_size.1000_plus",
-        "municipal_system.paris_lyon_marseille"
+        "geo.intermediate"
       ],
       "any": [
-        "age.35_49",
-        "age.25_34"
+        "occupation.employee",
+        "occupation.worker"
       ],
-      "none": [],
+      "none": [
+        "occupation.retired"
+      ],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Situation économique",
-        "Soutien aux politiques sociales",
-        "Participation au meeting"
+        "Intérêt pour les propositions économiques et sociales",
+        "Proximité politique déclarée",
+        "Exposition aux messages de campagne"
       ],
-      "count": 4192,
-      "distinctCommunes": 48,
+      "count": 1040,
+      "distinctCommunes": 24,
       "status": "filterable_discovery_sample",
-      "repairs": [
-        "age : age.35_49 ou age.25_34 regroupés en union (« any ») ; une personne n’a qu’une seule valeur de age"
-      ],
+      "repairs": [],
       "counterfactual": {
         "intervention": "Présidentielle: Mélenchon en meeting au Havre le 5 décembre",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -123,10 +110,10 @@
     }
   ],
   "contrasts": {
-    "segment_3": {
-      "segmentId": "segment_3",
-      "segmentName": "Femmes de 25 à 49 ans avec enfants au Havre, salariées modestes",
-      "matchedCount": 4192,
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Jeunes adultes diplômés des communes denses",
+      "matchedCount": 4295,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -158,8 +145,8 @@
         },
         "abstention": {
           "toward": 0,
-          "away": 2,
-          "noClearChange": 46
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
@@ -225,85 +212,87 @@
         },
         "abstention": {
           "toward": 0,
-          "away": 2,
-          "noClearChange": 46
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.22882050139403073,
-          "after": 0.22896357341677454,
-          "change": 0.00014307202274380093
+          "before": 0.21360031892079387,
+          "after": 0.21360031892079387,
+          "change": 0
         },
         "philippe": {
-          "before": 0.10604284685902333,
-          "after": 0.10618524984106503,
-          "change": 0.00014240298204169777
+          "before": 0.12850161505386024,
+          "after": 0.12850161505386024,
+          "change": 0
         },
         "attal": {
-          "before": 0.03945352482484835,
-          "after": 0.03950655173286783,
-          "change": 0.00005302690801947674
+          "before": 0.04779217544404713,
+          "after": 0.04779217544404713,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.08721249298087534,
-          "after": 0.08732905421699978,
-          "change": 0.00011656123612444058
+          "before": 0.08377583735390909,
+          "after": 0.08377583735390909,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.14625964884788417,
-          "after": 0.14773292061571683,
-          "change": 0.0014732717678326568
+          "before": 0.1609009093445717,
+          "after": 0.1609009093445717,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.025187836673130792,
-          "after": 0.02522122864444916,
-          "change": 0.00003339197131836669
+          "before": 0.02427240030980277,
+          "after": 0.02427240030980277,
+          "change": 0
         },
         "roussel": {
-          "before": 0.017604106677636094,
-          "after": 0.01762791897860225,
-          "change": 0.000023812300966156302
+          "before": 0.016875954949752543,
+          "after": 0.016875954949752543,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.04295975470607823,
-          "after": 0.04296838047898879,
-          "change": 0.00000862577291055322
+          "before": 0.041895255605759074,
+          "after": 0.041895255605759074,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.0029785006660006663,
-          "after": 0.0029822130319447503,
-          "change": 0.0000037123659440839625
+          "before": 0.003104044959845391,
+          "after": 0.003104044959845391,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.026307340943370363,
-          "after": 0.026373779582205478,
-          "change": 0.00006643863883511528
+          "before": 0.024751883959583342,
+          "after": 0.024751883959583342,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.01233114924291395,
-          "after": 0.012362080759880408,
-          "change": 0.000030931516966457157
+          "before": 0.01139661782231855,
+          "after": 0.01139661782231855,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.00700031341207812,
-          "after": 0.007011553647575057,
-          "change": 0.00001124023549693709
+          "before": 0.007770987942926649,
+          "after": 0.007770987942926649,
+          "change": 0
         },
         "abstention": {
-          "before": 0.25784198277212983,
-          "after": 0.2557354950529301,
-          "change": -0.0021064877191997455
+          "before": 0.23536199833282936,
+          "after": 0.23536199833282936,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 14
+          "le-pen": 17
         },
         "philippe": {},
         "attal": {},
         "glucksmann": {},
-        "melenchon": {},
+        "melenchon": {
+          "melenchon": 1
+        },
         "tondelier": {},
         "roussel": {},
         "retailleau": {},
@@ -312,387 +301,94 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 34
+          "abstention": 30
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Mélenchon qui fait un meeting au Havre, ça ne me touche pas trop, ce n'est pas dans ma région et je ne vais pas spécialement changer d'avis pour ça.",
-        "Je vois que Mélenchon vient faire un meeting au Havre, je ne connais pas vraiment l'impact ici à Paris mais ça ne me fait pas particulièrement changer d'avis.",
-        "Mélenchon est venu au Havre, ça ne me touche pas vraiment ici à Paris, donc ça ne change rien à mon vote."
+        "Je suis plutôt attentive aux questions sociales, donc un meeting de Mélenchon au Havre m’intéresse un peu, mais il ne change pas grand-chose à mon quotidien ni à mon choix de vote à Paris. Je garde mon intention de vote telle quelle.",
+        "Un meeting au Havre, c’est assez loin de Dunkerque et ça ne touche pas directement mon travail ni mes préoccupations du moment. Je n’en tirerais pas de raison de modifier mon vote.",
+        "Mélenchon a déjà un écho à Marseille, mais un meeting dans une autre ville ne me donne pas d’élément concret sur ce qu’il ferait pour ma famille ou mon travail. Ça ne change donc pas mon intention de vote."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.00014307202274377144,
-          "lo": -0.00002034909451127202,
-          "hi": 0.0003338013787218634,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": 0.00014240298204169256,
-          "lo": 0.000037825709364239526,
-          "hi": 0.0002645115263117031,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": 0.00005302690801948664,
-          "lo": 0.00001337475819301028,
-          "hi": 0.00010604697319716671,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.00011656123612446502,
-          "lo": 0.00003410129596579592,
-          "hi": 0.00021625022065035289,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.0014732717678326648,
-          "lo": 0.0005114210446539903,
-          "hi": 0.002742721243770774,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": 0.00003339197131836622,
-          "lo": 0.000007638883630324136,
-          "hi": 0.00006287791031843585,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": 0.00002381230096615688,
-          "lo": 0.000006185503456059489,
-          "hi": 0.00004337320781491377,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": 0.000008625772910554269,
-          "lo": -0.00006164039712743181,
-          "hi": 0.00007880525837087389,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.000003712365944084134,
-          "lo": 8.454734651404757e-7,
-          "hi": 0.0000070929231850696465,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": 0.00006643863883511686,
-          "lo": 0.000009176472430241257,
-          "hi": 0.00014423123184236137,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": 0.00003093151696646189,
-          "lo": 0.0000031337074812635675,
-          "hi": 0.00006475892732613657,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.000011240235496938464,
-          "lo": 0.0000023667914953870556,
-          "hi": 0.000020824648465677168,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.002106487719199768,
-          "lo": -0.0038751348171574794,
-          "hi": -0.0007147939518123784,
-          "stable": false
-        }
-      }
-    },
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Jeunes urbains diplômés de 18 à 34 ans du Havre",
-      "matchedCount": 4098,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.20706587026349577,
-          "after": 0.20605673292728266,
-          "change": -0.0010091373362131062
-        },
-        "philippe": {
-          "before": 0.13311987927325405,
-          "after": 0.13306207263485534,
-          "change": -0.00005780663839871636
-        },
-        "attal": {
-          "before": 0.04946412065297454,
-          "after": 0.04917264124538073,
-          "change": -0.00029147940759381014
-        },
-        "glucksmann": {
-          "before": 0.08368286970921252,
-          "after": 0.0835160424192546,
-          "change": -0.00016682728995791318
-        },
-        "melenchon": {
-          "before": 0.16410926095823283,
-          "after": 0.16710480296930472,
-          "change": 0.0029955420110718833
-        },
-        "tondelier": {
-          "before": 0.024192290561047793,
-          "after": 0.024157100296802205,
-          "change": -0.00003519026424558813
-        },
-        "roussel": {
-          "before": 0.016857382300050867,
-          "after": 0.01676516493264083,
-          "change": -0.00009221736741003503
-        },
-        "retailleau": {
-          "before": 0.0434043860411176,
-          "after": 0.04328171548850359,
-          "change": -0.00012267055261400844
-        },
-        "lisnard": {
-          "before": 0.003187942366033003,
-          "after": 0.003194005780425748,
-          "change": 0.000006063414392745107
-        },
-        "zemmour": {
-          "before": 0.024044311356474366,
-          "after": 0.02386748347212236,
-          "change": -0.00017682788435200575
-        },
-        "dupont-aignan": {
-          "before": 0.011063706018166662,
-          "after": 0.010962211923292988,
-          "change": -0.00010149409487367374
-        },
-        "arthaud": {
-          "before": 0.00791782601171715,
-          "after": 0.007912236683556988,
-          "change": -0.000005589328160160792
-        },
-        "abstention": {
-          "before": 0.2318901544882227,
-          "after": 0.2309477892265771,
-          "change": -0.0009423652616455946
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 14,
-          "melenchon": 1
-        },
-        "philippe": {
-          "philippe": 2
-        },
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {
-          "melenchon": 2
-        },
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 29
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "Jean-Luc Mélenchon tient un meeting au Havre ? Cela m'importe peu, il est loin de chez moi et je ne suis pas très engagée dans ce type d'événements.",
-        "Un meeting de Mélenchon au Havre, ça montre qu'il essaie de mobiliser ses partisans, mais ça ne change pas vraiment ma décision de vote.",
-        "Mélenchon fait un meeting au Havre ? Ça ne me touche pas directement, donc ça ne me fait ni chaud ni froid."
-      ],
-      "quotes": {
-        "melenchon": {
-          "text": "Je suis intéressé par les idées de gauche radicale et un meeting de Mélenchon montre qu'il se mobilise pour les classes populaires comme moi.",
-          "profile": "Homme, 33 ans, ouvriers, Lyon",
-          "direction": "toward",
-          "points": 2
-        }
-      },
-      "candidateEffect": {
-        "le-pen": {
-          "mean": -0.0010091373362130709,
-          "lo": -0.0016780129618237793,
-          "hi": -0.0003717500055618183,
-          "stable": false
-        },
-        "philippe": {
-          "mean": -0.000057806638398694384,
-          "lo": -0.00039674411834801664,
-          "hi": 0.00020298079144098814,
-          "stable": false
-        },
-        "attal": {
-          "mean": -0.00029147940759382244,
-          "lo": -0.0005012898888944332,
-          "hi": -0.00010752744010909426,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": -0.00016682728995792085,
-          "lo": -0.00035876744866577555,
-          "hi": 0.000050393593298119106,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": 0.002995542011071876,
-          "lo": 0.0014969199537950295,
-          "hi": 0.004443607247592466,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": -0.00003519026424558025,
-          "lo": -0.0001088415006828362,
-          "hi": 0.000029378819892238092,
-          "stable": false
-        },
-        "roussel": {
-          "mean": -0.00009221736741003535,
-          "lo": -0.00018501920839152682,
-          "hi": -0.000010201335786312648,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": -0.0001226705526140081,
-          "lo": -0.0002854951094494825,
-          "hi": 0.000010856763717872496,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": 0.00000606341439274569,
-          "lo": 0.000002446534288382391,
-          "hi": 0.00001041514785038981,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": -0.00017682788435201355,
-          "lo": -0.0003514793751879576,
-          "hi": -0.000009389913278041645,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -0.00010149409487367508,
-          "lo": -0.00021063780978218844,
-          "hi": -0.000011264812907903695,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": -0.0000055893281601599966,
-          "lo": -0.00004514758809895784,
-          "hi": 0.000019710742096212337,
-          "stable": false
-        },
-        "abstention": {
-          "mean": -0.0009423652616456427,
-          "lo": -0.0021943864500520017,
-          "hi": -0.00006716171746779197,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -706,9 +402,9 @@
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
       "summary": {
         "radical_left": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         },
         "left": {
           "toward": 0,
@@ -727,20 +423,20 @@
         },
         "far_right": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 95
+          "away": 0,
+          "noClearChange": 96
         },
         "abstention": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
         "le-pen": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 95
+          "away": 0,
+          "noClearChange": 96
         },
         "philippe": {
           "toward": 0,
@@ -758,9 +454,9 @@
           "noClearChange": 96
         },
         "melenchon": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         },
         "tondelier": {
           "toward": 0,
@@ -798,82 +494,81 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
           "before": 0.338607167764753,
-          "after": 0.33711691638528657,
-          "change": -0.0014902513794664562
+          "after": 0.338607167764753,
+          "change": 0
         },
         "philippe": {
           "before": 0.08457923162484031,
-          "after": 0.08434865224781517,
-          "change": -0.00023057937702514186
+          "after": 0.08457923162484031,
+          "change": 0
         },
         "attal": {
           "before": 0.03151924031220544,
-          "after": 0.031468761782596257,
-          "change": -0.00005047852960918253
+          "after": 0.03151924031220544,
+          "change": 0
         },
         "glucksmann": {
           "before": 0.0548512225406835,
-          "after": 0.05479848121217875,
-          "change": -0.00005274132850475316
+          "after": 0.0548512225406835,
+          "change": 0
         },
         "melenchon": {
           "before": 0.08558374103228032,
-          "after": 0.0878295748946632,
-          "change": 0.002245833862382876
+          "after": 0.08558374103228032,
+          "change": 0
         },
         "tondelier": {
           "before": 0.01584284949956211,
-          "after": 0.015823365302363075,
-          "change": -0.000019484197199035047
+          "after": 0.01584284949956211,
+          "change": 0
         },
         "roussel": {
           "before": 0.011061813364164187,
-          "after": 0.011017730658447187,
-          "change": -0.00004408270571699957
+          "after": 0.011061813364164187,
+          "change": 0
         },
         "retailleau": {
           "before": 0.03726065426502537,
-          "after": 0.03718938725658936,
-          "change": -0.0000712670084360087
+          "after": 0.03726065426502537,
+          "change": 0
         },
         "lisnard": {
           "before": 0.0027915862917157904,
-          "after": 0.002793321433795232,
-          "change": 0.0000017351420794416324
+          "after": 0.0027915862917157904,
+          "change": 0
         },
         "zemmour": {
           "before": 0.03941460264402488,
-          "after": 0.039363316320429435,
-          "change": -0.00005128632359544666
+          "after": 0.03941460264402488,
+          "change": 0
         },
         "dupont-aignan": {
           "before": 0.018134351790383255,
-          "after": 0.018086283856780457,
-          "change": -0.000048067933602798096
+          "after": 0.018134351790383255,
+          "change": 0
         },
         "arthaud": {
           "before": 0.004124472863500815,
-          "after": 0.004118480325993815,
-          "change": -0.00000599253750699965
+          "after": 0.004124472863500815,
+          "change": 0
         },
         "abstention": {
           "before": 0.276229066006861,
-          "after": 0.2760457283230615,
-          "change": -0.00018333768379946713
+          "after": 0.276229066006861,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 83,
-          "abstention": 1
+          "le-pen": 84
         },
         "philippe": {},
         "attal": {},
@@ -893,103 +588,96 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Un meeting de Mélenchon au Havre ? Cela ne m'affecte pas vraiment, je suis plutôt attachée à ma routine et loin de cette agitation politique.",
-        "Jean-Luc Mélenchon fait un meeting au Havre, c'est loin de chez moi. Cela ne me fera pas changer d'avis, j'ai mes habitudes politiques.",
-        "Ce meeting de Mélenchon au Havre ne m'atteint pas vraiment. Je préfère me concentrer sur ce qui concerne mon quotidien à Lyon."
+        "Un meeting au Havre, c’est loin de mon quotidien à Thennelières ; je ne pense pas que cela change mon vote. Je garde mes habitudes et mes priorités locales.",
+        "J’entends parler de ce meeting, mais un rassemblement politique au Havre ne change rien à mes journées ni à mes préoccupations familiales. Je préfère continuer à suivre les choses de près de chez moi.",
+        "Je vois passer cette nouvelle, mais un meeting au Havre est trop loin de mes habitudes lyonnaises pour que j’en tire quelque chose. Cela ne modifierait pas mon intention de vote."
       ],
-      "quotes": {
-        "melenchon": {
-          "text": "Je vois qu'il tient des meetings et s'implique, ça me donne confiance dans sa campagne.",
-          "profile": "Homme, 35 ans, professions intermédiaires, Bois-d'Arcy",
-          "direction": "toward",
-          "points": 2
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0014902513794663945,
-          "lo": -0.002406942749121108,
-          "hi": -0.000684003282975524,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.000230579377025159,
-          "lo": -0.0005138199895955708,
-          "hi": -0.000009431110353235947,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.000050478529609189396,
-          "lo": -0.00010623215830389988,
-          "hi": 0.000004828526244368518,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.00005274132850476154,
-          "lo": -0.0001345635379036756,
-          "hi": 0.00001625111442502469,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.002245833862382874,
-          "lo": 0.0012778179433116223,
-          "hi": 0.0033469062749385448,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.000019484197199028396,
-          "lo": -0.00006287082098054047,
-          "hi": 0.000008892860074283061,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.000044082705717000926,
-          "lo": -0.00008398684464839896,
-          "hi": -0.000005069975372258164,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.00007126700843599651,
-          "lo": -0.00020506259940210496,
-          "hi": 0.000012798626664856354,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": 0.0000017351420794421294,
-          "lo": 4.441999366051477e-7,
-          "hi": 0.0000032651079156028307,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.00005128632359544652,
-          "lo": -0.00012708798538514244,
-          "hi": 0.000014444215945432791,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00004806793360279831,
-          "lo": -0.00011301616965247024,
-          "hi": -0.000004609228193269367,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.000005992537506998941,
-          "lo": -0.00002793827999458237,
-          "hi": 0.000007108799222326517,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.0001833376837995397,
-          "lo": -0.0008531973087888639,
-          "hi": 0.0005212924328281441,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
     },
-    "segment_2": {
-      "segmentId": "segment_2",
-      "segmentName": "Retraités en couple résidant au Havre",
-      "matchedCount": 13756,
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Salariés employés ou ouvriers de 35 à 64 ans",
+      "matchedCount": 1040,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -1094,74 +782,74 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.23351431532681524,
-          "after": 0.23295911383488185,
-          "change": -0.0005552014919333881
+          "before": 0.3844224914887073,
+          "after": 0.3844224914887073,
+          "change": 0
         },
         "philippe": {
-          "before": 0.133314708064708,
-          "after": 0.13305060298032212,
-          "change": -0.0002641050843858739
+          "before": 0.06293977303529741,
+          "after": 0.06293977303529741,
+          "change": 0
         },
         "attal": {
-          "before": 0.04959435117768449,
-          "after": 0.04953401626404965,
-          "change": -0.00006033491363483662
+          "before": 0.023487774153647573,
+          "after": 0.023487774153647573,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.08430262711512711,
-          "after": 0.08420275876439648,
-          "change": -0.00009986835073062805
+          "before": 0.0494959437459855,
+          "after": 0.0494959437459855,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.08219506104922769,
-          "after": 0.08374173225959149,
-          "change": 0.0015466712103637953
+          "before": 0.09782456294016915,
+          "after": 0.09788712550273171,
+          "change": 0.00006256256256255421
         },
         "tondelier": {
-          "before": 0.024390206202706197,
-          "after": 0.024391621668983173,
-          "change": 0.0000014154662769765014
+          "before": 0.014275617912516714,
+          "after": 0.014275617912516714,
+          "change": 0
         },
         "roussel": {
-          "before": 0.01701055467722135,
-          "after": 0.01696945744990052,
-          "change": -0.00004109722732082918
+          "before": 0.01000340557442261,
+          "after": 0.01000340557442261,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.08991332147582148,
-          "after": 0.08959390542323346,
-          "change": -0.0003194160525880202
+          "before": 0.020550876507164084,
+          "after": 0.020550876507164084,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.006650213629380296,
-          "after": 0.006649576586923469,
-          "change": -6.370424568266295e-7
+          "before": 0.0015214390643582363,
+          "after": 0.0015214390643582363,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.02714122801622801,
-          "after": 0.027099190188717596,
-          "change": -0.0000420378275104126
+          "before": 0.04476274616242051,
+          "after": 0.04476274616242051,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.012403133923967259,
-          "after": 0.012349995259473745,
-          "change": -0.00005313866449351348
+          "before": 0.02052662145456067,
+          "after": 0.02052662145456067,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.004002294585627917,
-          "after": 0.00400329030210994,
-          "change": 9.95716482023179e-7
+          "before": 0.004668191399737826,
+          "after": 0.004668191399737826,
+          "change": 0
         },
         "abstention": {
-          "before": 0.23556798475548468,
-          "after": 0.23545473901741631,
-          "change": -0.00011324573806836824
+          "before": 0.26552055656101253,
+          "after": 0.2654579939984499,
+          "change": -0.00006256256256265136
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 21
+          "le-pen": 45
         },
         "philippe": {},
         "attal": {},
@@ -1175,94 +863,377 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 27
+          "abstention": 3
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Mélenchon au Havre ? Ça ne change pas grand-chose pour moi qui habite à Marseille, je reste fidèle à mes valeurs sans me laisser influencer par un meeting lointain.",
-        "Mélenchon qui fait un meeting au Havre, ce n'est pas près de chez moi, ça ne change rien à ma préférence pour Macron dans mon quotidien parisien.",
-        "Un meeting de Mélenchon au Havre, ça peut parler à ceux qui cherchent des idées de gauche, mais ça ne change rien pour moi ici à Marseille dans mon train-train tranquille."
+        "Un meeting de Mélenchon au Havre, c’est assez loin de mon quotidien au supermarché du Rheu ; je n’en changerais pas mon vote pour ça.",
+        "Je ne suis pas dans le coin du Havre et un meeting ne change pas grand-chose à ma vie de soudeur ni à ce que je pense des candidats. Ça me laisse plutôt indifférent.",
+        "Un meeting au Havre, je le vois passer sans que ça change quoi que ce soit à mon boulot ou à mes préoccupations ; je ne vais pas modifier mon vote pour une réunion politique de plus."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0005552014919333875,
-          "lo": -0.0012155981240978702,
-          "hi": -0.00009199566952135772,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0002641050843858802,
-          "lo": -0.0006131181989304946,
-          "hi": 0.0000304750829404245,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.0000603349136348471,
-          "lo": -0.00016588066082838786,
-          "hi": 0.0000187549090806533,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.00009986835073062805,
-          "lo": -0.00029411332022649976,
-          "hi": 0.00004010774128342312,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.001546671210363778,
-          "lo": 0.0006877369984644907,
-          "hi": 0.002683210639110482,
+          "mean": 0.0000625625625625626,
+          "lo": 0,
+          "hi": 0.0001876876876876878,
           "stable": false
         },
         "tondelier": {
-          "mean": 0.0000014154662769728513,
-          "lo": -0.000022487137518137645,
-          "hi": 0.00002412241782724464,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00004109722732082709,
-          "lo": -0.00009693063319415136,
-          "hi": 0.000004573612730430714,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.00031941605258802323,
-          "lo": -0.0007296149494335855,
-          "hi": -7.859251038025544e-7,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -6.370424568268734e-7,
-          "lo": -0.000008179997987192654,
-          "hi": 0.000005102597896195644,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.000042037827510413685,
-          "lo": -0.00013909816539896966,
-          "hi": 0.000033379162230577184,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00005313866449351088,
-          "lo": -0.00015102474182407443,
-          "hi": 0.000012578846821021975,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 9.957164820237662e-7,
-          "lo": -0.0000037314640066357942,
-          "hi": 0.000005942468460125338,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.00011324573806843416,
-          "lo": -0.0010741777024787548,
-          "hi": 0.0007647532794462387,
+          "mean": -0.0000625625625625623,
+          "lo": -0.0002502502502502492,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Sympathisants potentiels de Mélenchon dans les grandes villes",
+      "matchedCount": 10635,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.2210369569517524,
+          "after": 0.2210369569517524,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.14210808357028412,
+          "after": 0.14210808357028412,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.05300416126102253,
+          "after": 0.05300416126102253,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08367254223641447,
+          "after": 0.08367254223641447,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.13953408961842093,
+          "after": 0.13953408961842093,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.024212807135461815,
+          "after": 0.024212807135461815,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.016946754817263796,
+          "after": 0.016946754817263796,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.04827655407632953,
+          "after": 0.04827655407632953,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.003539067846203574,
+          "after": 0.003539067846203574,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.025797344103481834,
+          "after": 0.025797344103481834,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.011930348146540766,
+          "after": 0.011930348146540766,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.006724717819652949,
+          "after": 0.006724717819652949,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.2232165724171711,
+          "after": 0.2232165724171711,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 21
+        },
+        "philippe": {
+          "philippe": 2
+        },
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 25
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Un meeting au Havre, c’est surtout une étape de campagne ; je ne vois pas en quoi cela changerait mon quotidien ou mon choix. Je suivrai plutôt les propositions concrètes que les déplacements de campagne.",
+        "Je ne suis pas particulièrement concernée par un meeting au Havre ; ce qui m’intéresse davantage, ce sont les mesures concrètes sur l’aménagement et l’environnement. Cette annonce seule ne me ferait pas bouger mon vote.",
+        "Je ne me déplacerais pas spécialement pour suivre un meeting au Havre : entre mon travail et ma famille, une annonce de campagne aussi lointaine ne change rien pour moi. Il me faudrait entendre des propositions précises pour que cela compte."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -1271,6 +1242,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "1da244eb8a399447236c73fa5fe2a17eb3ed35a389e1918036e14a9e9abcec1d"
+    "contentHash": "4be7ea64e6e947d5cb18074e4059ce574cfe5cf2af9ab89c92c4ab473dc3a816"
   }
 }

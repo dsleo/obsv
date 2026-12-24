@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validity: rules, invariants, processes · Campaign events</title>
+<link rel="stylesheet" href="trajectory-notes.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+</head>
+<body><a class="skip" href="#content">Skip to content</a><main id="content">
+<nav class="series" aria-label="Event generation guides"><a href="event-ontology.html">Ontology</a><a href="logic-constraints-review.html" aria-current="page">Validity</a><a href="probabilistic-sampling-review.html">Sampling &amp; fitting</a></nav>
+<header><div class="eyebrow">Event generation · 2 / 3</div><h1>Validity: rules, invariants, processes</h1><p class="lead">Every occurrence passes deterministic schema, identity, precondition, and invariant checks. Only registered rules mutate state.</p></header>
+
+<section><h2>Preventing inconsistent states: four layers of checks</h2>
+<p>Every candidate event passes through four ordered layers before it can change campaign state. Layers 1–3 are deterministic and always enforced; Layer 4 is an optional advisory boundary for free text.</p>
+<ol class="layers">
+  <li>
+    <div class="layer-head"><strong>1 · Schema &amp; type contract</strong><span class="layer-tag">Always enforced</span></div>
+    Checks that the event type is registered, participant counts satisfy min/max arity, and payload fields have valid types, allowed enum values, and required keys. Malformed events are rejected before touching state.
+  </li>
+  <li>
+    <div class="layer-head"><strong>2 · Identity &amp; fixture guards</strong><span class="layer-tag">Always enforced</span></div>
+    Rejects reused <code>occurrence_id</code> or retry <code>generation_key</code>, and enforces campaign-wide uniqueness on single-fixture events (<code>debate</code>, <code>campaign_visit</code>, <code>primary_result</code>) so the same fixture cannot occur twice or with conflicting details. Repeatable subjects (<code>proposal</code>, <code>statement</code>, <code>context*</code>) remain free to recur.
+  </li>
+  <li>
+    <div class="layer-head"><strong>3 · Deterministic state &amp; sequence rules (STRIPS + state machines)</strong><span class="layer-tag">Always enforced</span></div>
+    Verifies preconditions ($R_e \subseteq S$), prohibitions ($F_e \cap S = \varnothing$), post-transition invariants (fixed roster, exactly one status per candidate, no self-endorsement), and legal-process stage &amp; chronology order. Scheduled sequences are checked end-to-end and applied atomically: if any step fails, the entire sequence is rejected without mutating state.
+  </li>
+  <li class="advisory">
+    <div class="layer-head"><strong>4 · Optional local LLM semantic check</strong><span class="layer-tag">Advisory · not wired yet</span></div>
+    Structured rules cannot compare free-text claims (e.g., conflicting prose across two statements or proposals). For a suspected conflict, a lightweight local check would receive <em>only</em> the proposed event, its source excerpt, current normalized facts, and earlier events sharing the same <code>subject_id</code>, returning <code>consistent</code>, <code>contradiction</code>, or <code>uncertain</code> with conflicting IDs. It cannot edit state, merge occurrences, or override Layers 1–3; contradictions and uncertainties route to human review.
+  </li>
+</ol>
+</section>
+
+<section><h2>Exact validity and transition rule</h2>
+<p>Given state $\Sigma = (S, H, K, M, F, \Theta)$ and an event $e$ with required facts $R_e$, forbidden facts $F_e$, additions $A_e$, and deletions $D_e$ ($A_e \cap D_e = \varnothing$):</p>
+<div class="eq">$$\operatorname{valid}(e,\Sigma) \iff \underbrace{\operatorname{schema}(e)}_{\text{Layer 1}} \;\land\; \underbrace{i_e \notin H \land g_e \notin K \land \operatorname{fixture\_ok}(e,M,F)}_{\text{Layer 2}} \;\land\; \underbrace{R_e \subseteq S \land F_e \cap S = \varnothing \land \operatorname{inv}(S') \land C(S') = C(S)}_{\text{Layer 3}}$$
+$$S' = (S \setminus D_e) \cup A_e, \qquad H' = H \cup \{i_e\}, \qquad K' = K \cup \{g_e\}$$</div>
+<p>The invariant $\operatorname{inv}(S')$ requires every candidate $c \in C$ to have <strong>exactly one</strong> status in $\{\texttt{standby}, \texttt{active}, \texttt{withdrawn}\}$, every <code>inquiry_open:c</code> and <code>endorsed:a:b</code> to reference roster members with $a \neq b$, and the candidate roster $C$ to remain unchanged.</p>
+
+<div class="table-wrap"><table class="compact-table"><thead><tr><th>Event rule</th><th>Requires $R_e$</th><th>Forbids $F_e$</th><th>Adds $A_e$</th><th>Deletes $D_e$</th></tr></thead><tbody>
+<tr><th><code>candidacy(a)</code></th><td><code>status:a:standby</code></td><td>$\varnothing$</td><td><code>status:a:active</code></td><td><code>status:a:standby</code></td></tr>
+<tr><th><code>withdrawal(a)</code></th><td><code>status:a:active</code></td><td>$\varnothing$</td><td><code>status:a:withdrawn</code></td><td><code>status:a:active</code>, <code>disqualification_permitted:a</code></td></tr>
+<tr><th><code>withdrawal_with_endorsement(a,b)</code></th><td><code>status:a:active</code>, <code>status:b:active</code> ($a\neq b$)</td><td><code>endorsed:a:b</code></td><td><code>status:a:withdrawn</code>, <code>endorsed:a:b</code></td><td><code>status:a:active</code>, <code>disqualification_permitted:a</code></td></tr>
+<tr><th><code>endorsement(a,b)</code></th><td><code>status:b:active</code> ($a\in C, a\neq b$)</td><td><code>endorsed:a:b</code></td><td><code>endorsed:a:b</code></td><td>$\varnothing$</td></tr>
+<tr><th><code>inquiry_opened(a)</code></th><td>$\varnothing$ ($a\in C$, any status)</td><td><code>inquiry_open:a</code></td><td><code>inquiry_open:a</code></td><td>$\varnothing$</td></tr>
+<tr><th><code>disqualification_permitted(a)</code></th><td><code>status:a:active</code></td><td><code>disqualification_permitted:a</code></td><td><code>disqualification_permitted:a</code></td><td>$\varnothing$</td></tr>
+<tr><th><code>disqualification(a, b?)</code></th><td><code>status:a:active</code>, <code>disqualification_permitted:a</code> (+<code>status:b:standby</code> &amp; <code>scenario_basis</code>)</td><td><code>disqualified:a</code></td><td><code>status:a:withdrawn</code>, <code>disqualified:a</code> (+<code>status:b:active</code>)</td><td><code>status:a:active</code>, <code>disqualification_permitted:a</code> (+<code>status:b:standby</code>)</td></tr>
+<tr><th><code>debate(A)</code>, <code>campaign_visit(A)</code>, <code>proposal(A)</code></th><td><code>status:a:active</code> $\forall a \in A$</td><td>$\varnothing$</td><td>$\varnothing$</td><td>$\varnothing$</td></tr>
+</tbody></table></div>
+<p class="note">Other event types (<code>statement</code>, <code>primary_result</code>, <code>judicial</code>, <code>context*</code>) have empty $R_e,F_e,A_e,D_e$; they still pass Layers 1–2. Non-candidate actors are permitted whenever no candidate-status precondition applies.</p>
+</section>
+
+<section><h2>State machines: candidate status and legal processes</h2>
+<p>The model has <strong>only two state machines</strong>: candidate ballot status and legal-process stages. Other families (<code>ballot</code>, <code>support</code>, <code>campaign_activity</code>, <code>public_context</code>) have no multi-stage follow-up machine; other state mutations are simple facts such as <code>inquiry_open</code>, <code>endorsed</code>, <code>declined_candidacy</code>, <code>primary_candidate</code>, and <code>agreement_ratified</code>.</p>
+
+<figure class="diagram">
+  <div class="widget-title" style="margin-bottom:8px;">1 · Candidate status (per candidate)</div>
+  <div class="fsm-row" role="group" aria-label="Candidate status state machine">
+    <div class="fsm-node">standby</div>
+    <div class="fsm-edge">
+      <span class="fsm-edge-label"><code>candidacy</code> · substitute</span>
+      <div class="fsm-edge-line"></div>
+    </div>
+    <div class="fsm-node primary">active</div>
+    <div class="fsm-edge">
+      <span class="fsm-edge-label"><code>withdrawal</code> · <code>disqualification</code></span>
+      <div class="fsm-edge-line"></div>
+    </div>
+    <div class="fsm-node terminal">withdrawn</div>
+  </div>
+  <figcaption>No return transition from <code>withdrawn</code>. A withdrawn politician can still issue an <code>endorsement</code> (to an active target) or face an <code>inquiry_opened</code>.</figcaption>
+</figure>
+
+<figure class="diagram">
+  <div class="widget-title" style="margin-bottom:8px;">2 · Legal process stages (per <code>thread_id</code>)</div>
+  <svg viewBox="0 0 720 296" style="max-width:720px;" role="img" aria-label="Legal process state machine including optional charging">
+    <defs><marker id="la" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#315a43"/></marker></defs>
+    <!-- Start -->
+    <circle cx="255" cy="18" r="11" fill="#fffefa" stroke="#8a9b8e" stroke-width="1.6"/>
+    <text x="255" y="23" text-anchor="middle" font-size="13" fill="#59665e">∅</text>
+    <line x1="255" y1="29" x2="255" y2="54" stroke="#315a43" stroke-width="1.8" marker-end="url(#la)"/>
+    <text x="268" y="46" font-size="12.5" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" fill="#202b25">judicial_matter_opened</text>
+
+    <!-- opened -->
+    <rect x="185" y="58" width="140" height="34" rx="5" fill="#fffefa" stroke="#315a43" stroke-width="1.8"/>
+    <text x="255" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#202b25">opened</text>
+    <line x1="255" y1="92" x2="255" y2="118" stroke="#315a43" stroke-width="1.8" marker-end="url(#la)"/>
+    <text x="268" y="109" font-size="12.5" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" fill="#202b25">investigation_opened</text>
+
+    <!-- investigation -->
+    <rect x="185" y="122" width="140" height="34" rx="5" fill="#fffefa" stroke="#315a43" stroke-width="1.8"/>
+    <text x="255" y="144" text-anchor="middle" font-size="14" font-weight="700" fill="#202b25">investigation</text>
+    <line x1="255" y1="156" x2="255" y2="180" stroke="#315a43" stroke-width="1.8" marker-end="url(#la)"/>
+    <text x="268" y="172" font-size="12.5" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" fill="#202b25">charge_issued</text>
+
+    <!-- charged -->
+    <rect x="185" y="184" width="140" height="34" rx="5" fill="#fffefa" stroke="#315a43" stroke-width="1.8"/>
+    <text x="255" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#202b25">charged</text>
+    <line x1="255" y1="218" x2="255" y2="242" stroke="#315a43" stroke-width="1.8" marker-end="url(#la)"/>
+    <text x="268" y="235" font-size="12.5" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" fill="#202b25">decision_issued</text>
+
+    <!-- decision -->
+    <rect x="185" y="246" width="140" height="34" rx="5" fill="#eaf1e9" stroke="#315a43" stroke-width="2"/>
+    <text x="255" y="268" text-anchor="middle" font-size="14" font-weight="700" fill="#202b25">decision</text>
+    <line x1="325" y1="263" x2="464" y2="263" stroke="#315a43" stroke-width="1.8" marker-end="url(#la)"/>
+    <text x="395" y="254" text-anchor="middle" font-size="12.5" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" fill="#202b25">appeal_filed</text>
+
+    <!-- appeal -->
+    <rect x="470" y="246" width="120" height="34" rx="5" fill="#fffefa" stroke="#8a9b8e" stroke-width="1.8"/>
+    <text x="530" y="268" text-anchor="middle" font-size="14" font-weight="700" fill="#202b25">appeal</text>
+
+    <!-- direct shortcut opened -> decision on the left -->
+    <path d="M185,75 L136,75 L136,263 L180,263" fill="none" stroke="#315a43" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#la)"/>
+    <text x="126" y="135" text-anchor="end" font-size="12" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" fill="#315a43">decision_issued</text>
+    <text x="126" y="151" text-anchor="end" font-size="11.5" fill="#59665e">(direct shortcut)</text>
+    <path d="M325,139 L420,139 L420,216 L330,263" fill="none" stroke="#315a43" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#la)"/>
+    <text x="430" y="193" font-size="12" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" fill="#315a43">decision_issued</text>
+
+    <!-- broad judicial side box -->
+    <rect x="470" y="58" width="234" height="90" rx="5" fill="#fffefa" stroke="#8a9b8e" stroke-dasharray="4,3" stroke-width="1.4"/>
+    <text x="484" y="80" font-size="12" font-weight="700" fill="#59665e">BROAD JUDICIAL NEWS</text>
+    <text x="484" y="102" font-size="12.5" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" fill="#202b25">judicial → unclassified</text>
+    <text x="484" y="122" font-size="12" fill="#59665e">Isolated root only; cannot enter</text>
+    <text x="484" y="138" font-size="12" fill="#59665e">or advance a legal-process case.</text>
+  </svg>
+  <figcaption>Each step at week $t$ requires $t \ge \max(t_{\text{avail}}, t_{\text{last}})$ and identical participants. Charging is optional; a decision can follow opened, investigation or charged. <code>charge_issued</code> establishes neither guilt nor disqualification. One person can have multiple separate legal cases, and withdrawing does not close a case.</figcaption>
+</figure>
+</section>
+
+<section><h2>Worked trace and interactive rule check</h2>
+<p>Start from $S_0 = \{\texttt{status:ada:active},\; \texttt{status:benoit:active},\; \texttt{status:chloe:standby}\}$:</p>
+<div class="table-wrap"><table class="compact-table"><thead><tr><th>Step</th><th>Proposed event</th><th>Outcome</th><th>Exact reason / fact diff</th></tr></thead><tbody>
+<tr><td>1</td><td><code>withdrawal(benoit)</code></td><td><span class="badge-ok">accepted</span></td><td>$-\texttt{status:benoit:active},\; +\texttt{status:benoit:withdrawn}$</td></tr>
+<tr><td>2</td><td><code>debate([ada, benoit], debate_id="d1")</code></td><td><span class="badge-err">rejected</span></td><td>Precondition missing: <code>status:benoit:active</code> $\notin S_1$</td></tr>
+<tr><td>3</td><td><code>endorsement(benoit, ada)</code></td><td><span class="badge-ok">accepted</span></td><td>$+\texttt{endorsed:benoit:ada}$ (withdrawn politician may endorse active target)</td></tr>
+<tr><td>4</td><td><code>disqualification(ada, chloe)</code></td><td><span class="badge-err">rejected</span></td><td>Precondition missing: <code>disqualification_permitted:ada</code> $\notin S_2$ (even if <code>inquiry_open:ada</code> holds)</td></tr>
+</tbody></table></div>
+
+<div class="widget" id="rule-playground">
+  <div class="widget-head">
+    <span class="widget-title">Interactive rule checker</span>
+    <button type="button" id="pg-reset">Reset state</button>
+  </div>
+  <div class="pill-row" id="pg-facts" aria-label="Current facts"></div>
+  <div class="widget-controls" id="pg-actions"></div>
+  <div id="pg-log" class="inspector-card" aria-live="polite">Click any event button above to evaluate preconditions, invariants, and process transitions against the current state.</div>
+</div>
+</section>
+
+<footer>Event generation guides · 9 December 2026<br><a href="../../scripts/trajectories/ontology.py">Event rules</a> · <a href="../../scripts/trajectories/event_threads.py">Thread validation</a> · <a href="../../scripts/trajectories/path_simulation.py">Weekly orchestration</a></footer>
+</main>
+<script>
+(() => {
+  const init = () => ({
+    facts: new Set(["status:ada:active", "status:benoit:active", "status:chloe:standby"]),
+    caseStage: null
+  });
+  let st = init();
+  const actions = [
+    {label:"withdraw(benoit)", run:() => applyFacts(["status:benoit:active"], [], ["status:benoit:withdrawn"], ["status:benoit:active","disqualification_permitted:benoit"])},
+    {label:"debate(ada, benoit)", run:() => applyFacts(["status:ada:active","status:benoit:active"], [], [], [])},
+    {label:"endorse(benoit → ada)", run:() => applyFacts(["status:ada:active"], ["endorsed:benoit:ada"], ["endorsed:benoit:ada"], [])},
+    {label:"open_inquiry(ada)", run:() => applyFacts([], ["inquiry_open:ada"], ["inquiry_open:ada"], [])},
+    {label:"permit_disq(ada)", run:() => applyFacts(["status:ada:active"], ["disqualification_permitted:ada"], ["disqualification_permitted:ada"], [])},
+    {label:"disqualify(ada → chloe)", run:() => applyFacts(["status:ada:active","disqualification_permitted:ada","status:chloe:standby"], ["disqualified:ada"], ["status:ada:withdrawn","disqualified:ada","status:chloe:active"], ["status:ada:active","disqualification_permitted:ada","status:chloe:standby"])},
+    {label:"case-a: open", run:() => applyProc(null, "opened")},
+    {label:"case-a: investigation", run:() => applyProc(["opened"], "investigation")},
+    {label:"case-a: charge", run:() => applyProc(["investigation"], "charged")},
+    {label:"case-a: decision", run:() => applyProc(["opened","investigation","charged"], "decision")},
+    {label:"case-a: appeal", run:() => applyProc(["decision"], "appeal")}
+  ];
+  function applyFacts(req, forb, add, del) {
+    const miss = req.filter((f) => !st.facts.has(f));
+    const hit = forb.filter((f) => st.facts.has(f));
+    if (miss.length) return {ok:false, msg:"Missing precondition(s): " + miss.join(", ")};
+    if (hit.length) return {ok:false, msg:"Forbidden fact(s) present: " + hit.join(", ")};
+    const removed = del.filter((f) => st.facts.has(f));
+    const added = add.filter((f) => !st.facts.has(f));
+    removed.forEach((f) => st.facts.delete(f));
+    added.forEach((f) => st.facts.add(f));
+    return {ok:true, added, removed, msg: added.length || removed.length ? "State updated." : "Valid; no fact change."};
+  }
+  function applyProc(allowed, next) {
+    const ok = Array.isArray(allowed) ? allowed.includes(st.caseStage) : st.caseStage === allowed;
+    if (!ok) return {ok:false, msg:`Invalid LEGAL_EVENT_FLOW transition: ${st.caseStage ?? "∅"} → ${next}`};
+    const prev = st.caseStage ?? "∅";
+    st.caseStage = next;
+    return {ok:true, added:[`case-a:${next}`], removed: prev === "∅" ? [] : [`case-a:${prev}`], msg:`Thread case-a advanced ${prev} → ${next}.`};
+  }
+  const factsEl = document.getElementById("pg-facts");
+  const actionsEl = document.getElementById("pg-actions");
+  const logEl = document.getElementById("pg-log");
+  function drawState() {
+    factsEl.innerHTML = [...st.facts].sort().map((f) => `<span class="pill">${f}</span>`).join("") +
+      `<span class="pill ${st.caseStage ? "ok" : "muted"}">thread case-a: ${st.caseStage ?? "∅"}</span>`;
+  }
+  actions.forEach((a) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = a.label;
+    btn.addEventListener("click", () => {
+      const res = a.run();
+      drawState();
+      const diff = [
+        ...(res.added || []).map((f) => `<span class="pill add">+${f}</span>`),
+        ...(res.removed || []).map((f) => `<span class="pill del">−${f}</span>`)
+      ].join(" ");
+      logEl.innerHTML = `<span class="${res.ok ? "badge-ok" : "badge-err"}">${res.ok ? "accepted" : "rejected"}</span> <code>${a.label}</code> — ${res.msg}${diff ? `<div class="pill-row">${diff}</div>` : ""}`;
+    });
+    actionsEl.appendChild(btn);
+  });
+  document.getElementById("pg-reset").addEventListener("click", () => {
+    st = init();
+    drawState();
+    logEl.textContent = "State reset to initial facts S₀.";
+  });
+  drawState();
+})();
+</script>
+</body></html>

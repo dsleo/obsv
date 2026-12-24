@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "fr-2027-conditional-v4",
+  "status": "exploratory_scenario",
+  "releaseReady": false,
+  "releaseGate": {
+    "schemaVersion": 1,
+    "status": "closed_evidence_and_decision_required",
+    "releaseReady": false,
+    "claim": "campaign-ready opinion estimate",
+    "requirements": [
+      {
+        "id": "registered_voter_population",
+        "status": "not_established",
+        "remediation": "Document population coverage, panel weights, selection and weight diagnostics against defensible registered-voter margins."
+      },
+      {
+        "id": "baseline_and_turnout",
+        "status": "not_established",
+        "remediation": "Validate a denominator-compatible baseline and turnout/nonresponse assumptions."
+      },
+      {
+        "id": "event_reach",
+        "status": "not_established",
+        "remediation": "Validate event-level exposure or a reach model against independent audience measurements."
+      },
+      {
+        "id": "response_validation",
+        "status": "not_established",
+        "remediation": "Evaluate frozen responses against held-out exposed voters and simple baselines."
+      },
+      {
+        "id": "held_out_poll_prediction",
+        "status": "not_established",
+        "remediation": "Score prospectively frozen compatible poll pairs with an uncertainty and aggregation protocol."
+      },
+      {
+        "id": "provider_operations",
+        "status": "not_established",
+        "remediation": "Audit a bounded credentialed stateful bridge, cache and fallback pilot."
+      },
+      {
+        "id": "structural_and_uncertainty",
+        "status": "not_established",
+        "remediation": "Assess roster transfers, other-share behavior and predictive uncertainty."
+      },
+      {
+        "id": "independent_release_decision",
+        "status": "not_established",
+        "remediation": "Define thresholds and obtain an authenticated decision for the specific intended use and frozen version."
+      }
+    ],
+    "decisionBoundary": "This checklist is not an evidence verifier or release authorization; no submitted flags can open the gate."
+  },
+  "analyticalReadiness": "not_established",
+  "label": "Conditional scenario simulation, not an election forecast",
+  "start": "2026-12-21",
+  "firstRoundScenarioDate": "2027-04-18",
+  "weeks": 17,
+  "policyWeekOffset": 0,
+  "parameterMode": "posterior",
+  "pathCount": 1,
+  "baselineSha256": "f5c3108d1804f33013cf06ee0150d41b0d06d7dc46c8bb9c673e9242a2d8d5f0",
+  "impactLibrarySha256": "36fe5249a8d2aa44912380ea06921d70f5539b8578d6046f6c3c08895aba7ded",
+  "impactResponseAdjustment": "none",
+  "impactInventoryReady": true,
+  "impactInventoryMissingCellCount": 0,
+  "opinionStateMode": "stateful_persona_panel",
+  "personaPanelSha256": "dadbedd3aa5df2e88f95c4cca433ae4144dbc3282faf4d4544236adb4281dd54",
+  "exposurePlanSha256": "3565a5f1d1e828dc6746eb4e37d2b20ef93909a60066d064fc621074e6f68496",
+  "exposurePlanStatus": "scenario_assumption",
+  "exposureScenario": "full",
+  "exposureAssumedReachRate": 1.0,
+  "exposureSamplingUnit": "event_occurrence",
+  "exposureInterpretation": "The none/half/full reach rate is fixed for each path; an independently reproducible weighted subset is selected per event occurrence. Reach is unmeasured.",
+  "panelWeighting": "INSEE 2022 resident-adult age × sex × region poststratification on supported cells; not registered-elector weights or a probability sample",
+  "fixedEventPath": true,
+  "persuasionWeeklyRetention": 0.5,
+  "onlineObsvEnabled": true,
+  "obsvResponseFormat": "simplex-transfer",
+  "providerAttemptBudget": 2600,
+  "providerDeadlineSeconds": 3600.0,
+  "providerAttemptAudit": "provider-attempts.jsonl",
+  "coverage": {
+    "eventCount": 37,
+    "selectedImpactCount": 34,
+    "selectedZeroIntensityControlCount": 2,
+    "selectedNonzeroIntensityImpactCount": 32,
+    "unavailableImpactCount": 0,
+    "suppressedImpactCount": 0,
+    "structuralOnlyCount": 3,
+    "rosterOnlyCount": 0
+  },
+  "impactCoverageByEventType": {
+    "agreement_ratified": {
+      "eventCount": 1,
+      "statuses": {
+        "selected_obsv_panel_response": 1
+      },
+      "intensities": {
+        "ordinary": 1
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "selected_obsv_panel_response": 1
+        }
+      }
+    },
+    "campaign_interview": {
+      "eventCount": 2,
+      "statuses": {
+        "selected_obsv_panel_response": 2
+      },
+      "intensities": {
+        "high": 1,
+        "ordinary": 1
+      },
+      "statusesByIntensity": {
+        "high": {
+          "selected_obsv_panel_response": 1
+        },
+        "ordinary": {
+          "selected_obsv_panel_response": 1
+        }
+      }
+    },
+    "campaign_visit": {
+      "eventCount": 1,
+      "statuses": {
+        "selected_obsv_panel_response": 1
+      },
+      "intensities": {
+        "high": 1
+      },
+      "statusesByIntensity": {
+        "high": {
+          "selected_obsv_panel_response": 1
+        }
+      }
+    },
+    "context:institutional": {
+      "eventCount": 5,
+      "statuses": {
+        "selected_obsv_panel_response": 5
+      },
+      "intensities": {
+        "ordinary": 3,
+        "zero": 2
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "selected_obsv_panel_response": 3
+        },
+        "zero": {
+          "selected_obsv_panel_response": 2
+        }
+      }
+    },
+    "context:justice": {
+      "eventCount": 3,
+      "statuses": {
+        "selected_obsv_panel_response": 3
+      },
+      "intensities": {
+        "ordinary": 3
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "selected_obsv_panel_response": 3
+        }
+      }
+    },
+    "context:security": {
+      "eventCount": 11,
+      "statuses": {
+        "selected_obsv_panel_response": 11
+      },
+      "intensities": {
+        "ordinary": 11
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "selected_obsv_panel_response": 11
+        }
+      }
+    },
+    "context:social": {
+      "eventCount": 1,
+      "statuses": {
+        "selected_obsv_panel_response": 1
+      },
+      "intensities": {
+        "ordinary": 1
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "selected_obsv_panel_response": 1
+        }
+      }
+    },
+    "debate": {
+      "eventCount": 1,
+      "statuses": {
+        "selected_obsv_panel_response": 1
+      },
+      "intensities": {
+        "ordinary": 1
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "selected_obsv_panel_response": 1
+        }
+      }
+    },
+    "decision_issued": {
+      "eventCount": 1,
+      "statuses": {
+        "selected_obsv_panel_response": 1
+      },
+      "intensities": {
+        "ordinary": 1
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "selected_obsv_panel_response": 1
+        }
+      }
+    },
+    "endorsement": {
+      "eventCount": 2,
+      "statuses": {
+        "selected_obsv_panel_response": 2
+      },
+      "intensities": {
+        "high": 1,
+        "ordinary": 1
+      },
+      "statusesByIntensity": {
+        "high": {
+          "selected_obsv_panel_response": 1
+        },
+        "ordinary": {
+          "selected_obsv_panel_response": 1
+        }
+      }
+    },
+    "investigation_opened": {
+      "eventCount": 1,
+      "statuses": {
+        "selected_obsv_panel_response": 1
+      },
+      "intensities": {
+        "ordinary": 1
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "selected_obsv_panel_response": 1
+        }
+      }
+    },
+    "judicial_matter_opened": {
+      "eventCount": 2,
+      "statuses": {
+        "selected_obsv_panel_response": 2
+      },
+      "intensities": {
+        "ordinary": 2
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "selected_obsv_panel_response": 2
+        }
+      }
+    },
+    "proposal": {
+      "eventCount": 2,
+      "statuses": {
+        "selected_obsv_panel_response": 2
+      },
+      "intensities": {
+        "ordinary": 2
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "selected_obsv_panel_response": 2
+        }
+      }
+    },
+    "statement": {
+      "eventCount": 1,
+      "statuses": {
+        "selected_obsv_panel_response": 1
+      },
+      "intensities": {
+        "ordinary": 1
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "selected_obsv_panel_response": 1
+        }
+      }
+    },
+    "withdrawal": {
+      "eventCount": 1,
+      "statuses": {
+        "structural_transfer_only": 1
+      },
+      "intensities": {
+        "ordinary": 1
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "structural_transfer_only": 1
+        }
+      }
+    },
+    "withdrawal_with_endorsement": {
+      "eventCount": 2,
+      "statuses": {
+        "structural_transfer_only": 2
+      },
+      "intensities": {
+        "ordinary": 2
+      },
+      "statusesByIntensity": {
+        "ordinary": {
+          "structural_transfer_only": 2
+        }
+      }
+    }
+  },
+  "finalRegisteredShares": {
+    "le-pen": {
+      "mean": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "philippe": {
+      "mean": 0.05779804374118952,
+      "p05": 0.05779804374118952,
+      "p50": 0.05779804374118952,
+      "p95": 0.05779804374118952
+    },
+    "attal": {
+      "mean": 0.026504251860785474,
+      "p05": 0.026504251860785474,
+      "p50": 0.026504251860785474,
+      "p95": 0.026504251860785474
+    },
+    "glucksmann": {
+      "mean": 0.10172424011847042,
+      "p05": 0.10172424011847042,
+      "p50": 0.10172424011847042,
+      "p95": 0.10172424011847042
+    },
+    "melenchon": {
+      "mean": 0.15035566023352198,
+      "p05": 0.15035566023352198,
+      "p50": 0.15035566023352198,
+      "p95": 0.15035566023352198
+    },
+    "tondelier": {
+      "mean": 0.013282664493819103,
+      "p05": 0.013282664493819103,
+      "p50": 0.013282664493819103,
+      "p95": 0.013282664493819103
+    },
+    "roussel": {
+      "mean": 0.013277829961508579,
+      "p05": 0.013277829961508579,
+      "p50": 0.013277829961508579,
+      "p95": 0.013277829961508579
+    },
+    "retailleau": {
+      "mean": 0.032007607490470324,
+      "p05": 0.032007607490470324,
+      "p50": 0.032007607490470324,
+      "p95": 0.032007607490470324
+    },
+    "lisnard": {
+      "mean": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "zemmour": {
+      "mean": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "dupont-aignan": {
+      "mean": 0.02656217449109739,
+      "p05": 0.02656217449109739,
+      "p50": 0.02656217449109739,
+      "p95": 0.02656217449109739
+    },
+    "arthaud": {
+      "mean": 0.010230430688468049,
+      "p05": 0.010230430688468049,
+      "p50": 0.010230430688468049,
+      "p95": 0.010230430688468049
+    },
+    "abstention": {
+      "mean": 0.36508552477910416,
+      "p05": 0.36508552477910416,
+      "p50": 0.36508552477910416,
+      "p95": 0.36508552477910416
+    },
+    "other": {
+      "mean": 0.2031715721415651,
+      "p05": 0.2031715721415651,
+      "p50": 0.2031715721415651,
+      "p95": 0.2031715721415651
+    }
+  },
+  "differenceFromZeroPath": {
+    "le-pen": {
+      "mean": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "philippe": {
+      "mean": 0.0002697511740641992,
+      "p05": 0.0002697511740641992,
+      "p50": 0.0002697511740641992,
+      "p95": 0.0002697511740641992
+    },
+    "attal": {
+      "mean": -4.7267785580080296e-05,
+      "p05": -4.7267785580080296e-05,
+      "p50": -4.7267785580080296e-05,
+      "p95": -4.7267785580080296e-05
+    },
+    "glucksmann": {
+      "mean": -5.658519327747524e-05,
+      "p05": -5.658519327747524e-05,
+      "p50": -5.658519327747524e-05,
+      "p95": -5.658519327747524e-05
+    },
+    "melenchon": {
+      "mean": -0.0001029511082057677,
+      "p05": -0.0001029511082057677,
+      "p50": -0.0001029511082057677,
+      "p95": -0.0001029511082057677
+    },
+    "tondelier": {
+      "mean": 6.904670547642003e-06,
+      "p05": 6.904670547642003e-06,
+      "p50": 6.904670547642003e-06,
+      "p95": 6.904670547642003e-06
+    },
+    "roussel": {
+      "mean": 2.070138237122987e-06,
+      "p05": 2.070138237122987e-06,
+      "p50": 2.070138237122987e-06,
+      "p95": 2.070138237122987e-06
+    },
+    "retailleau": {
+      "mean": 0.009881341120053542,
+      "p05": 0.009881341120053542,
+      "p50": 0.009881341120053542,
+      "p95": 0.009881341120053542
+    },
+    "lisnard": {
+      "mean": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "zemmour": {
+      "mean": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "dupont-aignan": {
+      "mean": 1.0654839036349645e-05,
+      "p05": 1.0654839036349645e-05,
+      "p50": 1.0654839036349645e-05,
+      "p95": 1.0654839036349645e-05
+    },
+    "arthaud": {
+      "mean": 0.001379924138954651,
+      "p05": 0.001379924138954651,
+      "p50": 0.001379924138954651,
+      "p95": 0.001379924138954651
+    },
+    "abstention": {
+      "mean": -0.01132022644671793,
+      "p05": -0.01132022644671793,
+      "p50": -0.01132022644671793,
+      "p95": -0.01132022644671793
+    },
+    "other": {
+      "mean": -2.3615547112221247e-05,
+      "p05": -2.3615547112221247e-05,
+      "p50": -2.3615547112221247e-05,
+      "p95": -2.3615547112221247e-05
+    }
+  },
+  "paths": [
+    {
+      "file": "path-2027.json.gz",
+      "seed": 2027,
+      "recordHash": "f7e195709b53b1e6909a9ad90768416fad0fe697fdb2b94190c9a7ce8d5b7118",
+      "samePathAsZero": true
+    }
+  ],
+  "impactQuality": {
+    "status": "exploratory_only",
+    "auditSha256": "a8a5de6c868bb00a840959598a288f69ee8db24e5b3586782729ed3f61b39eb3",
+    "auditScope": "raw_paired_batch_before_any_monotonic_adjustment",
+    "artifactAdjustment": "none",
+    "counts": {
+      "scopeCells": 75,
+      "identicalAggregateCells": 22,
+      "materialAggregateCells": 9,
+      "meanAggregateTV": 0.0018337164482365627,
+      "maxAggregateTV": 0.014843881019767248,
+      "personaPairs": 1800,
+      "identicalPersonaPairs": 663,
+      "repetitionPairs": 5400,
+      "identicalRepetitionPairs": 2778
+    },
+    "warning": "Audit counts describe the raw batch, not any adjusted artifact; synthetic responses remain unvalidated and require reviewed actor/target bindings."
+  },
+  "limitations": [
+    "Event rates are provisional 2017 annotation proxies and scenario assumptions.",
+    "Anonymous synthetic impacts do not identify effects for particular candidates.",
+    "Paired paths can diverge when opinion changes affect actor selection.",
+    "Percentiles describe simulated path variation under these assumptions.",
+    "Withdrawals use the proportional structural transfer assumption, including endorsement scenarios.",
+    "Impacts incompatible with the active roster are unavailable; infeasible effects are rejected.",
+    "Unavailable impacts do not imply zero effects; paths with unavailable impacts are incomplete diagnostics.",
+    "Registered voter turnout conversion is a scenario assumption.",
+    "Rolling starts reset legal threads and use baseline roster statuses; earlier campaign state is not reconstructed."
+  ]
+}

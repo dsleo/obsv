@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Historical evidence and evaluation</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+:root{color-scheme:light dark;--bg:#f4f4f0;--paper:#fff;--ink:#17201b;--muted:#58635c;--rule:#c9cec8;--soft:#eceee9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Georgia,serif}main{max-width:880px;margin:auto;background:var(--paper);padding:36px 44px 52px}h1{font-size:30px;margin:0 0 5px}h2{font-size:20px;margin:27px 0 8px}p{margin:7px 0}.meta,.note,th{font:13px/1.4 system-ui,sans-serif;color:var(--muted)}.eq{margin:12px 0;padding:12px 15px;background:var(--soft);overflow-x:auto}.eq .katex-display{margin:0}table{width:100%;border-collapse:collapse;font:14px/1.4 system-ui,sans-serif}td,th{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--rule)}th{border-top:1px solid var(--rule)}.note{border-left:3px solid #8a9b8e;padding:8px 12px}.refs{border-top:1px solid var(--rule);padding-top:10px;margin-top:24px}.n{font-variant-numeric:tabular-nums}@media(max-width:650px){main{padding:24px 16px}.eq{font-size:14px}}
+</style></head><body><main>
+<div class="meta">Trajectory model · historical evidence</div><h1>Historical evidence and evaluation</h1>
+<p>This page inventories election archives and evaluates stored forecasts. Weekly event sampling and its rate/type equations are on the <a href="probabilistic-sampling-review.html">sampling page</a>.</p>
+
+<h2>Historical input actually present</h2>
+<table><thead><tr><th>File / record</th><th>Structured fields used</th><th>2017</th><th>2022</th></tr></thead><tbody>
+<tr><td><code>sondages</code></td><td>date <code>d</code>, pollster <code>i</code>, candidate-share map <code>s</code>; each poll normalized to sum 1</td><td class="n">188 polls</td><td class="n">471 polls</td></tr>
+<tr><td><code>evenements</code></td><td>Rows retained as JSON; no consistent event ontology/state replay yet</td><td class="n">15 listed</td><td class="n">0 listed</td></tr>
+<tr><td><code>timeline.victoire</code></td><td>Archived candidate win probabilities</td><td class="n">29 snapshots</td><td class="n">29 snapshots</td></tr>
+<tr><td><code>timeline.premier_tour</code></td><td>Candidate low/median/high share intervals</td><td class="n">29 snapshots</td><td class="n">29 snapshots</td></tr>
+<tr><td><code>resultats</code></td><td>Official first- and second-round candidate shares</td><td colspan="2">One terminal outcome per election</td></tr>
+</tbody></table>
+<p class="note">Poll sample sizes, respondent overlap, and pollster house effects are not retained by the current loader. Event rows lack the canonical identity/coding needed for replay. Thus these files support archive diagnostics, not event-conditioned simulator fitting yet.</p>
+
+<h2>Historical events: current coverage</h2>
+<p>The archive has 15 listed events for 2017 and none for 2022. They lack the canonical identities and coding needed to replay a campaign or estimate campaign event frequencies. The 2026 news-feed rate is a separate mixed-feed estimate used by the opinion-mechanics pilot; it is not a campaign event rate.</p>
+
+<h2>Estimand · fixed clone parameters</h2>
+<p>Clone $m$ fixes $\theta_m=(\kappa_m,\rho_m,d_m,\ldots)$ for one complete campaign run: impact scale, persistence, decay, or distribution choices. Run $K$ paths under that same clone; path randomness varies, $\theta_m$ does not.</p>
+<div class="eq">$$F_{r,m,t}=\frac1K\sum_{p=1}^{K}\delta_{P_{r,m,p,t}}\qquad\text{(predictive share distribution)}$$</div>
+<p>Compare clones on complete election episodes. For 27 clones × 500 paths, run 27 fixed-clone batches: 13,500 path evaluations, not 27 alternatives branching each week.</p>
+
+<h2>Scores: current diagnostics vs. clone evaluation</h2>
+<table><thead><tr><th>Score</th><th>Definition</th><th>Current report</th></tr></thead><tbody>
+<tr><td>Poll-persistence MAE</td><td>Mean $|y_{later,c}-y_{earlier,c}|$ over same-pollster, same-lineup pairs 3–35 days apart.</td><td>2017: 0.85 pp (74 pairs). 2022: 0.68 pp (187 pairs). Includes poll noise.</td></tr>
+<tr><td>Winner Brier</td><td>$\sum_c(p_c-\mathbf1[c=w])^2$; lower is better.</td><td>Archived source forecasts only: mean 1.010 (2017), 0.0588 (2022).</td></tr>
+<tr><td>Winner log loss</td><td>$-\log p_w$.</td><td>Archived source forecasts only; not this simulator's score.</td></tr>
+<tr><td>Share intervals</td><td>Coverage $\mathbf1[L_c\le y_c\le U_c]$; median absolute error $|M_c-y_c|$.</td><td>Coverage 66.7% / 48.1%; median MAE 5.20 / 5.89 pp (2017 / 2022).</td></tr>
+</tbody></table>
+<p>The archive's mean final-ballot candidate coverage is 38.9% (2017) and 52.0% (2022). Weekly snapshots are repeated predictions within one election, not independent episodes.</p>
+
+<h2>Recommended clone scores</h2>
+<div class="eq">$$\text{Poll: }-\log p(y_t\mid F_{m,t},\text{sample size, pollster, overlap model})$$
+$$\text{Final shares: }ES(F,y)=\mathbb E\|X-y\|_2-\tfrac12\mathbb E\|X-X'\|_2$$</div>
+<p>Minimize both; $ES$ compares the simulated joint share vector to the official vector. Also report winner Brier/log loss. Do not combine poll and terminal scores without a declared joint likelihood. Weekly poll score awaits the missing observation model/metadata.</p>
+
+<h2>What campaign data could support</h2>
+<table><thead><tr><th>Learn/select</th><th>From</th><th>Current status</th></tr></thead><tbody>
+<tr><td>Event chronology</td><td>Canonical occurrences with identity, type, date, and sequence links</td><td>Archive coding is too sparse for campaign replay.</td></tr>
+<tr><td>Impact/persistence clone $\theta_m$</td><td>Whole-campaign replay scored on later polls and final result</td><td>No replay or clone selection has been run.</td></tr>
+<tr><td>Event-specific impact distribution</td><td>Paired event/no-event `obsv` vectors by ontology key</td><td>Exploratory; not causal historical labels.</td></tr>
+</tbody></table>
+<p class="note">Protocol: fit on earlier campaigns → freeze each clone → score by held-out whole election → only then add that election to future training. With no 2022 event chronology and only 15 listed 2017 events, event-conditioned clone selection is not supported yet.</p>
+<p class="refs note">Inputs/results: <a href="../../data/trajectories/historical/prevision-2017.json">2017</a>, <a href="../../data/trajectories/historical/prevision-2022.json">2022</a>, <a href="../../data/trajectories/historical/pilot-report.json">diagnostic report</a>. See <a href="probabilistic-sampling-review.html">sampling and fitting</a> and <a href="event-ontology.html">event data contract</a>.</p>
+</main></body></html>

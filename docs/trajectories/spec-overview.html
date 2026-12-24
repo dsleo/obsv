@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Presidential Trajectory Engine — Model Specification</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --paper-bg: #ffffff;
+      --page-bg: #f3f4f6;
+      --ink: #111827;
+      --muted: #4b5563;
+      --rule: #d1d5db;
+      --soft: #f9fafb;
+      --accent: #1e3a8a;
+      --io-bg: #f8fafc;
+      --io-border: #cbd5e1;
+      --ex-bg: #fffbeb;
+      --ex-border: #fde68a;
+      --alg-bg: #f8fafc;
+      --alg-border: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 80px;
+      background: var(--page-bg);
+      color: var(--ink);
+      font-family: "Charter", "Georgia", "Times New Roman", serif;
+      font-size: 16.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    article.paper {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--paper-bg);
+      padding: 52px 60px 64px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+    }
+    header.title-block {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    header.title-block h1 {
+      font-size: 25px;
+      line-height: 1.25;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    header.title-block .subtitle {
+      font-size: 14.5px;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0;
+    }
+    .abstract {
+      margin: 0 16px 26px;
+      padding: 14px 18px;
+      background: var(--soft);
+      border-left: 3px solid var(--accent);
+      font-size: 15px;
+      line-height: 1.58;
+    }
+    .abstract strong.label {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .pipeline-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 20px 0 30px;
+      padding: 12px 10px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+    }
+    .pipeline-diagram .node {
+      padding: 6px 9px;
+      border: 1px solid var(--io-border);
+      border-radius: 4px;
+      background: var(--io-bg);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .pipeline-diagram .node b {
+      display: block;
+      font-size: 10px;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .pipeline-diagram .arrow { color: var(--muted); font-weight: 600; }
+    .logic-flow {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+      align-items: stretch;
+      gap: 8px;
+      margin: 18px 0;
+      font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .logic-node { padding: 11px 12px; background: var(--io-bg); border-left: 3px solid var(--accent); }
+    .logic-node strong { display:block; margin-bottom:4px; color:var(--accent); }
+    .logic-arrow { align-self:center; color:var(--muted); font-size:18px; }
+    .calibration-flow {
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
+      margin:16px 0; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    .calibration-flow > div { padding:12px; background:var(--io-bg); border-top:2px solid var(--accent); }
+    .calibration-flow strong { display:block; margin-bottom:5px; }
+    h2 {
+      font-size: 19px;
+      margin: 36px 0 12px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--rule);
+    }
+    h3 {
+      font-size: 17px;
+      margin: 30px 0 10px;
+      color: var(--accent);
+    }
+    p { margin: 10px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      background: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .io-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 10px 0 14px;
+      padding: 10px 14px;
+      background: var(--io-bg);
+      border: 1px solid var(--io-border);
+      border-radius: 5px;
+      font-size: 14.5px;
+      line-height: 1.48;
+    }
+    .io-box .io-tag {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .example-box {
+      margin: 12px 0 16px;
+      padding: 11px 15px;
+      background: var(--ex-bg);
+      border: 1px solid var(--ex-border);
+      border-radius: 5px;
+      font-size: 14.5px;
+      line-height: 1.52;
+    }
+    .example-box strong.ex-tag {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #92400e;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .alg-box {
+      margin: 14px 0 16px;
+      padding: 12px 18px;
+      background: var(--alg-bg);
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      font-size: 14.8px;
+      line-height: 1.55;
+    }
+    .alg-box .alg-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .eq-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0;
+      padding: 4px 0;
+      overflow-x: auto;
+    }
+    .eq-row .eq-body { flex: 1; text-align: center; }
+    .eq-row .eq-num {
+      font-size: 14px;
+      color: var(--muted);
+      padding-left: 14px;
+      white-space: nowrap;
+    }
+    .katex-display { margin: 0 !important; }
+    .note {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 8px 0 12px;
+    }
+    ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+    li { margin: 5px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 14.5px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--soft);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+    }
+    @media (max-width: 720px) {
+      article.paper { padding: 26px 18px; }
+      .io-box { grid-template-columns: 1fr; }
+      .abstract { margin: 0 0 22px; }
+      .logic-flow { grid-template-columns:1fr; }
+      .logic-arrow { transform:rotate(90deg); justify-self:center; }
+      .calibration-flow { grid-template-columns:1fr; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      article.paper { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+    }
+    </style>
+</head>
+<body>
+<article class="paper">
+<aside><p><strong>Superseded architecture entry point.</strong> The current architecture and agreed freeze boundary are documented in <a href="architecture.md">architecture.md</a>; implementation phases, hypotheses, and validation gates are in <a href="opinion-engine-implementation-plan.md">the opinion-engine plan</a>. This page is retained as a historical design snapshot and does not authorize changes to the frozen event generator.</p></aside>
+<aside><p><strong>Target design, not the current integrated simulator.</strong> The runnable weekly <a href="event-ontology.html">ontology</a> demo (<code>npm run demo:events</code>) uses fixed rate/type assumptions and does not update opinion shares. The separate opinion-mechanics pilot uses a weekly Gamma–Dirichlet draw over mixed news-feed categories; it does not generate ontology events. Read <a href="probabilistic-sampling-review.html">sampling</a> and <a href="implementation-and-historical-learning.md">implementation status</a> for what currently runs.</p></aside>
+<header class="title-block"><h1>2027 Presidential Trajectory Engine</h1><p class="subtitle">Mathematical &amp; algorithmic specification · Round 1 · National level</p></header>
+<section class="abstract"><strong class="label">Model</strong> A sequential simulation of campaign events and voter-choice shares. Each path fixes one structural world and one parameter configuration, then draws events from the current state week by week. Historical campaigns select the parameter configurations; the current campaign is simulated only after that selection is locked.</section>
+<div class="pipeline-diagram"><div class="node"><b>1</b>Poll state</div><span class="arrow">→</span><div class="node"><b>2</b>World × clone samples</div><span class="arrow">→</span><div class="node"><b>3</b>State-dependent events</div><span class="arrow">→</span><div class="node"><b>4</b>Opinion transition</div><span class="arrow">→</span><div class="node"><b>5</b>Weighted outcomes</div></div>
+<h2>1. Notation</h2>
+<table><thead><tr><th>Symbol</th><th>Definition</th></tr></thead><tbody>
+<tr><td>$p=1,\ldots,K$</td><td>Sampled trajectory; one ordered campaign and opinion history.</td></tr>
+<tr><td>$s_p$; $\Pi_s$</td><td>Structural world assigned to $p$; its joint prior probability, $\sum_s\Pi_s=1$.</td></tr>
+<tr><td>$m$; $\theta_m$; $w_m$</td><td>Clone $m$ is one fixed parameter configuration; $\theta_m$ is its parameter vector; $w_m$ is its weight after historical comparison.</td></tr>
+<tr><td>$X_{p,t}=(S_{p,t},B_{p,t},M_{p,t})$</td><td>Complete trajectory state after week $t$: campaign state, persistent opinion base, temporary opinion buzz.</td></tr>
+<tr><td>$E_{p,t}$</td><td>Ordered list of zero or more events drawn for trajectory $p$ in week $t$.</td></tr>
+<tr><td>$P_{p,t}=\operatorname{reconcile}(B_{p,t}+M_{p,t})$</td><td>Registered-voter shares on the candidate, abstention, and <code>other</code> simplex.</td></tr>
+<tr><td>$T^{(z)}_{i\to j}$</td><td>Analyst-specified transfer share for context $z$ (for example withdrawal with endorsement), used only for withdrawal or eligible bound redistribution.</td></tr>
+</tbody></table>
+<h2>2. Paths, worlds, and fixed clones</h2>
+<p>A <strong>path</strong> is one stochastic campaign history. A <strong>clone</strong> is one fixed parameter configuration being evaluated. During historical search, run every path in a batch with the same clone; do not randomly mix clones inside that comparison. The clone stays fixed for the full campaign.</p>
+<table><thead><tr><th>Quantity</th><th>Meaning</th><th>Across one clone evaluation</th></tr></thead><tbody>
+<tr><td>$M$</td><td>Number of candidate parameter configurations in the search.</td><td>Each $m=1,\ldots,M$ is evaluated separately.</td></tr>
+<tr><td>$K$</td><td>Monte Carlo paths per clone and historical campaign.</td><td>All $K$ paths use the same $\theta_m$; random worlds and events vary by path.</td></tr>
+<tr><td>$M K$</td><td>Total paths for one campaign when all clones receive the same budget.</td><td>Choose $K$ to control Monte Carlo error and $M$ from the small set of identifiable configurations. There is no prescribed clone count.</td></tr>
+<tr><td>$s_p$</td><td>One joint structural world assigned at path start.</td><td>Forks are sampled jointly, then change the path state at their scheduled decision times.</td></tr>
+</tbody></table>
+<div class="example-box"><strong class="ex-tag">How the comparison works</strong> Evaluate clone A on $K$ complete 20-week paths for 2017; then evaluate clone B on $K$ new paths for the same campaign. Compare their frozen weekly predictions and terminal predictions with the observed record. Repeat by campaign. Only after selecting or weighting clones on earlier campaigns do we run a later election as a held-out test.</div>
+<p class="note">For a final forward simulation, clone weights $w_m$ may be used to allocate paths or draw a clone once at path initialization. They are not re-drawn each week. Clone search and final weighted prediction are distinct runs.</p>
+<p class="note"><strong>Implementation boundary · 8 December 2026.</strong> The pipeline below is a target design. The runnable weekly ontology demo has no opinion-impact model; the saved weekly mechanics pilot has a fixed lineup and unvalidated feed-based impacts. Neither is an integrated or calibrated forecast. Current behavior and proposed work are separated in the <a href="review-decisions.md">decision log</a> and <a href="implementation-and-historical-learning.md">implementation guide</a>.</p>
+<h2>3. Pipeline</h2>
+<h3>Step 1 · Polling baseline</h3>
+<div class="io-box"><div><span class="io-tag">Input</span>Recent Round 1 polls, specified candidate lineup, abstention source, baseline date.</div><div><span class="io-tag">Output</span>Initial state $X_{p,0}$ shared as a starting value; uncertainty representation and data provenance.</div></div>
+<p>For candidate $c\ne0$, convert registered-voter share to expressed share by:</p><div class="eq-row"><div class="eq-body">$$P^{\mathrm{expr}}_{c,0}=\frac{P_{c,0}}{1-P_{0,0}},\qquad\sum_{c\ne0}P^{\mathrm{expr}}_{c,0}=1.$$</div><div class="eq-num">(1)</div></div>
+<p class="note">Abstention is not identified by expressed-vote polls and requires a separate input. Lineup alignment, missing candidates, rounded totals, and $P_{0,0}$ uncertainty must be specified.</p>
+<h3>Step 2 · Real News Classification &amp; World State Rules ($S_t$)</h3>
+<div class="io-box"><div><span class="io-tag">Input</span>Validated public event records from <code>snapshot.json</code>, previous fact state $S_{t-1}$, accepted-occurrence ID ledger $H_{t-1}$, and 2027 calendar config (<code>calendar-2027.json</code>).</div><div><span class="io-tag">Output</span>Canonical occurrence $(\text{occurrence\_id},\text{event\_key},\ell,\text{actor},\text{target},\text{time})$, accept/reject decision with reason, and—if accepted—updated $S_t,H_t$.</div></div>
+<p>Campaign state is a set of facts about the world, not only a candidate-status table. Rules may depend on earlier events and may add or remove any modeled fact: for example, an inquiry being open, an endorsement already recorded, a phase change, or a candidate leaving the active lineup. Each event template states what must be true, what must be absent, and what changes when the event occurs. Event identity and duplicate handling are defined in the <a href="event-ontology.html">event ontology</a>.</p>
+<div class="logic-flow" role="group" aria-label="World-state rule flow">
+  <div class="logic-node"><strong>1 · Canonicalize</strong>Cluster evidence about one occurrence; assign its stable ID and ontology type.</div><div class="logic-arrow" aria-hidden="true">→</div>
+  <div class="logic-node"><strong>2 · Check</strong>ID is new; current facts satisfy the template's preconditions and prohibitions.</div><div class="logic-arrow" aria-hidden="true">→</div>
+  <div class="logic-node"><strong>3 · Apply atomically</strong>Delete/add facts; record ID; reject invariant violations.</div><div class="logic-arrow" aria-hidden="true">→</div>
+  <div class="logic-node"><strong>4 · Continue</strong>Use new facts and event history to constrain later events.</div>
+</div>
+<div class="alg-box"><div class="alg-title">Formal rule · STRIPS-style transition</div>
+Write state facts as <code>status(A, active)</code>, <code>phase(final_stretch)</code>, <code>inquiry_open(A)</code>, or <code>endorses(A,B)</code>. These are examples: event rules can check and update other versioned facts too. An event template $e$ has parameters, preconditions $\operatorname{Pre}(e)$, prohibitions $\operatorname{Forbid}(e)$, added facts $\operatorname{Add}(e)$, and deleted facts $\operatorname{Del}(e)$.
+<div class="eq-row"><div class="eq-body">$$\operatorname{valid}(e,S,H)\iff id(e)\notin H\;\land\;\operatorname{Pre}(e)\subseteq S\;\land\;\operatorname{Forbid}(e)\cap S=\varnothing,\qquad S'=\bigl(S\setminus\operatorname{Del}(e)\bigr)\cup\operatorname{Add}(e),\quad H'=H\cup\{id(e)\}.$$</div><div class="eq-num">(2)</div></div>
+<table><thead><tr><th>Rule</th><th>Precondition</th><th>State effect</th></tr></thead><tbody>
+<tr><td><code>Candidacy(A)</code></td><td><code>status(A, standby)</code></td><td>Replace standby with active.</td></tr>
+<tr><td><code>Debate(A)</code>, <code>CampaignVisit(A)</code>, <code>Proposal(A)</code></td><td><code>status(A, active)</code></td><td>No ballot change; record occurrence (<code>debate</code> and <code>campaign_visit</code> enforce campaign-wide fixture uniqueness).</td></tr>
+<tr><td><code>Withdrawal(A)</code></td><td><code>status(A, active)</code></td><td>Replace active with withdrawn; remove <code>disqualification_permitted(A)</code> if present.</td></tr>
+<tr><td><code>Endorsement(A,B)</code></td><td>A is known, B is active, A≠B; the directed endorsement is not already recorded.</td><td>Add <code>endorsed(A,B)</code>; statuses do not change.</td></tr>
+<tr><td><code>WithdrawalWithEndorsement(A,B)</code></td><td>A and B are active, A≠B; the directed endorsement is not already recorded.</td><td>Atomically withdraw A, remove <code>disqualification_permitted(A)</code>, and record <code>endorsed(A,B)</code>.</td></tr>
+<tr><td><code>OpenInquiry(A)</code></td><td>A is known (including withdrawn); no inquiry is currently open for A.</td><td>Add <code>inquiry_open(A)</code>. An inquiry is not itself legal permission to disqualify.</td></tr>
+<tr><td><code>DisqualificationPermitted(A)</code></td><td><code>status(A, active)</code> and an externally verified authoritative trigger.</td><td>Add <code>disqualification_permitted(A)</code>. This is a coded legal fact, not inferred from an inquiry.</td></tr>
+<tr><td><code>Disqualification(A,B?)</code></td><td><code>status(A, active)</code>, <code>disqualification_permitted(A)</code>, not already <code>disqualified(A)</code>; B is standby and a documented <code>scenario_basis</code> is required when named.</td><td>Withdraw A, add <code>disqualified(A)</code>, consume permission, and activate B atomically only under that explicit scenario assumption.</td></tr>
+</tbody></table>
+Each candidate has exactly one status and transitions preserve the initial roster. Full application also checks schema validity, retry keys, fixture uniqueness, resulting-state invariants, and <code>LEGAL_EVENT_FLOW</code> process stages; see <a href="logic-constraints-review.html">Validity</a> for the complete implemented predicate. Opinion-share effects are applied separately in Step 6.</div>
+<h3>Step 3 · Assign worlds and generate trajectories</h3>
+<div class="io-box"><div><span class="io-tag">Input</span>Joint fork probabilities $\Pi_s$, one fixed clone $m$ for this evaluation, initial state $X_0$, path budget $K$, and conditional event rules.</div><div><span class="io-tag">Output</span>$K$ complete paths under the same $\theta_m$; each path samples one world, then stores ordered events and weekly states.</div></div>
+<p>Two kinds of uncertainty enter each path:</p>
+<table><thead><tr><th>Layer</th><th>Role</th><th>How it enters a trajectory</th></tr></thead><tbody>
+<tr><td><strong>1 · Structural forks</strong></td><td>Major ballot-defining questions: eligibility, primary/unification, etc.</td><td>Sample a joint world $s$ at initialization. Schedule each fork outcome for its decision date/window; change state only when that event occurs.</td></tr>
+<tr><td><strong>2 · Weekly campaign events</strong></td><td>Zero or more additional campaign events: debates, scandals, endorsements, macro shocks.</td><td>At each week draw from rules conditional on this trajectory’s current full state, phase, and sampled world. Apply events in order, updating state before the next draw.</td></tr>
+</tbody></table>
+<div class="example-box"><strong class="ex-tag">Why clones change later events</strong> Clone A and clone B start from the same historical state but use different impact or memory parameters. Their week-1 event may be the same; the opinion update can still produce different $P_{p,1}$. Since the next event draw can depend on that updated state, week-2 event probabilities and paths can diverge. Each comparison keeps one clone fixed for all $K$ paths in its batch.</div>
+<p>Fork probabilities must be joint (or conditional), since separate marginals do not define dependence. Exclude fork-controlled occurrences from ordinary weekly draws. One occurrence covered by several articles is one event. An event and its automatic consequences (for example disqualification and withdrawal) are one occurrence, not duplicate draws.</p>
+<p>During search, run each clone separately over the same historical episodes. For clone $m$, a path in world $s$ receives within-clone weight:</p>
+<div class="eq-row"><div class="eq-body">$$W_{p\mid m}=\frac{\Pi_{s_p}}{n_{s_p,m}},\qquad \sum_{p:m_p=m}W_{p\mid m}=1.$$</div><div class="eq-num">(3)</div></div>
+<p>After historical evaluation, a weighted ensemble uses selected clone weights $w_m$:</p>
+<div class="eq-row"><div class="eq-body">$$W_p=w_{m_p}W_{p\mid m_p},\qquad \sum_m w_m=1.$$</div><div class="eq-num">(4)</div></div>
+<p class="note">Give every clone the same path budget within an episode during search. The budget controls Monte Carlo error; it does not change the clone score or create extra evidence. Fork probabilities and weights are specified jointly so dependent scenarios remain possible.</p>
+<h3>Step 4 · Draw events from the full state</h3>
+<div class="io-box"><div><span class="io-tag">Input</span>Historical deduplicated event log $D$, current full state $X_{p,t-1}$, phase, assigned world, and fixed clone $m$.</div><div><span class="io-tag">Output</span>Ordered list $E_{p,t}$ of zero or more valid occurrences, each with a canonical ontology type, actor/target, intensity, and time.</div></div>
+<p>Learn a compact hierarchy from coded past occurrences. Draw the count, then draw event family → event type → eligible actor/target and intensity. A child category borrows support from its parent; phase and actor effects are introduced only when held-out campaigns show that they improve prediction.</p>
+<div class="eq-row"><div class="eq-body">$$N_{p,t}\sim\operatorname{Poisson}(\nu_{p,m}),\quad
+q_0(e\mid t,X_{p,t-1},s_p,m,D)=q(g\mid\mathrm{phase}_t,X_{p,t-1},s_p,D,m)\,q(k\mid g,X_{p,t-1},s_p,D,m)\,q(a,x,\ell\mid k,g,X_{p,t-1},s_p,D,m).$$</div><div class="eq-num">(5)</div></div>
+<p>For weekly count evidence $N$ over $W$ observed campaign weeks, the conjugate count update is:</p>
+<div class="eq-row"><div class="eq-body">$$\nu\sim\operatorname{Gamma}(a_0,b_0),\qquad \nu\mid D\sim\operatorname{Gamma}(a_0+N,b_0+W).$$</div><div class="eq-num">(6)</div></div>
+<p>For each discrete child distribution, partial pooling is represented by a parent-centered prior:</p>
+<div class="eq-row"><div class="eq-body">$$\boldsymbol\pi_{\cdot\mid g}\sim\operatorname{Dirichlet}(\eta_g\bar{\boldsymbol\pi}_{\cdot\mid g}),\qquad
+\boldsymbol\pi_{\cdot\mid g}\mid D\sim\operatorname{Dirichlet}(\eta_g\bar{\boldsymbol\pi}_{\cdot\mid g}+\mathbf n_{\cdot\mid g}).$$</div><div class="eq-num">(7)</div></div>
+<p class="note">$a_0,b_0,\eta_g$ and parent frequencies are estimated or predeclared using training campaigns, then checked by prior sensitivity and whole-election validation. They are not hand-picked leaf counts. When data are too sparse to estimate a hierarchy, use the pooled parent distribution and carry its wider uncertainty. Opinion-state dependence is used only when historical validation supports it; hard preconditions always apply.</p>
+<p>At path initialization, draw the path's rate/type probabilities from the historical posterior implied by fixed clone $m$; hold that parameter draw for the whole path. For each of the $N_{p,t}$ slots, filter grounded event instances using the formal world-state rules, then sample from the remaining historical mass:</p>
+<div class="eq-row"><div class="eq-body">$$q(e\mid S,X,t,s_p,m,D)=\frac{q_0(e\mid t,X,s_p,m,D)\,\mathbf{1}[\operatorname{valid}(e,S)]}{\sum_{e'}q_0(e'\mid t,X,s_p,m,D)\,\mathbf{1}[\operatorname{valid}(e',S)]}.$$</div><div class="eq-num">(8)</div></div>
+<p class="note">Equation (8) shows renormalized conditioning over valid events. In the implemented weekly sampler, each slot instead draws from the full type mix and skips unavailable types (Poisson thinning) so unavailable types do not inflate remaining event rates; see <a href="probabilistic-sampling-review.html">Sampling &amp; fitting</a>.</p>
+<p>Within each week, apply scheduled structural forks first, then draw the ordinary event count. For each occurrence, sample a valid event, apply its hard-state rule and opinion effect (Steps 5–6), then draw the next occurrence from the updated full state $X$. If none are valid, stop and leave the remaining slots empty. Forks are excluded from ordinary counts. Deduplicate syndicated coverage into one historical occurrence; distinct occurrences can share a template and happen in the same week. Template preconditions specify recurrence.</p>
+<p class="note">The count model and hierarchy are learned from past, auditable occurrences. A pooled Poisson count and parent-to-child categorical distributions are the smallest starting model; use a different count family or phase effects only when whole-election holdouts show better predictive scores.</p>
+<h3>Step 5 · Candidate-level event impact</h3>
+<div class="io-box"><div><span class="io-tag">Input</span>Ontology event key $(g,k,a,x,\ell)$, matched event/no-event <code>obsv</code> runs, national weighting rule.</div><div><span class="io-tag">Output</span>Joint shift distribution $G_{g,k,a,x,\ell}(\Delta\mathbf{s})$, including abstention and <code>other</code>.</div></div>
+<p>Build a lookup indexed by the <strong>same canonical event ontology used in Step 4</strong>. Each cell stores paired candidate shift vectors and provenance. Keep the table small: retain actor/context only if it changes the effect; merge unsupported leaf cells into their parent type.</p>
+<div class="eq-row"><div class="eq-body">$$\Delta\tilde{\mathbf{s}}^{(b)}(e)=\mathbf{s}^{(b)}_{\mathrm{event}}-\mathbf{s}^{(b)}_{\mathrm{no\ event}},\qquad \Delta\mathbf{s}^{(m,b)}(e)=\kappa_m\Delta\tilde{\mathbf{s}}^{(b)}(e),\qquad b\sim\widehat{G}_{\operatorname{ontology}(e)}.$$</div><div class="eq-num">(9)</div></div>
+<p>The event and no-event conditions use the same persona draw and random seed, so differences isolate the modeled intervention. Store whole candidate vectors, resample at the actual independent unit (persona, phrasing, or event story), and draw one vector for each simulated occurrence.</p>
+<div class="example-box"><strong class="ex-tag">Two separate checks</strong><strong>A/A null check:</strong> run identical inputs in both arms; the expected shift is zero. This is a pipeline QA check at a model/aggregation version change, not a row in the lookup and not a per-event control. <strong>Sensitivity:</strong> run zero impact, the estimated range, and source-supported stress inputs for named events. Check vector conservation, state bounds, and that changes propagate in the expected direction where no bound or transfer rule intervenes; explain any change caused by clipping or withdrawal. Do not assign arbitrary multipliers or assume every candidate component must move monotonically.</div>
+<p class="note">Candidate withdrawal has two effects that must not be conflated: the campaign-state rule removes the candidate; the opinion bridge routes their existing share through the row $T^{(z)}$ for withdrawal context $z$ (for example, with or without an endorsement). Only additional persuasion beyond that reallocation belongs in this impact lookup.</p>
+<h3>Step 6 · Advance the joint state</h3>
+<div class="io-box"><div><span class="io-tag">Input</span>Prior state $X_{p,t-1}$, event list $E_{p,t}$, clone parameters $\theta_{m_p}$, context-specific transfer rows $T^{(z)}$, bounds.</div><div><span class="io-tag">Output</span>Updated $X_{p,t}$ and $P_{p,t}$, used by this trajectory’s next event draw.</div></div>
+<p>Apply numeric effects after the hard-state rule. The analyst-specified $T$ has no effect during ordinary events; it is consulted only when a candidate withdraws or when bounds require redistribution. Changing $T$ is an explicit sensitivity intervention.</p>
+<p>Let $\theta_m=(\kappa_m,\alpha_m,\lambda_m)$. Decay existing buzz once at the week boundary. Then, for each event, split its shift between persistent base and temporary buzz:</p>
+<div class="eq-row"><div class="eq-body">$$M\leftarrow e^{-\lambda_m}M\quad\text{(once per week)},\qquad
+B\leftarrow\operatorname{reconcile}\!\left(B+\alpha_m(e)\Delta\mathbf{s}^{(m,b)}(e)\right),\qquad
+M\leftarrow M+[1-\alpha_m(e)]\Delta\mathbf{s}^{(m,b)}(e).$$</div><div class="eq-num">(10)</div></div>
+<p>For a week with events $e_1,\ldots,e_r$, decay first, then compose event updates in order; each next event uses the state left by the preceding event. With $r=0$, buzz decays once and base remains unchanged.</p>
+<div class="alg-box"><div class="alg-title">Withdrawal and bounds</div><ol><li>Apply the hard-state event atomically. If a valid standby candidate activates, unlock that candidate's bounds before routing.</li><li>On withdrawal of $i$, move $B_i$ and $M_i$ to active choices using row $\tilde T^{(z)}_{i\to j}$, masked to eligible destinations and renormalized; then set $B_i=M_i=0$.</li><li>After an opinion shift, reconcile shares to bounds $[F_c,C_c]$ and the simplex. Use $T$ only to route the residual caused by clipping. If eligible capacity is insufficient, use a declared abstention then <code>other</code> fallback within bounds; otherwise mark the path invalid.</li></ol></div>
+<div class="eq-row"><div class="eq-body">$$P_{p,t}=\operatorname{reconcile}(B_{p,t}+M_{p,t}),\quad \sum_cP_{p,t,c}=1,\quad F_c\le P_{p,t,c}\le C_c.$$</div><div class="eq-num">(11)</div></div>
+<p class="note">The fallback can bypass zero entries in $T$ and must be reported; it is not strict zero leakage. With no withdrawal and no clipping, changing $T$ has no effect. Transfer edits rerun the same initial assignments and random-number streams where possible, then allow state-dependent event draws to diverge.</p>
+<h3>Step 7 · Crux Extraction, Transfer Editor &amp; Publication Tiers</h3>
+<div class="io-box"><div><span class="io-tag">Input</span>Weighted trajectory histories $(E_{p,1:20},X_{p,0:20},W_p)$, outcome query $Y$, analyst transfer matrix $T$.</div><div><span class="io-tag">Output</span>Outcome distribution, ranked model-based event drivers, paired sensitivity results, gated static artifact.</div></div>
+<div class="eq-row"><div class="eq-body">$$\widehat{\Pr}(Y=y)=\sum_{p=1}^{K}W_p\,\mathbf{1}\!\left[Y(P_{p,20})=y\right].$$</div><div class="eq-num">(12)</div></div>
+<p>For binary event indicator $E_p$, weighted mutual information ranks association inside the simulated model:</p><div class="eq-row"><div class="eq-body">$$I_W(Y;E)=\sum_{y,e} \widehat P_W(y,e)\log\frac{\widehat P_W(y,e)}{\widehat P_W(y)\widehat P_W(e)},\quad \widehat P_W(y,e)=\sum_pW_p\mathbf1(Y_p=y,E_p=e).$$</div><div class="eq-num">(13)</div></div>
+<p>Association is not causal attribution. For an analyst intervention, rerun paired trajectories with the same initial assignments and random-number streams, change the specified event or $T$, and allow later events to diverge as state changes. Show a traceable sample of paths with the aggregate.</p>
+<ul><li><strong>Tier 1:</strong> Qualitative event drivers and example paths.</li><li><strong>Tier 2:</strong> Relative outcome summaries and interactive $T$ sensitivity.</li><li><strong>Tier 3:</strong> Numeric probability envelopes only after a separately defined prospective evaluation gate.</li></ul>
+<p class="note">A static export must include enough trajectory state to replay the selected interaction. Browser performance and bundle size depend on budget; measure them after a representative implementation.</p>
+<h3>Step 8 · Learn clone parameters from past campaigns</h3>
+<div class="io-box"><div><span class="io-tag">Input</span>Historical episodes with time-stamped polls, coded events, known ballot, and final result; candidate clone set $\{\theta_m\}$.</div><div><span class="io-tag">Output</span>Selected clone or conservative weights $w_m$, with held-out scores and uncertainty.</div></div>
+<div class="calibration-flow" role="group" aria-label="Historical clone selection and validation">
+  <div><strong>1 · Search on earlier campaigns</strong>For each clone $m$, hold $\theta_m$ fixed across all $K$ paths in an episode. Score one-step-ahead poll forecasts and the final outcome.</div>
+  <div><strong>2 · Lock before the next campaign</strong>Select a stable clone or small weighted set using whole-campaign scores. Do not tune on individual weeks from the held-out campaign.</div>
+  <div><strong>3 · Test, then deploy</strong>Run the locked choice on the next historical campaign. After recording that test, it may join the training archive for a later deployment.</div>
+</div>
+<p>Let $r$ index historical campaigns and $D_r$ contain only information available at each forecast date. Score clone $m$ on each held-out campaign using predictive scores for later polls and for the final outcome. Report those evidence streams separately rather than hiding trade-offs in arbitrary score weights:</p>
+<div class="eq-row"><div class="eq-body">$$\bar{\mathcal L}_{\mathrm{poll}}(m)=\frac1R\sum_r\frac1{T_r}\sum_{t=1}^{T_r}\mathcal L_{r,t}^{\mathrm{poll}}(m),\qquad
+\bar{\mathcal L}_{\mathrm{final}}(m)=\frac1R\sum_r\mathcal L_r^{\mathrm{final}}(m).$$</div><div class="eq-num">(14)</div></div>
+<p>Use a poll observation likelihood or proper score that accounts for sample size, house effects, and overlapping poll dates. Treat the terminal election result as one delayed outcome per campaign. Whole elections, not weeks, are validation units. Select or weight clones only under a predeclared rule; prefer a simple baseline if a more complex clone does not improve held-out scores consistently.</p>
+<div class="example-box"><strong class="ex-tag">What “use the best clone on the next election” means</strong> Fit or select clones using campaigns earlier than the target election, freeze that choice, then simulate the target and score it once as a held-out episode. Its event chronology must be reconstructed and typed before replay. If its polls or final result are used to choose the clone, it is no longer a held-out test. After its score is reported, it may join the training archive for later forecasts.</div>
+<p><strong>Weekly feedback is a separate stream.</strong> During a live campaign, freeze the selected clone's forecast, then compare it with later compatible polls. These noisy intermediate observations are monitoring evidence, not a new hyperparameter search. A later clone-weight update requires a validated poll likelihood and a predeclared schedule; overlapping polls are not independent. Terminal results provide delayed episode feedback. Neither source identifies which specific event caused forecast error.</p>
+<h3>Step 9 · Refresh and provenance</h3>
+<div class="io-box"><div><span class="io-tag">Input</span>New polls, confirmed events, versioned data/configuration.</div><div><span class="io-tag">Output</span>Updated starting state and reproducible trajectory sample.</div></div>
+<p>Events already reflected in the new poll baseline must not be replayed as future shocks. Record baseline date, lineup, data/template versions, $\Pi_s$, $w_m$, budget allocation, parameters, and random seeds. Historical estimation, backtesting, and release gates are separate work.</p>
+</article>
+</body>
+</html>

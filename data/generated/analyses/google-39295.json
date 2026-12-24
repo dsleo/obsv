@@ -2,50 +2,41 @@
   "schemaVersion": 2,
   "eventId": "google-39295",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "30bf088f8c63c0f0",
+  "inputHash": "96ae05eb4107ef75",
   "eventInputHash": "42b9548799078dae0d33a5c99f4248020e437c68222d1cb3c72d919cae260dcc",
-  "computedAt": "2026-11-27T05:48:10.406Z",
+  "computedAt": "2026-12-18T22:37:41.688Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
     "rowCount": 115011
   },
-  "alternative": {
-    "description": "Les prix des carburants dans l'Oise sont exceptionnellement baissés ce samedi 24 octobre dans toutes les stations, avec des réductions supplémentaires dans les zones rurales par rapport à la moyenne.",
-    "whatChanges": "L'ampleur générale des baisses de prix incite davantage les ménages modestes en zones rurales à remplir leur réservoir et améliore leur perception de la campagne présidentielle"
-  },
   "segments": [
     {
       "id": "segment_1",
-      "name": "Agriculteurs du département de l'Oise",
-      "mechanism": "Agriculteurs exploitants du département de l'Oise recherchant les meilleurs prix pour faire le plein d'essence ou de gazole ce samedi 24 octobre, directement concernés par la variation des prix des carburants et leur impact sur leur activité et leurs déplacements.",
-      "reason": "Ce segment réunit les agriculteurs exploitants qui sont particulièrement sensibles aux prix du carburant pour leurs machines et leurs déplacements professionnels dans l'Oise, lieu de l'événement.",
+      "name": "Ouvriers de 35 à 64 ans des communes peu denses",
+      "mechanism": "Le sujet des prix de l’essence et du gazole dans l’Oise concerne les déplacements de travail et le coût du carburant. Les ouvriers de 35 à 64 ans vivant dans des communes peu denses constituent un public plausible pour examiner cette contrainte, sans présumer de leur situation individuelle.",
+      "reason": "L’intersection de l’âge, de l’occupation et de la densité affine le public lié aux trajets, plutôt que de retenir tous les ouvriers.",
       "all": [
-        "occupation.farmer",
-        "geo.rural",
-        "commune_size.1000_plus"
+        "occupation.worker",
+        "geo.rural"
       ],
       "any": [
-        "age.25_34",
         "age.35_49",
-        "age.50_64",
-        "age.65_74"
+        "age.50_64"
       ],
       "none": [],
-      "membershipGaps": [
-        "département.Oise"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Connaissance des prix des carburants",
-        "Fréquence de ravitaillement en carburant",
-        "Impact économique du prix du carburant sur l'activité agricole"
+        "Trajets domicile-travail",
+        "Dépenses de carburant",
+        "Disponibilité des stations proches",
+        "Lieu de résidence dans l’Oise"
       ],
-      "count": 15,
-      "distinctCommunes": 10,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : département.Oise",
+      "count": 193,
+      "distinctCommunes": 56,
+      "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
         "intervention": "Carburants dans l'Oise : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 24 octobre",
@@ -55,29 +46,26 @@
     },
     {
       "id": "segment_2",
-      "name": "Familles avec enfants en communes denses et périurbaines de l'Oise",
-      "mechanism": "Couples avec enfants cherchant à optimiser leur budget carburant en fonction des prix proposés dans différentes stations proches de leur lieu de vie en communes denses ou périurbaines de l'Oise le samedi 24 octobre.",
-      "reason": "Les familles avec enfants ont souvent des besoins importants en déplacements quotidiens, rendant la question du prix du carburant particulièrement pertinente pour leur pouvoir d'achat.",
+      "name": "Parents employés de communes intermédiaires",
+      "mechanism": "L’article compare les lieux où acheter du carburant au meilleur prix dans l’Oise. Les parents employés de communes intermédiaires peuvent être concernés par le coût des déplacements familiaux et professionnels, mais cette exposition doit être vérifiée plutôt que déduite de leur profil.",
+      "reason": "Ce segment relie la composition du foyer, l’emploi et le type de commune, sans assimiler automatiquement parentalité et usage de la voiture.",
       "all": [
-        "household.couple_with_children"
-      ],
-      "any": [
-        "geo.dense",
+        "household.couple_with_children",
+        "occupation.employee",
         "geo.intermediate"
       ],
+      "any": [],
       "none": [],
-      "membershipGaps": [
-        "département.Oise"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Connaissance des prix des carburants",
-        "Fréquence d'utilisation de la voiture pour la famille",
-        "Sensibilité aux variations des prix carburants"
+        "Usage de la voiture par le foyer",
+        "Dépenses de carburant du foyer",
+        "Choix de station selon le prix",
+        "Lieu de résidence dans l’Oise"
       ],
-      "count": 37949,
-      "distinctCommunes": 96,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : département.Oise",
+      "count": 234,
+      "distinctCommunes": 24,
+      "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
         "intervention": "Carburants dans l'Oise : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 24 octobre",
@@ -87,30 +75,26 @@
     },
     {
       "id": "segment_3",
-      "name": "Salariés modestes utilisateurs de voiture en communes intermédiaires",
-      "mechanism": "Employés et ouvriers habitant des communes intermédiaires de l'Oise utilisant régulièrement leur voiture et souhaitant connaître les meilleurs prix du carburant pour leur budget personnel ce samedi 24 octobre.",
-      "reason": "Les salariés modestes sont particulièrement sensibles au prix des carburants puisque cela affecte directement leur budget de transport pour aller travailler et leurs déplacements personnels.",
+      "name": "Employés des petites communes de l’Oise, hors communes rurales",
+      "mechanism": "L’article indique où faire le plein dans l’Oise au meilleur prix ce samedi 24 octobre ; les employés des petites communes peuvent être concernés par la comparaison des prix pour leurs déplacements quotidiens. Ce segment vise les communes de plus de 1 000 habitants et exclut les communes classées rurales.",
+      "reason": "Remplace le segment trop petit en élargissant aux communes de plus de 1 000 habitants tout en gardant une intersection professionnelle et géographique liée au sujet.",
       "all": [
         "occupation.employee",
-        "geo.intermediate"
+        "commune_size.1000_plus"
       ],
-      "any": [
-        "household.single",
-        "household.couple_no_children"
+      "any": [],
+      "none": [
+        "geo.rural"
       ],
-      "none": [],
-      "membershipGaps": [
-        "département.Oise"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Connaissance des prix des carburants",
-        "Usage du véhicule personnel",
-        "Budget consacré au carburant"
+        "Prix des carburants consultés",
+        "Lieu habituel de ravitaillement",
+        "Fréquence des déplacements en voiture"
       ],
-      "count": 264,
-      "distinctCommunes": 24,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : département.Oise",
+      "count": 19549,
+      "distinctCommunes": 96,
+      "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
         "intervention": "Carburants dans l'Oise : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 24 octobre",
@@ -120,28 +104,27 @@
     },
     {
       "id": "segment_4",
-      "name": "Petits agriculteurs jeunes dans des communes rurales de l'Oise",
-      "mechanism": "Jeunes agriculteurs exploitants et propriétaires dans des communes rurales synthétisant une petite population, cherchant les prix avantageux du carburant en vue de leurs déplacements professionnels et personnels dans l'Oise ce samedi 24 octobre.",
-      "reason": "Ce segment étroit rassemble de jeunes agriculteurs peu nombreux en milieu rural, directement concernés par les prix des carburants pour leur jeune activité agricole et déplacements liés.",
+      "name": "Conducteurs potentiels de 35 à 64 ans dans les communes intermédiaires",
+      "mechanism": "L’article compare les lieux où acheter essence ou gazole au meilleur prix dans l’Oise ce samedi 24 octobre ; les personnes de 35 à 64 ans vivant dans des communes intermédiaires peuvent être concernées par les trajets et le choix d’une station-service à proximité.",
+      "reason": "Propose un public distinct des segments déjà retenus, en croisant une tranche d’âge alternative et la densité intermédiaire, sans supposer que les biographies synthétiques mesurent les habitudes automobiles.",
       "all": [
-        "cluster.young_farmer",
-        "geo.rural",
-        "commune_size.under_1000"
+        "geo.intermediate"
       ],
-      "any": [],
+      "any": [
+        "age.35_49",
+        "age.50_64"
+      ],
       "none": [],
-      "membershipGaps": [
-        "département.Oise"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Connaissance des prix des carburants",
-        "Fréquence d'utilisation du carburant",
-        "Impact du prix sur la rentabilité agricole"
+        "Possession ou accès à une voiture",
+        "Usage de l’essence ou du gazole",
+        "Choix de station selon le prix",
+        "Distance jusqu’à la station-service"
       ],
-      "count": 1,
-      "distinctCommunes": 1,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : département.Oise",
+      "count": 1721,
+      "distinctCommunes": 24,
+      "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
         "intervention": "Carburants dans l'Oise : où faire le plein d'essence ou de gazole au meilleur prix ce samedi 24 octobre",
@@ -159,6 +142,1128 @@
     }
   ],
   "contrasts": {
+    "segment_4": {
+      "segmentId": "segment_4",
+      "segmentName": "Conducteurs potentiels de 35 à 64 ans dans les communes intermédiaires",
+      "matchedCount": 1721,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.36102045968723523,
+          "after": 0.36102045968723523,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.06987606805395684,
+          "after": 0.06987606805395684,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.019896144420416536,
+          "after": 0.019896144420416536,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.06489331324717242,
+          "after": 0.06489331324717242,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.09141894617392454,
+          "after": 0.09141894617392454,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.01524930645743479,
+          "after": 0.01524930645743479,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.010624531186937437,
+          "after": 0.010624531186937437,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.023022250980150313,
+          "after": 0.023022250980150313,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.010021405229267056,
+          "after": 0.010021405229267056,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.04329413099988228,
+          "after": 0.04329413099988228,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.019834355166265482,
+          "after": 0.019834355166265482,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.0034999410212863593,
+          "after": 0.0034999410212863593,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.2673491473760707,
+          "after": 0.2673491473760707,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 42
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 6
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je ne suis pas dans l’Oise et je fais rarement un trajet exprès pour comparer les stations-service ; cette information ne change pas grand-chose à mon quotidien. Je garderais surtout en tête de vérifier les prix si je dois passer dans le secteur.",
+        "Je travaille dans la logistique en Isère, donc un relevé de prix dans l’Oise ne me donne pas une solution pour mes trajets ni pour ceux de ma famille. Je ne changerais pas mon vote pour une information aussi éloignée de mon quotidien.",
+        "Je fais attention à mes dépenses et le carburant compte pour les trajets, mais les prix annoncés concernent l’Oise, pas mon secteur dans le Loiret. Je pourrais comparer les prix près de chez moi, mais cet article ne me ferait pas revoir mon vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Ouvriers de 35 à 64 ans des communes peu denses",
+      "matchedCount": 193,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.4698998933582264,
+          "after": 0.4698998933582264,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.051268633143633134,
+          "after": 0.051268633143633134,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.014499383207716543,
+          "after": 0.014499383207716543,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.04212410583243916,
+          "after": 0.04212410583243916,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.07751914531081198,
+          "after": 0.07751914531081198,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.009874838583171916,
+          "after": 0.009874838583171916,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.00693731614564948,
+          "after": 0.00693731614564948,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.01870721887388554,
+          "after": 0.01870721887388554,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.008124525478692145,
+          "after": 0.008124525478692145,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.05633377966711298,
+          "after": 0.05633377966711298,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.025729346875180206,
+          "after": 0.025729346875180206,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.0029165640623973962,
+          "after": 0.0029165640623973962,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.21606524946108283,
+          "after": 0.21606524946108283,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 48
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {}
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je regarde parfois les prix avant de faire le plein, mais cet article sur les stations de l’Oise ne m’aide pas vraiment depuis le Finistère. Ça ne change pas mon vote.",
+        "Je fais attention au prix du carburant, mais les stations citées sont dans l’Oise, loin de chez moi et de mes trajets. L’information ne change rien à mes choix.",
+        "Les prix de l’essence comptent dans mon budget, mais je ne vais pas me déplacer dans l’Oise pour faire le plein. Je ne vois pas de raison de changer mon intention de vote pour cet article."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Parents employés de communes intermédiaires",
+      "matchedCount": 234,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.369637570010976,
+          "after": 0.369637570010976,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.059067353005833594,
+          "after": 0.059067353005833594,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.01687030016515098,
+          "after": 0.01687030016515098,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.05883868796554928,
+          "after": 0.05883868796554928,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.0883263732089007,
+          "after": 0.0883263732089007,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.01382952473165199,
+          "after": 0.01382952473165199,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.009705704674805483,
+          "after": 0.009705704674805483,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.019618450716574455,
+          "after": 0.019618450716574455,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.008476244047507514,
+          "after": 0.008476244047507514,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.04433806255178801,
+          "after": 0.04433806255178801,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.020242538206430395,
+          "after": 0.020242538206430395,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.0033529639951910416,
+          "after": 0.0033529639951910416,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.2876962267196404,
+          "after": 0.2876962267196404,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 38
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 10
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je surveille déjà les dépenses, donc comparer les prix du carburant peut m’être utile si je passe dans l’Oise. Mais j’habite en Loire-Atlantique : cette information ne change pas vraiment mon quotidien ni mon vote.",
+        "Le prix du carburant compte pour le budget familial, mais l’article parle des stations dans l’Oise, loin de chez moi. Je n’en tirerais rien de concret pour mes trajets à Firminy.",
+        "Je fais attention aux dépenses du foyer, et les prix à la pompe peuvent vite peser. Mais ces tarifs concernent l’Oise, pas le Loiret où je vis : ça ne me donne pas de raison de revoir mon vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Employés des petites communes de l’Oise, hors communes rurales",
+      "matchedCount": 19549,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.24809771706699615,
+          "after": 0.24809771706699615,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.09506327283652445,
+          "after": 0.09506327283652445,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.027020935042405634,
+          "after": 0.027020935042405634,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.08154093359101504,
+          "after": 0.08154093359101504,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.13287384204494992,
+          "after": 0.13287384204494992,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.01910388875160635,
+          "after": 0.01910388875160635,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.013291530480536983,
+          "after": 0.013291530480536983,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.037770817873126285,
+          "after": 0.037770817873126285,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.01639571966568525,
+          "after": 0.01639571966568525,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.0297725260496379,
+          "after": 0.0297725260496379,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.013459074316003995,
+          "after": 0.013459074316003995,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.005083315937609855,
+          "after": 0.005083315937609855,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.280526426343902,
+          "after": 0.280526426343902,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 13
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 35
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je regarde parfois les prix à la pompe, mais cette information concerne l’Oise et je fais mon quotidien à Marseille. Elle ne change rien à mon choix de vote.",
+        "Je fais attention aux dépenses, mais un relevé des stations les moins chères dans l’Oise ne m’aide pas pour mes trajets à Lyon. Ça ne modifie pas mon intention de vote.",
+        "Les prix de l’essence comptent dans mon budget, mais cet article parle de stations dans l’Oise, pas près de chez moi à Cherbourg. Je n’en tire rien qui changerait mon vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
     "global_1": {
       "segmentId": "global_1",
       "segmentName": "Whole-index scenario",
@@ -188,21 +1293,21 @@
           "noClearChange": 96
         },
         "far_right": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         },
         "abstention": {
-          "toward": 4,
-          "away": 1,
-          "noClearChange": 91
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
         "le-pen": {
-          "toward": 1,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 95
+          "noClearChange": 96
         },
         "philippe": {
           "toward": 0,
@@ -260,82 +1365,81 @@
           "noClearChange": 96
         },
         "abstention": {
-          "toward": 4,
-          "away": 1,
-          "noClearChange": 91
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
           "before": 0.3369036628189365,
-          "after": 0.33686488841865003,
-          "change": -0.00003877440028648982
+          "after": 0.3369036628189365,
+          "change": 0
         },
         "philippe": {
           "before": 0.08076955001162477,
-          "after": 0.08012377053576371,
-          "change": -0.000645779475861058
+          "after": 0.08076955001162477,
+          "change": 0
         },
         "attal": {
           "before": 0.02297576566236423,
-          "after": 0.022790536884175972,
-          "change": -0.00018522877818825945
+          "after": 0.02297576566236423,
+          "change": 0
         },
         "glucksmann": {
           "before": 0.06033376484263916,
-          "after": 0.060264084503149164,
-          "change": -0.00006968033948999419
+          "after": 0.06033376484263916,
+          "change": 0
         },
         "melenchon": {
           "before": 0.07819534519861894,
-          "after": 0.07776067000537544,
-          "change": -0.0004346751932435
+          "after": 0.07819534519861894,
+          "change": 0
         },
         "tondelier": {
           "before": 0.014299609604206419,
-          "after": 0.01420252057048199,
-          "change": -0.00009708903372442935
+          "after": 0.014299609604206419,
+          "change": 0
         },
         "roussel": {
           "before": 0.009852458836690633,
-          "after": 0.00974977892151274,
-          "change": -0.00010267991517789316
+          "after": 0.009852458836690633,
+          "change": 0
         },
         "retailleau": {
           "before": 0.03729736530516254,
-          "after": 0.037239098188153096,
-          "change": -0.000058267117009444536
+          "after": 0.03729736530516254,
+          "change": 0
         },
         "lisnard": {
           "before": 0.016143726721348502,
-          "after": 0.01609591657750517,
-          "change": -0.000047810143843331904
+          "after": 0.016143726721348502,
+          "change": 0
         },
         "zemmour": {
           "before": 0.04042167746757296,
-          "after": 0.0402905384004329,
-          "change": -0.00013113906714005974
+          "after": 0.04042167746757296,
+          "change": 0
         },
         "dupont-aignan": {
           "before": 0.01849749840651563,
-          "after": 0.018362021421369095,
-          "change": -0.00013547698514653622
+          "after": 0.01849749840651563,
+          "change": 0
         },
         "arthaud": {
           "before": 0.0029682219870628065,
-          "after": 0.002961287880166239,
-          "change": -0.000006934106896567659
+          "after": 0.0029682219870628065,
+          "change": 0
         },
         "abstention": {
           "before": 0.2813413531372569,
-          "after": 0.28329488769326444,
-          "change": 0.0019535345560075523
+          "after": 0.2813413531372569,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 81,
-          "abstention": 1
+          "le-pen": 82
         },
         "philippe": {},
         "attal": {},
@@ -349,108 +1453,94 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 13,
-          "le-pen": 1
+          "abstention": 14
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Ah, ça peut me faire économiser un peu sur l'essence ce week-end, tant mieux !",
-        "Une baisse des prix du carburant ? Ça me soulagera sûrement mais je ne pense pas que ça change grand-chose pour mon vote.",
-        "Baisser le prix du carburant, c'est agréable, mais ça ne va pas bouleverser mes choix politiques."
+        "Je fais attention au prix du carburant pour aller travailler, mais cet article concerne l’Oise et ne me donne pas d’information utile près de chez moi. Ça ne change pas mon vote.",
+        "Je regarde ce que coûte l’essence, mais les stations de l’Oise ne me servent pas dans les Landes. Cette information ne change rien à mon intention de vote.",
+        "Je suis attentif aux dépenses du quotidien, mais un comparatif de stations dans l’Oise ne m’aide pas à faire le plein à Orléans. Je n’en tirerais pas de conséquence pour mon vote."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Avec les prix du carburant qui restent élevés, je suis un peu plus tentée par Le Pen qui parle souvent des soucis du pouvoir d'achat dans notre région.",
-          "profile": "Femme, 29 ans, autres sans activité professionnelle, Aigues-Mortes",
-          "direction": "toward",
-          "points": 2
-        },
-        "abstention": {
-          "text": "Une grosse baisse dans les zones rurales, ça change la vie pour ceux qui font souvent le plein : ça favorise les candidats qui sont vus comme proches des préoccupations du pouvoir d'achat.",
-          "profile": "Femme, 41 ans, employés, Saint-Rémy-de-la-Vanne",
-          "direction": "toward",
-          "points": 3
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.00003877440028643662,
-          "lo": -0.0010402675158005172,
-          "hi": 0.0010934787886080135,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -0.0006457794758610386,
-          "lo": -0.001153498274718643,
-          "hi": -0.00012215591082746736,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -0.00018522877818826647,
-          "lo": -0.0002943422147598435,
-          "hi": -0.00007153476692082986,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -0.00006968033948999209,
-          "lo": -0.00020012762826159924,
-          "hi": 0.00003914824287182131,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.00043467519324350045,
-          "lo": -0.0007165242666616586,
-          "hi": -0.00022558774488773674,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.0000970890337244325,
-          "lo": -0.0001866864606684753,
-          "hi": -0.000026490687206484533,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00010267991517789424,
-          "lo": -0.00017541041180592026,
-          "hi": -0.0000428285107134075,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.000058267117009440815,
-          "lo": -0.00015583446202857942,
-          "hi": 0.000030322015971910875,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.00004781014384333287,
-          "lo": -0.00012322232178495367,
-          "hi": 0.000010029514128754701,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.00013113906714005592,
-          "lo": -0.0002633380871707673,
-          "hi": -0.000016574609583122868,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00013547698514654362,
-          "lo": -0.00024053866549429413,
-          "hi": -0.000055740081909784055,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.000006934106896567203,
-          "lo": -0.00003021372513173975,
-          "hi": 0.000007385878344919541,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.0019535345560074825,
-          "lo": 0.0005556596578195728,
-          "hi": 0.0036766561678692,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
@@ -459,6 +1549,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "51e13e74b51e6041dff004657d782d30ebb239893be2a089b76b766f10acb76d"
+    "contentHash": "3d3e9d74de720b4ffcba03c32c95e70e3dd46c2ca93c5ef7ba8c113824f829d7"
   }
 }

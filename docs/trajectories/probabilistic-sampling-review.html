@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling and fitting · Campaign events</title>
+<link rel="stylesheet" href="trajectory-notes.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+</head>
+<body><a class="skip" href="#content">Skip to content</a><main id="content">
+<nav class="series" aria-label="Event generation guides"><a href="event-ontology.html">Ontology</a><a href="logic-constraints-review.html">Validity</a><a href="probabilistic-sampling-review.html" aria-current="page">Sampling &amp; fitting</a></nav>
+<header><div class="eyebrow">Event generation · 3 / 3</div><h1>Sampling and fitting</h1><p class="lead">Events are generated week by week: apply scheduled sequences first, draw a weekly count, then sample and apply campaign-dependent events one by one.</p></header>
+
+<section><h2>One weekly step</h2>
+<p>A week is the count window, not a simultaneous batch. Inside week $t$, generation runs in three ordered steps:</p>
+
+<figure class="diagram">
+<div class="flow-cards" role="group" aria-label="Weekly event generation loop">
+  <div class="flow-card">
+    <span class="card-kicker">1 · Scheduled events $\mathcal{P}_t$</span>
+    <p>Apply due exogenous events first (<code>legal_process</code> or <code>public_context</code> only).</p>
+    <p class="note">Updates state to $\Sigma_{t,0}$; never contains ballot, support, or campaign actions.</p>
+  </div>
+  <div class="flow-sep" aria-hidden="true">
+    <span class="sep-label">then draw count</span>
+    <span class="sep-arrow">→</span>
+  </div>
+  <div class="flow-card highlight">
+    <span class="card-kicker">2 · Weekly count $N_t$</span>
+    <p>Draw how many event attempts happen this week:</p>
+    <p>$N_t \sim \operatorname{Poisson}(\lambda)$</p>
+  </div>
+  <div class="flow-sep" aria-hidden="true">
+    <span class="sep-label">repeat $N_t$ times</span>
+    <span class="sep-arrow">→</span>
+  </div>
+  <div class="flow-card">
+    <span class="card-kicker">3 · Draw events one by one</span>
+    <p>For each attempt $r = 1,\dots,N_t$:</p>
+    <ul>
+      <li>List currently valid events in state $S_{t,r-1}$</li>
+      <li>Draw an event type $K_r$</li>
+      <li>If available, pick one event $e_r$ &amp; update state to $S_{t,r}$</li>
+    </ul>
+  </div>
+</div>
+<figcaption>Each accepted event immediately updates campaign state before the next attempt is drawn.</figcaption>
+</figure>
+
+<div class="example">
+  <p><strong>Concrete example — <code>npm run demo:events</code></strong> (<code>seed=7</code>; fictional candidates; exogenous $\lambda^{\text{exo}}=0.75$ with six equally weighted arrival types; campaign $\lambda=2.0$ with eleven equally weighted campaign types):</p>
+  <ol>
+    <li><strong>Week 1:</strong> Campaign-dependent sampling draws <code>endorsement(ada → benoit)</code>.</li>
+    <li><strong>Week 2:</strong> The scheduled stream supplies <code>context:security</code>; campaign sampling draws <code>campaign_visit(ada)</code>.</li>
+    <li><strong>Week 3:</strong> Campaign sampling requests three attempts and applies <code>agreement_ratified(ada → benoit)</code> and <code>non_candidacy(chloe)</code>. The remaining attempt has no available option and is skipped.</li>
+    <li>The sample uses illustrative uniform type weights to demonstrate support and state updates. These settings are not fitted to France 2017.</li>
+  </ol>
+</div>
+
+<h3>How the two streams differ (and no future leakage)</h3>
+<p>The split is enforced in code and the dependency is <strong>one-way</strong>:</p>
+<ul>
+  <li><strong>Why scheduled sequences can be simulated before Week 0:</strong> Exogenous events (<code>legal_process</code>, <code>public_context</code>) do not depend on campaign moves. Before Week 0, we simulate the full $T$-week exogenous timeline (evolving any already-open seeded cases from today plus new surprise arrivals across weeks $0,\dots,T-1$). To prevent look-ahead leakage, <strong>Week $t$ receives only the steps due at Week $t$</strong> — future weeks stay hidden until their week arrives.</li>
+  <li><strong>Why campaign-dependent events must be drawn every week:</strong> Events in <code>ballot</code> (including <code>withdrawal</code>), <code>support</code>, and <code>campaign_activity</code> both <em>depend on</em> and <em>change</em> the current campaign facts $S$ (statuses, endorsements, permissions). A withdrawal in Week 2 immediately changes what can happen later in Week 2 and Week 3, so they cannot be pre-generated before Week 0.</li>
+</ul>
+<div class="table-wrap"><table class="compact-table"><thead><tr><th>Stream</th><th>Allowed families &amp; how it enters week $t$</th><th>Depends on current facts?</th><th>State updated</th></tr></thead><tbody>
+<tr><th>Scheduled sequence $\mathcal{P}_t$</th><td><code>legal_process</code>, <code>public_context</code> only. Simulated upfront across weeks $0\dots T-1$ (plus any known seeded cases/calendar dates); only Week $t$'s due steps enter Week $t$ and apply atomically first, without consuming $N_t$.</td><td>No (independent of campaign moves; still validated against rules).</td><td>Campaign facts $S$ and thread stages $\Theta$ (e.g. legal cases).</td></tr>
+<tr><th>Campaign-dependent draws</th><td><code>ballot</code> (incl. <code>withdrawal</code>), <code>support</code>, <code>campaign_activity</code>. Draw $N_t \sim \operatorname{Poisson}(\lambda)$, then run attempts $1,\dots,N_t$ sequentially.</td><td><strong>Yes</strong> — valid events refresh from $S$ after $\mathcal{P}_t$ and after every accepted event.</td><td>Campaign facts $S$ and identity ledgers. Legal-process stages are rejected here and enter only via $\mathcal{P}_t$.</td></tr>
+</tbody></table></div>
+
+<h3>Simulating scheduled (exogenous) events before Week 0</h3>
+<p>For a $T$-week horizon (e.g. $T=20$), the exogenous schedule simulator runs once before Week 0 using two simple processes — even when zero legal cases exist at Week 0:</p>
+<div class="eq">$$\text{1. Weekly exogenous arrivals:}\quad N^{\text{exo}}_t \sim \operatorname{Poisson}(\lambda^{\text{exo}}),\qquad K^{\text{exo}} \sim \operatorname{Categorical}(\boldsymbol\pi^{\text{exo}})$$
+$$\text{2. Open legal-case chain (each week):}\quad
+\begin{cases}
+\texttt{opened} \to \texttt{investigation}\;(p_{\text{inv}}),\; \texttt{decision}\;(p_{\text{dec}\mid\text{open}}),\; \text{or stay} \\
+\texttt{investigation} \to \texttt{decision}\;(p_{\text{dec}\mid\text{inv}}),\; \texttt{charged}\;(p_{\text{charge}}),\; \text{or stay} \\
+\texttt{charged} \to \texttt{decision}\;(p_{\text{dec}\mid\text{charged}}),\; \text{or stay} \\
+\texttt{decision} \to \texttt{appeal}\;(p_{\text{app}}),\; \text{or stay}
+\end{cases}$$</div>
+<ul>
+  <li><strong>Seeded &amp; surprise legal cases:</strong> Any legal case already open at Week 0 evolves week by week under the Markov chain above (a case may stay unresolved through Week $T-1$). Whenever a new <code>judicial_matter_opened</code> arrives at week $t$, it opens a fresh <code>thread_id</code> and immediately evolves across weeks $t+1,\dots,T-1$ under the same chain.</li>
+  <li><strong>Public context &amp; broad legal arrivals:</strong> <code>context*</code> and broad <code>judicial</code> arrivals enter as single-step events at their arrival week $t$.</li>
+  <li><strong>Explicit provenance:</strong> The 2017 20-week ledger has 45 accepted lower-bound occurrences, including 29 planned-sequence events, but is incomplete and pending independent review. The demo's $\lambda^{\text{exo}}$, $\boldsymbol\pi^{\text{exo}}$, and six stage-transition probabilities are still declared illustrative assumptions, not fitted estimates.</li>
+</ul>
+
+<h3>When an event type has no valid option (Poisson thinning)</h3>
+<p>Suppose we drew $N_t = 2$ for Week $t$, so we make 2 sequential attempts ($r = 1, 2$). Before attempt $r$, we list all events of each type $k$ that are currently valid in state $S_{t,r-1}$ and have <strong>not already happened</strong> (anti-duplicate guard) — call that set $\mathcal{V}_k$. A type can have $\mathcal{V}_k = \varnothing$ for two simple reasons:</p>
+<ul>
+  <li><strong>Preconditions no longer hold:</strong> e.g. no candidate is in <code>standby</code> ($\mathcal{V}_{\text{candidacy}} = \varnothing$), or no candidate has <code>disqualification_permitted</code> ($\mathcal{V}_{\text{disqualification}} = \varnothing$).</li>
+  <li><strong>Already happened (anti-duplicate guard):</strong> e.g. a one-time TV debate already took place in an earlier week, or — in a setup allowing at most one visit per candidate per week — Ada already made her visit on Attempt 1, so rolling <code>visit</code> again on Attempt 2 of the same week has nothing new to apply (she can still visit again in Week $t+1$ with a fresh ID).</li>
+</ul>
+<p>On attempt $r$, we draw a type $K_r$ directly from a <strong>flat</strong> distribution $\boldsymbol\pi$ over event types. If $\mathcal{V}_{K_r} = \varnothing$, we simply <strong>skip attempt $r$</strong> and move on to attempt $r+1$ (never renormalizing $\boldsymbol\pi$ and never redrawing $N_t$). If every $\mathcal{V}_k$ is empty, we stop early for the week:</p>
+<div class="eq">$$K_r \sim \operatorname{Categorical}(\boldsymbol\pi), \qquad \text{skip attempt }r\text{ if }\mathcal{V}_{K_r}(S_{t,r-1}) = \varnothing \quad\implies\quad \text{effective rate}_k = \lambda\pi_k\,\mathbf{1}\!\bigl[\mathcal{V}_k \neq \varnothing\bigr]$$</div>
+<p>This guarantees that when one event type becomes unavailable, the arrival rates of unrelated types stay unchanged instead of inflating. When $\mathcal{V}_{K_r}$ is non-empty, an explicit instance selector picks one concrete event $e_r \in \mathcal{V}_{K_r}$ — that is where actor, target, and any payload subtype (such as <code>statement_kind</code>) are chosen.</p>
+<p class="note"><strong>Future note on $\boldsymbol\pi$:</strong> $\boldsymbol\pi$ is currently flat across the 10 campaign-dependent event types. Consider a hierarchical $\boldsymbol\pi$ (family $\to$ type $\to$ subtype/actor) later once multi-campaign coded logs exist to identify parent/child pooling.</p>
+
+<div class="widget" id="thin-widget">
+  <div class="widget-head"><span class="widget-title">Interactive thinning view</span><span class="note">Toggle which event types currently have valid events — notice remaining shares never inflate</span></div>
+  <div class="widget-controls" id="thin-checks">
+    <label><input type="checkbox" data-idx="0" checked> <code>campaign_visit</code> ($\pi=0.50$)</label>
+    <label><input type="checkbox" data-idx="1" checked> <code>proposal</code> ($\pi=0.30$)</label>
+    <label><input type="checkbox" data-idx="2"> <code>debate</code> ($\pi=0.20$)</label>
+  </div>
+  <svg id="thin-svg" viewBox="0 0 700 46" role="img" aria-label="Probability bar showing Poisson thinning when event types are unavailable"></svg>
+</div>
+</section>
+
+<section><h2>Parameter estimation (when priors are used)</h2>
+<p>Priors are <strong>never used inside the weekly loop</strong>. Parameter estimation and simulation happen in three distinct stages:</p>
+<ol>
+  <li><strong>Offline, before any simulation (fit posteriors from history):</strong> Given a source-coded <code>campaign_dependent</code> log $D_C$ with $N_C = \sum_{j=1}^J n_{C,j}$ events across $W > 0$ weeks, we start from weak Jeffreys priors ($p(\lambda)\propto\lambda^{-1/2}$ and $\boldsymbol\pi\sim\operatorname{Dirichlet}(\tfrac12,\ldots,\tfrac12)$). Their only role is to add a $+\tfrac12$ pseudo-count so zero-count types stay non-zero and uncertainty reflects the finite sample size $N_C, W$.</li>
+  <li><strong>Once at the start of each path $p$ (before Week 0):</strong> Draw one rate $\lambda_p$ and one type mix $\boldsymbol\pi_p$ from those fitted posteriors, and <strong>hold them fixed</strong> for the entire path.</li>
+  <li><strong>Every week $t$ on path $p$:</strong> Use the frozen $\lambda_p$ to draw $N_{p,t} \sim \operatorname{Poisson}(\lambda_p)$, and the frozen $\boldsymbol\pi_p$ to draw event types.</li>
+</ol>
+<div class="eq">$$\text{Before Week 0 (once per path }p\text{):}\qquad \lambda_p \mid D_C \sim \operatorname{Gamma}\!\bigl(N_C + \tfrac12,\; \operatorname{rate}=W\bigr), \qquad \boldsymbol\pi_p \mid D_C \sim \operatorname{Dirichlet}\!\bigl(n_{C,1}+\tfrac12,\ldots,n_{C,J}+\tfrac12\bigr)$$
+$$\text{Each week }t\text{ on path }p:\qquad N_{p,t} \mid \lambda_p \sim \operatorname{Poisson}(\lambda_p)\qquad\bigl(0 \le \lambda_p \le 100\bigr)$$</div>
+<p>Holding $(\lambda_p, \boldsymbol\pi_p)$ fixed across all weeks of path $p$ propagates estimation uncertainty from the historical log into the simulation: paths that draw a higher $\lambda_p$ run a busier Poisson stream, while paths that draw a lower $\lambda_p$ run a quieter one. Weekly campaign sampling requires <code>campaign_dependent</code> scope and rejects <code>mixed_feed</code> estimates.</p>
+
+<details>
+  <summary>How historical counts become Gamma &amp; Dirichlet posteriors (Jeffreys prior derivation)</summary>
+  <p><strong>What a Jeffreys prior is:</strong> a standard non-informative prior derived from Fisher information so that it stays invariant under reparameterization and adds minimal bias. Here it simply contributes a $+\tfrac12$ pseudo-count to each rate/category.</p>
+  <p><strong>Why not raw averages?</strong> Suppose a 10-week log ($W=10$) contains $N_C=20$ events: 12 visits, 8 proposals, and 0 withdrawals. Plugging in raw averages ($\hat\lambda=2.0$, $\hat{\boldsymbol\pi}=(0.60,0.40,0.00)$) ignores finite-sample uncertainty and makes withdrawals permanently impossible ($\pi=0$).</p>
+  <p><strong>Closed-form conjugate updates (no optimization or MCMC):</strong></p>
+  <ul>
+    <li><strong>Weekly rate $\lambda$:</strong> Over $W$ weeks at rate $\lambda$/week, total count follows $\operatorname{Poisson}(W\lambda)$ with likelihood $p(N_C\mid\lambda)\propto\lambda^{N_C}e^{-W\lambda}$. Multiplying by $p(\lambda)\propto\lambda^{-1/2}$ gives $p(\lambda\mid D_C)\propto\lambda^{(N_C+\frac12)-1}e^{-W\lambda}$, which is $\operatorname{Gamma}(N_C+\tfrac12,\;\text{rate}=W)$. In our example: $\operatorname{Gamma}(20.5, 10)$, mean $2.05$/wk, SD $0.45$/wk.</li>
+    <li><strong>Type mix $\boldsymbol\pi$:</strong> Multinomial likelihood $p(n_{C,1},\dots,n_{C,J}\mid\boldsymbol\pi)\propto\prod_j \pi_j^{n_{C,j}}$ times $p(\boldsymbol\pi)\propto\prod_j \pi_j^{-1/2}$ gives $\operatorname{Dirichlet}(n_{C,1}+\tfrac12,\dots,n_{C,J}+\tfrac12)$. In our example: $\operatorname{Dirichlet}(12.5, 8.5, 0.5)$, posterior means $(58.1\%, 39.5\%, 2.3\%)$ — withdrawals stay small rather than zero.</li>
+  </ul>
+</details>
+
+<div class="widget" id="posterior-widget">
+  <div class="widget-head">
+    <span class="widget-title">Interactive explorer: Gamma rate draw $\lambda_p$ → Poisson weekly count $N_{p,t}$</span>
+    <span>
+      <button type="button" data-preset="268,13" class="active">Snapshot proxy ($N=268, W=13$)</button>
+      <button type="button" data-preset="15,4">Short log ($N=15, W=4$)</button>
+      <button type="button" data-preset="15,20">Sparse log ($N=15, W=20$)</button>
+    </span>
+  </div>
+  <div class="widget-controls">
+    <label>Observed events $N$: <input type="range" id="sl-n" min="1" max="300" value="268"><strong id="val-n">268</strong></label>
+    <label>Weeks $W$: <input type="range" id="sl-w" min="1" max="40" value="13"><strong id="val-w">13</strong></label>
+    <span id="post-stats" class="note"></span>
+  </div>
+  <div class="two-col">
+    <svg id="gamma-svg" viewBox="0 0 340 140" role="img" aria-label="Gamma posterior density for weekly rate lambda"></svg>
+    <svg id="pois-svg" viewBox="0 0 340 140" role="img" aria-label="Poisson weekly count distributions for low, mean, and high rate draws"></svg>
+  </div>
+</div>
+</section>
+
+<section><h2>Current empirical boundary</h2>
+<div class="table-wrap"><table class="compact-table"><thead><tr><th>Source</th><th>Scope &amp; counts</th><th>Status for campaign event generation</th></tr></thead><tbody>
+<tr><th>Current news snapshot</th><td><code>mixed_feed</code>: 300 rows $\to$ 32 quarantined (uncoded repeated stories) $\to$ <strong>268 singleton proxies</strong> over $W=13$ weeks (Sept 1–Nov 30, 2026). $\lambda\mid D \sim \operatorname{Gamma}(268.5, 13)$, mean <strong>20.65/week</strong>; full-week variance/mean <strong>2.06</strong> (1.63% upper tail in 10,000 Poisson replicates, seed 778).</td><td>Descriptive feed-proxy diagnostic used only by the separate opinion-mechanics pilot. Rejected by the weekly campaign sampler.</td></tr>
+<tr><th>France 2017 historical window</th><td>45 accepted lower-bound occurrences in 20 weeks; 16 campaign-dependent and 29 planned-sequence. The dated target is incomplete and independent review is pending.</td><td>Supports ontology/rule checks; not a complete count panel for historical rate fitting or CRPS.</td></tr>
+<tr><th>Runnable demo (<code>npm run demo:events</code>)</th><td>4 weeks, 0 initial cases; exogenous rate $\lambda^{\text{exo}}=0.75$ over five context types plus legal opening; campaign rate $\lambda=2.0$ over eleven campaign types.</td><td>All observed France 2017 event types now have type-level support; uniform weights and fictional actors remain demonstration assumptions, not historical estimates.</td></tr>
+</tbody></table></div>
+
+<p class="refs">See also <a href="historical-evidence-review.html">Historical evidence and evaluation</a>, <a href="event-ontology.html">Ontology</a>, and <a href="logic-constraints-review.html">Validity</a>.</p>
+</section>
+
+<footer>Event generation guides · 8 December 2026<br><a href="../../scripts/trajectories/event_priors.py">Weekly parameter fit</a> · <a href="../../scripts/trajectories/scheduled_sequences.py">Exogenous schedule simulator</a> · <a href="../../scripts/trajectories/sequential_events.py">Sequential sampler</a> · <a href="../../scripts/trajectories/path_simulation.py">Weekly orchestration</a></footer>
+</main>
+<script>
+(() => {
+  // 1. Thinning bar view
+  const types = [
+    {name:"visit", p:0.50, color:"#315a43"},
+    {name:"proposal", p:0.30, color:"#5c8a6e"},
+    {name:"debate", p:0.20, color:"#9ab8a4"}
+  ];
+  const checks = [...document.querySelectorAll("#thin-checks input")];
+  const tSvg = document.getElementById("thin-svg");
+  function drawThin() {
+    const on = checks.map((c) => c.checked);
+    const avail = types.reduce((s, t, i) => s + (on[i] ? t.p : 0), 0);
+    const W = 540, x0 = 130;
+    let out = `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#b5bdb7" stroke-width="2"/></pattern></defs>`;
+    out += `<text x="6" y="28" font-size="12" font-weight="700" fill="#202b25">Attempt result</text>`;
+    let x = x0;
+    types.forEach((t, i) => {
+      if (!on[i]) return;
+      const w = t.p * W;
+      out += `<rect x="${x}" y="10" width="${w}" height="26" fill="${t.color}"/>`;
+      if (w >= 68) out += `<text x="${x + w/2}" y="27" text-anchor="middle" font-size="11.5" fill="#fff">${t.name} ${(t.p*100).toFixed(0)}%</text>`;
+      x += w;
+    });
+    if (1 - avail > 1e-9) {
+      const w = (1 - avail) * W;
+      out += `<rect x="${x}" y="10" width="${w}" height="26" fill="url(#hatch)" stroke="#b5bdb7"/>`;
+      if (w >= 58) out += `<text x="${x + w/2}" y="27" text-anchor="middle" font-size="11.5" fill="#46524b">skip ${((1-avail)*100).toFixed(0)}%</text>`;
+    }
+    tSvg.innerHTML = out;
+  }
+  checks.forEach((c) => c.addEventListener("change", drawThin));
+  drawThin();
+
+  // 2. Gamma rate draw -> Poisson weekly counts (5th pct, mean, 95th pct)
+  function logGamma(z) {
+    const c = [76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
+    let x = z, y = z, tmp = x + 5.5;
+    tmp -= (x + 0.5) * Math.log(tmp);
+    let ser = 1.000000000190015;
+    for (let j = 0; j < 6; j++) ser += c[j] / ++y;
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
+  const slN = document.getElementById("sl-n"), slW = document.getElementById("sl-w");
+  const valN = document.getElementById("val-n"), valW = document.getElementById("val-w");
+  const statsEl = document.getElementById("post-stats");
+  const gSvg = document.getElementById("gamma-svg"), pSvg = document.getElementById("pois-svg");
+  const presetBtns = [...document.querySelectorAll("#posterior-widget button[data-preset]")];
+
+  function drawPosterior() {
+    const N = +slN.value, W = +slW.value;
+    valN.textContent = N; valW.textContent = W;
+    const a = N + 0.5, mean = a / W, sd = Math.sqrt(a) / W;
+
+    // Evaluate Gamma density on a grid and extract empirical 5% / 95% quantiles
+    const xMin = Math.max(0.001, mean - 4 * sd), xMax = Math.max(mean + 4.5 * sd, 1.5);
+    const steps = 120, dx = (xMax - xMin) / steps;
+    const lgA = logGamma(a), aLogW = a * Math.log(W);
+    const pts = [];
+    let maxY = 0, areaSum = 0;
+    for (let i = 0; i <= steps; i++) {
+      const x = xMin + dx * i;
+      const y = Math.exp(aLogW - lgA + (a - 1) * Math.log(x) - W * x);
+      if (y > maxY) maxY = y;
+      if (i > 0) areaSum += 0.5 * (pts[i - 1][1] + y) * dx;
+      pts.push([x, y, areaSum]);
+    }
+    const qAt = (target) => {
+      const hit = pts.find(([, , c]) => c / areaSum >= target);
+      return hit ? hit[0] : mean;
+    };
+    const q05 = qAt(0.05), q95 = qAt(0.95);
+    statsEl.textContent = `E[λ|D] = ${mean.toFixed(2)}/wk · 90% interval [${q05.toFixed(2)}, ${q95.toFixed(2)}]`;
+
+    const px = (x) => 24 + (x - xMin) / (xMax - xMin) * 296;
+    const py = (y) => 108 - (y / (maxY || 1)) * 74;
+    const dPath = pts.map(([x,y],i) => `${i?"L":"M"}${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(" ");
+    const area = `${dPath} L${px(xMax).toFixed(1)},108 L${px(xMin).toFixed(1)},108 Z`;
+    const mX = px(mean).toFixed(1), lX = px(q05).toFixed(1), hX = px(q95).toFixed(1);
+    gSvg.innerHTML = `<rect width="340" height="140" fill="#fffefa" stroke="#d3d9d0"/>` +
+      `<text x="10" y="16" font-size="10.5" font-weight="700" fill="#315a43">1 · DRAW RATE λ_p ~ Gamma(${a}, rate=${W})</text>` +
+      `<path d="${area}" fill="#eaf1e9"/><path d="${dPath}" fill="none" stroke="#315a43" stroke-width="1.8"/>` +
+      `<line x1="${lX}" y1="30" x2="${lX}" y2="108" stroke="#9c7430" stroke-dasharray="3,2"/>` +
+      `<line x1="${mX}" y1="26" x2="${mX}" y2="108" stroke="#315a43" stroke-width="1.4"/>` +
+      `<line x1="${hX}" y1="30" x2="${hX}" y2="108" stroke="#2d5f8b" stroke-dasharray="3,2"/>` +
+      `<line x1="24" y1="108" x2="320" y2="108" stroke="#8a9b8e"/>` +
+      `<text x="24" y="124" font-size="10" fill="#59665e">${xMin.toFixed(1)}</text>` +
+      `<text x="${mX}" y="124" text-anchor="middle" font-size="10" font-weight="600" fill="#315a43">${mean.toFixed(2)}</text>` +
+      `<text x="320" y="124" text-anchor="end" font-size="10" fill="#59665e">${xMax.toFixed(1)} /wk</text>`;
+
+    // Right: Poisson(q05), Poisson(mean) bars, Poisson(q95)
+    const kMin = Math.max(0, Math.floor(q05 - 3 * Math.sqrt(q05)));
+    const kMax = Math.max(kMin + 6, Math.ceil(q95 + 3 * Math.sqrt(q95)));
+    const poisP = (k, lam) => Math.exp(k * Math.log(lam) - lam - logGamma(k + 1));
+    const items = [];
+    let maxP = 0;
+    for (let k = kMin; k <= kMax; k++) {
+      const pL = poisP(k, q05), pM = poisP(k, mean), pH = poisP(k, q95);
+      maxP = Math.max(maxP, pL, pM, pH);
+      items.push([k, pL, pM, pH]);
+    }
+    const step = 296 / items.length, bw = Math.max(2, step - 1.5);
+    const bars = items.map(([, , pM], idx) => {
+      const bx = 24 + idx * step, bh = (pM / (maxP || 1)) * 70;
+      return `<rect x="${bx.toFixed(1)}" y="${(108 - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="#9ab8a4"/>`;
+    }).join("");
+    const lineFor = (col, stroke) => {
+      const d = items.map((row, idx) => {
+        const cx = 24 + idx * step + bw / 2, cy = 108 - (row[col] / (maxP || 1)) * 70;
+        return `${idx?"L":"M"}${cx.toFixed(1)},${cy.toFixed(1)}`;
+      }).join(" ");
+      return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.6"/>`;
+    };
+    pSvg.innerHTML = `<rect width="340" height="140" fill="#fffefa" stroke="#d3d9d0"/>` +
+      `<text x="10" y="16" font-size="10.5" font-weight="700" fill="#315a43">2 · WEEKLY COUNT N_(p,t) ~ Poisson(λ_p)</text>` +
+      `<line x1="10" y1="26" x2="22" y2="26" stroke="#9c7430" stroke-width="1.8"/><text x="26" y="29" font-size="9.5" fill="#9c7430">low λ=${q05.toFixed(1)}</text>` +
+      `<rect x="108" y="22" width="10" height="7" fill="#9ab8a4"/><text x="122" y="29" font-size="9.5" fill="#315a43">mean λ=${mean.toFixed(1)}</text>` +
+      `<line x1="214" y1="26" x2="226" y2="26" stroke="#2d5f8b" stroke-width="1.8"/><text x="230" y="29" font-size="9.5" fill="#2d5f8b">high λ=${q95.toFixed(1)}</text>` +
+      bars + lineFor(1, "#9c7430") + lineFor(3, "#2d5f8b") +
+      `<line x1="24" y1="108" x2="320" y2="108" stroke="#8a9b8e"/>` +
+      `<text x="24" y="124" font-size="10" fill="#59665e">${kMin}</text>` +
+      `<text x="172" y="124" text-anchor="middle" font-size="10" fill="#59665e">events / week</text>` +
+      `<text x="320" y="124" text-anchor="end" font-size="10" fill="#59665e">${kMax}</text>`;
+  }
+  [slN, slW].forEach((el) => el.addEventListener("input", () => {
+    presetBtns.forEach((b) => b.classList.remove("active"));
+    drawPosterior();
+  }));
+  presetBtns.forEach((btn) => btn.addEventListener("click", () => {
+    const [n, w] = btn.dataset.preset.split(",");
+    slN.value = n; slW.value = w;
+    presetBtns.forEach((b) => b.classList.toggle("active", b === btn));
+    drawPosterior();
+  }));
+  drawPosterior();
+})();
+</script>
+</body></html>

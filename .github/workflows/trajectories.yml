@@ -1,0 +1,59 @@
+name: Check trajectory prototype
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # Tests needing git-ignored data are skipped here; they run on a machine that has it.
+      - run: python3 tests/run_trajectories.py
+      - run: python3 -m scripts.trajectories.historical_benchmark --check
+        if: hashFiles('data/trajectories/historical/events/source-documents.jsonl') != ''
+      - run: python3 -m compileall -q scripts/trajectories
+      - run: python3 -m scripts.trajectories.calibrate_france_2017 --check
+        if: hashFiles('data/trajectories/historical/events/france-candidates.jsonl') != ''
+      - run: python3 -m scripts.trajectories.verify_gdelt_2017
+        if: hashFiles('data/trajectories/historical/events/gdelt-events-fr-presidential-2017-window.jsonl.gz') != ''
+  response-controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      # Feeds are not committed: collect them, as pages.yml does, before anything imports the snapshot.
+      - run: npm run data:collect
+        env:
+          ELECTION_API_KEY: ${{ secrets.ELECTION_API_KEY }}
+      - run: npm run data:prepare
+      - run: npm run test:response-controls
+      - run: npm run scenario:response-controls -- --dry-run
+        if: hashFiles('data/trajectories/impact-library/response-control-study-v1.json') != ''
+  scenario-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      # Feeds are not committed: collect them, as pages.yml does, before anything imports the snapshot.
+      - run: npm run data:collect
+        env:
+          ELECTION_API_KEY: ${{ secrets.ELECTION_API_KEY }}
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run smoke
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser -- --project=chromium --grep 'scenario|/scenarios/'

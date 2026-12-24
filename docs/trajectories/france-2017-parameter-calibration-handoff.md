@@ -1,0 +1,21 @@
+# France 2017 parameter calibration: current handoff
+
+Updated 9 December 2026 after the audit repairs. The [generated status](../../data/trajectories/historical/events/benchmark/calibration-status.md) is authoritative for numerical results. The [remediation report](historical-calibration-remediation-2026-12-09.md) records implementation changes and remaining evidence requirements.
+
+10 December model comparison: [weekly model options and implementation handoff](weekly-event-model-options.md), with the [generated chronological comparison](../../data/trajectories/historical/events/benchmark/france-2017-option1-comparison.md). The small history-conditioned Poisson regression does not improve on the operational Gamma–Poisson baseline in the primary next-week count comparison; the default parameters and generator remain unchanged. The new expanding-window scores are distinct from the leave-one-week-out scores below.
+
+The accepted development window is 4 December 2016–22 April 2017: 49 supported annotations comprising 20 campaign actions, 27 planned arrivals and two legal follow-ups. There are annotations on 37 days; the other 103 days are unknown, not verified zeros. Independent review remains pending.
+
+Rates use Gamma(n+0.5, rate=20 weeks), with posterior means 1.025 and 1.375 per week. The planned figure includes one legal-case opening and 26 context occurrences. Investigation and charging follow the existing legal thread rather than entering the arrival count. Symmetric type concentrations are 10 per campaign type and 2 per planned type, selected as development settings from the same incomplete campaign. These intensities describe annotations; their use as demo request rates is an explicitly uncorrected proxy for the state-thinned generator.
+
+The default simulation now draws one Gamma weekly rate and one Dirichlet type vector per arrival stream per full campaign path, then holds those parameters fixed across weeks. `--parameter-mode point` explicitly retains the mean-parameter comparison. The profile includes exact posterior parameters; see [posterior-predictive simulation](posterior-predictive-simulation.md). Legal transitions remain separately labeled exploratory point assumptions.
+
+Count CRPS is now calculated deterministically from the predictive CDF. Reference versus posterior refit: campaign 0.896149 → 0.672588 (CRPSS 0.249468, approximately 24.9% reduction), planned 0.638523 → 0.511550 (CRPSS 0.198854, approximately 19.9%). The report also distinguishes a point refit from posterior-predictive refitting. These within-2017 scores concern the unconstrained annotation-count baseline, not actual emitted events or an unseen campaign.
+
+The separate executable campaign diagnostic runs old point, fitted point and posterior-predictive parameters through shared options and sequential state updates. It reports emissions and rejected requests, with a retrospective roster and supplied debate/primary opportunities. No blind forecast or historically validated request intensity is claimed.
+
+The legal process retains the one-case exploratory fit and the unsupported 0.30 appeal assumption. Same-week or unsupported stage transitions now raise a diagnostic error rather than disappearing from exposure accounting. Left truncation and censoring assumptions are explicit. Interval-date start assignment is a counting convention; Tahiti spans two weekly bins.
+
+Rebuild the dependency graph with `npm run data:calibrate-france-2017`; check hashes without rewriting with `npm run data:check-historical-calibration`. The runner builds counts, parameters, shared-builder eligibility, replay, baseline scores, emission diagnostics and source review summaries using consistent selected occurrence IDs. Imports no longer depend on a pre-existing generated profile. Excluded and unreviewed annotations cannot enter the accepted development selection.
+
+Use `python3 -m scripts.trajectories.calibrate_france_2017 --mode validated_counts --panel PATH` only with an independently reviewed, complete count panel under the declared policy. The present data correctly fail that gate. Independent data collection and held-out campaign evaluation remain the next evidence milestones.

@@ -4,9 +4,9 @@
   "methodVersion": "radar-probabilistic-v2",
   "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "b85d51b12f4095ff",
+  "inputHash": "e121f0148aa4ac0f",
   "eventInputHash": "d2e27b6e6ea1f4cc2c3153435f84acaf923f30a0f21b8b678bdb73bcabc89308",
-  "computedAt": "2026-12-01T21:56:45.289Z",
+  "computedAt": "2026-12-18T22:20:51.899Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
@@ -15,27 +15,27 @@
   "segments": [
     {
       "id": "segment_1",
-      "name": "Parents en couple de 25 à 49 ans, employés ou ouvriers, en commune dense",
-      "mechanism": "Les changements du Smic et du prix du gaz au 1er décembre sont susceptibles de concerner le budget de parents actifs en couple avec enfants ; les tags ne renseignent ni leur salaire exact ni leur mode de chauffage.",
-      "reason": "Intersection spécifique aux foyers avec enfants et aux catégories salariées visées par les volets Smic et énergie, sans présumer l’usage du gaz.",
+      "name": "Employés de 35 à 64 ans dans les grandes communes",
+      "mechanism": "Les employés de 35 à 64 ans peuvent être directement concernés par les changements du 1er décembre portant sur le Smic et le prix du gaz, deux thèmes explicitement cités dans l’événement.",
+      "reason": "Intersection plus étroite que le groupe initial d’employés et ouvriers d’âge actif ; elle évite d’inclure plusieurs catégories professionnelles.",
       "all": [
-        "household.couple_with_children",
-        "geo.dense"
+        "occupation.employee",
+        "commune_size.1000_plus"
       ],
       "any": [
-        "occupation.employee",
-        "occupation.worker"
+        "age.35_49",
+        "age.50_64"
       ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Salaire effectif et évolution du Smic",
-        "Usage du gaz au domicile",
-        "Perception du prix de l’énergie",
-        "Exposition aux changements du 1er décembre"
+        "Éligibilité à la prime de Noël",
+        "Revenu disponible",
+        "Dépenses de gaz",
+        "Connaissance des changements au 1er décembre"
       ],
-      "count": 14761,
-      "distinctCommunes": 72,
+      "count": 11774,
+      "distinctCommunes": 119,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -46,29 +46,27 @@
     },
     {
       "id": "segment_2",
-      "name": "Salariés au Smic ou proches du bas de l’échelle salariale",
-      "mechanism": "La hausse du Smic annoncée parmi les changements du 1er décembre concerne directement les salariés rémunérés au salaire minimum ; les employés et ouvriers sont un public plausible pour tester cette exposition, sans présumer de leur salaire réel.",
-      "reason": "L’intersection resserre le public autour de salariés en âge d’activité et de catégories professionnelles susceptibles d’être concernées par le Smic. Le salaire effectivement perçu reste à mesurer.",
+      "name": "Ouvriers de 35 à 64 ans en commune dense",
+      "mechanism": "Les ouvriers de 35 à 64 ans peuvent être concernés par l’évolution du Smic annoncée parmi les changements du 1er décembre ; le prix du gaz constitue aussi un poste pertinent à documenter auprès de ce public.",
+      "reason": "Intersection d’une catégorie professionnelle, d’une tranche d’âge et de la densité communale, plutôt que le cluster trop large des salariés modestes.",
       "all": [
-        "cluster.modest_wage_earner"
+        "occupation.worker",
+        "geo.dense"
       ],
       "any": [
-        "age.25_34",
-        "age.35_49"
+        "age.35_49",
+        "age.50_64"
       ],
       "none": [],
-      "membershipGaps": [
-        "Rémunération au Smic ou proche du Smic"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Salaire réellement perçu",
-        "Connaissance de la revalorisation du Smic",
-        "Effet ressenti sur le budget"
+        "Salaire et évolution du Smic",
+        "Dépenses de gaz",
+        "Connaissance des changements au 1er décembre"
       ],
-      "count": 21449,
-      "distinctCommunes": 161,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : Rémunération au Smic ou proche du Smic",
+      "count": 8424,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
         "intervention": "Smic, prix du gaz, prime de Noël… Tout ce qui change au 1er décembre",
@@ -78,62 +76,28 @@
     },
     {
       "id": "segment_3",
-      "name": "Personnes exposées aux variations du prix du gaz dans un foyer familial",
-      "mechanism": "La mention du prix du gaz parmi les changements au 1er décembre concerne les ménages qui utilisent le gaz pour leur logement ; les adultes vivant en couple avec enfants sont un groupe pertinent pour examiner les dépenses domestiques et les arbitrages du foyer.",
-      "reason": "Le type de foyer permet de cibler des adultes susceptibles de partager les dépenses familiales, mais ne permet pas d’établir qu’ils sont abonnés au gaz.",
+      "name": "Retraités de 65 à 74 ans vivant en couple dans une commune dense",
+      "mechanism": "Le prix du gaz, mentionné parmi les changements du 1er décembre, peut toucher le budget des retraités de 65 à 74 ans vivant en couple ; leur exposition réelle dépend toutefois de leur situation de logement et de chauffage.",
+      "reason": "Segment distinct ciblant des retraités concernés par le thème du prix du gaz, sans assimiler âge ou statut professionnel à un niveau de pension ou à une dépense effective.",
       "all": [
-        "household.couple_with_children",
-        "age.35_49"
+        "occupation.retired",
+        "age.65_74",
+        "household.couple_no_children",
+        "geo.dense"
       ],
       "any": [],
       "none": [],
-      "membershipGaps": [
-        "Usage du gaz au domicile"
-      ],
+      "membershipGaps": [],
       "measurementNeeds": [
-        "Connaissance de l’évolution du prix du gaz",
-        "Dépenses d’énergie du foyer",
-        "Répercussion ressentie sur le budget familial"
+        "Dépenses de gaz",
+        "Mode de chauffage",
+        "Revenu du foyer",
+        "Connaissance des changements au 1er décembre"
       ],
-      "count": 17882,
-      "distinctCommunes": 168,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : Usage du gaz au domicile",
-      "repairs": [
-        "Lacune « Facture ou contrat de gaz du foyer » ignorée : cet attribut existe déjà dans les tags"
-      ],
-      "counterfactual": {
-        "intervention": "Smic, prix du gaz, prime de Noël… Tout ce qui change au 1er décembre",
-        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-        "outcomeToMeasure": "intention de vote par bloc et abstention"
-      }
-    },
-    {
-      "id": "segment_4",
-      "name": "Bénéficiaires potentiels de la prime de Noël parmi les familles monoparentales",
-      "mechanism": "La prime de Noël citée dans le titre peut concerner les personnes remplissant ses critères d’éligibilité ; les parents seuls sont un public utile pour tester la connaissance de cette aide et son rôle dans le budget de fin d’année.",
-      "reason": "Le filtre identifie le type de foyer concerné par des charges familiales assumées seul, mais ne permet pas de savoir si la personne reçoit effectivement la prime.",
-      "all": [
-        "cluster.single_mother"
-      ],
-      "any": [],
-      "none": [],
-      "membershipGaps": [
-        "Éligibilité effective à la prime de Noël"
-      ],
-      "measurementNeeds": [
-        "Connaissance de la prime de Noël",
-        "Démarches et accès à l’aide",
-        "Usage prévu de la prime dans le budget",
-        "Perception effective de la prime"
-      ],
-      "count": 7855,
-      "distinctCommunes": 141,
-      "status": "incomplete_membership",
-      "issue": "Attributs absents des tags : Éligibilité effective à la prime de Noël",
-      "repairs": [
-        "« Perception effective de la prime » déplacé de « lacunes » vers « à mesurer » : variable de résultat, pas critère d’appartenance"
-      ],
+      "count": 7296,
+      "distinctCommunes": 72,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
       "counterfactual": {
         "intervention": "Smic, prix du gaz, prime de Noël… Tout ce qui change au 1er décembre",
         "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -152,8 +116,8 @@
   "contrasts": {
     "segment_1": {
       "segmentId": "segment_1",
-      "segmentName": "Parents en couple de 25 à 49 ans, employés ou ouvriers, en commune dense",
-      "matchedCount": 14761,
+      "segmentName": "Employés de 35 à 64 ans dans les grandes communes",
+      "matchedCount": 11774,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -258,74 +222,74 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.2755775799035284,
-          "after": 0.2755775799035284,
+          "before": 0.262206452141335,
+          "after": 0.262206452141335,
           "change": 0
         },
         "philippe": {
-          "before": 0.07983027210470738,
-          "after": 0.07983027210470738,
+          "before": 0.0830491902756567,
+          "after": 0.0830491902756567,
           "change": 0
         },
         "attal": {
-          "before": 0.01958249999008674,
-          "after": 0.01958249999008674,
+          "before": 0.02036103689173646,
+          "after": 0.02036103689173646,
           "change": 0
         },
         "glucksmann": {
-          "before": 0.08276749792515978,
-          "after": 0.08276749792515978,
+          "before": 0.08589979840596734,
+          "after": 0.08589979840596734,
           "change": 0
         },
         "melenchon": {
-          "before": 0.1581382528989055,
-          "after": 0.1581382528989055,
+          "before": 0.13397425060232468,
+          "after": 0.13397425060232468,
           "change": 0
         },
         "tondelier": {
-          "before": 0.018207642891173263,
-          "after": 0.018207642891173263,
+          "before": 0.01890128613882353,
+          "after": 0.01890128613882353,
           "change": 0
         },
         "roussel": {
-          "before": 0.012311991378249315,
-          "after": 0.012311991378249315,
+          "before": 0.012774426995119083,
+          "after": 0.012774426995119083,
           "change": 0
         },
         "retailleau": {
-          "before": 0.027958570085227657,
-          "after": 0.027958570085227657,
+          "before": 0.030720087265638112,
+          "after": 0.030720087265638112,
           "change": 0
         },
         "lisnard": {
-          "before": 0.03439618063898887,
-          "after": 0.03439618063898887,
+          "before": 0.03797294711917507,
+          "after": 0.03797294711917507,
           "change": 0
         },
         "zemmour": {
-          "before": 0.029767899427479688,
-          "after": 0.029767899427479688,
+          "before": 0.0283791654277073,
+          "after": 0.0283791654277073,
           "change": 0
         },
         "dupont-aignan": {
-          "before": 0.013519407089653069,
-          "after": 0.013519407089653069,
+          "before": 0.012939425662111773,
+          "after": 0.012939425662111773,
           "change": 0
         },
         "arthaud": {
-          "before": 0.005583026221505745,
-          "after": 0.005583026221505745,
+          "before": 0.004813795414971056,
+          "after": 0.004813795414971056,
           "change": 0
         },
         "abstention": {
-          "before": 0.24235917944533447,
-          "after": 0.24235917944533447,
+          "before": 0.2680081376594337,
+          "after": 0.2680081376594337,
           "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 31
+          "le-pen": 22
         },
         "philippe": {},
         "attal": {},
@@ -339,15 +303,15 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 17
+          "abstention": 26
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je regarde surtout ce que ça change concrètement pour le budget du foyer, mais sans connaître le détail des mesures, je ne vais pas bouleverser mon choix pour un titre. Le gaz et le Smic, ça me concerne, mais il faudrait voir les montants.",
-        "Comme je fais attention au budget de la famille, je suis les changements de prix et les aides, surtout quand ils touchent l’énergie ou la prime de Noël. Mais ce simple récapitulatif ne me dit pas encore si notre situation va réellement s’améliorer.",
-        "Le prix du gaz et les aides, ça peut peser sur les dépenses de la maison, donc je regarderais les détails avec ma femme. Là, le titre seul ne me fait pas changer d’avis politique."
+        "Comme je fais attention au budget de la famille, la prime de Noël et les prix du gaz m’intéressent, mais le titre seul ne me dit pas assez précisément ce qui change ni si j’y ai droit. Ça me préoccupe sans modifier mon choix de vote.",
+        "Je note déjà toutes mes dépenses, donc la hausse ou la baisse du gaz et du Smic m’intéresse concrètement pour mon budget. Mais sans connaître les mesures exactes ni leur effet sur mes factures, je ne change pas mon intention de vote.",
+        "Avec les dépenses du foyer, je regarderais surtout si le gaz coûte plus cher et si la prime de Noël concerne notre famille. Le titre ne donne pas assez de détails pour que je sache si cela nous touche, alors je reste prudente et mon vote ne change pas."
       ],
       "quotes": {},
       "candidateEffect": {
@@ -539,69 +503,69 @@
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.33837654427965974,
-          "after": 0.33847724915119787,
-          "change": 0.00010070487153812646
+          "before": 0.3383867870494006,
+          "after": 0.3383867870494006,
+          "change": 0
         },
         "philippe": {
-          "before": 0.0719528379145881,
-          "after": 0.07195205588255607,
-          "change": -7.820320320345298e-7
+          "before": 0.07195460278481906,
+          "after": 0.07195460278481906,
+          "change": 0
         },
         "attal": {
-          "before": 0.017740696178862383,
-          "after": 0.017740508491174697,
-          "change": -1.8768768768676058e-7
+          "before": 0.017741134763573682,
+          "after": 0.017741134763573682,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.06336841218162491,
-          "after": 0.06336772399343672,
-          "change": -6.881881881859453e-7
+          "before": 0.06337044776014679,
+          "after": 0.06337044776014679,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.0876241839865507,
-          "after": 0.08762317255845593,
-          "change": -0.0000010114280947631782
+          "before": 0.08762687857840278,
+          "after": 0.08762687857840278,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.01383404624014208,
-          "after": 0.013833900260829432,
-          "change": -1.4597931264834219e-7
+          "before": 0.01383447425173826,
+          "after": 0.01383447425173826,
+          "change": 0
         },
         "roussel": {
-          "before": 0.009344228844126076,
-          "after": 0.009344124573188471,
-          "change": -1.0427093760471962e-7
+          "before": 0.009344510709492276,
+          "after": 0.009344510709492276,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.029419916326423632,
-          "after": 0.029419655649079623,
-          "change": -2.6067734400919695e-7
+          "before": 0.029420459286364553,
+          "after": 0.029420459286364553,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.03627472556672815,
-          "after": 0.03627441275391534,
-          "change": -3.128128128124241e-7
+          "before": 0.03627538341245112,
+          "after": 0.03627538341245112,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.03648038558869878,
-          "after": 0.03648001021332341,
-          "change": -3.7537537537352117e-7
+          "before": 0.03648148191484103,
+          "after": 0.03648148191484103,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.016729644205734296,
-          "after": 0.01672947737223413,
-          "change": -1.6683350016755139e-7
+          "before": 0.01673015582183125,
+          "after": 0.01673015582183125,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.0030103262807923557,
-          "after": 0.0030102949995110748,
-          "change": -3.1281281280982204e-8
+          "before": 0.0030104098435637943,
+          "after": 0.0030104098435637943,
+          "change": 0
         },
         "abstention": {
-          "before": 0.2758440524060685,
-          "after": 0.2757474141010969,
-          "change": -0.00009663830497164128
+          "before": 0.2758232738233744,
+          "after": 0.2758232738233744,
+          "change": 0
         }
       },
       "candidateTransitions": {
@@ -626,87 +590,649 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Je regarderai surtout si la prime de Noël ou les prix du gaz changent concrètement mon budget ; comme je vis seul et que je travaille, je ne suis pas forcément concerné par toutes ces mesures. Sans détail précis sur leur effet, ça ne change pas mon vote.",
-        "Je fais attention à mes dépenses, alors une évolution du prix du gaz peut compter pour moi. Mais le titre ne dit pas si ma facture va réellement baisser ni si j’ai droit à la prime de Noël ; je ne tirerais pas de conclusion politique pour l’instant.",
-        "Je suis étudiant et je surveille plutôt les dépenses du quotidien, mais ce titre ne précise pas ce qui change ni si je suis concerné par la prime de Noël. En l’état, ça ne me donne pas de raison de modifier mon intention de vote."
+        "Les changements de prix et le Smic, ça peut se voir sur mon budget, alors je regarderai surtout si ma facture de gaz et mes dépenses courantes augmentent. La prime de Noël ne me concerne pas forcément, donc je ne tirerais pas de grande conclusion politique de cette annonce.",
+        "Je surveille mon budget de retraitée, donc une hausse du gaz ou des prix m’inquiéterait, mais le titre seul ne me dit pas si je vais réellement payer plus ou recevoir une aide. Ça ne changerait pas mon vote à lui seul.",
+        "Je suis étudiant et je fais attention à mes dépenses, mais cette annonce reste générale : sans savoir ce qui change concrètement pour mon budget, je ne vais pas en faire un critère de vote. La prime de Noël ne me concerne pas nécessairement."
       ],
       "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": 0.0001007048715382051,
+          "mean": 0,
           "lo": 0,
-          "hi": 0.0003021146146146153,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": -7.820320320320722e-7,
-          "lo": -0.0000031281281281282888,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": -1.8768768768770024e-7,
-          "lo": -5.630630630631007e-7,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": -6.881881881881137e-7,
-          "lo": -0.000002064564564564341,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0000010114280947614435,
-          "lo": -0.0000030342842842843304,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -1.4597931264597502e-7,
-          "lo": -4.3793793793792503e-7,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -1.0427093760426787e-7,
-          "lo": -3.128128128128036e-7,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -2.606773440106787e-7,
-          "lo": -7.820320320320361e-7,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -3.1281281281282165e-7,
-          "lo": -9.38438438438465e-7,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -3.7537537537540047e-7,
-          "lo": -0.0000015015015015016019,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -1.6683350016682857e-7,
-          "lo": -5.005005005004858e-7,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -3.128128128128488e-8,
-          "lo": -9.384384384385463e-8,
+          "mean": 0,
+          "lo": 0,
           "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.00009663830497163839,
-          "lo": -0.00038655321988655356,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_3": {
+      "segmentId": "segment_3",
+      "segmentName": "Retraités de 65 à 74 ans vivant en couple dans une commune dense",
+      "matchedCount": 7296,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.2395027413036337,
+          "after": 0.2395027413036337,
+          "change": 0
+        },
+        "philippe": {
+          "before": 0.10992330437172015,
+          "after": 0.10992330437172015,
+          "change": 0
+        },
+        "attal": {
+          "before": 0.02731933635328399,
+          "after": 0.02731933635328399,
+          "change": 0
+        },
+        "glucksmann": {
+          "before": 0.09104608133667669,
+          "after": 0.09104608133667669,
+          "change": 0
+        },
+        "melenchon": {
+          "before": 0.08475604312622587,
+          "after": 0.08475604312622587,
+          "change": 0
+        },
+        "tondelier": {
+          "before": 0.020074899799087446,
+          "after": 0.020074899799087446,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.013598301858164638,
+          "after": 0.013598301858164638,
+          "change": 0
+        },
+        "retailleau": {
+          "before": 0.06679724899115029,
+          "after": 0.06679724899115029,
+          "change": 0
+        },
+        "lisnard": {
+          "before": 0.08239280866905425,
+          "after": 0.08239280866905425,
+          "change": 0
+        },
+        "zemmour": {
+          "before": 0.025782884028406006,
+          "after": 0.025782884028406006,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.01170433553755012,
+          "after": 0.01170433553755012,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.002957235555041446,
+          "after": 0.002957235555041446,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.22414477907000532,
+          "after": 0.22414477907000532,
+          "change": 0
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 34
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 14
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je regarde surtout ce que cela change concrètement dans les dépenses du foyer, notamment le gaz et le Smic, mais le titre seul ne me dit pas assez précisément si ma situation va évoluer. Je ne modifierais pas mon choix de vote sur cette seule annonce.",
+        "Je suis attentive aux prix du gaz et aux aides, car cela compte dans le budget d’un foyer retraité. Mais sans détail sur ce qui change réellement pour moi, cette nouvelle ne bouleverse pas mes habitudes ni mon intention de vote.",
+        "Je fais attention aux dépenses courantes, alors une évolution du prix du gaz m’intéresse, même si le titre ne précise pas l’effet sur ma facture. Je ne vois pas de raison concrète de changer mon vote pour l’instant."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_2": {
+      "segmentId": "segment_2",
+      "segmentName": "Ouvriers de 35 à 64 ans en commune dense",
+      "matchedCount": 8424,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.31486983715060696,
+          "after": 0.31501567048394025,
+          "change": 0.00014583333333328952
+        },
+        "philippe": {
+          "before": 0.07051981594312091,
+          "after": 0.07045731594312091,
+          "change": -0.000062500000000007
+        },
+        "attal": {
+          "before": 0.017296526777321703,
+          "after": 0.017254860110655038,
+          "change": -0.00004166666666666555
+        },
+        "glucksmann": {
+          "before": 0.07670894498691762,
+          "after": 0.07668811165358427,
+          "change": -0.000020833333333344917
+        },
+        "melenchon": {
+          "before": 0.16056428607894038,
+          "after": 0.16066845274560704,
+          "change": 0.0001041666666666552
+        },
+        "tondelier": {
+          "before": 0.016796339547967814,
+          "after": 0.016796339547967814,
+          "change": 0
+        },
+        "roussel": {
+          "before": 0.011315691691693696,
+          "after": 0.01133652502502703,
+          "change": 0.000020833333333332774
+        },
+        "retailleau": {
+          "before": 0.027403780156535672,
+          "after": 0.027382946823202334,
+          "change": -0.000020833333333337978
+        },
+        "lisnard": {
+          "before": 0.033447240617289035,
+          "after": 0.033426407283955704,
+          "change": -0.00002083333333333104
+        },
+        "zemmour": {
+          "before": 0.033989826370337387,
+          "after": 0.033989826370337387,
+          "change": 0
+        },
+        "dupont-aignan": {
+          "before": 0.015379839632344643,
+          "after": 0.015379839632344643,
+          "change": 0
+        },
+        "arthaud": {
+          "before": 0.005543147772815443,
+          "after": 0.005543147772815443,
+          "change": 0
+        },
+        "abstention": {
+          "before": 0.2161647232741086,
+          "after": 0.21606055660744194,
+          "change": -0.0001041666666666552
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 46
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 2
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "Je regarde surtout ce que ça change concrètement sur les factures et le budget du mois ; si le gaz coûte moins cher ou qu’une prime arrive, ça m’aide vraiment avec mon enfant. Mais le titre seul ne me dit pas encore si j’y ai droit, donc je ne bouleverse pas mon vote pour ça.",
+        "Je fais attention aux dépenses du foyer, alors les changements de prix du gaz ou du Smic peuvent compter pour nous. Mais sans savoir exactement ce qui augmente ou qui peut toucher la prime, je ne vois pas de raison de changer mon intention de vote.",
+        "Avec mon salaire et les dépenses du quotidien, je suis forcément attentive au Smic et au prix du gaz. Mais comme je ne sais pas si ces changements améliorent réellement mon budget, ça ne suffit pas à me faire voter autrement."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0.00014583333333333345,
+          "lo": 0,
+          "hi": 0.00037500000000000033,
+          "stable": false
+        },
+        "philippe": {
+          "mean": -0.00006249999999999977,
+          "lo": -0.00016666666666666596,
+          "hi": 0,
+          "stable": false
+        },
+        "attal": {
+          "mean": -0.00004166666666666663,
+          "lo": -0.0001249999999999999,
+          "hi": 0,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": -0.000020833333333333353,
+          "lo": -0.00006250000000000006,
+          "hi": 0,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0.00010416666666666647,
+          "lo": 0,
+          "hi": 0.00029166666666666637,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0.000020833333333333353,
+          "lo": 0,
+          "hi": 0.00006250000000000006,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": -0.000020833333333333353,
+          "lo": -0.00006250000000000006,
+          "hi": 0,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": -0.000020833333333333207,
+          "lo": -0.00006249999999999962,
+          "hi": 0,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.00010416666666666675,
+          "lo": -0.0002708333333333336,
           "hi": 0,
           "stable": false
         }
@@ -716,6 +1242,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "d63a904f049b0029fbf6d9f714972082f7651765f9d25e5bcd0c8b63787a9345"
+    "contentHash": "f9bc33052ec9f763aa40aec3b26f198517c6672bd39fdde6abd6fc479a98d74c"
   }
 }

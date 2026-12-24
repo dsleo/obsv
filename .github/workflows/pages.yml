@@ -18,7 +18,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # No new poll-based figures on the eve and day of each round (loi 77-808, art. 11): the site stays as it is.
+  # A manual run goes through.
+  calendar:
+    runs-on: ubuntu-latest
+    outputs:
+      open: ${{ steps.day.outputs.open }}
+    steps:
+      - id: day
+        run: |
+          case "$(TZ=Europe/Paris date +%F)" in
+            2027-04-17|2027-04-18|2027-05-01|2027-05-02) echo "open=false" >> "$GITHUB_OUTPUT";;
+            *) echo "open=true" >> "$GITHUB_OUTPUT";;
+          esac
   build:
+    needs: calendar
+    if: needs.calendar.outputs.open == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     env:
       SITE_PUBLIC: ${{ vars.SITE_PUBLIC || 'false' }}
@@ -40,6 +55,20 @@ jobs:
         run: npm run data:collect
         env:
           ELECTION_API_KEY: ${{ secrets.ELECTION_API_KEY }}
+      # If this fails, nothing is deployed: the site keeps its last figures and the run is red.
+      # After the first round the committed scenarios are used: commit the last forecast before then.
+      - name: Rebuild the 2027 scenarios from today's polls
+        run: |
+          if [[ "$(TZ=Europe/Paris date +%F)" > "2027-04-17" ]]; then
+            echo "::notice::First round reached: 2027 scenarios left as committed"; exit 0
+          fi
+          python3 -m scripts.trajectories.poll_inputs_2027
+          python3 -m scripts.trajectories.runoff_ensemble --workers "$(nproc)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scenario-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/trajectories/snapshots
+          retention-days: 90
       - run: npm run typecheck
       - run: npm test
       - run: npm run data:check-analyses

@@ -60,7 +60,7 @@ def run(index: Path, source: Path, departments: Path, output: Path, level: str):
             stream.write(json.dumps({"personaId": persona_id, "regionCode": key[0],
                                      "adultPopulationWeight": weight, "cell": "/".join(str(part) for part in key)},
                                     separators=(",", ":")) + "\n")
-    qa = {"source": "INSEE RP 2022 POP1A", "scope": "resident adults, not registered electors", "geographyLevel": level,
+    qa = {"source": "INSEE RP 2022 POP1A", "scope": "resident adults in the source frame (France hors Mayotte), not registered electors", "geographyLevel": level,
           "cells": len(population), "supportedCells": sum(bool(support[key]) for key in population),
           "regions": {region: {**value, "coverage": value["covered"] / value["total"] if value["total"] else 0}
                       for region, value in sorted(by_region.items())}}
@@ -70,7 +70,7 @@ def run(index: Path, source: Path, departments: Path, output: Path, level: str):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--index", type=Path, default=Path("data/radar/personas.jsonl"))
+    parser.add_argument("--index", type=Path, default=Path("data/radar/complete-communes-calibrated-v5.jsonl"))
     parser.add_argument("--source", type=Path, default=Path("data/radar/raw/TD_POP1A_2022_csv.zip"))
     parser.add_argument("--departments", type=Path, default=Path("data/radar/raw/v_departement_2026.csv"))
     parser.add_argument("--out", type=Path, default=Path("data/radar/2022-adult-population-weights.jsonl"))

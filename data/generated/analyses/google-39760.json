@@ -2,39 +2,39 @@
   "schemaVersion": 2,
   "eventId": "google-39760",
   "methodVersion": "radar-probabilistic-v2",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
   "ontologyVersion": "fr-electorate-5",
-  "inputHash": "ed67bf87ffff443f",
+  "inputHash": "263f4c8e3a5bd0b4",
   "eventInputHash": "212d4e1cd1ffa879f8f76cf2147eab587988d5a23c68fa1be19a9dc55b703539",
-  "computedAt": "2026-11-27T05:44:54.457Z",
+  "computedAt": "2026-12-18T22:35:18.911Z",
   "evidenceGrade": "hypothesis",
   "index": {
     "frame": "complete_communes",
     "rowCount": 115011
   },
-  "alternative": {
-    "description": "La baisse des prix du gazole est temporairement suspendue en raison de tensions géopolitiques qui provoquent une remontée des cours du pétrole, entraînant une stabilisation des prix à la pompe pendant plusieurs semaines.",
-    "whatChanges": "La suspension de la baisse des prix impacte négativement les automobilistes et les transporteurs, suscitant une insatisfaction accrue chez les consommateurs sensibles au coût du carburant."
-  },
   "segments": [
     {
       "id": "segment_1",
-      "name": "Jeunes familles en zones intermédiaires utilisant des véhicules diesel",
-      "mechanism": "Les jeunes familles vivant en communes à densité intermédiaire sont concernées par la baisse des prix du gazole car elles sont souvent dépendantes de leur voiture diesel pour les trajets quotidiens et les déplacements familiaux.",
-      "reason": "Les jeunes familles en zones intermédiaires représentent un groupe qui subit directement l'impact des variations du prix du gazole dans leur budget domestique lié au transport.",
+      "name": "Salariés de 35 à 64 ans en communes rurales",
+      "mechanism": "La baisse des prix du gazole peut intéresser les salariés de 35 à 64 ans vivant en communes rurales, où les déplacements quotidiens peuvent dépendre davantage de la voiture. Il s’agit d’une hypothèse à vérifier, pas d’une mesure de leur usage du diesel.",
+      "reason": "Remplace un ciblage rural trop large par l’intersection de la géographie rurale, de l’âge et du statut salarié ; ce public est distinct des segments centrés sur les travailleurs en communes denses ou intermédiaires.",
       "all": [
-        "cluster.young_family",
-        "geo.intermediate"
+        "geo.rural"
       ],
-      "any": [],
+      "any": [
+        "age.35_49",
+        "age.50_64"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Utilisation de gazole",
-        "Budget carburant familial"
+        "Possession ou usage d’un véhicule diesel",
+        "Fréquence des déplacements en voiture",
+        "Dépenses de carburant",
+        "Connaissance de l’évolution du prix du gazole"
       ],
-      "count": 717,
-      "distinctCommunes": 24,
+      "count": 1246,
+      "distinctCommunes": 101,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -45,22 +45,27 @@
     },
     {
       "id": "segment_2",
-      "name": "Seniors vivant seuls en communes rurales utilisateurs de véhicules diesel",
-      "mechanism": "Les seniors de 75 ans et plus vivant seuls en milieu rural sont concernés par la baisse des prix du gazole car le carburant est souvent un poste de dépense essentiel pour leurs déplacements personnels et d’approvisionnement.",
-      "reason": "Ce segment rassemble les seniors isolés en milieu rural, pour qui la baisse du prix du gazole peut affecter significativement leur budget et mobilité.",
+      "name": "Salariés modestes de 35 à 64 ans en communes denses",
+      "mechanism": "La poursuite de la baisse des prix du gazole peut compter pour les employés et ouvriers de 35 à 64 ans en communes denses s’ils utilisent une voiture pour leurs trajets ou leur travail. Le lien avec le gazole doit être testé directement, car les tags ne renseignent ni le véhicule ni le carburant utilisé.",
+      "reason": "Intersection resserrée des communes denses, des âges concernés et du cluster des salariés modestes ; les deux valeurs d’âge restent dans une seule liste d’alternatives.",
       "all": [
-        "cluster.isolated_senior",
-        "geo.rural"
+        "cluster.modest_wage_earner",
+        "geo.dense"
       ],
-      "any": [],
+      "any": [
+        "age.35_49",
+        "age.50_64"
+      ],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Dépenses carburant personnelles",
-        "Mobilité en milieu rural"
+        "Possession ou usage d’un véhicule diesel",
+        "Fréquence des déplacements en voiture",
+        "Dépenses de carburant",
+        "Perception de la baisse du prix du gazole"
       ],
-      "count": 126,
-      "distinctCommunes": 49,
+      "count": 19616,
+      "distinctCommunes": 72,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -71,22 +76,54 @@
     },
     {
       "id": "segment_3",
-      "name": "Employés modestes des communes intermédiaires consommateurs de gazole",
-      "mechanism": "Salariés employés vivant en communes intermédiaires, susceptibles d'utiliser du gazole pour leurs trajets quotidiens et concernés par la baisse du prix du gazole",
-      "reason": "Remplacement d'un segment trop large en commune dense par une zone plus restreinte",
+      "name": "Employés de 35 à 64 ans en communes intermédiaires",
+      "mechanism": "Les employés de 35 à 64 ans vivant dans des communes intermédiaires peuvent être concernés par la baisse du gazole si leurs déplacements reposent sur l’automobile. Cette exposition potentielle est à confirmer par une enquête sur leurs trajets et leur carburant.",
+      "reason": "Reprend le public des employés en communes intermédiaires en le resserrant par l’âge ; ne présume pas de la possession d’un véhicule diesel.",
       "all": [
-        "cluster.modest_wage_earner",
+        "occupation.employee",
         "geo.intermediate"
+      ],
+      "any": [
+        "age.35_49",
+        "age.50_64"
+      ],
+      "none": [],
+      "membershipGaps": [],
+      "measurementNeeds": [
+        "Possession ou usage d’un véhicule diesel",
+        "Mode et distance des trajets domicile-travail",
+        "Dépenses de carburant",
+        "Attention portée aux prix du gazole"
+      ],
+      "count": 381,
+      "distinctCommunes": 24,
+      "status": "filterable_discovery_sample",
+      "repairs": [],
+      "counterfactual": {
+        "intervention": "Carburants: la baisse des prix du gazole se poursuit",
+        "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+        "outcomeToMeasure": "intention de vote par bloc et abstention"
+      }
+    },
+    {
+      "id": "segment_4",
+      "name": "Agriculteurs de 50 ans et plus",
+      "mechanism": "Les agriculteurs de 50 ans et plus peuvent être concernés par la baisse du prix du gazole en raison de l’usage possible de carburants pour les déplacements et l’activité agricole. Le titre rapporte une baisse du gazole, mais ne précise pas son incidence sur le carburant agricole : cela doit être vérifié plutôt que supposé.",
+      "reason": "Public étroit lié à l’activité agricole, distinct des segments salariés ; le cluster fourni correspond exactement à l’âge et à la profession visés et sa couverture dépasse le minimum requis.",
+      "all": [
+        "cluster.older_farmer"
       ],
       "any": [],
       "none": [],
       "membershipGaps": [],
       "measurementNeeds": [
-        "Usage de véhicules diesel",
-        "Perception des prix des carburants"
+        "Usage de gazole pour l’activité agricole",
+        "Dépenses de carburant professionnel",
+        "Perception de la baisse des prix du gazole",
+        "Distinction entre gazole routier et carburant agricole"
       ],
-      "count": 1040,
-      "distinctCommunes": 24,
+      "count": 384,
+      "distinctCommunes": 79,
       "status": "filterable_discovery_sample",
       "repairs": [],
       "counterfactual": {
@@ -107,8 +144,8 @@
   "contrasts": {
     "segment_2": {
       "segmentId": "segment_2",
-      "segmentName": "Seniors vivant seuls en communes rurales utilisateurs de véhicules diesel",
-      "matchedCount": 126,
+      "segmentName": "Salariés modestes de 35 à 64 ans en communes denses",
+      "matchedCount": 19616,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -135,20 +172,20 @@
         },
         "far_right": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         },
         "abstention": {
-          "toward": 6,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 42
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
         "le-pen": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 47
+          "away": 0,
+          "noClearChange": 48
         },
         "philippe": {
           "toward": 0,
@@ -206,82 +243,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 6,
+          "toward": 0,
           "away": 0,
-          "noClearChange": 42
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.3361297794753455,
-          "after": 0.33142884757385854,
-          "change": -0.00470093190148696
+          "before": 0.26816783260395466,
+          "after": 0.26816783260395466,
+          "change": 0
         },
         "philippe": {
-          "before": 0.09819653942144756,
-          "after": 0.10055119705638181,
-          "change": 0.002354657634934254
+          "before": 0.0883490734973701,
+          "after": 0.0883490734973701,
+          "change": 0
         },
         "attal": {
-          "before": 0.027064923914289305,
-          "after": 0.027337257330677187,
-          "change": 0.0002723334163878821
+          "before": 0.024144389463151988,
+          "after": 0.024144389463151988,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.06604781253670698,
-          "after": 0.06613884006528248,
-          "change": 0.00009102752857549634
+          "before": 0.08672405468785727,
+          "after": 0.08672405468785727,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.048338984299029386,
-          "after": 0.048384768287069335,
-          "change": 0.0000457839880399491
+          "before": 0.14045455324713838,
+          "after": 0.14045455324713838,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.01506386840409051,
-          "after": 0.01488127322899589,
-          "change": -0.00018259517509462003
+          "before": 0.019561345754857785,
+          "after": 0.019561345754857785,
+          "change": 0
         },
         "roussel": {
-          "before": 0.010209238776373043,
-          "after": 0.010047304502510521,
-          "change": -0.00016193427386252193
+          "before": 0.013374112565620586,
+          "after": 0.013374112565620586,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.05569545422764361,
-          "after": 0.05548651084039711,
-          "change": -0.00020894338724650185
+          "before": 0.03795733453035557,
+          "after": 0.03795733453035557,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.03302540956515571,
-          "after": 0.032986915869470355,
-          "change": -0.0000384936956853571
+          "before": 0.022541096422358953,
+          "after": 0.022541096422358953,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.0414613311889531,
-          "after": 0.041054079614701394,
-          "change": -0.00040725157425170605
+          "before": 0.033200752270767284,
+          "after": 0.033200752270767284,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.017126245530094893,
-          "after": 0.01695758675406042,
-          "change": -0.00016865877603447488
+          "before": 0.013663488603994621,
+          "after": 0.013663488603994621,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.001708480729940316,
-          "after": 0.0017162685454279877,
-          "change": 0.000007787815487671733
+          "before": 0.005124795126298134,
+          "after": 0.005124795126298134,
+          "change": 0
         },
         "abstention": {
-          "before": 0.24993193193092986,
-          "after": 0.25302915033116685,
-          "change": 0.003097218400236995
+          "before": 0.24673717122627437,
+          "after": 0.24673717122627437,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 45,
-          "abstention": 2
+          "le-pen": 31
         },
         "philippe": {},
         "attal": {},
@@ -295,115 +331,102 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 1
+          "abstention": 17
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "C’est une bonne nouvelle que le gazole baisse encore, ça fait du bien au porte-monnaie du retraité que je suis.",
-        "Une baisse du gazole, c’est un petit répit pour les agriculteurs et le budget domestique, ça me parle un peu.",
-        "Cette baisse de prix du gazole est une bonne surprise, même si je ne conduis plus beaucoup, ça améliore un peu le quotidien."
+        "La baisse du gazole est une bonne nouvelle pour le budget des ménages, même si je préfère attendre avant de croire que ça va durer. À Paris, ça ne change pas beaucoup mon quotidien, donc ça ne modifierait pas mon vote.",
+        "C’est toujours ça de pris pour les dépenses du quotidien, mais je ne conduis pas assez pour que cette baisse change vraiment mon budget ou mon choix politique. Je reste donc sur mon intention de vote habituelle.",
+        "Si le gazole baisse, ça peut alléger un peu les frais des trajets et du budget familial, mais je ne sais pas si ce sera durable. Je ne vois pas assez de lien avec mon quotidien pour changer mon vote."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Avec la baisse continue des prix du gazole, je me sens un peu plus soulagé, donc je suis un peu moins enclin à soutenir les partis d’extrême droite qui parlent beaucoup de coût de la vie.",
-          "profile": "Homme, 77 ans, retraités, Gurunhuel",
-          "direction": "away",
-          "points": -3
-        },
-        "abstention": {
-          "text": "La baisse du prix du gazole me rend plus optimiste, ça me donne envie de continuer à participer aux élections plutôt que de rester chez moi.",
-          "profile": "Homme, 75 ans, retraités, Villenave",
-          "direction": "toward",
-          "points": 4
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.004700931901486977,
-          "lo": -0.006302655098953644,
-          "hi": -0.0028834016623926506,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": 0.0023546576349342033,
-          "lo": 0.0005708675914913885,
-          "hi": 0.004213027267341882,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": 0.00027233341638788184,
-          "lo": -0.00018974442084927938,
-          "hi": 0.0007991861063484414,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.00009102752857550855,
-          "lo": -0.0005523157631850338,
-          "hi": 0.00063299982461786,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": 0.00004578398803993457,
-          "lo": -0.00046266545829699336,
-          "hi": 0.0005860131437003397,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": -0.00018259517509462705,
-          "lo": -0.0003725072321400216,
-          "hi": 0.000008199327086952615,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.0001619342738625239,
-          "lo": -0.00033486308585659665,
-          "hi": -0.000018947802756818128,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.00020894338724646963,
-          "lo": -0.0006164418707210874,
-          "hi": 0.0001547186650958618,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.000038493695685368666,
-          "lo": -0.00036119931566553465,
-          "hi": 0.0002552165969550602,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0004072515742516984,
-          "lo": -0.0007951384789593557,
-          "hi": -0.00007067973927644576,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00016865877603447423,
-          "lo": -0.0003649809995660809,
-          "hi": -0.00001421349725086325,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.000007787815487671579,
-          "lo": 0.000004017341952545249,
-          "hi": 0.00001186636103501294,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.003097218400236964,
-          "lo": -0.0007734985859578729,
-          "hi": 0.00728387269626611,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         }
       }
     },
     "segment_3": {
       "segmentId": "segment_3",
-      "segmentName": "Employés modestes des communes intermédiaires consommateurs de gazole",
-      "matchedCount": 1040,
+      "segmentName": "Employés de 35 à 64 ans en communes intermédiaires",
+      "matchedCount": 381,
       "sampledCount": 48,
       "evidenceGrade": "unvalidated_llm_directional_hypothesis",
       "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
@@ -430,20 +453,20 @@
         },
         "far_right": {
           "toward": 0,
-          "away": 3,
-          "noClearChange": 45
+          "away": 0,
+          "noClearChange": 48
         },
         "abstention": {
-          "toward": 5,
-          "away": 1,
-          "noClearChange": 42
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateSummary": {
         "le-pen": {
           "toward": 0,
-          "away": 2,
-          "noClearChange": 46
+          "away": 0,
+          "noClearChange": 48
         },
         "philippe": {
           "toward": 0,
@@ -501,370 +524,81 @@
           "noClearChange": 48
         },
         "abstention": {
-          "toward": 5,
-          "away": 1,
-          "noClearChange": 42
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
         }
       },
       "candidateLevels": {
         "le-pen": {
-          "before": 0.388424053445956,
-          "after": 0.38128631386697615,
-          "change": -0.00713773957897984
+          "before": 0.3700287605535508,
+          "after": 0.3700287605535508,
+          "change": 0
         },
         "philippe": {
-          "before": 0.05862521969197446,
-          "after": 0.062327840730880234,
-          "change": 0.0037026210389057707
+          "before": 0.056371281495302177,
+          "after": 0.056371281495302177,
+          "change": 0
         },
         "attal": {
-          "before": 0.016041645292556046,
-          "after": 0.016832770182406247,
-          "change": 0.0007911248898502012
+          "before": 0.015394790947759704,
+          "after": 0.015394790947759704,
+          "change": 0
         },
         "glucksmann": {
-          "before": 0.06042005241534315,
-          "after": 0.06031877764934784,
-          "change": -0.00010127476599530727
+          "before": 0.05785059439903026,
+          "after": 0.05785059439903026,
+          "change": 0
         },
         "melenchon": {
-          "before": 0.09935616362870399,
-          "after": 0.09918750483708243,
-          "change": -0.00016865879162156205
+          "before": 0.08555426140047807,
+          "after": 0.08555426140047807,
+          "change": 0
         },
         "tondelier": {
-          "before": 0.013708975045711648,
-          "after": 0.01358632837614597,
-          "change": -0.00012264666956567777
+          "before": 0.013124100009891589,
+          "after": 0.013124100009891589,
+          "change": 0
         },
         "roussel": {
-          "before": 0.009437949065343825,
-          "after": 0.009411918617158668,
-          "change": -0.000026030448185157193
+          "before": 0.009041053173456978,
+          "after": 0.009041053173456978,
+          "change": 0
         },
         "retailleau": {
-          "before": 0.01816552287327245,
-          "after": 0.017977611036625256,
-          "change": -0.0001879118366471949
+          "before": 0.019206295361937287,
+          "after": 0.019206295361937287,
+          "change": 0
         },
         "lisnard": {
-          "before": 0.010790909311141891,
-          "after": 0.01070243510766259,
-          "change": -0.00008847420347930096
+          "before": 0.011311264379548934,
+          "after": 0.011311264379548934,
+          "change": 0
         },
         "zemmour": {
-          "before": 0.04791488874568781,
-          "after": 0.047243619142798114,
-          "change": -0.0006712696028896986
+          "before": 0.0456181202040029,
+          "after": 0.0456181202040029,
+          "change": 0
         },
         "dupont-aignan": {
-          "before": 0.019832606289852367,
-          "after": 0.019670484688966986,
-          "change": -0.00016212160088538083
+          "before": 0.018830461360849777,
+          "after": 0.018830461360849777,
+          "change": 0
         },
         "arthaud": {
-          "before": 0.0036041293331782495,
-          "after": 0.003590682265237557,
-          "change": -0.000013447067940692333
+          "before": 0.003145399980368581,
+          "after": 0.003145399980368581,
+          "change": 0
         },
         "abstention": {
-          "before": 0.25367788486127796,
-          "after": 0.2578637134987118,
-          "change": 0.0041858286374338305
+          "before": 0.29452361673382277,
+          "after": 0.29452361673382277,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 45
-        },
-        "philippe": {},
-        "attal": {},
-        "glucksmann": {},
-        "melenchon": {},
-        "tondelier": {},
-        "roussel": {},
-        "retailleau": {},
-        "lisnard": {},
-        "zemmour": {},
-        "dupont-aignan": {},
-        "arthaud": {},
-        "abstention": {
-          "abstention": 3
-        }
-      },
-      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
-      "runs": 2,
-      "mechanisms": [
-        "C'est bien de voir les prix du gazole baisser, ça soulage un peu pour aller bosser et pour les courses familiales.",
-        "Je suis contente de voir que le prix du gazole baisse, ça aidera pour notre budget familial déjà serré.",
-        "Une baisse du gazole, ça vaut toujours mieux, ça aide à bouger sans trop rogner sur le reste."
-      ],
-      "quotes": {
-        "abstention": {
-          "text": "Avec le prix du gazole qui baisse, je me sens un peu plus encouragée à aller voter plutôt que de lâcher l'affaire.",
-          "profile": "Femme, 55 ans, employés, Saint-Sulpice-la-Pointe",
-          "direction": "toward",
-          "points": 4
-        }
-      },
-      "candidateEffect": {
-        "le-pen": {
-          "mean": -0.0071377395789798395,
-          "lo": -0.009240565379436388,
-          "hi": -0.0052324314638842505,
-          "stable": true
-        },
-        "philippe": {
-          "mean": 0.003702621038905786,
-          "lo": 0.0028247480777454227,
-          "hi": 0.004665631471917315,
-          "stable": false
-        },
-        "attal": {
-          "mean": 0.0007911248898501986,
-          "lo": 0.0003573704372181012,
-          "hi": 0.001195723665867506,
-          "stable": false
-        },
-        "glucksmann": {
-          "mean": -0.00010127476599530207,
-          "lo": -0.0005927123883957365,
-          "hi": 0.0004399274097544683,
-          "stable": false
-        },
-        "melenchon": {
-          "mean": -0.00016865879162154658,
-          "lo": -0.0009170094876748106,
-          "hi": 0.0004921616823316947,
-          "stable": false
-        },
-        "tondelier": {
-          "mean": -0.00012264666956567568,
-          "lo": -0.00025578481643995563,
-          "hi": -0.000010201149477563764,
-          "stable": false
-        },
-        "roussel": {
-          "mean": -0.000026030448185154303,
-          "lo": -0.00011922137736088931,
-          "hi": 0.00003705250351039046,
-          "stable": false
-        },
-        "retailleau": {
-          "mean": -0.00018791183664720312,
-          "lo": -0.00043082564986517076,
-          "hi": 0.0000370112520540031,
-          "stable": false
-        },
-        "lisnard": {
-          "mean": -0.00008847420347930271,
-          "lo": -0.00022125941352470896,
-          "hi": 0.000027164934651228757,
-          "stable": false
-        },
-        "zemmour": {
-          "mean": -0.000671269602889693,
-          "lo": -0.0010608601255389387,
-          "hi": -0.0002519854883842912,
-          "stable": false
-        },
-        "dupont-aignan": {
-          "mean": -0.00016212160088537923,
-          "lo": -0.0003186076679146724,
-          "hi": -0.000006586099072996745,
-          "stable": false
-        },
-        "arthaud": {
-          "mean": -0.000013447067940692406,
-          "lo": -0.000059088854786712,
-          "hi": 0.000016189249850319945,
-          "stable": false
-        },
-        "abstention": {
-          "mean": 0.004185828637433779,
-          "lo": 0.0005767379200233962,
-          "hi": 0.007466901327022231,
-          "stable": false
-        }
-      }
-    },
-    "segment_1": {
-      "segmentId": "segment_1",
-      "segmentName": "Jeunes familles en zones intermédiaires utilisant des véhicules diesel",
-      "matchedCount": 717,
-      "sampledCount": 48,
-      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
-      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
-      "summary": {
-        "radical_left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "left": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "center": {
-          "toward": 1,
-          "away": 0,
-          "noClearChange": 47
-        },
-        "right": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "far_right": {
-          "toward": 0,
-          "away": 6,
-          "noClearChange": 42
-        },
-        "abstention": {
-          "toward": 4,
-          "away": 0,
-          "noClearChange": 44
-        }
-      },
-      "candidateSummary": {
-        "le-pen": {
-          "toward": 0,
-          "away": 4,
-          "noClearChange": 44
-        },
-        "philippe": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "attal": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "glucksmann": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "melenchon": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "tondelier": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "roussel": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "retailleau": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "lisnard": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "zemmour": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "dupont-aignan": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "arthaud": {
-          "toward": 0,
-          "away": 0,
-          "noClearChange": 48
-        },
-        "abstention": {
-          "toward": 4,
-          "away": 0,
-          "noClearChange": 44
-        }
-      },
-      "candidateLevels": {
-        "le-pen": {
-          "before": 0.3788933867065965,
-          "after": 0.37121305211150246,
-          "change": -0.0076803345950940405
-        },
-        "philippe": {
-          "before": 0.05735001685794939,
-          "after": 0.060502274412065654,
-          "change": 0.0031522575541162653
-        },
-        "attal": {
-          "before": 0.01569197430966803,
-          "after": 0.016487906591680736,
-          "change": 0.000795932282012704
-        },
-        "glucksmann": {
-          "before": 0.056745345308889035,
-          "after": 0.05757808389706454,
-          "change": 0.0008327385881755078
-        },
-        "melenchon": {
-          "before": 0.10096943424398329,
-          "after": 0.09970105947011478,
-          "change": -0.0012683747738685136
-        },
-        "tondelier": {
-          "before": 0.012795178637905759,
-          "after": 0.012814137519556285,
-          "change": 0.000018958881650526366
-        },
-        "roussel": {
-          "before": 0.008898320863292475,
-          "after": 0.008827922030898695,
-          "change": -0.00007039883239377993
-        },
-        "retailleau": {
-          "before": 0.01702457832851954,
-          "after": 0.016970656279953686,
-          "change": -0.000053922048565854114
-        },
-        "lisnard": {
-          "before": 0.01002298853025306,
-          "after": 0.009936186234958096,
-          "change": -0.00008680229529496424
-        },
-        "zemmour": {
-          "before": 0.046660860118608934,
-          "after": 0.045817462636602045,
-          "change": -0.0008433974820068885
-        },
-        "dupont-aignan": {
-          "before": 0.01938120716894932,
-          "after": 0.01923519500830403,
-          "change": -0.00014601216064528966
-        },
-        "arthaud": {
-          "before": 0.003626024316405079,
-          "after": 0.0036090873054123794,
-          "change": -0.00001693701099269966
-        },
-        "abstention": {
-          "before": 0.2719406846089796,
-          "after": 0.27730697650188646,
-          "change": 0.005366291892906883
-        }
-      },
-      "candidateTransitions": {
-        "le-pen": {
-          "le-pen": 37,
-          "abstention": 3
+          "le-pen": 40
         },
         "philippe": {},
         "attal": {},
@@ -884,96 +618,89 @@
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "C'est une bonne nouvelle, surtout avec les temps qui courent, ça va un peu soulager le budget de la famille.",
-        "Une baisse des prix du gazole, c'est toujours bon à prendre, surtout pour nous qui utilisons souvent la voiture pour le travail.",
-        "Je ne me préoccupe pas trop de ces variations, ça change peu mon quotidien et mes choix politiques."
+        "Si le gazole baisse, ça fait du bien au budget des déplacements et des courses, même si je ne sais pas si ça va durer. Je ne relie pas ça directement à un candidat en particulier.",
+        "C’est toujours bon à prendre si ça allège les frais de voiture, mais je ne vais pas changer mon vote pour une baisse qui peut être temporaire.",
+        "C’est agréable de voir le prix du gazole baisser, mais je ne pense pas que cette nouvelle suffise à modifier mon choix électoral."
       ],
-      "quotes": {
-        "le-pen": {
-          "text": "Avec la baisse des prix, je suis un peu plus confiant et moins en colère, donc j'ai un peu moins envie de voter Le Pen qui est radicale.",
-          "profile": "Homme, 33 ans, professions intermédiaires, Tergnier",
-          "direction": "away",
-          "points": -2
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.0076803345950939425,
-          "lo": -0.009636926191357777,
-          "hi": -0.00556369944531577,
-          "stable": true
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
         },
         "philippe": {
-          "mean": 0.0031522575541162827,
-          "lo": 0.0020312310767936852,
-          "hi": 0.004306361606879687,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": 0.0007959322820127032,
-          "lo": 0.0003893709243134311,
-          "hi": 0.0012362430536536583,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.0008327385881754904,
-          "lo": 0.0003596956203055552,
-          "hi": 0.0012820105103961824,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.0012683747738685559,
-          "lo": -0.0018517492869677993,
-          "hi": -0.0007319881776803048,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": 0.000018958881650528334,
-          "lo": -0.0001105453714697273,
-          "hi": 0.0001418874939287296,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": -0.00007039883239378064,
-          "lo": -0.00017242113421461996,
-          "hi": 0.000030121613642292485,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.00005392204856585384,
-          "lo": -0.0001998897458434374,
-          "hi": 0.00009427516527053382,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.00008680229529496456,
-          "lo": -0.00019102646224607826,
-          "hi": -0.0000018621105918251299,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0008433974820068807,
-          "lo": -0.0015047139026061398,
-          "hi": -0.0003360869659704704,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": -0.00014601216064528996,
-          "lo": -0.0002860948841078429,
-          "hi": -0.000006828796109660644,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": -0.000016937010992698533,
-          "lo": -0.0000613429840520602,
-          "hi": 0.000007143159397369987,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": 0.005366291892906953,
-          "lo": 0.0030469031195671,
-          "hi": 0.007590699524637115,
-          "stable": true
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
         }
       }
     },
@@ -1006,21 +733,21 @@
           "noClearChange": 96
         },
         "far_right": {
-          "toward": 1,
-          "away": 2,
-          "noClearChange": 93
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 96
         },
         "abstention": {
           "toward": 0,
-          "away": 6,
-          "noClearChange": 90
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateSummary": {
         "le-pen": {
           "toward": 0,
-          "away": 1,
-          "noClearChange": 95
+          "away": 0,
+          "noClearChange": 96
         },
         "philippe": {
           "toward": 0,
@@ -1079,81 +806,80 @@
         },
         "abstention": {
           "toward": 0,
-          "away": 6,
-          "noClearChange": 90
+          "away": 0,
+          "noClearChange": 96
         }
       },
       "candidateLevels": {
         "le-pen": {
           "before": 0.3477614271615745,
-          "after": 0.34292152032339795,
-          "change": -0.004839906838176533
+          "after": 0.3477614271615745,
+          "change": 0
         },
         "philippe": {
           "before": 0.07375282215263722,
-          "after": 0.07802943656570037,
-          "change": 0.004276614413063151
+          "after": 0.07375282215263722,
+          "change": 0
         },
         "attal": {
           "before": 0.020268686579346818,
-          "after": 0.021712666158488172,
-          "change": 0.0014439795791413544
+          "after": 0.020268686579346818,
+          "change": 0
         },
         "glucksmann": {
           "before": 0.06095196672669941,
-          "after": 0.0620682181156852,
-          "change": 0.0011162513889857867
+          "after": 0.06095196672669941,
+          "change": 0
         },
         "melenchon": {
           "before": 0.08340346896559793,
-          "after": 0.08313408489854389,
-          "change": -0.0002693840670540404
+          "after": 0.08340346896559793,
+          "change": 0
         },
         "tondelier": {
           "before": 0.013769315757235947,
-          "after": 0.014021744795625714,
-          "change": 0.00025242903838976725
+          "after": 0.013769315757235947,
+          "change": 0
         },
         "roussel": {
           "before": 0.00957186366456804,
-          "after": 0.009614426687546944,
-          "change": 0.00004256302297890417
+          "after": 0.00957186366456804,
+          "change": 0
         },
         "retailleau": {
           "before": 0.03342506144751216,
-          "after": 0.03331574771012196,
-          "change": -0.00010931373739019729
+          "after": 0.03342506144751216,
+          "change": 0
         },
         "lisnard": {
           "before": 0.01979045539552956,
-          "after": 0.01975424384644109,
-          "change": -0.00003621154908847041
+          "after": 0.01979045539552956,
+          "change": 0
         },
         "zemmour": {
           "before": 0.04282696283663087,
-          "after": 0.04212328759925591,
-          "change": -0.0007036752373749608
+          "after": 0.04282696283663087,
+          "change": 0
         },
         "dupont-aignan": {
           "before": 0.017736842086168984,
-          "after": 0.017893264235553732,
-          "change": 0.00015642214938474744
+          "after": 0.017736842086168984,
+          "change": 0
         },
         "arthaud": {
           "before": 0.003072409696540943,
-          "after": 0.0030859428027723637,
-          "change": 0.00001353310623142083
+          "after": 0.003072409696540943,
+          "change": 0
         },
         "abstention": {
           "before": 0.27366871752995753,
-          "after": 0.27232541626086637,
-          "change": -0.0013433012690911572
+          "after": 0.27366871752995753,
+          "change": 0
         }
       },
       "candidateTransitions": {
         "le-pen": {
-          "le-pen": 81,
-          "abstention": 3
+          "le-pen": 84
         },
         "philippe": {},
         "attal": {},
@@ -1167,102 +893,657 @@
         "dupont-aignan": {},
         "arthaud": {},
         "abstention": {
-          "abstention": 10,
-          "le-pen": 2
+          "abstention": 12
         }
       },
       "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
       "runs": 2,
       "mechanisms": [
-        "Ah, ça fait du bien de voir ça, le prix du diesel qui baisse un peu, ça aide à la fin du mois.",
-        "Baisser le prix du diesel, ça m'arrange direct, ça fait déjà une dépense de moins dans le budget.",
-        "C'est une bonne nouvelle si le gazole baisse, ça soulage un peu sans doute."
+        "Je fais attention au prix du gazole, surtout pour nos déplacements depuis la campagne, donc cette baisse est bienvenue. Mais ça ne suffit pas à changer mon choix politique.",
+        "Comme je roule pour aller au travail et que le budget compte, une baisse du gazole, c’est toujours bon à prendre. Ça reste toutefois un changement de prix parmi d’autres et je ne vais pas refaire mon vote pour ça.",
+        "Je prends la voiture pour le boulot, alors payer un peu moins le gazole, ça fait du bien au portefeuille. Mais une baisse qui se poursuit ne change pas grand-chose à mes priorités ni à mon intention de vote."
       ],
-      "quotes": {
-        "abstention": {
-          "text": "Je vote un peu plus pour ceux qui semblent pouvoir faire baisser durablement le coût du carburant, ça aide vraiment mon budget.",
-          "profile": "Homme, 42 ans, ouvriers, Axat",
-          "direction": "away",
-          "points": -2
-        }
-      },
+      "quotes": {},
       "candidateEffect": {
         "le-pen": {
-          "mean": -0.004839906838176248,
-          "lo": -0.006042798336055127,
-          "hi": -0.0036658774847425583,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "philippe": {
-          "mean": 0.004276614413063139,
-          "lo": 0.0035226635750448022,
-          "hi": 0.005087994850982495,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "attal": {
-          "mean": 0.0014439795791413577,
-          "lo": 0.0010892891801128732,
-          "hi": 0.0018514809908902858,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "glucksmann": {
-          "mean": 0.0011162513889857704,
-          "lo": 0.0007914928239434585,
-          "hi": 0.001456468830893555,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "melenchon": {
-          "mean": -0.00026938406705407703,
-          "lo": -0.0008718451970391867,
-          "hi": 0.00025983479297213443,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "tondelier": {
-          "mean": 0.00025242903838976015,
-          "lo": 0.00014692225445489315,
-          "hi": 0.00035802793692768075,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "roussel": {
-          "mean": 0.000042563022978908936,
-          "lo": -0.000059402815739608096,
-          "hi": 0.00013850550609696214,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "retailleau": {
-          "mean": -0.00010931373739019577,
-          "lo": -0.0002805253350000433,
-          "hi": 0.00006550528273012966,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "lisnard": {
-          "mean": -0.0000362115490884677,
-          "lo": -0.000190995596971177,
-          "hi": 0.0001183245671906617,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "zemmour": {
-          "mean": -0.0007036752373749434,
-          "lo": -0.0009830975628747102,
-          "hi": -0.00039439458273088867,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "dupont-aignan": {
-          "mean": 0.000156422149384751,
-          "lo": -0.000037178199891381424,
-          "hi": 0.0003457597995743308,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "arthaud": {
-          "mean": 0.000013533106231422578,
-          "lo": -0.000011650518155909662,
-          "hi": 0.000028633926814252086,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
           "stable": false
         },
         "abstention": {
-          "mean": -0.0013433012690911618,
-          "lo": -0.003965236807899267,
-          "hi": 0.000996807802738279,
+          "mean": 0,
+          "lo": 0,
+          "hi": 0,
+          "stable": false
+        }
+      }
+    },
+    "segment_1": {
+      "segmentId": "segment_1",
+      "segmentName": "Salariés de 35 à 64 ans en communes rurales",
+      "matchedCount": 1246,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.3927483642073703,
+          "after": 0.3926752920882242,
+          "change": -0.00007307211914608924
+        },
+        "philippe": {
+          "before": 0.06701851036984151,
+          "after": 0.06704117978214864,
+          "change": 0.000022669412307135817
+        },
+        "attal": {
+          "before": 0.018415999191741295,
+          "after": 0.018422218355199835,
+          "change": 0.000006219163458540122
+        },
+        "glucksmann": {
+          "before": 0.05335333044776883,
+          "after": 0.05337380686500313,
+          "change": 0.000020476417234294164
+        },
+        "melenchon": {
+          "before": 0.07055718322936265,
+          "after": 0.07058441336952997,
+          "change": 0.00002723014016732528
+        },
+        "tondelier": {
+          "before": 0.012062242647974742,
+          "after": 0.01206683075442237,
+          "change": 0.000004588106447628304
+        },
+        "roussel": {
+          "before": 0.008374842709942551,
+          "after": 0.008378028697108209,
+          "change": 0.0000031859871656575445
+        },
+        "retailleau": {
+          "before": 0.02433069287790206,
+          "after": 0.02433873041105883,
+          "change": 0.000008037533156767668
+        },
+        "lisnard": {
+          "before": 0.01437341123072766,
+          "after": 0.014378013026469016,
+          "change": 0.000004601795741356399
+        },
+        "zemmour": {
+          "before": 0.04833040919717888,
+          "after": 0.04834692900681701,
+          "change": 0.000016519809638126937
+        },
+        "dupont-aignan": {
+          "before": 0.020040397837232275,
+          "after": 0.019707770684761004,
+          "change": -0.00033262715247127025
+        },
+        "arthaud": {
+          "before": 0.0026455654790290637,
+          "after": 0.0026466274747509494,
+          "change": 0.0000010619957218857036
+        },
+        "abstention": {
+          "before": 0.26774905057392806,
+          "after": 0.26804015948450655,
+          "change": 0.00029110891057848587
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 45,
+          "abstention": 1
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 2
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "La baisse du gazole peut soulager un peu les déplacements et les frais de nos projets, même si je ne sais pas combien de temps ça durera. Ça ne change pas vraiment mon choix politique.",
+        "Je fais pas mal de route pour le travail et la famille, alors si le gazole baisse à la pompe, je le sentirai dans le budget. Mais ça reste un soulagement ponctuel et je ne vais pas changer mon vote pour ça.",
+        "Comme je travaille sur des chantiers, le prix du gazole compte pour les trajets et parfois pour les frais liés au boulot ; sa baisse est une bonne nouvelle pour le portefeuille. Je ne vois toutefois pas de raison de revoir mon intention de vote pour ça seul."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": -0.00007307211914593659,
+          "lo": -0.0006038961038961031,
+          "hi": 0.00038467974645829336,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0.000022669412307140008,
+          "lo": 0,
+          "hi": 0.00006642648533966842,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0.000006219163458540484,
+          "lo": 0,
+          "hi": 0.00001865749037562145,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0.000020476417234291416,
+          "lo": 0,
+          "hi": 0.0000789086659401626,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": 0.000027230140167318194,
+          "lo": 0,
+          "hi": 0.00008064979446132838,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 0.000004588106447630002,
+          "lo": 0,
+          "hi": 0.000013764319342890008,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 0.000003185987165657346,
+          "lo": 0,
+          "hi": 0.000009308211247221746,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0.000008037533156763692,
+          "lo": 0,
+          "hi": 0.000023217661075352518,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 0.0000046017957413560014,
+          "lo": 0,
+          "hi": 0.000012764761183441795,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 0.0000165198096381239,
+          "lo": 0,
+          "hi": 0.000047811177166119625,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": -0.0003326271524712704,
+          "lo": -0.0009989428959752498,
+          "hi": 7.07625707625723e-7,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 0.000001061995721885767,
+          "lo": 0,
+          "hi": 0.000004081482721042897,
+          "stable": false
+        },
+        "abstention": {
+          "mean": 0.0002911089105785021,
+          "lo": 0,
+          "hi": 0.0007767316406708235,
+          "stable": false
+        }
+      }
+    },
+    "segment_4": {
+      "segmentId": "segment_4",
+      "segmentName": "Agriculteurs de 50 ans et plus",
+      "matchedCount": 384,
+      "sampledCount": 48,
+      "evidenceGrade": "unvalidated_llm_directional_hypothesis",
+      "comparator": "L’événement n’a pas lieu ou n’est pas relayé dans les médias",
+      "summary": {
+        "radical_left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "left": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "center": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "far_right": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateSummary": {
+        "le-pen": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "philippe": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "attal": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "glucksmann": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "melenchon": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "tondelier": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "roussel": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "retailleau": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "lisnard": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "zemmour": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "dupont-aignan": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "arthaud": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        },
+        "abstention": {
+          "toward": 0,
+          "away": 0,
+          "noClearChange": 48
+        }
+      },
+      "candidateLevels": {
+        "le-pen": {
+          "before": 0.2520226190941687,
+          "after": 0.25202671916076874,
+          "change": 0.000004100066600065677
+        },
+        "philippe": {
+          "before": 0.08393528930760867,
+          "after": 0.08402109933091871,
+          "change": 0.00008581002331004006
+        },
+        "attal": {
+          "before": 0.02313939725421926,
+          "after": 0.023181750734072738,
+          "change": 0.000042353479853478315
+        },
+        "glucksmann": {
+          "before": 0.07162629565512635,
+          "after": 0.0716282104070411,
+          "change": 0.000001914751914758317
+        },
+        "melenchon": {
+          "before": 0.10407083180822024,
+          "after": 0.10403182914421759,
+          "change": -0.00003900266400265473
+        },
+        "tondelier": {
+          "before": 0.01630797333507422,
+          "after": 0.016308410398011283,
+          "change": 4.370629370642476e-7
+        },
+        "roussel": {
+          "before": 0.011142802001355959,
+          "after": 0.011143093376647333,
+          "change": 2.913752913738521e-7
+        },
+        "retailleau": {
+          "before": 0.041628892975388174,
+          "after": 0.0416302666017618,
+          "change": 0.000001373626373625536
+        },
+        "lisnard": {
+          "before": 0.02471925214343987,
+          "after": 0.02472006383175156,
+          "change": 8.11688311688763e-7
+        },
+        "zemmour": {
+          "before": 0.031005345008453603,
+          "after": 0.031005844508953107,
+          "change": 4.995004995039798e-7
+        },
+        "dupont-aignan": {
+          "before": 0.012668867533062282,
+          "after": 0.012669075658270407,
+          "change": 2.0812520812492352e-7
+        },
+        "arthaud": {
+          "before": 0.003937024730571661,
+          "after": 0.003937128793175724,
+          "change": 1.0406260406246176e-7
+        },
+        "abstention": {
+          "before": 0.32379540915331095,
+          "after": 0.3236965080544098,
+          "change": -0.00009890109890114962
+        }
+      },
+      "candidateTransitions": {
+        "le-pen": {
+          "le-pen": 4
+        },
+        "philippe": {},
+        "attal": {},
+        "glucksmann": {},
+        "melenchon": {},
+        "tondelier": {},
+        "roussel": {},
+        "retailleau": {},
+        "lisnard": {},
+        "zemmour": {},
+        "dupont-aignan": {},
+        "arthaud": {},
+        "abstention": {
+          "abstention": 44
+        }
+      },
+      "note": "Effet estimé = différence entre deux distributions de vote simulées (avec / sans l’événement) sur des profils synthétiques, avec intervalle de bootstrap. Hypothèse non validée par des réponses humaines ; ce n’est pas une prévision de vote.",
+      "runs": 2,
+      "mechanisms": [
+        "La baisse du gazole, c’est toujours bon à prendre pour le tracteur, même si ça ne compense pas forcément les autres charges de l’exploitation. Ça me soulage un peu au quotidien, sans changer mes idées politiques.",
+        "Je consomme du carburant pour travailler, alors une baisse du gazole est bienvenue et peut alléger un peu mes frais. Mais je ne tirerais pas de conclusion politique à partir de ça seul.",
+        "Je vois bien que le gazole qui baisse peut aider une exploitation comme la mienne, où les engins roulent régulièrement. C’est une bonne nouvelle pratique, mais pas de quoi modifier mon intention de vote."
+      ],
+      "quotes": {},
+      "candidateEffect": {
+        "le-pen": {
+          "mean": 0.000004100066600066256,
+          "lo": 0,
+          "hi": 0.000012300199800198766,
+          "stable": false
+        },
+        "philippe": {
+          "mean": 0.000085810023310023,
+          "lo": 0,
+          "hi": 0.000257430069930069,
+          "stable": false
+        },
+        "attal": {
+          "mean": 0.00004235347985347976,
+          "lo": 0,
+          "hi": 0.00012706043956043928,
+          "stable": false
+        },
+        "glucksmann": {
+          "mean": 0.0000019147519147516673,
+          "lo": 0,
+          "hi": 0.0000057442557442550016,
+          "stable": false
+        },
+        "melenchon": {
+          "mean": -0.00003900266400266456,
+          "lo": -0.00011700799200799368,
+          "hi": 0,
+          "stable": false
+        },
+        "tondelier": {
+          "mean": 4.370629370628743e-7,
+          "lo": 0,
+          "hi": 0.0000017482517482514971,
+          "stable": false
+        },
+        "roussel": {
+          "mean": 2.9137529137526156e-7,
+          "lo": 0,
+          "hi": 8.741258741257847e-7,
+          "stable": false
+        },
+        "retailleau": {
+          "mean": 0.0000013736263736261144,
+          "lo": 0,
+          "hi": 0.000004120879120878343,
+          "stable": false
+        },
+        "lisnard": {
+          "mean": 8.116883116881848e-7,
+          "lo": 0,
+          "hi": 0.0000024350649350645542,
+          "stable": false
+        },
+        "zemmour": {
+          "mean": 4.99500499500438e-7,
+          "lo": 0,
+          "hi": 0.0000014985014985013142,
+          "stable": false
+        },
+        "dupont-aignan": {
+          "mean": 2.081252081251765e-7,
+          "lo": 0,
+          "hi": 6.243756243755295e-7,
+          "stable": false
+        },
+        "arthaud": {
+          "mean": 1.0406260406258825e-7,
+          "lo": 0,
+          "hi": 3.1218781218776475e-7,
+          "stable": false
+        },
+        "abstention": {
+          "mean": -0.0000989010989010999,
+          "lo": -0.0002967032967032997,
+          "hi": 0,
           "stable": false
         }
       }
@@ -1271,6 +1552,6 @@
   "note": "Ces hypothèses portent sur l’exposition à l’événement de profils synthétiques. Les réactions directionnelles sont exploratoires et doivent être validées auprès de personnes réelles ; aucun déplacement électoral n’est estimé.",
   "review": {
     "status": "automatic",
-    "contentHash": "008fa480b8f49770bd2c96d4dd0f19ca6002b2d0698b2fd42a9ad2767a35046c"
+    "contentHash": "bbffdefb6f5ff0f498bcdb526ed6deff6da52c07dcfff5efb7eea0166c2b81f5"
   }
 }

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "events/",
     "candidates/",
     "method/",
+    "scenarios/methode/",
     "about/",
     ...publishedEvents.map((e) => `events/${e.id}/`),
     ...pollCandidates.map((c) => `candidates/${c.id}/`),

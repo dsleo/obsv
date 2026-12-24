@@ -134,7 +134,7 @@ MISSION DE RÉPARATION : une première proposition a été partiellement rejeté
 
 type Evaluated = { segment: SegmentPreview; filter: RadarFilter | null; members: Int32Array; tooLarge?: boolean };
 
-async function analyzeRadarEventUncached(rawEvent: unknown) {
+export async function analyzeRadarEventUncached(rawEvent: unknown, { repairRounds = MAX_REPAIR_ROUNDS } = {}) {
   const event = eventSchema.parse(rawEvent);
   const { coverage, rows } = await cachedTagCoverage();
   if (rows === 0) throw new Error("Persona index is empty. Run scripts/radar/build-personas.ts first.");
@@ -247,7 +247,7 @@ async function analyzeRadarEventUncached(rawEvent: unknown) {
   const first = await callStructuredModel({ schema: eventMapSchema, schemaName: "radar_event_map_v2", stageName: "radar_event_map", system: SYSTEM, user: user({}) });
   consider(first.data.segments.slice(0, 5));
 
-  for (let round = 1; round <= MAX_REPAIR_ROUNDS && accepted.length < TARGET_SEGMENTS; round++) {
+  for (let round = 1; round <= repairRounds && accepted.length < TARGET_SEGMENTS; round++) {
     const needed = Math.min(4, TARGET_SEGMENTS + 1) - accepted.length;
     const repair = await callStructuredModel({
       schema: eventMapSchema, schemaName: "radar_event_map_repair_v1", stageName: "radar_event_map_repair", system: REPAIR_SYSTEM,
